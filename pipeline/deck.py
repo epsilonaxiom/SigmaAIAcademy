@@ -1,0 +1,194 @@
+"""Data-driven slide deck for Sigma AI Academy. Env: DECK (json of slides), TIMINGS, SLIDES=a:b (chunk)."""
+import json, os, textwrap
+from manim import *
+BG, ACC, ON, INK, MUTED, HL, RED, VIO = "#0f1729", "#4cc9f0", "#ffd166", "#f1f5f9", "#94a3b8", "#06d6a0", "#ef476f", "#a78bfa"
+config.background_color = BG; config.frame_rate = 30
+FONT = "DejaVu Sans"; MASCOT = "/mnt/project-files/branding/ai-academy/sigma_ai_academy_logo_800.png"; LOGO = "/mnt/project-files/branding/ai-academy/sigma_ai_academy_corner.png"
+CHANNEL = "Sigma AI Academy"
+PAL = [ACC, ON, HL, VIO, RED]
+def txt(s, sc=0.6, c=INK, **k): return Text(s, font=FONT, color=c, **k).scale(sc)
+def para(s, sc=0.55, c=INK, w=52, buff=0.14, **k):
+    ls = []
+    for part in s.split("\n"): ls += textwrap.wrap(part, w) or [""]
+    return VGroup(*[txt(l, sc, c, **k) for l in ls]).arrange(DOWN, aligned_edge=LEFT, buff=buff)
+def fitw(m, w):
+    if m.width > w: m.scale_to_fit_width(w)
+    return m
+def fith(m, h):
+    if m.height > h: m.scale_to_fit_height(h)
+    return m
+def chip(label, color=ACC, sc=0.5, w=24, pad=0.5):
+    t = para(label, sc, INK, w); 
+    for l in t: l.set_x(t.get_x())
+    r = RoundedRectangle(corner_radius=0.18, width=t.width + pad * 1.4, height=t.height + pad, stroke_color=color, stroke_width=3, fill_color=color, fill_opacity=0.13)
+    return VGroup(r, t.move_to(r))
+
+class Deck(Scene):
+    def construct(self):
+        D = json.load(open(os.environ["DECK"])); T = json.load(open(os.environ["TIMINGS"]))
+        cues = json.load(open(os.path.join(os.path.dirname(os.environ["TIMINGS"]), "cues.json")))
+        a, b = [int(x) for x in os.environ.get("SLIDES", f"0:{len(D)}").split(":")]
+        self.t_end = 0.0
+        self.logo = ImageMobject(LOGO).scale_to_fit_height(0.95).to_corner(UR, buff=0.2); self.add(self.logo)
+        for i in range(a, b):
+            s = D[i]; self.dur = T[i]["duration"]; self.t0 = self.t_end; self.t_end += self.dur
+            self.cue = [c[1] for c in cues if c[0] == i]
+            self.add_sound(T[i]["file"])
+            getattr(self, "k_" + s["kind"])(s)
+            if s["kind"] != "outro":
+                self.until(self.dur - 0.4)
+                ms = [m for m in self.mobjects if m is not self.logo]
+                if ms: self.play(*[FadeOut(m) for m in ms], run_time=0.4)
+                self.until(self.dur)
+            else: self.until(self.dur + 4.0)
+    # --- timing helpers
+    def until(self, t):
+        rem = self.t0 + t - self.renderer.time
+        if rem > 1 / 30: self.wait(rem)
+        elif rem < -0.3: print(f"WARNING slide over by {-rem:.2f}s")
+    def when(self, s, n, k):
+        """seg-relative time at which item k of n appears"""
+        if "at" in s: return self.cue[min(s["at"][k], len(self.cue) - 1)]
+        S = len(self.cue); off = 1 if S > n else 0
+        return self.cue[min(S - 1, off + (k * (S - off)) // max(1, n))]
+    def reveal(self, s, items, anim=None, lead=0.15):
+        for k, m in enumerate(items):
+            self.until(max(0.0, self.when(s, len(items), k) - lead))
+            self.play((anim or (lambda x: FadeIn(x, shift=UP * 0.15)))(m), run_time=0.5)
+    def head(self, s):
+        h = fitw(txt(s["head"], 0.8, ACC, weight=BOLD), 10.6).to_corner(UL, buff=0.55)
+        ln = Line(h.get_corner(DL) + DOWN * 0.18, h.get_corner(DL) + DOWN * 0.18 + RIGHT * 2.2, color=ON, stroke_width=4)
+        self.play(FadeIn(h, shift=RIGHT * 0.2), Create(ln), run_time=0.6)
+        return h
+    def place(self, g, maxw=12.6, maxh=5.3, y=-0.55, cap=1.3):
+        g.scale(min(cap, maxw / g.width, maxh / g.height)); g.move_to([0, y, 0]); return g
+    # --- slide kinds
+    def k_intro(self, s):
+        brand = txt(CHANNEL, 0.5, MUTED).to_edge(UP, buff=0.55)
+        course = txt(s["course"], 0.7, ACC, weight=BOLD).next_to(brand, DOWN, buff=0.4)
+        unit = fitw(txt(s["unit"], 1.05, INK, weight=BOLD), 11.5).next_to(course, DOWN, buff=0.3)
+        bar = Line(LEFT * 4, RIGHT * 4, color=ON, stroke_width=3).next_to(unit, DOWN, buff=0.35)
+        topics = VGroup(*[txt(t, 0.45, INK) for t in s["topics"]]).arrange(DOWN, aligned_edge=LEFT, buff=0.2)
+        m = ImageMobject(MASCOT).scale_to_fit_height(2.7)
+        row = Group(m, topics).arrange(RIGHT, buff=0.9).next_to(bar, DOWN, buff=0.4)
+        self.play(FadeIn(brand), FadeIn(course, shift=DOWN * 0.2), run_time=0.6)
+        self.play(Write(unit), Create(bar), run_time=1.2)
+        self.play(FadeIn(m, shift=RIGHT * 0.3), run_time=0.6)
+        self.reveal(s, topics, lambda x: FadeIn(x, shift=LEFT * 0.2))
+    def k_section(self, s):
+        tag = chip(s["tag"], s.get("color", HL), 0.55, 40)
+        t = fitw(txt(s["title"], 1.0, INK, weight=BOLD), 12)
+        sub = fitw(txt(s.get("sub", ""), 0.55, ON), 12)
+        g = VGroup(tag, t, sub).arrange(DOWN, buff=0.45)
+        self.play(FadeIn(tag, scale=0.8), run_time=0.5); self.play(Write(t), run_time=0.9); self.play(FadeIn(sub, shift=UP * 0.2), run_time=0.5)
+    def k_bullets(self, s):
+        self.head(s)
+        rows = VGroup()
+        for k, it in enumerate(s["items"]):
+            dot = Dot(radius=0.11, color=PAL[k % len(PAL)])
+            p = para(it, 0.58, INK, s.get("wrap", 50))
+            dot.next_to(p[0], LEFT, buff=0.3)
+            rows.add(VGroup(dot, p))
+        rows.arrange(DOWN, aligned_edge=LEFT, buff=0.5)
+        self.place(rows)
+        self.reveal(s, rows)
+    def k_flow(self, s):
+        self.head(s)
+        cs = [chip(t, PAL[k % len(PAL)], 0.52, s.get("wrap", 14)) for k, t in enumerate(s["steps"])]
+        g = VGroup()
+        for k, c in enumerate(cs):
+            if k: g.add(Arrow(ORIGIN, RIGHT * 0.9, color=MUTED, buff=0, stroke_width=5, max_tip_length_to_length_ratio=0.35))
+            g.add(c)
+        g.arrange(RIGHT, buff=0.22); self.place(g, 13.2, 3.4, 0.1 if s.get("note") else -0.4, cap=2.0)
+        items = [VGroup(g[2 * k - 1], g[2 * k]) if k else g[0] for k in range(len(cs))]
+        if s.get("note"):
+            n = para(s["note"], 0.55, ON, 60); 
+            for l in n: l.set_x(0)
+            n.move_to([0, -2.7, 0]); items.append(n)
+        self.reveal(s, items)
+    def k_compare(self, s):
+        self.head(s)
+        cols = VGroup()
+        for k, side in enumerate([s["left"], s["right"]]):
+            col = [HL, RED][k] if s.get("goodbad") else [ACC, ON][k]
+            t = txt(side["title"], 0.62, col, weight=BOLD)
+            its = VGroup(*[para("• " + x, 0.5, INK, 27) for x in side["items"]]).arrange(DOWN, aligned_edge=LEFT, buff=0.34)
+            body = VGroup(t, its).arrange(DOWN, buff=0.4)
+            box = RoundedRectangle(corner_radius=0.2, width=6.1, height=max(3.6, body.height + 0.9), stroke_color=col, stroke_width=3, fill_color=col, fill_opacity=0.07)
+            fitw(body, 5.5); body.move_to(box).align_to(box, UP).shift(DOWN * 0.35)
+            cols.add(VGroup(box, t, its))
+        cols[0][0].stretch_to_fit_height(max(cols[0][0].height, cols[1][0].height), about_edge=UP); cols[1][0].stretch_to_fit_height(cols[0][0].height, about_edge=UP)
+        cols.arrange(RIGHT, buff=0.4, aligned_edge=UP); self.place(cols, 13.2, 5.4)
+        self.play(FadeIn(cols[0][0]), FadeIn(cols[0][1]), FadeIn(cols[1][0]), FadeIn(cols[1][1]), run_time=0.6)
+        items = list(cols[0][2]) + list(cols[1][2])
+        self.reveal(s, items)
+    def k_table(self, s):
+        self.head(s)
+        cols = s["cols"]; rows = s["rows"]; n = len(cols)
+        W = s.get("widths", [12.2 / n] * n); wr = [int(w * 5.4) for w in W]
+        hdr = [txt(c, 0.5, ON, weight=BOLD) for c in cols]
+        cells = [[para(str(v), 0.46, HL if (j == n - 1 and s.get("last_hl", True)) else INK, wr[j]) for j, v in enumerate(r)] for r in rows]
+        xs = []; x = -sum(W) / 2
+        for w in W: xs.append(x + 0.15); x += w
+        y = 2.0; g = VGroup(); rowgs = []
+        for j, m in enumerate(hdr): fitw(m, W[j] - 0.3); m.move_to([xs[j], y, 0], aligned_edge=LEFT)
+        y -= 0.42; rule = Line([-sum(W) / 2, y, 0], [sum(W) / 2, y, 0], color=MUTED, stroke_width=2); y -= 0.3
+        g.add(*hdr, rule)
+        for r in cells:
+            h = max(c.height for c in r)
+            for j, c in enumerate(r): c.move_to([xs[j], y, 0], aligned_edge=UL)
+            y -= h + 0.34; rg = VGroup(*r); rowgs.append(rg); g.add(rg)
+        sc = min(1.35, 5.3 / g.height, 13.3 / g.width); g.scale(sc).move_to([0, -0.6, 0])
+        self.play(*[FadeIn(m) for m in hdr], Create(rule), run_time=0.6)
+        self.reveal(s, rowgs)
+    def k_timeline(self, s):
+        self.head(s)
+        pts = s["points"]; n = len(pts)
+        line = Line(LEFT * 6, RIGHT * 6, color=MUTED, stroke_width=4).shift(DOWN * 0.4)
+        self.play(Create(line), run_time=0.6)
+        items = []
+        for k, (yr, lab) in enumerate(pts):
+            x = -5.3 + 10.6 * k / max(1, n - 1); up = 1 if k % 2 == 0 else -1
+            d = Dot([x, -0.4, 0], radius=0.14, color=PAL[k % len(PAL)])
+            y = txt(str(yr), 0.55, PAL[k % len(PAL)], weight=BOLD).next_to(d, UP * up, buff=0.25)
+            l = para(lab, 0.42, INK, 16); 
+            for q in l: q.set_x(l.get_x())
+            l.next_to(y, UP * up, buff=0.2)
+            items.append(VGroup(d, y, l))
+        self.reveal(s, items)
+    def k_big(self, s):
+        if s.get("head"): self.head(s)
+        t = para(s["text"], s.get("sc", 0.9), ON, s.get("wrap", 46), weight=BOLD)
+        for l in t: l.set_x(0)
+        fitw(t, 12.4)
+        items = [t]
+        if s.get("sub"):
+            sub = para(s["sub"], 0.55, INK, 60)
+            for l in sub: l.set_x(0)
+            VGroup(t, sub).arrange(DOWN, buff=0.7); items.append(sub)
+        VGroup(*items).move_to([0, -0.3, 0])
+        self.play(FadeIn(t, scale=0.9), run_time=0.7)
+        if len(items) > 1:
+            self.until(self.cue[min(s.get("sub_at", 1), len(self.cue) - 1)]); self.play(FadeIn(items[1], shift=UP * 0.2), run_time=0.5)
+    def k_practice(self, s):
+        tr = txt("Your turn", 0.85, ACC, weight=BOLD).to_corner(UL, buff=0.55)
+        q = para(s["q"], 0.6, INK, 54); fitw(q, 12.4); q.move_to([0, 1.0, 0])
+        self.play(FadeIn(tr), FadeIn(q), run_time=0.8)
+        ai = s.get("a_at", len(self.cue) - 2 if len(self.cue) > 2 else len(self.cue) - 1)
+        ta = self.cue[ai]
+        pause = txt("⏸  Pause and try it", 0.55, MUTED).move_to([0, -0.9, 0])
+        self.until(max(1.0, ta - 2.2)); self.play(FadeIn(pause), run_time=0.4)
+        self.until(ta - 0.3)
+        a = para(s["a"], 0.6, HL, 54); fitw(a, 12.4); a.move_to([0, -1.6, 0])
+        self.play(FadeOut(pause), FadeIn(a, shift=UP * 0.2), run_time=0.6)
+    def k_outro(self, s):
+        top = txt("Thanks for watching!", 0.75, ON, weight=BOLD).move_to(UP * 2.75)
+        vs = RoundedRectangle(width=4.65, height=2.62, corner_radius=0.12, stroke_color=MUTED, stroke_width=3).move_to([-2.3, -0.25, 0])
+        vl = txt("Watch next", 0.5, INK, weight=BOLD).next_to(vs, UP, buff=0.25)
+        nx = fitw(txt(s["next"], 0.42, MUTED), 5.2).next_to(vs, DOWN, buff=0.25)
+        cs = Circle(radius=1.11, stroke_color="#e02424", stroke_width=5).move_to([4.3, -0.25, 0])
+        sl = txt("SUBSCRIBE", 0.5, "#ff4d4d", weight=BOLD).next_to(cs, UP, buff=0.25)
+        bl = txt("Sigma AI Academy", 0.42, MUTED).next_to(cs, DOWN, buff=0.25)
+        self.play(FadeOut(self.logo), FadeIn(top), run_time=0.8)
+        self.play(Create(vs), Create(cs), FadeIn(vl), FadeIn(sl), run_time=0.7)
+        self.play(FadeIn(nx), FadeIn(bl), Indicate(cs, color="#ff4d4d", scale_factor=1.08), run_time=1.2)
