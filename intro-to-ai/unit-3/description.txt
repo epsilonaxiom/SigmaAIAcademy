@@ -1,0 +1,85 @@
+See how an AI can reason from what it knows. Learn how facts and rules are stored in a knowledge base, how logic combines statements with AND, OR, NOT and if-then, how expert systems chain rules to reach new conclusions, how probability measures uncertainty, and how Bayes' rule updates a belief when new evidence arrives. Every lesson is followed by a step-by-step worked example with tips and a practice question, and the video ends with one longer example that builds a small spam filter. No coding or advanced math needed.
+
+Course: Intro to AI · Unit 3: Knowledge, Logic and Uncertainty
+Previous: Intro to AI, Unit 2: Solving Problems with Search
+Next: Intro to AI, Unit 4: Machine Learning
+
+0:00 Introduction
+0:45 Lesson 1: Facts, rules and knowledge bases
+0:56 Facts and rules
+1:26 A tiny knowledge base
+1:53 Asking questions
+2:19 Why a formal language
+2:50 Knowledge bases in real life
+3:14 Worked example: build a knowledge base
+3:27 Step by step
+3:53 Result and tips
+4:10 Common mistakes
+4:33 Your turn
+4:47 Lesson 2: Logic: AND, OR, NOT, IF-THEN
+5:22 AND, OR, NOT
+5:38 Truth tables
+5:57 IF-THEN
+6:23 What a rule lets you conclude
+6:50 Logic inside every computer
+7:18 Worked example: evaluate a rule
+7:35 Step by step
+7:56 Result and tips
+8:10 Common mistakes
+8:33 Your turn
+8:45 Lesson 3: Inference and expert systems
+8:57 One step of inference
+9:16 Chaining rules
+9:45 Expert systems
+10:09 Expert systems in history
+10:40 Strengths and limits of rules
+11:10 Worked example: forward chaining
+11:21 Step by step
+11:48 Result and tips
+12:06 Common mistakes
+12:26 Your turn
+12:47 Lesson 4: Probability: measuring uncertainty
+13:20 What probability means
+13:38 Three rules of probability
+14:17 Where probabilities come from
+14:54 Conditional probability
+15:24 Probability in everyday AI
+15:47 Worked example: probability from a table
+16:03 Step by step
+16:32 Result and tips
+16:52 Common mistakes
+17:15 Your turn
+17:33 Lesson 5: Bayes' rule: updating beliefs
+17:44 Prior, evidence, posterior
+18:07 Bayes' rule in words
+18:32 Where Bayes' rule is used
+19:00 Worked example: a medical test
+19:21 Step by step
+19:51 Result and tips
+20:08 What the evidence did
+20:36 Common mistakes
+20:59 Your turn
+21:26 Putting Unit 3 together: a small spam filter
+21:37 The problem
+22:01 Step 1: the rules
+22:35 Step 2: the data
+22:56 Step 3: Bayes' rule
+23:35 Step 4: the decision
+24:01 How real spam filters do it
+24:29 Key terms from Unit 3
+24:56 Unit 3 in four lines
+25:15 Your turn
+
+Intro to AI, the complete course (8 units):
+• Unit 1: What Is AI?
+• Unit 2: Solving Problems with Search
+▶ Unit 3: Knowledge, Logic and Uncertainty  (you are here)
+• Unit 4: Machine Learning
+• Unit 5: Neural Networks
+• Unit 6: AI and Language
+• Unit 7: Generative AI
+• Unit 8: AI, Ethics and Society
+Follow the whole course in order in the "Intro to AI (Full Course)" playlist.
+
+Sigma AI Academy teaches artificial intelligence from the ground up: what AI is, how machine learning and neural networks work, large language models, and how to build with AI.
+#AI #ArtificialIntelligence #BayesTheorem
