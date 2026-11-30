@@ -1,0 +1,87 @@
+Learn what generative AI is and how to use it well. See how generative models differ from the classifiers of earlier units, how diffusion models turn random noise into a picture, how to write a clear prompt, how giving a model sources and tools makes its answers more reliable, and where generative AI is strong, where it is weak, and how to check its work. Every lesson is followed by a step-by-step worked example with tips and a practice question, and the video ends with one longer example that plans a real task from prompt to checked result. No coding or advanced math needed.
+
+Course: Intro to AI · Unit 7: Generative AI
+Previous: Intro to AI, Unit 6: AI and Language
+Next: Intro to AI, Unit 8: AI, Ethics and Society
+
+0:00 Introduction
+0:42 Lesson 1: What generative AI is
+0:54 Classifiers and generators
+1:30 What can be generated
+1:59 Learn patterns, then sample
+2:28 Generation involves chance
+2:57 Worked example: generative or not?
+3:16 Step by step
+3:43 Result and tips
+4:01 Common mistakes
+4:21 Your turn
+4:37 Lesson 2: How images are generated
+4:49 An image is numbers
+5:16 Training: adding noise
+5:36 Training: learning to remove noise
+6:06 Generating: removing noise
+6:30 How the text guides the image
+6:55 Beyond single images
+7:32 Worked example: count the work
+7:51 Step by step
+8:17 Result and tips
+8:34 Common mistakes
+8:56 Your turn
+9:12 Lesson 3: Writing good prompts
+9:23 Vague and clear prompts
+9:53 Four parts of a prompt
+10:19 The new colleague test
+10:43 Iterating on a prompt
+11:06 Step by step, and smaller jobs
+11:32 Limits and a way out
+11:58 Worked example: improve a prompt
+12:09 Step by step
+12:40 Result and tips
+12:58 Common mistakes
+13:11 Your turn
+13:29 Lesson 4: Sources and tools
+13:42 Three limits of answering from memory
+14:08 Closed book and open book
+14:32 Retrieval-augmented generation
+15:01 Tools
+15:34 Limits of sources and tools
+16:02 Worked example: memory, source or tool?
+16:24 Step by step
+16:52 Result and tips
+17:09 Common mistakes
+17:25 Your turn
+17:43 Lesson 5: Strengths, limits and checking
+17:55 Strengths and weaknesses
+18:27 How much to check
+19:02 A checking checklist
+19:28 Wider issues
+20:00 You stay responsible
+20:32 Worked example: how much checking?
+20:49 Step by step
+21:23 Result and tips
+21:36 Common mistakes
+21:53 Your turn
+22:13 Putting Unit 7 together: a study guide
+22:23 The problem
+22:46 Step 1: choose the task
+23:11 Step 2: the prompt and the source
+23:39 Step 3: refine
+24:06 Step 4: the diagram
+24:37 Step 5: check
+25:08 Key terms from Unit 7
+25:40 Unit 7 in four lines
+26:04 Your turn
+
+Intro to AI, the complete course (8 units):
+• Unit 1: What Is AI?
+• Unit 2: Solving Problems with Search
+• Unit 3: Knowledge, Logic and Uncertainty
+• Unit 4: Machine Learning
+• Unit 5: Neural Networks
+• Unit 6: AI and Language
+▶ Unit 7: Generative AI  (you are here)
+• Unit 8: AI, Ethics and Society
+Follow the whole course in order in the "Intro to AI (Full Course)" playlist.
+
+Sigma AI Academy teaches artificial intelligence from the ground up: what AI is, how machine learning and neural networks work, large language models, and how to build with AI.
+#GenerativeAI #AI #PromptEngineering

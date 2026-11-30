@@ -1,0 +1,2005 @@
+1
+00:00:00,000 --> 00:00:02,048
+Welcome to Sigma AI Academy.
+
+2
+00:00:02,498 --> 00:00:06,039
+This is Intro to AI, Unit 7: Generative
+AI.
+
+3
+00:00:06,489 --> 00:00:11,614
+AI can now write text, draw pictures,
+compose music and produce video. In this
+
+4
+00:00:11,614 --> 00:00:14,703
+unit, you'll learn how, and how to use it
+well.
+
+5
+00:00:15,153 --> 00:00:18,822
+First, you'll see what makes a model
+generative, and what it can create.
+
+6
+00:00:19,272 --> 00:00:23,667
+Then you'll learn how an image generator
+turns random noise into a picture.
+
+7
+00:00:24,117 --> 00:00:27,253
+You'll learn how to write a prompt that
+gets a useful result.
+
+8
+00:00:27,703 --> 00:00:31,884
+You'll see how sources and tools make a
+model's answers more reliable.
+
+9
+00:00:32,334 --> 00:00:36,832
+And you'll learn where generative AI is
+strong, where it is weak, and how to check
+
+10
+00:00:36,832 --> 00:00:37,326
+its work.
+
+11
+00:00:37,776 --> 00:00:41,723
+After each lesson, we work through an
+example together, step by step.
+
+12
+00:00:42,873 --> 00:00:45,113
+Lesson 1. What generative AI is.
+
+13
+00:00:45,563 --> 00:00:50,811
+Most of the models in this course so far
+gave a short answer: a label or a number.
+
+14
+00:00:50,811 --> 00:00:53,371
+Generative models produce something new.
+
+15
+00:00:54,521 --> 00:00:56,142
+Compare two kinds of model.
+
+16
+00:00:56,592 --> 00:01:01,730
+A classifier takes something large, like a
+photo, and gives back something small: the
+
+17
+00:01:01,730 --> 00:01:02,395
+label, cat.
+
+18
+00:01:02,845 --> 00:01:07,282
+A predictor does the same with numbers: a
+house goes in, a price comes out.
+
+19
+00:01:07,732 --> 00:01:12,233
+These are sometimes called discriminative
+models. They decide between options.
+
+20
+00:01:12,683 --> 00:01:17,819
+A generative model goes the other way.
+Something small goes in: a short request,
+
+21
+00:01:17,819 --> 00:01:19,745
+such as, a cat in a spacesuit.
+
+22
+00:01:20,195 --> 00:01:24,013
+Something large comes out: a whole image,
+with a million pixels.
+
+23
+00:01:24,463 --> 00:01:29,413
+The model has to fill in an enormous
+amount of detail that you never specified.
+
+24
+00:01:30,563 --> 00:01:33,784
+Generative AI now covers many kinds of
+content.
+
+25
+00:01:34,234 --> 00:01:39,248
+Text: answers, essays, summaries and
+translations, from the large language
+
+26
+00:01:39,248 --> 00:01:40,399
+models of Unit 6.
+
+27
+00:01:40,849 --> 00:01:43,943
+Images: pictures in any style, from a
+written description.
+
+28
+00:01:44,393 --> 00:01:47,294
+Audio: realistic speech in any voice, and
+music.
+
+29
+00:01:47,744 --> 00:01:49,749
+Video: short clips from a description.
+
+30
+00:01:50,199 --> 00:01:55,289
+And computer code, which is one of its
+most widely used forms. Models that handle
+
+31
+00:01:55,289 --> 00:01:58,242
+several of these at once are called
+multimodal.
+
+32
+00:01:59,392 --> 00:02:03,979
+How can a model create something new? The
+idea is the same for every type.
+
+33
+00:02:04,429 --> 00:02:08,530
+During training, the model sees a huge
+number of examples, and learns the
+
+34
+00:02:08,530 --> 00:02:09,485
+patterns in them.
+
+35
+00:02:09,935 --> 00:02:14,713
+For text, which words follow which. For
+images, how fur, light and shadow look.
+
+36
+00:02:15,163 --> 00:02:19,195
+To generate, it produces a new sample that
+follows those patterns.
+
+37
+00:02:19,645 --> 00:02:24,738
+The result is new. It is not a copy of any
+one training example. But it is built
+
+38
+00:02:24,738 --> 00:02:27,667
+entirely from what the examples had in
+common.
+
+39
+00:02:28,817 --> 00:02:33,553
+One consequence is worth knowing from the
+start. Generation involves chance.
+
+40
+00:02:34,003 --> 00:02:39,628
+In Unit 6, the next token was chosen using
+probabilities. Image models start from
+
+41
+00:02:39,628 --> 00:02:40,531
+random noise.
+
+42
+00:02:40,981 --> 00:02:44,863
+So if you give the same request twice, you
+get two different results.
+
+43
+00:02:45,313 --> 00:02:49,175
+That is useful. You can ask again, and
+pick the version you like best.
+
+44
+00:02:49,625 --> 00:02:54,843
+But it also means a generative model is
+not a calculator. It does not give one
+
+45
+00:02:54,843 --> 00:02:56,515
+fixed, guaranteed answer.
+
+46
+00:02:57,665 --> 00:03:01,737
+Let's work through an example. Here are
+five A I systems. Which ones are
+
+47
+00:03:01,737 --> 00:03:02,359
+generative?
+
+48
+00:03:02,809 --> 00:03:08,035
+A spam filter. A chatbot that writes
+emails. A tool that turns the words, a red
+
+49
+00:03:08,035 --> 00:03:13,063
+bicycle, into a picture. A model that
+predicts tomorrow's temperature. And a
+
+50
+00:03:13,063 --> 00:03:15,246
+voice that reads your text aloud.
+
+51
+00:03:16,396 --> 00:03:21,111
+For each one, we ask: is the output a
+label or number, or is it new content?
+
+52
+00:03:21,561 --> 00:03:26,062
+The spam filter outputs a label: spam, or
+not spam. Not generative.
+
+53
+00:03:26,512 --> 00:03:29,819
+The email chatbot outputs new text.
+Generative.
+
+54
+00:03:30,269 --> 00:03:33,298
+The picture tool outputs a new image.
+Generative.
+
+55
+00:03:33,748 --> 00:03:37,289
+The temperature model outputs one number.
+Not generative.
+
+56
+00:03:37,739 --> 00:03:42,128
+The reading voice outputs new audio:
+speech that was never recorded.
+
+57
+00:03:42,128 --> 00:03:42,838
+Generative.
+
+58
+00:03:43,988 --> 00:03:47,892
+The result: the chatbot, the picture tool
+and the voice are generative.
+
+59
+00:03:48,342 --> 00:03:53,992
+A tip. Generative means the output is new
+content: text, an image, audio, video or
+
+60
+00:03:53,992 --> 00:03:54,337
+code.
+
+61
+00:03:54,787 --> 00:03:59,898
+Another tip. A small input and a large
+output is a strong sign of a generative
+
+62
+00:03:59,898 --> 00:04:00,291
+model.
+
+63
+00:04:01,441 --> 00:04:02,763
+Three mistakes to avoid.
+
+64
+00:04:03,213 --> 00:04:08,362
+First, thinking generative A I copies and
+pastes from its training data. It produces
+
+65
+00:04:08,362 --> 00:04:10,445
+new samples from learned patterns.
+
+66
+00:04:10,895 --> 00:04:16,336
+Second, thinking all A I is generative.
+Most A I in daily use still classifies and
+
+67
+00:04:16,336 --> 00:04:16,933
+predicts.
+
+68
+00:04:17,383 --> 00:04:19,943
+Third, expecting the same output every
+time.
+
+69
+00:04:21,093 --> 00:04:21,882
+Your turn.
+
+70
+00:04:22,332 --> 00:04:27,574
+A phone app removes the background from a
+photo, and fills the gap with new scenery.
+
+71
+00:04:27,574 --> 00:04:29,009
+Is that generative A I?
+
+72
+00:04:29,459 --> 00:04:30,398
+Pause and think.
+
+73
+00:04:30,848 --> 00:04:31,424
+Yes.
+
+74
+00:04:31,874 --> 00:04:36,525
+The new scenery is content that did not
+exist before. The app generated it.
+
+75
+00:04:37,675 --> 00:04:39,979
+Lesson 2. How images are generated.
+
+76
+00:04:40,429 --> 00:04:45,960
+Most image generators today use a method
+called diffusion. It is built on a clever
+
+77
+00:04:45,960 --> 00:04:47,917
+trick: learn to remove noise.
+
+78
+00:04:49,067 --> 00:04:52,715
+First, recall what an image is to a
+computer, from Unit 5.
+
+79
+00:04:53,165 --> 00:04:57,730
+It is a grid of pixels, and every pixel is
+a few numbers that give its colour.
+
+80
+00:04:58,180 --> 00:05:03,192
+A small picture, one thousand pixels wide
+and one thousand high, has a million
+
+81
+00:05:03,192 --> 00:05:03,641
+pixels.
+
+82
+00:05:04,091 --> 00:05:08,819
+So generating an image means choosing
+millions of numbers, so that together they
+
+83
+00:05:08,819 --> 00:05:10,001
+look like something.
+
+84
+00:05:10,451 --> 00:05:15,400
+Pure random numbers look like the static
+on an old television. We call that noise.
+
+85
+00:05:16,550 --> 00:05:19,665
+Here is the trick used in training. Take a
+real photo.
+
+86
+00:05:20,115 --> 00:05:23,144
+Add a little random noise to it. It looks
+slightly grainy.
+
+87
+00:05:23,594 --> 00:05:25,685
+Add more, and more, in many small steps.
+
+88
+00:05:26,135 --> 00:05:29,463
+In the end, nothing of the photo is left.
+It is pure noise.
+
+89
+00:05:29,913 --> 00:05:34,905
+Destroying a picture like this is easy.
+The model's job is to learn the reverse.
+
+90
+00:05:36,055 --> 00:05:41,266
+At each step, the network is shown a noisy
+picture and asked one question: what noise
+
+91
+00:05:41,266 --> 00:05:41,879
+was added?
+
+92
+00:05:42,329 --> 00:05:47,004
+At first, its guesses are bad. But we know
+the true answer, because we added the
+
+93
+00:05:47,004 --> 00:05:47,939
+noise ourselves.
+
+94
+00:05:48,389 --> 00:05:53,490
+So we can measure the error, and adjust
+the weights with gradient descent, exactly
+
+95
+00:05:53,490 --> 00:05:54,299
+as in Unit 5.
+
+96
+00:05:54,749 --> 00:05:59,101
+After seeing millions of pictures, the
+network becomes very good at spotting
+
+97
+00:05:59,101 --> 00:06:01,106
+noise, and removing a little of it.
+
+98
+00:06:01,556 --> 00:06:05,183
+To do that well, it has had to learn what
+real pictures look like.
+
+99
+00:06:06,333 --> 00:06:08,999
+Now, generation. We run the process
+backwards.
+
+100
+00:06:09,449 --> 00:06:12,457
+Start with pure random noise. No photo at
+all.
+
+101
+00:06:12,907 --> 00:06:16,491
+Ask the network to remove a little noise.
+Faint shapes appear.
+
+102
+00:06:16,941 --> 00:06:21,464
+Repeat, perhaps thirty or fifty times. The
+shapes sharpen into objects.
+
+103
+00:06:21,914 --> 00:06:26,549
+At the end, a clean picture remains: one
+that never existed before. This
+
+104
+00:06:26,549 --> 00:06:29,253
+step-by-step cleaning is called diffusion.
+
+105
+00:06:30,403 --> 00:06:33,368
+Where does your description come in? It
+guides every step.
+
+106
+00:06:33,818 --> 00:06:36,997
+Your words are turned into embeddings, as
+in Unit 6.
+
+107
+00:06:37,447 --> 00:06:41,815
+At each cleaning step, the network is
+given those embeddings as well as the
+
+108
+00:06:41,815 --> 00:06:42,631
+noisy picture.
+
+109
+00:06:43,081 --> 00:06:47,656
+So it removes noise in the direction of, a
+cat in a spacesuit, and not in the
+
+110
+00:06:47,656 --> 00:06:49,438
+direction of, a bowl of fruit.
+
+111
+00:06:49,888 --> 00:06:53,941
+And because the starting noise is random,
+each run gives a different cat.
+
+112
+00:06:55,091 --> 00:06:59,550
+The same idea of guided generation reaches
+beyond single pictures.
+
+113
+00:07:00,000 --> 00:07:05,093
+Video generators produce many frames at
+once, and must keep them consistent, so
+
+114
+00:07:05,093 --> 00:07:08,768
+that a face in frame one is the same face
+in frame fifty.
+
+115
+00:07:09,218 --> 00:07:14,658
+Music and speech generators work on sound,
+which is also just a long list of numbers.
+
+116
+00:07:15,108 --> 00:07:19,776
+And image editors use it to change one
+part of a photo: you mark a region,
+
+117
+00:07:19,776 --> 00:07:23,940
+describe what you want there, and only
+that region is regenerated.
+
+118
+00:07:24,390 --> 00:07:28,541
+The data changes, but the recipe is
+familiar: learn the patterns from
+
+119
+00:07:28,541 --> 00:07:31,729
+examples, then generate something new that
+fits them.
+
+120
+00:07:32,879 --> 00:07:38,245
+Let's work through an example. An image
+generator makes a picture of one thousand
+
+121
+00:07:38,245 --> 00:07:43,147
+by one thousand pixels. Each pixel has
+three colour numbers. It uses forty
+
+122
+00:07:43,147 --> 00:07:44,207
+denoising steps.
+
+123
+00:07:44,657 --> 00:07:48,975
+How many numbers are in the finished
+image? And how many number updates does
+
+124
+00:07:48,975 --> 00:07:50,054
+the whole run make?
+
+125
+00:07:51,204 --> 00:07:53,167
+We multiply, one step at a time.
+
+126
+00:07:53,617 --> 00:07:57,158
+Pixels. One thousand times one thousand is
+one million.
+
+127
+00:07:57,608 --> 00:08:02,493
+Numbers in the image. One million pixels,
+times three colours, is three million.
+
+128
+00:08:02,943 --> 00:08:08,095
+Updates. Every step adjusts every number.
+Three million, times forty steps, is one
+
+129
+00:08:08,095 --> 00:08:09,791
+hundred and twenty million.
+
+130
+00:08:10,241 --> 00:08:14,801
+That is why image generation needs
+powerful chips, and why it takes a few
+
+131
+00:08:14,801 --> 00:08:16,300
+seconds, not an instant.
+
+132
+00:08:17,450 --> 00:08:21,589
+The result: three million numbers, and one
+hundred and twenty million updates.
+
+133
+00:08:22,039 --> 00:08:25,665
+A tip. More steps usually means more
+detail, and more time.
+
+134
+00:08:26,115 --> 00:08:30,964
+And a note. Real systems save work by
+denoising a smaller, compressed version of
+
+135
+00:08:30,964 --> 00:08:33,753
+the picture, and then enlarging it at the
+end.
+
+136
+00:08:34,903 --> 00:08:36,225
+Three mistakes to avoid.
+
+137
+00:08:36,675 --> 00:08:41,539
+First, thinking the model searches the web
+for a matching photo. It does not search.
+
+138
+00:08:41,989 --> 00:08:46,883
+Second, thinking it glues together pieces
+of training images. It builds each picture
+
+139
+00:08:46,883 --> 00:08:48,923
+from noise, using learned patterns.
+
+140
+00:08:49,373 --> 00:08:54,234
+Third, thinking the image appears in a
+single step. It emerges gradually, over
+
+141
+00:08:54,234 --> 00:08:54,919
+many steps.
+
+142
+00:08:56,069 --> 00:08:56,859
+Your turn.
+
+143
+00:08:57,309 --> 00:09:02,412
+A generator uses twenty-five steps, and
+takes five seconds. About how long would
+
+144
+00:09:02,412 --> 00:09:03,879
+one hundred steps take?
+
+145
+00:09:04,329 --> 00:09:05,524
+Pause and work it out.
+
+146
+00:09:05,974 --> 00:09:08,278
+One hundred is four times twenty-five.
+
+147
+00:09:08,728 --> 00:09:11,736
+So it takes about four times as long:
+twenty seconds.
+
+148
+00:09:12,886 --> 00:09:14,721
+Lesson 3. Writing good prompts.
+
+149
+00:09:15,171 --> 00:09:19,968
+The prompt is the only thing the model
+knows about what you want. A clear prompt
+
+150
+00:09:19,968 --> 00:09:22,787
+is the biggest single improvement you can
+make.
+
+151
+00:09:23,937 --> 00:09:26,049
+Compare two prompts for the same job.
+
+152
+00:09:26,499 --> 00:09:29,315
+The vague prompt says: write about
+photosynthesis.
+
+153
+00:09:29,765 --> 00:09:32,815
+The model has to guess the length, the
+level and the purpose.
+
+154
+00:09:33,265 --> 00:09:36,764
+So it returns something generic, which
+probably does not fit.
+
+155
+00:09:37,214 --> 00:09:41,694
+The clear prompt says: explain
+photosynthesis to a twelve-year-old, in
+
+156
+00:09:41,694 --> 00:09:44,766
+one hundred words, with one everyday
+comparison.
+
+157
+00:09:45,216 --> 00:09:48,096
+Now the audience, the length and the style
+are all fixed.
+
+158
+00:09:48,546 --> 00:09:52,621
+The model has not become smarter. It has
+simply been told what you need.
+
+159
+00:09:53,771 --> 00:09:55,904
+A good prompt usually has four parts.
+
+160
+00:09:56,354 --> 00:10:01,090
+The task: what exactly you want done.
+Summarise, explain, compare, rewrite.
+
+161
+00:10:01,540 --> 00:10:06,361
+The context: who it is for, and why. Give
+any background the model cannot know.
+
+162
+00:10:06,811 --> 00:10:10,822
+The format: how the answer should look. A
+length, a list, a table, a tone.
+
+163
+00:10:11,272 --> 00:10:16,628
+And examples: one or two samples of what a
+good answer looks like. Examples are often
+
+164
+00:10:16,628 --> 00:10:18,077
+the most powerful part.
+
+165
+00:10:19,227 --> 00:10:23,980
+Think of the model as a very capable new
+colleague who knows nothing about your
+
+166
+00:10:23,980 --> 00:10:24,582
+situation.
+
+167
+00:10:25,032 --> 00:10:28,616
+They are clever and well read, but they
+have just walked in the door.
+
+168
+00:10:29,066 --> 00:10:32,693
+They don't know your audience, your
+deadline, or what you tried already.
+
+169
+00:10:33,143 --> 00:10:37,243
+If you would need to explain something to
+that person, you need to put it in the
+
+170
+00:10:37,243 --> 00:10:37,601
+prompt.
+
+171
+00:10:38,051 --> 00:10:42,830
+A useful test: could a human stranger do
+this job well, from your prompt alone?
+
+172
+00:10:43,980 --> 00:10:48,055
+Prompting is rarely right the first time.
+Treat it as a conversation.
+
+173
+00:10:48,505 --> 00:10:49,742
+Write a first prompt.
+
+174
+00:10:50,192 --> 00:10:51,600
+Read the result carefully.
+
+175
+00:10:52,050 --> 00:10:55,357
+Notice what is wrong: too long, too
+formal, a point missing.
+
+176
+00:10:55,807 --> 00:11:00,991
+Then say so, and ask again. For example:
+shorter, and add an example about plants.
+
+177
+00:11:01,441 --> 00:11:04,961
+Two or three rounds usually beat one long,
+perfect prompt.
+
+178
+00:11:06,111 --> 00:11:08,308
+Two more techniques help with harder
+tasks.
+
+179
+00:11:08,758 --> 00:11:14,044
+First, ask the model to work step by step.
+For a calculation or a plan, reasoning
+
+180
+00:11:14,044 --> 00:11:18,742
+written out in steps is more often
+correct, and easier for you to check.
+
+181
+00:11:19,192 --> 00:11:24,541
+Second, break a big job into smaller ones.
+Ask for an outline first. Then ask for
+
+182
+00:11:24,541 --> 00:11:25,400
+each section.
+
+183
+00:11:25,850 --> 00:11:30,674
+And for images, describe four things: the
+subject, the setting, the style, and the
+
+184
+00:11:30,674 --> 00:11:31,674
+lighting or mood.
+
+185
+00:11:32,824 --> 00:11:37,347
+It also helps to say what you do not want,
+and to give the model a way out.
+
+186
+00:11:37,797 --> 00:11:40,975
+If you don't want jargon, say: avoid
+technical terms.
+
+187
+00:11:41,425 --> 00:11:45,884
+If you want only what is in your document,
+say: use only the text below.
+
+188
+00:11:46,334 --> 00:11:51,367
+And tell it what to do when it is unsure.
+For example: if the notes do not contain
+
+189
+00:11:51,367 --> 00:11:53,822
+the answer, say so, instead of guessing.
+
+190
+00:11:54,272 --> 00:11:57,621
+That one sentence removes a great many
+invented answers.
+
+191
+00:11:58,771 --> 00:12:03,251
+Let's work through an example. A student
+types: help me with my history essay.
+
+192
+00:12:03,701 --> 00:12:08,501
+Let's rewrite it, using the four parts:
+task, context, format and examples.
+
+193
+00:12:09,651 --> 00:12:11,145
+We add one part at a time.
+
+194
+00:12:11,595 --> 00:12:15,883
+Task. What help, exactly? Suggest three
+improvements to my introduction.
+
+195
+00:12:16,333 --> 00:12:21,048
+Context. The essay is for a year ten
+class, on the causes of the First World
+
+196
+00:12:21,048 --> 00:12:23,778
+War, and the teacher wants a clear
+argument.
+
+197
+00:12:24,228 --> 00:12:28,964
+Format. Give each suggestion as one
+sentence, followed by a rewritten example.
+
+198
+00:12:29,414 --> 00:12:34,107
+Examples. The student pastes in the
+introduction itself, so the model has the
+
+199
+00:12:34,107 --> 00:12:35,387
+real text to work on.
+
+200
+00:12:35,837 --> 00:12:39,421
+The new prompt is longer, but every added
+line removes a guess.
+
+201
+00:12:40,571 --> 00:12:45,009
+The result: a specific task, with the
+audience, the format, and the real text.
+
+202
+00:12:45,459 --> 00:12:50,402
+A tip. Always include the material you
+want worked on. The model cannot see your
+
+203
+00:12:50,402 --> 00:12:50,835
+screen.
+
+204
+00:12:51,285 --> 00:12:55,960
+Another tip. Asking for feedback on your
+own writing teaches you more than asking
+
+205
+00:12:55,960 --> 00:12:57,173
+for a finished essay.
+
+206
+00:12:58,323 --> 00:12:59,645
+Three mistakes to avoid.
+
+207
+00:13:00,095 --> 00:13:04,725
+First, writing a one-line prompt and
+blaming the model for a generic answer.
+
+208
+00:13:05,175 --> 00:13:07,329
+Second, leaving out who the answer is for.
+
+209
+00:13:07,779 --> 00:13:10,830
+Third, accepting the first result without
+refining it.
+
+210
+00:13:11,980 --> 00:13:12,769
+Your turn.
+
+211
+00:13:13,219 --> 00:13:17,976
+Which part is missing from this prompt?
+Summarise the attached report for our new
+
+212
+00:13:17,976 --> 00:13:18,446
+interns.
+
+213
+00:13:18,896 --> 00:13:19,835
+Pause and think.
+
+214
+00:13:20,285 --> 00:13:22,418
+The task is there, and so is the context.
+
+215
+00:13:22,868 --> 00:13:27,723
+The format is missing. How long, and in
+what form? For example: in five bullet
+
+216
+00:13:27,723 --> 00:13:28,159
+points.
+
+217
+00:13:29,309 --> 00:13:31,165
+Lesson 4. Sources and tools.
+
+218
+00:13:31,615 --> 00:13:37,083
+In Unit 6, you saw that a language model
+can state false things confidently. Two
+
+219
+00:13:37,083 --> 00:13:41,321
+additions reduce that problem a great
+deal: sources and tools.
+
+220
+00:13:42,471 --> 00:13:45,842
+Recall the three limits of a language
+model working alone.
+
+221
+00:13:46,292 --> 00:13:50,239
+It can hallucinate: produce a
+likely-sounding statement that is false.
+
+222
+00:13:50,689 --> 00:13:53,953
+It has a training cut-off, so it does not
+know recent events.
+
+223
+00:13:54,403 --> 00:13:58,756
+And it has never seen your private
+information: your notes, your company's
+
+224
+00:13:58,756 --> 00:14:00,227
+files, today's timetable.
+
+225
+00:14:00,677 --> 00:14:05,531
+All three have the same cause. The model
+is answering from memory, and its memory
+
+226
+00:14:05,531 --> 00:14:07,269
+is imperfect and out of date.
+
+227
+00:14:08,419 --> 00:14:10,552
+The fix is the one you would use yourself.
+
+228
+00:14:11,002 --> 00:14:13,093
+A closed-book exam tests your memory.
+
+229
+00:14:13,543 --> 00:14:16,444
+You may misremember a date, and write it
+down anyway.
+
+230
+00:14:16,894 --> 00:14:19,454
+That is a model answering from its
+parameters.
+
+231
+00:14:19,904 --> 00:14:22,699
+In an open-book exam, the page is in front
+of you.
+
+232
+00:14:23,149 --> 00:14:26,221
+You read the relevant passage, and base
+your answer on it.
+
+233
+00:14:26,671 --> 00:14:30,873
+A model can do the same, if we put the
+right text in its context window.
+
+234
+00:14:32,023 --> 00:14:36,927
+This is called retrieval-augmented
+generation, or rag for short. It has four
+
+235
+00:14:36,927 --> 00:14:37,314
+steps.
+
+236
+00:14:37,764 --> 00:14:38,959
+You ask a question.
+
+237
+00:14:39,409 --> 00:14:44,677
+A search step retrieves the passages most
+relevant to it. It often uses embeddings,
+
+238
+00:14:44,677 --> 00:14:47,089
+to find text that is close in meaning.
+
+239
+00:14:47,539 --> 00:14:51,059
+Those passages are added to the prompt,
+along with your question.
+
+240
+00:14:51,509 --> 00:14:55,050
+The model writes its answer from the
+passages, and can cite them.
+
+241
+00:14:55,500 --> 00:15:00,492
+Chatbots that search the web, or answer
+from a company's documents, work this way.
+
+242
+00:15:01,642 --> 00:15:06,143
+The second addition is tools. A model can
+be allowed to call other programs.
+
+243
+00:15:06,593 --> 00:15:12,078
+A calculator, for exact arithmetic.
+Language models are unreliable with long
+
+244
+00:15:12,078 --> 00:15:12,439
+sums.
+
+245
+00:15:12,889 --> 00:15:15,150
+A search engine, for current information.
+
+246
+00:15:15,600 --> 00:15:18,928
+A code runner, to analyse a data file, or
+draw a chart.
+
+247
+00:15:19,378 --> 00:15:22,151
+Or a calendar, an email system, or a
+database.
+
+248
+00:15:22,601 --> 00:15:27,869
+The model decides which tool is needed,
+writes the request, and reads the result.
+
+249
+00:15:27,869 --> 00:15:33,332
+A model that plans and carries out several
+such steps on its own is called an agent.
+
+250
+00:15:34,482 --> 00:15:38,599
+Sources and tools help a lot, but they do
+not make a model perfect.
+
+251
+00:15:39,049 --> 00:15:43,316
+The search step can retrieve the wrong
+passage, or a poor-quality web page.
+
+252
+00:15:43,766 --> 00:15:48,033
+The model can misread a correct source, or
+blend it with something from memory.
+
+253
+00:15:48,483 --> 00:15:53,261
+And a citation can be attached to a claim
+that the source does not actually support.
+
+254
+00:15:53,711 --> 00:15:58,688
+So the habit that matters is simple. When
+an answer cites a source, open the source,
+
+255
+00:15:58,688 --> 00:16:01,413
+and check that it says what the answer
+claims.
+
+256
+00:16:02,563 --> 00:16:07,650
+Let's work through an example. Here are
+four questions for a chatbot. What does it
+
+257
+00:16:07,650 --> 00:16:10,691
+need for each: memory alone, a source, or
+a tool?
+
+258
+00:16:11,141 --> 00:16:15,598
+What is the capital of Japan? What is
+forty-eight thousand, seven hundred and
+
+259
+00:16:15,598 --> 00:16:20,229
+thirteen, times nine thousand, two hundred
+and sixty-four? What did our school's
+
+260
+00:16:20,229 --> 00:16:23,471
+newsletter say last week? And who won
+yesterday's match?
+
+261
+00:16:24,621 --> 00:16:29,631
+For each question we ask: is the answer
+common, stable knowledge? If not, what is
+
+262
+00:16:29,631 --> 00:16:30,125
+missing?
+
+263
+00:16:30,575 --> 00:16:34,351
+The capital of Japan is common and stable.
+Memory is enough.
+
+264
+00:16:34,801 --> 00:16:39,845
+The large multiplication needs exact
+arithmetic. That calls for a calculator
+
+265
+00:16:39,845 --> 00:16:40,177
+tool.
+
+266
+00:16:40,627 --> 00:16:45,615
+The school newsletter is private and
+recent. The model needs it as a source, in
+
+267
+00:16:45,615 --> 00:16:46,814
+its context window.
+
+268
+00:16:47,264 --> 00:16:51,488
+Yesterday's match is after the training
+cut-off. That needs a search tool.
+
+269
+00:16:52,638 --> 00:16:55,817
+The result: memory, a calculator, a
+source, and a search.
+
+270
+00:16:56,267 --> 00:17:01,491
+A tip. If a question is recent, private or
+needs exactness, do not rely on the
+
+271
+00:17:01,491 --> 00:17:02,496
+model's memory.
+
+272
+00:17:02,946 --> 00:17:07,567
+Another tip. Paste the document into the
+prompt, and ask the model to quote the
+
+273
+00:17:07,567 --> 00:17:08,386
+lines it used.
+
+274
+00:17:09,536 --> 00:17:10,859
+Three mistakes to avoid.
+
+275
+00:17:11,309 --> 00:17:16,109
+First, assuming every chatbot can search
+the web. Some can, and some cannot.
+
+276
+00:17:16,559 --> 00:17:19,289
+Second, trusting a citation without
+opening it.
+
+277
+00:17:19,739 --> 00:17:24,134
+Third, asking about a private document
+that the model has never been shown.
+
+278
+00:17:25,284 --> 00:17:26,073
+Your turn.
+
+279
+00:17:26,523 --> 00:17:31,137
+You ask a chatbot that has no tools: what
+is the weather in Paris right now? What
+
+280
+00:17:31,137 --> 00:17:32,561
+should a good answer say?
+
+281
+00:17:33,011 --> 00:17:33,949
+Pause and think.
+
+282
+00:17:34,399 --> 00:17:37,962
+It should say that it cannot know, because
+it has no live data.
+
+283
+00:17:38,412 --> 00:17:42,401
+If it gives a confident forecast anyway,
+that is a hallucination.
+
+284
+00:17:43,551 --> 00:17:46,005
+Lesson 5. Strengths, limits and checking.
+
+285
+00:17:46,455 --> 00:17:51,521
+Generative A I is a powerful tool with a
+particular shape. Knowing that shape tells
+
+286
+00:17:51,521 --> 00:17:54,391
+you when to rely on it, and when to be
+careful.
+
+287
+00:17:55,541 --> 00:17:57,653
+Start with the strengths, and the
+weaknesses.
+
+288
+00:17:58,103 --> 00:18:01,665
+It is strong at first drafts: getting
+something on the page, quickly.
+
+289
+00:18:02,115 --> 00:18:06,681
+It is strong at rewording, summarising and
+translating text that you supply.
+
+290
+00:18:07,131 --> 00:18:12,208
+And at brainstorming, explaining a topic
+in several ways, and writing routine code.
+
+291
+00:18:12,658 --> 00:18:17,430
+It is weak with exact facts, figures,
+dates and quotations, when working from
+
+292
+00:18:17,430 --> 00:18:17,863
+memory.
+
+293
+00:18:18,313 --> 00:18:21,897
+It is weak at long chains of precise
+reasoning, and at counting.
+
+294
+00:18:22,347 --> 00:18:26,721
+And it knows nothing that is very recent,
+very local, or private to you.
+
+295
+00:18:27,871 --> 00:18:32,820
+There is a simple way to decide how much
+checking a task needs. Ask two questions.
+
+296
+00:18:33,270 --> 00:18:38,390
+First: how much does an error matter? A
+birthday poem with a clumsy line does no
+
+297
+00:18:38,390 --> 00:18:40,438
+harm. A wrong medicine dose can.
+
+298
+00:18:40,888 --> 00:18:45,729
+Second: how easily can I check the result?
+You can see at once whether a poem is
+
+299
+00:18:45,729 --> 00:18:49,784
+good. You cannot see at a glance whether a
+legal reference is real.
+
+300
+00:18:50,234 --> 00:18:52,773
+Low stakes and easy to check: use it
+freely.
+
+301
+00:18:53,223 --> 00:18:58,693
+High stakes and hard to check: use it only
+as a starting point, and verify everything
+
+302
+00:18:58,693 --> 00:19:01,009
+with a reliable source or an expert.
+
+303
+00:19:02,159 --> 00:19:05,125
+Here is a practical checklist for checking
+an output.
+
+304
+00:19:05,575 --> 00:19:09,692
+Facts and figures: confirm each important
+one in a reliable source.
+
+305
+00:19:10,142 --> 00:19:14,979
+Quotations and references: find the
+original. Invented references are a
+
+306
+00:19:14,979 --> 00:19:16,478
+classic hallucination.
+
+307
+00:19:16,928 --> 00:19:20,341
+Calculations: redo them yourself, or with
+a calculator.
+
+308
+00:19:20,791 --> 00:19:22,178
+Code: run it, and test it.
+
+309
+00:19:22,628 --> 00:19:27,172
+And for everything: read it all, and ask
+whether it actually answers your question.
+
+310
+00:19:28,322 --> 00:19:31,437
+Generated content also raises wider
+issues.
+
+311
+00:19:31,887 --> 00:19:36,459
+Bias. The training data reflects the
+world's imbalances, and the output can
+
+312
+00:19:36,459 --> 00:19:41,093
+repeat them. Ask for a picture of a
+doctor, and you may get the same kind of
+
+313
+00:19:41,093 --> 00:19:42,191
+person every time.
+
+314
+00:19:42,641 --> 00:19:47,294
+Ownership. Models learn from the work of
+writers and artists, and the rules about
+
+315
+00:19:47,294 --> 00:19:49,190
+that are still being argued over.
+
+316
+00:19:49,640 --> 00:19:54,973
+And fake content. Realistic images, voices
+and video of events that never happened
+
+317
+00:19:54,973 --> 00:19:56,339
+are called deepfakes.
+
+318
+00:19:56,789 --> 00:19:59,135
+We look at all of these properly in Unit
+8.
+
+319
+00:20:00,285 --> 00:20:03,037
+Finally, you remain responsible for what
+you use.
+
+320
+00:20:03,487 --> 00:20:08,718
+If you send a generated email, it is your
+email. If you hand in generated work, it
+
+321
+00:20:08,718 --> 00:20:09,930
+is your name on it.
+
+322
+00:20:10,380 --> 00:20:15,431
+So be honest about it. Follow the rules of
+your school or workplace on when A I may
+
+323
+00:20:15,431 --> 00:20:17,804
+be used, and say when you have used it.
+
+324
+00:20:18,254 --> 00:20:23,003
+Do not paste private or confidential
+information into a tool unless you know
+
+325
+00:20:23,003 --> 00:20:24,441
+how it will be handled.
+
+326
+00:20:24,891 --> 00:20:29,793
+And keep learning the skill yourself. A I
+is most useful to people who can tell
+
+327
+00:20:29,793 --> 00:20:31,717
+whether its answer is any good.
+
+328
+00:20:32,867 --> 00:20:37,638
+Let's work through an example. Here are
+four tasks. For each one, how much does an
+
+329
+00:20:37,638 --> 00:20:40,547
+error matter, and how easy is the result
+to check?
+
+330
+00:20:40,997 --> 00:20:45,776
+Ideas for a party theme. A summary of an
+article you have read. The dose of a
+
+331
+00:20:45,776 --> 00:20:48,507
+medicine. And historical dates for an
+essay.
+
+332
+00:20:49,657 --> 00:20:51,961
+We answer the two questions for each task.
+
+333
+00:20:52,411 --> 00:20:57,752
+Party ideas. An error hardly matters, and
+you can judge the ideas at once. Use it
+
+334
+00:20:57,752 --> 00:20:58,213
+freely.
+
+335
+00:20:58,663 --> 00:21:03,487
+A summary of an article you have read. A
+moderate risk, and easy to check, because
+
+336
+00:21:03,487 --> 00:21:06,429
+you know the article. Use it, and read the
+result.
+
+337
+00:21:06,879 --> 00:21:11,364
+A medicine dose. An error could be
+dangerous, and you cannot check it
+
+338
+00:21:11,364 --> 00:21:15,199
+yourself. Do not rely on A I. Ask a
+pharmacist or a doctor.
+
+339
+00:21:15,649 --> 00:21:21,007
+Dates for an essay. An error costs marks,
+and dates are easy to look up. Use it, and
+
+340
+00:21:21,007 --> 00:21:22,155
+verify every date.
+
+341
+00:21:23,305 --> 00:21:28,212
+The result: use freely, check lightly, do
+not rely on it, and verify each fact.
+
+342
+00:21:28,662 --> 00:21:31,051
+A tip. The higher the stakes, the more you
+check.
+
+343
+00:21:31,501 --> 00:21:35,043
+Another tip. If you cannot check an
+answer, do not depend on it.
+
+344
+00:21:36,193 --> 00:21:37,515
+Three mistakes to avoid.
+
+345
+00:21:37,965 --> 00:21:43,576
+First, treating a confident tone as a sign
+of accuracy. The tone is always confident.
+
+346
+00:21:44,026 --> 00:21:47,333
+Second, copying references without finding
+the originals.
+
+347
+00:21:47,783 --> 00:21:52,007
+Third, using A I alone for a decision that
+needs a qualified person.
+
+348
+00:21:53,157 --> 00:21:53,946
+Your turn.
+
+349
+00:21:54,396 --> 00:21:59,395
+An A I gives you a quotation, said to be
+from Einstein, for your presentation. What
+
+350
+00:21:59,395 --> 00:22:01,201
+should you do before using it?
+
+351
+00:22:01,651 --> 00:22:02,590
+Pause and think.
+
+352
+00:22:03,040 --> 00:22:04,448
+Find the original source.
+
+353
+00:22:04,898 --> 00:22:10,230
+If you cannot find it, do not use the
+quotation. Invented quotations are one of
+
+354
+00:22:10,230 --> 00:22:12,322
+the most common hallucinations.
+
+355
+00:22:13,472 --> 00:22:16,907
+Now let's put Unit 7 together with one
+bigger example.
+
+356
+00:22:17,357 --> 00:22:22,001
+We'll plan a real task from start to
+finish: from the first prompt to a checked
+
+357
+00:22:22,001 --> 00:22:22,413
+result.
+
+358
+00:22:23,563 --> 00:22:28,893
+Here is the problem. Maya has a biology
+test on cell division in three days. She
+
+359
+00:22:28,893 --> 00:22:34,357
+has twelve pages of class notes, and wants
+a one-page study guide, with a diagram.
+
+360
+00:22:34,807 --> 00:22:37,773
+We'll go through five steps. Decide what A
+I should do.
+
+361
+00:22:38,223 --> 00:22:40,015
+Write the prompt, and give it the source.
+
+362
+00:22:40,465 --> 00:22:41,553
+Refine the result.
+
+363
+00:22:42,003 --> 00:22:45,117
+Generate the diagram. And finally, check
+everything.
+
+364
+00:22:46,267 --> 00:22:49,915
+Step one. Decide what A I should do, from
+Lessons 1 and 5.
+
+365
+00:22:50,365 --> 00:22:55,627
+Summarising twelve pages into one is
+rewording text that Maya supplies. That is
+
+366
+00:22:55,627 --> 00:22:56,360
+a strength.
+
+367
+00:22:56,810 --> 00:22:59,498
+Writing practice questions is also a
+strength.
+
+368
+00:22:59,948 --> 00:23:04,948
+But stating biology facts from memory is a
+weakness, and the stakes are her test
+
+369
+00:23:04,948 --> 00:23:05,260
+mark.
+
+370
+00:23:05,710 --> 00:23:10,062
+So the plan is: the model works only from
+her notes, and she checks the result
+
+371
+00:23:10,062 --> 00:23:10,787
+against them.
+
+372
+00:23:11,937 --> 00:23:14,775
+Step two. Write the prompt, from Lessons 3
+and 4.
+
+373
+00:23:15,225 --> 00:23:17,529
+Task: make a study guide on cell division.
+
+374
+00:23:17,979 --> 00:23:21,584
+Context: for a year nine student, for a
+test in three days.
+
+375
+00:23:22,034 --> 00:23:27,068
+Format: one page, with headings, key terms
+in bold, and five practice questions at
+
+376
+00:23:27,068 --> 00:23:27,559
+the end.
+
+377
+00:23:28,009 --> 00:23:33,151
+Source: use only the notes pasted below,
+and tell me if something important seems
+
+378
+00:23:33,151 --> 00:23:37,785
+to be missing. Then she pastes in all
+twelve pages. This is the open-book
+
+379
+00:23:37,785 --> 00:23:38,356
+approach.
+
+380
+00:23:39,506 --> 00:23:41,682
+Step three. Refine, from Lesson 3.
+
+381
+00:23:42,132 --> 00:23:47,473
+The first result is good, but it runs to
+two pages, and the section on the stages
+
+382
+00:23:47,473 --> 00:23:49,385
+of mitosis is a wall of text.
+
+383
+00:23:49,835 --> 00:23:55,016
+Maya replies: cut this to one page, and
+turn the stages of mitosis into a table
+
+384
+00:23:55,016 --> 00:23:56,918
+with one line for each stage.
+
+385
+00:23:57,368 --> 00:24:01,635
+The second version fits. One more request:
+make question five harder.
+
+386
+00:24:02,085 --> 00:24:05,519
+Three rounds, a few minutes, and the guide
+has the shape she wanted.
+
+387
+00:24:06,669 --> 00:24:09,037
+Step four. The diagram, from Lesson 2.
+
+388
+00:24:09,487 --> 00:24:14,921
+Maya asks an image generator for: a
+simple, labelled diagram of the stages of
+
+389
+00:24:14,921 --> 00:24:17,743
+mitosis, flat colours, white background.
+
+390
+00:24:18,193 --> 00:24:22,161
+The picture looks clean and professional.
+But look closely at the labels.
+
+391
+00:24:22,611 --> 00:24:27,771
+Two are misspelled, and one arrow points
+to the wrong stage. Image models are much
+
+392
+00:24:27,771 --> 00:24:31,294
+better at the look of a diagram than at
+its correctness.
+
+393
+00:24:31,744 --> 00:24:35,806
+So she uses the picture without its
+labels, and writes the labels herself,
+
+394
+00:24:35,806 --> 00:24:36,629
+from her notes.
+
+395
+00:24:37,779 --> 00:24:39,870
+Step five. Check, from Lesson 5.
+
+396
+00:24:40,320 --> 00:24:45,597
+Maya compares every key term and every
+stage with her notes. One definition has
+
+397
+00:24:45,597 --> 00:24:49,472
+been shortened so much that it is now
+wrong. She fixes it.
+
+398
+00:24:49,922 --> 00:24:54,214
+She answers the five practice questions
+herself, and then checks the model's
+
+399
+00:24:54,214 --> 00:24:55,682
+answers against the notes.
+
+400
+00:24:56,132 --> 00:25:00,682
+And when her teacher asks, she says
+plainly that she used A I to condense her
+
+401
+00:25:00,682 --> 00:25:01,273
+own notes.
+
+402
+00:25:01,723 --> 00:25:06,401
+The result is a one-page guide, in about
+twenty minutes, that she understands, and
+
+403
+00:25:06,401 --> 00:25:06,971
+can trust.
+
+404
+00:25:08,121 --> 00:25:09,977
+Here are the key terms from this unit.
+
+405
+00:25:10,427 --> 00:25:15,547
+Generative A I creates new content: text,
+images, audio, video or code.
+
+406
+00:25:15,997 --> 00:25:20,008
+Diffusion generates an image by removing
+noise, step by step.
+
+407
+00:25:20,458 --> 00:25:25,835
+A prompt is the request you give a model.
+A good one has a task, context, a format
+
+408
+00:25:25,835 --> 00:25:26,687
+and examples.
+
+409
+00:25:27,137 --> 00:25:32,108
+Retrieval-augmented generation gives the
+model relevant sources to answer from.
+
+410
+00:25:32,558 --> 00:25:38,016
+A tool is another program the model can
+call. And a deepfake is a realistic fake
+
+411
+00:25:38,016 --> 00:25:39,790
+of a real person or event.
+
+412
+00:25:40,940 --> 00:25:42,924
+Here is Unit 7 in four lines.
+
+413
+00:25:43,374 --> 00:25:47,321
+Generative models learn patterns, and
+sample new content from them.
+
+414
+00:25:47,771 --> 00:25:52,476
+Image generators start from noise, and
+clean it step by step, guided by your
+
+415
+00:25:52,476 --> 00:25:52,848
+words.
+
+416
+00:25:53,298 --> 00:25:58,445
+A clear prompt, with task, context, format
+and examples, beats a clever model with a
+
+417
+00:25:58,445 --> 00:25:59,058
+vague one.
+
+418
+00:25:59,508 --> 00:26:03,348
+Give the model sources, and check its work
+in proportion to the stakes.
+
+419
+00:26:04,498 --> 00:26:06,034
+One last question for you.
+
+420
+00:26:06,484 --> 00:26:11,334
+You need a cover image, and three exact
+statistics, for a report. Which should you
+
+421
+00:26:11,334 --> 00:26:14,292
+ask a generative A I for, and what must
+you check?
+
+422
+00:26:14,742 --> 00:26:15,681
+Pause and think.
+
+423
+00:26:16,131 --> 00:26:20,504
+The image is a good use. Check that it
+looks right, and has no odd details.
+
+424
+00:26:20,954 --> 00:26:25,559
+The statistics are not. Get them from the
+original source, not from the model's
+
+425
+00:26:25,559 --> 00:26:25,967
+memory.
+
+426
+00:26:27,117 --> 00:26:31,929
+That's Unit 7. You now know how generative
+A I works, how to ask it well, and how to
+
+427
+00:26:31,929 --> 00:26:33,304
+check what it gives you.
+
+428
+00:26:33,754 --> 00:26:36,634
+If this helped, subscribe to Sigma AI
+Academy.
+
+429
+00:26:37,084 --> 00:26:42,268
+Next up is Unit 8, the last unit of this
+course: A I, ethics and society.
+
