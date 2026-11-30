@@ -1,0 +1,81 @@
+The final unit of Intro to AI looks at how AI affects people. Learn how bias gets into AI systems and how to measure it, what happens to your data and how to protect your privacy, how to spot deepfakes and misinformation, how AI changes jobs task by task, and who is responsible when AI goes wrong, including how new laws sort AI systems by risk. Every lesson is followed by a step-by-step worked example with tips and a practice question, and the video ends with one longer example that reviews a real AI proposal from every angle. No coding or advanced math needed.
+
+Course: Intro to AI · Unit 8: AI, Ethics and Society
+Previous: Intro to AI, Unit 7: Generative AI
+Next: This is the final unit. Watch the whole course in the playlist below.
+
+0:00 Introduction
+0:42 Lesson 1: Bias and fairness
+1:20 Three sources of bias
+1:55 Proxies
+2:19 Measuring fairness
+2:43 Worked example: check a face-unlock system
+2:59 Step by step
+3:29 Result and tips
+3:46 Common mistakes
+4:00 Your turn
+4:23 Lesson 2: Privacy and data
+4:35 Three ways data enters AI
+5:07 Inference
+5:33 Principles of data protection
+6:04 Protecting your privacy
+6:32 Worked example: safe to paste?
+6:49 Step by step
+7:23 Result and tips
+7:41 Common mistakes
+7:56 Your turn
+8:11 Lesson 3: Deepfakes and misinformation
+8:24 Definitions
+8:57 Harms
+9:25 Why looking closely is not enough
+9:48 Four checks
+10:16 Technical and social defences
+10:52 Worked example: check a viral image
+11:08 Step by step
+11:37 Result and tips
+11:54 Common mistakes
+12:10 Your turn
+12:31 Lesson 4: AI and work
+13:11 Which tasks are affected
+13:42 Lessons from history
+14:19 Skills that last
+14:49 Worked example: a teacher's week
+15:12 Step by step
+15:34 Result and tips
+15:54 Common mistakes
+16:10 Your turn
+16:27 Lesson 5: Safety, rules and responsibility
+16:37 Accountability
+17:00 Four practices
+17:33 The black box problem
+18:07 Rules by risk level
+18:52 AI safety and alignment
+19:30 Worked example: sort by risk
+19:46 Step by step
+20:23 Result and tips
+20:44 Common mistakes
+21:01 Your turn
+21:19 Putting Unit 8 together: reviewing a proposal
+21:55 Question 1: fairness
+22:26 Question 2: data
+22:55 Question 3: stakes
+23:26 Question 4: oversight
+23:56 Question 5: the decision
+24:30 Key terms from Unit 8
+24:58 Unit 8 in four lines
+25:20 Your turn
+25:43 The whole course on one page
+
+Intro to AI, the complete course (8 units):
+• Unit 1: What Is AI?
+• Unit 2: Solving Problems with Search
+• Unit 3: Knowledge, Logic and Uncertainty
+• Unit 4: Machine Learning
+• Unit 5: Neural Networks
+• Unit 6: AI and Language
+• Unit 7: Generative AI
+▶ Unit 8: AI, Ethics and Society  (you are here)
+Follow the whole course in order in the "Intro to AI (Full Course)" playlist.
+
+Sigma AI Academy teaches artificial intelligence from the ground up: what AI is, how machine learning and neural networks work, large language models, and how to build with AI.
+#AIEthics #AI #ResponsibleAI
