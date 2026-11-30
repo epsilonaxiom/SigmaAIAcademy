@@ -1,0 +1,82 @@
+See how a computer can read and write human language. Learn why language is so hard for machines, how text is cut into tokens and turned into numbers called embeddings, how a language model predicts the next word, how transformers use attention to understand context, and how large language models (LLMs) are trained and why they sometimes make things up. Every lesson is followed by a step-by-step worked example with tips and a practice question, and the video ends with one longer example that follows a chatbot as it answers a question. No coding or advanced math needed.
+
+Course: Intro to AI · Unit 6: AI and Language
+Previous: Intro to AI, Unit 5: Neural Networks
+Next: Intro to AI, Unit 7: Generative AI
+
+0:00 Introduction
+0:44 Lesson 1: Why language is hard
+0:55 Natural language processing
+1:18 Ambiguity
+1:52 Context and common sense
+2:22 Three approaches over time
+2:58 Worked example: spot the ambiguity
+3:10 Step by step
+3:43 Result and tips
+4:02 Common mistakes
+4:18 Your turn
+4:31 Lesson 2: Tokens and embeddings
+4:42 Tokens
+5:11 Counting tokens
+5:37 Embeddings
+6:07 A toy map of meaning
+6:27 Directions carry meaning
+6:57 Worked example: which word is closest?
+7:13 Step by step
+7:36 Result and tips
+7:53 Common mistakes
+8:13 Your turn
+8:33 Lesson 3: Predicting the next word
+9:12 The generation loop
+9:36 Temperature
+10:08 What the model is not doing
+10:33 Counting models and neural models
+11:04 Worked example: build a tiny language model
+11:24 Step by step
+11:57 Result and tips
+12:15 Common mistakes
+12:40 Your turn
+12:56 Lesson 4: Transformers and attention
+13:08 The problem of long-range context
+13:42 How attention works
+14:11 Inside a transformer
+14:45 Attention resolves ambiguity
+15:16 Worked example: read the attention weights
+15:33 Step by step
+16:00 Result and tips
+16:14 Common mistakes
+16:36 Your turn
+16:57 Lesson 5: Large language models
+17:10 What 'large' means
+17:39 How an LLM is trained
+18:15 What pretraining teaches
+18:46 One model, many tasks
+19:13 Prompt, context window, cut-off
+19:48 Hallucination
+20:25 Worked example: will it fit in the context window?
+20:43 Step by step
+21:19 Result and tips
+21:41 Common mistakes
+22:01 Your turn
+22:24 Putting Unit 6 together: how a chatbot answers
+23:00 Step 1: tokens and embeddings
+23:29 Step 3: attention
+23:59 Step 4: next-token probabilities
+24:33 Step 5: when it goes wrong
+25:16 Key terms from Unit 6
+25:47 Unit 6 in four lines
+26:09 Your turn
+
+Intro to AI, the complete course (8 units):
+• Unit 1: What Is AI?
+• Unit 2: Solving Problems with Search
+• Unit 3: Knowledge, Logic and Uncertainty
+• Unit 4: Machine Learning
+• Unit 5: Neural Networks
+▶ Unit 6: AI and Language  (you are here)
+• Unit 7: Generative AI
+• Unit 8: AI, Ethics and Society
+Follow the whole course in order in the "Intro to AI (Full Course)" playlist.
+
+Sigma AI Academy teaches artificial intelligence from the ground up: what AI is, how machine learning and neural networks work, large language models, and how to build with AI.
+#AI #LLM #NaturalLanguageProcessing
