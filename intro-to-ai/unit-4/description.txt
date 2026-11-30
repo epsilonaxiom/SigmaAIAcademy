@@ -1,0 +1,83 @@
+Learn how a computer can learn from examples instead of following hand-written rules. See what data, features, labels and models are, the three types of machine learning (supervised, unsupervised and reinforcement), how two simple models make predictions, why we split data into training and test sets, what overfitting is, and how to measure whether a model is any good. Every lesson is followed by a step-by-step worked example with tips and a practice question, and the video ends with one longer example that builds a model to predict apartment rent. No coding or advanced math needed.
+
+Course: Intro to AI · Unit 4: Machine Learning
+Previous: Intro to AI, Unit 3: Knowledge, Logic and Uncertainty
+Next: Intro to AI, Unit 5: Neural Networks
+
+0:00 Introduction
+0:40 Lesson 1: Learning from examples
+0:50 Rules or examples
+1:14 Why machine learning
+1:42 Machine learning you already use
+2:11 Four key words
+2:39 Training and prediction
+3:12 Data quality
+3:36 Worked example: find the features and the label
+3:53 Step by step
+4:15 Result and tips
+4:33 Common mistakes
+4:53 Your turn
+5:11 Lesson 2: Three types of machine learning
+5:47 Unsupervised learning
+6:18 Reinforcement learning
+6:45 The three types compared
+7:09 Mixing the types
+7:36 Worked example: which type is it?
+7:52 Step by step
+8:24 Result and tips
+8:42 Common mistakes
+9:06 Your turn
+9:26 Lesson 3: How a model makes predictions
+10:07 Error: how training works
+10:43 Model 2: nearest neighbours
+11:12 Two styles of model
+11:36 From 2 parameters to billions
+12:00 Worked example: predict with a line
+12:15 Step by step
+12:43 Result and tips
+13:08 Common mistakes
+13:28 Your turn
+13:43 Lesson 4: Training, testing and overfitting
+13:55 Memorising is not learning
+14:22 Training set and test set
+14:49 Underfitting and overfitting
+15:21 Fighting overfitting
+15:47 The validation set
+16:13 Worked example: choose the best model
+16:33 Step by step
+16:59 Result and tips
+17:13 Common mistakes
+17:37 Your turn
+17:57 Lesson 5: Measuring a model
+18:40 Two kinds of mistake
+19:11 The trade-off
+19:45 Does it work for everyone?
+20:15 Worked example: score a spam filter
+20:34 Step by step
+21:08 Result and tips
+21:29 Common mistakes
+21:44 Your turn
+22:06 Putting Unit 4 together: predicting apartment rent
+22:17 Step 1: describe the problem
+22:41 Step 2: split the data
+22:59 Step 3: train the model
+23:35 Step 4: test the model
+24:11 Step 5: use it, and know its limits
+24:41 The machine learning life cycle
+25:01 Key terms from Unit 4
+25:31 Unit 4 in four lines
+25:51 Your turn
+
+Intro to AI, the complete course (8 units):
+• Unit 1: What Is AI?
+• Unit 2: Solving Problems with Search
+• Unit 3: Knowledge, Logic and Uncertainty
+▶ Unit 4: Machine Learning  (you are here)
+• Unit 5: Neural Networks
+• Unit 6: AI and Language
+• Unit 7: Generative AI
+• Unit 8: AI, Ethics and Society
+Follow the whole course in order in the "Intro to AI (Full Course)" playlist.
+
+Sigma AI Academy teaches artificial intelligence from the ground up: what AI is, how machine learning and neural networks work, large language models, and how to build with AI.
+#AI #MachineLearning #ArtificialIntelligence
