@@ -1,0 +1,1925 @@
+1
+00:00:00,000 --> 00:00:02,048
+Welcome to Sigma AI Academy.
+
+2
+00:00:02,498 --> 00:00:06,637
+This is Intro to AI, Unit 2: Solving
+Problems with Search.
+
+3
+00:00:07,087 --> 00:00:11,460
+How does a map app find your route, and
+how does a computer choose a chess move?
+
+4
+00:00:11,460 --> 00:00:12,335
+Both use search.
+
+5
+00:00:12,785 --> 00:00:16,881
+First, you'll learn to describe any
+problem with states, actions and a goal.
+
+6
+00:00:17,331 --> 00:00:21,922
+Then you'll see how the choices form a
+search tree, and why that tree grows so
+
+7
+00:00:21,922 --> 00:00:22,216
+fast.
+
+8
+00:00:22,666 --> 00:00:27,134
+You'll learn two basic ways to explore it:
+breadth-first search and depth-first
+
+9
+00:00:27,134 --> 00:00:27,530
+search.
+
+10
+00:00:27,980 --> 00:00:31,564
+You'll make search smarter with heuristics
+and the A star algorithm.
+
+11
+00:00:32,014 --> 00:00:34,915
+And you'll see how a computer plays games
+with minimax.
+
+12
+00:00:35,365 --> 00:00:39,312
+After each lesson, we work through an
+example together, step by step.
+
+13
+00:00:40,462 --> 00:00:42,830
+Lesson 1. States, actions and goals.
+
+14
+00:00:43,280 --> 00:00:48,172
+Before a computer can solve a problem, we
+have to describe the problem in a very
+
+15
+00:00:48,172 --> 00:00:48,784
+exact way.
+
+16
+00:00:49,934 --> 00:00:52,494
+Every search problem has the same four
+parts.
+
+17
+00:00:52,944 --> 00:00:57,873
+A state is a snapshot of the situation
+right now. In a route problem, the state
+
+18
+00:00:57,873 --> 00:00:59,557
+is the place where you are.
+
+19
+00:01:00,007 --> 00:01:01,714
+The start state is where you begin.
+
+20
+00:01:02,164 --> 00:01:07,005
+Actions are the moves you are allowed to
+make. Each action takes you from one state
+
+21
+00:01:07,005 --> 00:01:07,647
+to another.
+
+22
+00:01:08,097 --> 00:01:12,928
+And the goal is the state you want to
+reach. Solving the problem means finding a
+
+23
+00:01:12,928 --> 00:01:15,585
+chain of actions from the start to the
+goal.
+
+24
+00:01:16,735 --> 00:01:19,423
+Let's see the four parts in three
+different problems.
+
+25
+00:01:19,873 --> 00:01:24,645
+In route finding, the state is your
+location. The actions are the roads you
+
+26
+00:01:24,645 --> 00:01:27,126
+can take. The goal is your destination.
+
+27
+00:01:27,576 --> 00:01:32,804
+In a sliding tile puzzle, the state is the
+position of every tile. The action is
+
+28
+00:01:32,804 --> 00:01:36,856
+sliding one tile into the gap. The goal is
+the tiles in order.
+
+29
+00:01:37,306 --> 00:01:42,381
+In a maze, the state is the square you are
+standing on. The actions are steps up,
+
+30
+00:01:42,381 --> 00:01:45,263
+down, left or right. And the goal is the
+exit.
+
+31
+00:01:46,413 --> 00:01:49,656
+So what does a solution look like? A
+solution is a path.
+
+32
+00:01:50,106 --> 00:01:54,159
+It is a list of actions that leads from
+the start state to the goal state.
+
+33
+00:01:54,609 --> 00:01:59,806
+Many problems also have a path cost. Each
+action costs something, such as minutes,
+
+34
+00:01:59,806 --> 00:02:01,073
+kilometres or money.
+
+35
+00:02:01,523 --> 00:02:06,623
+Any path to the goal is a solution. The
+path with the lowest total cost is called
+
+36
+00:02:06,623 --> 00:02:07,945
+the optimal solution.
+
+37
+00:02:08,395 --> 00:02:13,365
+Keep that difference in mind. Some search
+methods find a solution. Others promise
+
+38
+00:02:13,365 --> 00:02:14,347
+the optimal one.
+
+39
+00:02:15,497 --> 00:02:20,506
+All the states together are called the
+state space. And state spaces get big very
+
+40
+00:02:20,506 --> 00:02:21,001
+quickly.
+
+41
+00:02:21,451 --> 00:02:26,331
+A small three by three sliding puzzle has
+about one hundred and eighty thousand
+
+42
+00:02:26,331 --> 00:02:27,381
+reachable states.
+
+43
+00:02:27,831 --> 00:02:30,498
+The four by four version has about ten
+trillion.
+
+44
+00:02:30,948 --> 00:02:36,056
+And a Rubik's cube has about forty-three
+quintillion. That is forty-three followed
+
+45
+00:02:36,056 --> 00:02:37,177
+by eighteen zeros.
+
+46
+00:02:37,627 --> 00:02:42,043
+So a computer cannot just list every
+state. It needs a clever way to search.
+
+47
+00:02:43,193 --> 00:02:47,623
+A good description leaves out everything
+that does not matter. This is called
+
+48
+00:02:47,623 --> 00:02:48,313
+abstraction.
+
+49
+00:02:48,763 --> 00:02:53,102
+For a route, the state does not include
+the weather, the colour of your car, or
+
+50
+00:02:53,102 --> 00:02:54,310
+the song on the radio.
+
+51
+00:02:54,760 --> 00:02:57,661
+It keeps only what affects the solution:
+where you are.
+
+52
+00:02:58,111 --> 00:03:01,653
+A smaller description means fewer states,
+and a faster search.
+
+53
+00:03:02,803 --> 00:03:07,795
+Let's work through an example. A farmer
+must take a wolf, a goat and a cabbage
+
+54
+00:03:07,795 --> 00:03:11,315
+across a river. The boat holds the farmer
+and one item.
+
+55
+00:03:11,765 --> 00:03:16,807
+If they are left alone, the wolf eats the
+goat, and the goat eats the cabbage. Let's
+
+56
+00:03:16,807 --> 00:03:18,847
+describe this as a search problem.
+
+57
+00:03:19,997 --> 00:03:22,024
+We fill in the four parts, plus the rule.
+
+58
+00:03:22,474 --> 00:03:27,089
+The state is which bank each of the four
+is on: the farmer, the wolf, the goat and
+
+59
+00:03:27,089 --> 00:03:27,765
+the cabbage.
+
+60
+00:03:28,215 --> 00:03:30,689
+The start state is all four on the left
+bank.
+
+61
+00:03:31,139 --> 00:03:35,918
+The actions are: the farmer crosses alone,
+or the farmer crosses with one item.
+
+62
+00:03:36,368 --> 00:03:38,480
+The goal is all four on the right bank.
+
+63
+00:03:38,930 --> 00:03:43,739
+And the rule removes unsafe states. The
+wolf and goat, or the goat and cabbage,
+
+64
+00:03:43,739 --> 00:03:45,991
+can never be left without the farmer.
+
+65
+00:03:47,141 --> 00:03:52,292
+Here is the result. Four things, each on
+one of two banks, gives sixteen possible
+
+66
+00:03:52,292 --> 00:03:57,061
+states. Only ten are safe. And the
+shortest solution takes seven crossings.
+
+67
+00:03:57,511 --> 00:04:01,885
+A tip. Write the state as a short list of
+facts, like farmer left, goat right.
+
+68
+00:04:02,335 --> 00:04:07,157
+Another tip. Rules do not add actions.
+They remove states you are not allowed to
+
+69
+00:04:07,157 --> 00:04:07,519
+enter.
+
+70
+00:04:08,669 --> 00:04:09,991
+Three mistakes to avoid.
+
+71
+00:04:10,441 --> 00:04:15,509
+First, putting useless details into the
+state. Every extra detail multiplies the
+
+72
+00:04:15,509 --> 00:04:16,585
+number of states.
+
+73
+00:04:17,035 --> 00:04:21,897
+Second, forgetting an action. If a needed
+move is missing, no search can ever find
+
+74
+00:04:21,897 --> 00:04:22,667
+the solution.
+
+75
+00:04:23,117 --> 00:04:28,098
+Third, describing the goal vaguely. A
+computer needs an exact test for whether a
+
+76
+00:04:28,098 --> 00:04:29,219
+state is the goal.
+
+77
+00:04:30,369 --> 00:04:31,158
+Your turn.
+
+78
+00:04:31,608 --> 00:04:36,280
+A robot vacuum must clean two rooms, A and
+B. What should the state include?
+
+79
+00:04:36,730 --> 00:04:37,669
+Pause and think.
+
+80
+00:04:38,119 --> 00:04:43,047
+The state needs the robot's location, and
+whether each room is clean or dirty.
+
+81
+00:04:43,497 --> 00:04:46,889
+Two locations, times two, times two, gives
+eight states.
+
+82
+00:04:48,039 --> 00:04:49,596
+Lesson 2. Search trees.
+
+83
+00:04:50,046 --> 00:04:55,081
+Once a problem is described, the computer
+explores it by building a tree of choices.
+
+84
+00:04:56,231 --> 00:04:57,916
+Here is how a search tree grows.
+
+85
+00:04:58,366 --> 00:05:01,374
+The start state sits at the top. It is
+called the root.
+
+86
+00:05:01,824 --> 00:05:06,883
+Each action from the start leads to a new
+state, drawn as a branch going down. Here
+
+87
+00:05:06,883 --> 00:05:08,224
+there are two actions.
+
+88
+00:05:08,674 --> 00:05:13,016
+From each of those states, we branch
+again. Now there are four states on the
+
+89
+00:05:13,016 --> 00:05:13,645
+next level.
+
+90
+00:05:14,095 --> 00:05:18,595
+Each circle is called a node. The number
+of levels below the root is called the
+
+91
+00:05:18,595 --> 00:05:18,937
+depth.
+
+92
+00:05:20,087 --> 00:05:24,797
+The number of branches from each node is
+called the branching factor. It decides
+
+93
+00:05:24,797 --> 00:05:26,210
+how fast the tree grows.
+
+94
+00:05:26,660 --> 00:05:30,244
+With three choices at every step, depth
+one has three nodes.
+
+95
+00:05:30,694 --> 00:05:33,211
+Depth two has three times three, which is
+nine.
+
+96
+00:05:33,661 --> 00:05:35,069
+Depth four has eighty-one.
+
+97
+00:05:35,519 --> 00:05:40,922
+And depth ten has more than fifty-nine
+thousand. Every extra level multiplies the
+
+98
+00:05:40,922 --> 00:05:41,855
+size by three.
+
+99
+00:05:43,005 --> 00:05:46,483
+This fast growth has a name: the
+combinatorial explosion.
+
+100
+00:05:46,933 --> 00:05:50,858
+Chess has about thirty-five possible moves
+in a typical position.
+
+101
+00:05:51,308 --> 00:05:55,541
+Looking just four moves ahead already
+means about one and a half million
+
+102
+00:05:55,541 --> 00:05:56,129
+positions.
+
+103
+00:05:56,579 --> 00:05:59,395
+Looking ten moves ahead means millions of
+billions.
+
+104
+00:05:59,845 --> 00:06:04,593
+So the big question of this unit is not
+whether to search. It is which nodes to
+
+105
+00:06:04,593 --> 00:06:05,435
+look at first.
+
+106
+00:06:06,585 --> 00:06:11,310
+Let's turn that into time. Imagine a
+computer that checks one million nodes
+
+107
+00:06:11,310 --> 00:06:14,713
+every second, on a tree with ten choices
+at each step.
+
+108
+00:06:15,163 --> 00:06:18,747
+At depth six, there are one million nodes.
+That takes one second.
+
+109
+00:06:19,197 --> 00:06:22,930
+At depth nine, there are a billion. That
+takes about seventeen minutes.
+
+110
+00:06:23,380 --> 00:06:25,961
+At depth twelve, it takes more than eleven
+days.
+
+111
+00:06:26,411 --> 00:06:31,083
+And at depth fifteen, it takes about
+thirty-two years. Just three more steps
+
+112
+00:06:31,083 --> 00:06:32,619
+turned days into decades.
+
+113
+00:06:33,769 --> 00:06:36,884
+Two words describe how a search keeps
+track of its work.
+
+114
+00:06:37,334 --> 00:06:42,184
+The frontier is the list of nodes we have
+found, but not yet explored. It is the
+
+115
+00:06:42,184 --> 00:06:43,457
+edge of what we know.
+
+116
+00:06:43,907 --> 00:06:47,341
+The explored set is the list of states we
+have already visited.
+
+117
+00:06:47,791 --> 00:06:52,782
+Checking the explored set stops the search
+from going in circles, such as driving
+
+118
+00:06:52,782 --> 00:06:54,938
+from A to B and straight back to A.
+
+119
+00:06:56,088 --> 00:07:01,183
+Let's work through an example. A puzzle
+has four possible moves at every step, and
+
+120
+00:07:01,183 --> 00:07:03,171
+the solution is five moves deep.
+
+121
+00:07:03,621 --> 00:07:07,823
+How many nodes are there at depth five?
+And how long would it take to check them?
+
+122
+00:07:08,973 --> 00:07:11,107
+We multiply by four at every level.
+
+123
+00:07:11,557 --> 00:07:12,922
+Depth one: four nodes.
+
+124
+00:07:13,372 --> 00:07:15,484
+Depth two: four times four, sixteen.
+
+125
+00:07:15,934 --> 00:07:17,427
+Depth three: sixty-four.
+
+126
+00:07:17,877 --> 00:07:19,904
+Depth four: two hundred and fifty-six.
+
+127
+00:07:20,354 --> 00:07:22,551
+Depth five: one thousand and twenty-four.
+
+128
+00:07:23,701 --> 00:07:28,332
+The result: one thousand and twenty-four
+nodes at depth five. A computer checks
+
+129
+00:07:28,332 --> 00:07:29,269
+that in a blink.
+
+130
+00:07:29,719 --> 00:07:34,587
+But the same puzzle at depth twenty has
+more than a trillion nodes at that level.
+
+131
+00:07:34,587 --> 00:07:36,930
+Depth matters far more than you expect.
+
+132
+00:07:37,380 --> 00:07:42,170
+The tip. To count the nodes at a depth,
+multiply the branching factor by itself
+
+133
+00:07:42,170 --> 00:07:43,140
+that many times.
+
+134
+00:07:44,290 --> 00:07:45,613
+Three mistakes to avoid.
+
+135
+00:07:46,063 --> 00:07:51,135
+First, adding instead of multiplying.
+Three choices over four steps is three
+
+136
+00:07:51,135 --> 00:07:56,473
+times three times three times three, not
+three plus three plus three plus three.
+
+137
+00:07:56,923 --> 00:08:01,707
+Second, confusing the tree with the map.
+The same place can appear many times in
+
+138
+00:08:01,707 --> 00:08:04,518
+the tree, once for every route that
+reaches it.
+
+139
+00:08:04,968 --> 00:08:10,560
+Third, assuming a faster computer fixes
+the explosion. A computer twice as fast
+
+140
+00:08:10,560 --> 00:08:12,541
+only gets a tiny bit deeper.
+
+141
+00:08:13,691 --> 00:08:14,481
+Your turn.
+
+142
+00:08:14,931 --> 00:08:19,155
+A tree has a branching factor of two. How
+many nodes are at depth six?
+
+143
+00:08:19,605 --> 00:08:20,799
+Pause and work it out.
+
+144
+00:08:21,249 --> 00:08:23,489
+Multiply two by itself six times.
+
+145
+00:08:23,939 --> 00:08:25,710
+The answer is sixty-four nodes.
+
+146
+00:08:26,860 --> 00:08:29,655
+Lesson 3. Breadth-first and depth-first
+search.
+
+147
+00:08:30,105 --> 00:08:34,571
+These are the two most basic search
+methods. They differ in just one thing:
+
+148
+00:08:34,571 --> 00:08:37,251
+which node on the frontier they explore
+next.
+
+149
+00:08:38,401 --> 00:08:39,937
+Here is the idea of each one.
+
+150
+00:08:40,387 --> 00:08:45,144
+Breadth-first search explores level by
+level. It looks at everything one step
+
+151
+00:08:45,144 --> 00:08:48,110
+away, then everything two steps away, and
+so on.
+
+152
+00:08:48,560 --> 00:08:53,581
+Its frontier works like a queue at a shop.
+The node that has waited longest goes
+
+153
+00:08:53,581 --> 00:08:53,957
+first.
+
+154
+00:08:54,407 --> 00:08:56,839
+It always finds a path with the fewest
+steps.
+
+155
+00:08:57,289 --> 00:09:02,367
+Depth-first search dives down one branch
+as far as it can, before it tries another.
+
+156
+00:09:02,817 --> 00:09:06,849
+Its frontier works like a stack of plates.
+The newest node goes first.
+
+157
+00:09:07,299 --> 00:09:10,797
+It uses much less memory, but the path it
+finds can be long.
+
+158
+00:09:11,947 --> 00:09:17,072
+Let's watch breadth-first search on this
+small map. We start at S and want to reach
+
+159
+00:09:17,072 --> 00:09:17,195
+G.
+
+160
+00:09:17,645 --> 00:09:21,955
+First it explores S, and finds its
+neighbours, A and B. They join the queue.
+
+161
+00:09:22,405 --> 00:09:26,266
+A has waited longest, so it goes next.
+Exploring A finds C.
+
+162
+00:09:26,716 --> 00:09:30,300
+Next in the queue is B. Exploring B finds
+G, the goal.
+
+163
+00:09:30,750 --> 00:09:35,574
+The path is S, B, G: just two steps.
+Breadth-first search found the shortest
+
+164
+00:09:35,574 --> 00:09:35,955
+route.
+
+165
+00:09:37,105 --> 00:09:41,799
+Now depth-first search on the same map,
+trying neighbours in alphabetical order.
+
+166
+00:09:42,249 --> 00:09:45,214
+It explores S, and then dives into A
+straight away.
+
+167
+00:09:45,664 --> 00:09:48,821
+From A it goes deeper to C, and then
+deeper again to D.
+
+168
+00:09:49,271 --> 00:09:50,999
+From D it reaches G, the goal.
+
+169
+00:09:51,449 --> 00:09:56,889
+The path is S, A, C, D, G: four steps. It
+found a path, but not the shortest one.
+
+170
+00:09:58,039 --> 00:10:00,919
+So which one should you use? It depends on
+the problem.
+
+171
+00:10:01,369 --> 00:10:06,167
+Breadth-first search always finds the
+fewest steps, but it must remember a whole
+
+172
+00:10:06,167 --> 00:10:08,985
+level of the tree, so it needs a lot of
+memory.
+
+173
+00:10:09,435 --> 00:10:14,197
+Depth-first search needs very little
+memory, but it gives no promise about path
+
+174
+00:10:14,197 --> 00:10:18,054
+length, and in an endless space it can get
+lost down one branch.
+
+175
+00:10:18,504 --> 00:10:23,132
+Use breadth-first when the solution is
+near the start. Use depth-first when
+
+176
+00:10:23,132 --> 00:10:25,971
+memory is tight, or when any solution will
+do.
+
+177
+00:10:27,121 --> 00:10:30,129
+Both methods are used all the time in real
+software.
+
+178
+00:10:30,579 --> 00:10:36,132
+A web crawler uses breadth-first search to
+visit pages close to its starting page
+
+179
+00:10:36,132 --> 00:10:37,640
+before pages far away.
+
+180
+00:10:38,090 --> 00:10:43,061
+A social network uses it to find how many
+friends of friends connect two people.
+
+181
+00:10:43,511 --> 00:10:48,744
+Depth-first search is used to solve mazes
+and puzzles like sudoku, where the program
+
+182
+00:10:48,744 --> 00:10:53,666
+tries a choice, and steps back when it
+gets stuck. That stepping back is called
+
+183
+00:10:53,666 --> 00:10:54,476
+backtracking.
+
+184
+00:10:54,926 --> 00:10:59,970
+And there is a clever mix called iterative
+deepening. It runs depth-first search to
+
+185
+00:10:59,970 --> 00:11:04,771
+depth one, then depth two, then depth
+three, and so on. It keeps the low memory
+
+186
+00:11:04,771 --> 00:11:08,174
+of depth-first search, and still finds the
+fewest steps.
+
+187
+00:11:09,324 --> 00:11:13,989
+Let's work through an example. We'll run
+breadth-first search by hand, on the same
+
+188
+00:11:13,989 --> 00:11:16,492
+map, and write down the queue at every
+step.
+
+189
+00:11:16,942 --> 00:11:21,201
+The rule is simple. Take the node at the
+front of the queue, explore it, and add
+
+190
+00:11:21,201 --> 00:11:22,851
+its new neighbours to the back.
+
+191
+00:11:24,001 --> 00:11:25,068
+Here is the trace.
+
+192
+00:11:25,518 --> 00:11:30,457
+Step one. We take S from the queue. Its
+neighbours are A and B. The queue is now
+
+193
+00:11:30,457 --> 00:11:30,766
+A, B.
+
+194
+00:11:31,216 --> 00:11:35,525
+Step two. We take A. Its new neighbour is
+C. The queue is now B, C.
+
+195
+00:11:35,975 --> 00:11:40,541
+Step three. We take B. Its new neighbour
+is G, and G is the goal. We stop.
+
+196
+00:11:40,991 --> 00:11:45,620
+To read the path, we walk backwards. G
+came from B, and B came from S.
+
+197
+00:11:46,770 --> 00:11:51,314
+The result: the path S, B, G, found after
+exploring only three nodes.
+
+198
+00:11:51,764 --> 00:11:56,362
+A tip. Remember each node's parent, the
+node it was found from. That is how you
+
+199
+00:11:56,362 --> 00:11:58,399
+read the path backwards at the end.
+
+200
+00:11:58,849 --> 00:12:03,128
+Another tip. Never add a state that has
+already been explored, or is already
+
+201
+00:12:03,128 --> 00:12:04,310
+waiting in the queue.
+
+202
+00:12:05,460 --> 00:12:06,783
+Three mistakes to avoid.
+
+203
+00:12:07,233 --> 00:12:11,780
+First, taking the newest node in
+breadth-first search. That quietly turns
+
+204
+00:12:11,780 --> 00:12:13,462
+it into depth-first search.
+
+205
+00:12:13,912 --> 00:12:18,568
+Second, thinking depth-first search is
+wrong because its path is longer. It
+
+206
+00:12:18,568 --> 00:12:20,803
+solves a different need: low memory.
+
+207
+00:12:21,253 --> 00:12:25,627
+Third, forgetting the explored set.
+Without it, the search can loop forever
+
+208
+00:12:25,627 --> 00:12:26,735
+between two states.
+
+209
+00:12:27,885 --> 00:12:28,675
+Your turn.
+
+210
+00:12:29,125 --> 00:12:34,263
+A maze solution is three steps from the
+start, but some corridors are five hundred
+
+211
+00:12:34,263 --> 00:12:38,149
+steps long. Would you use breadth-first or
+depth-first search?
+
+212
+00:12:38,599 --> 00:12:39,708
+Pause and decide.
+
+213
+00:12:40,158 --> 00:12:44,361
+Breadth-first. It checks everything within
+three steps before going further.
+
+214
+00:12:44,811 --> 00:12:49,376
+Depth-first might walk five hundred steps
+down a dead end before it comes back.
+
+215
+00:12:50,526 --> 00:12:53,043
+Lesson 4. Heuristics and A star search.
+
+216
+00:12:53,493 --> 00:12:58,453
+Breadth-first and depth-first search are
+blind. They have no idea where the goal
+
+217
+00:12:58,453 --> 00:13:01,429
+is. Now we give the search a sense of
+direction.
+
+218
+00:13:02,579 --> 00:13:06,526
+A heuristic is a quick estimate of how far
+a state is from the goal.
+
+219
+00:13:06,976 --> 00:13:11,869
+For routes, a good heuristic is the
+straight-line distance to the destination.
+
+220
+00:13:11,869 --> 00:13:15,445
+It is easy to compute, even though real
+roads are longer.
+
+221
+00:13:15,895 --> 00:13:20,759
+For a sliding puzzle, a simple heuristic
+is the number of tiles in the wrong place.
+
+222
+00:13:21,209 --> 00:13:26,248
+A heuristic is not the true answer. It is
+an educated guess that tells the search
+
+223
+00:13:26,248 --> 00:13:27,865
+which way looks promising.
+
+224
+00:13:29,015 --> 00:13:33,645
+A star search gives every node on the
+frontier a score, using three numbers.
+
+225
+00:13:34,095 --> 00:13:39,065
+The letter g is the cost so far: the real
+distance from the start to this node.
+
+226
+00:13:39,515 --> 00:13:44,175
+The letter h is the heuristic: the
+estimated distance from this node to the
+
+227
+00:13:44,175 --> 00:13:44,486
+goal.
+
+228
+00:13:44,936 --> 00:13:49,949
+And f is g plus h: the estimated total
+length of a route through this node.
+
+229
+00:13:50,399 --> 00:13:55,544
+A star always explores the node with the
+smallest f. In other words, the route that
+
+230
+00:13:55,544 --> 00:13:56,970
+looks shortest overall.
+
+231
+00:13:58,120 --> 00:14:03,261
+Why add g and h together? Compare A star
+with a simpler idea, greedy search.
+
+232
+00:14:03,711 --> 00:14:09,023
+Greedy search looks only at h. It always
+runs towards whatever looks closest to the
+
+233
+00:14:09,023 --> 00:14:09,343
+goal.
+
+234
+00:14:09,793 --> 00:14:13,121
+It is fast, but it ignores how far it has
+already travelled.
+
+235
+00:14:13,571 --> 00:14:17,070
+So it can be lured down a route that
+starts well and ends badly.
+
+236
+00:14:17,520 --> 00:14:20,635
+A star counts both the road behind and the
+road ahead.
+
+237
+00:14:21,085 --> 00:14:23,709
+It explores a few more nodes than greedy
+search.
+
+238
+00:14:24,159 --> 00:14:29,370
+But if the heuristic never overestimates,
+A star is guaranteed to find the cheapest
+
+239
+00:14:29,370 --> 00:14:29,684
+path.
+
+240
+00:14:30,834 --> 00:14:35,432
+That condition has a name. A heuristic
+that never overestimates is called
+
+241
+00:14:35,432 --> 00:14:36,125
+admissible.
+
+242
+00:14:36,575 --> 00:14:40,961
+Straight-line distance is admissible,
+because no road can be shorter than a
+
+243
+00:14:40,961 --> 00:14:41,780
+straight line.
+
+244
+00:14:42,230 --> 00:14:47,139
+If a heuristic overestimates, A star may
+skip the best route, thinking it is worse
+
+245
+00:14:47,139 --> 00:14:47,798
+than it is.
+
+246
+00:14:48,248 --> 00:14:52,599
+And the closer the estimate is to the
+truth, the fewer nodes A star has to
+
+247
+00:14:52,599 --> 00:14:53,069
+explore.
+
+248
+00:14:54,219 --> 00:14:57,910
+A star is one of the most widely used
+algorithms in AI.
+
+249
+00:14:58,360 --> 00:15:03,241
+Navigation apps use A star, and faster
+relatives of it, to plan routes across
+
+250
+00:15:03,241 --> 00:15:04,952
+millions of road junctions.
+
+251
+00:15:05,402 --> 00:15:09,221
+Video games use it to move characters
+around walls and obstacles.
+
+252
+00:15:09,671 --> 00:15:14,390
+Warehouse robots use it to plan paths
+between shelves without bumping into each
+
+253
+00:15:14,390 --> 00:15:14,748
+other.
+
+254
+00:15:15,198 --> 00:15:20,480
+In every case the idea is the same: the
+cost so far, plus a sensible estimate of
+
+255
+00:15:20,480 --> 00:15:21,470
+the cost to go.
+
+256
+00:15:22,620 --> 00:15:27,795
+Let's work through an example. We want the
+cheapest route from S to G on a small road
+
+257
+00:15:27,795 --> 00:15:28,039
+map.
+
+258
+00:15:28,489 --> 00:15:33,511
+The numbers on the roads are kilometres.
+And h is the straight-line estimate from
+
+259
+00:15:33,511 --> 00:15:34,441
+each town to G.
+
+260
+00:15:35,591 --> 00:15:38,407
+Here is the map. Each town shows its
+estimate h.
+
+261
+00:15:38,857 --> 00:15:45,386
+We explore S. Town A gets g four, plus h
+four: f is eight. Town B gets g two, plus
+
+262
+00:15:45,386 --> 00:15:46,899
+h five: f is seven.
+
+263
+00:15:47,349 --> 00:15:53,656
+B has the smaller f, so we explore B. That
+reaches C, with g five, plus h two: f is
+
+264
+00:15:53,656 --> 00:15:54,112
+seven.
+
+265
+00:15:54,562 --> 00:16:00,576
+The frontier now holds A with eight and C
+with seven. We explore C. That reaches G,
+
+266
+00:16:00,576 --> 00:16:03,330
+with g seven, plus h zero: f is seven.
+
+267
+00:16:03,780 --> 00:16:09,951
+G has the smallest f, and it is the goal.
+The cheapest route is S, B, C, G: seven
+
+268
+00:16:09,951 --> 00:16:12,847
+kilometres. Town A was never explored.
+
+269
+00:16:13,997 --> 00:16:19,017
+The result: S, B, C, G, at seven
+kilometres. The other route, through A, is
+
+270
+00:16:19,017 --> 00:16:19,351
+nine.
+
+271
+00:16:19,801 --> 00:16:24,058
+Notice that greedy search would have
+picked A first, because A looks closer to
+
+272
+00:16:24,058 --> 00:16:27,332
+the goal. It would have ended with the
+nine kilometre route.
+
+273
+00:16:27,782 --> 00:16:32,890
+The tip. Keep g and h separate in your
+head. g is measured along the roads you
+
+274
+00:16:32,890 --> 00:16:35,313
+actually took. h is only an estimate.
+
+275
+00:16:36,463 --> 00:16:37,785
+Three mistakes to avoid.
+
+276
+00:16:38,235 --> 00:16:42,971
+First, choosing the next node by h alone.
+That is greedy search, not A star.
+
+277
+00:16:43,421 --> 00:16:48,357
+Second, adding up the heuristics along the
+path. g is the sum of the road costs,
+
+278
+00:16:48,357 --> 00:16:50,269
+never the sum of the estimates.
+
+279
+00:16:50,719 --> 00:16:55,025
+Third, using a heuristic that
+overestimates. Then A star can miss the
+
+280
+00:16:55,025 --> 00:16:55,711
+best route.
+
+281
+00:16:56,861 --> 00:16:57,651
+Your turn.
+
+282
+00:16:58,101 --> 00:17:04,073
+The frontier holds two nodes. P has g six
+and h three. Q has g four and h four.
+
+283
+00:17:04,073 --> 00:17:06,719
+Which one does A star explore next?
+
+284
+00:17:07,169 --> 00:17:08,812
+Pause and work out f for each.
+
+285
+00:17:09,262 --> 00:17:11,417
+P has f nine, and Q has f eight.
+
+286
+00:17:11,867 --> 00:17:14,896
+So A star explores Q, the one with the
+smaller f.
+
+287
+00:17:16,046 --> 00:17:18,457
+Lesson 5. Playing games with minimax.
+
+288
+00:17:18,907 --> 00:17:24,146
+So far, nothing was working against us. In
+a game, there is an opponent who wants us
+
+289
+00:17:24,146 --> 00:17:24,645
+to lose.
+
+290
+00:17:25,795 --> 00:17:29,273
+A game can be drawn as a tree too. It is
+called a game tree.
+
+291
+00:17:29,723 --> 00:17:33,328
+The root is the current position. Each
+branch is a legal move.
+
+292
+00:17:33,778 --> 00:17:38,384
+The levels alternate. On one level it is
+my move, and on the next it is my
+
+293
+00:17:38,384 --> 00:17:39,069
+opponent's.
+
+294
+00:17:39,519 --> 00:17:44,606
+At the bottom, each final position gets a
+score: high if it is good for me, low if
+
+295
+00:17:44,606 --> 00:17:46,281
+it is good for my opponent.
+
+296
+00:17:46,731 --> 00:17:52,047
+I am called MAX, because I want the
+highest score. My opponent is called MIN,
+
+297
+00:17:52,047 --> 00:17:54,049
+because they want the lowest.
+
+298
+00:17:55,199 --> 00:18:00,041
+The minimax rule is one sentence: assume
+your opponent plays their best move.
+
+299
+00:18:00,491 --> 00:18:05,342
+At a MIN level, the opponent will choose
+the lowest score, so that level is worth
+
+300
+00:18:05,342 --> 00:18:07,019
+the minimum of its branches.
+
+301
+00:18:07,469 --> 00:18:12,504
+At a MAX level, I choose the highest
+score, so that level is worth the maximum.
+
+302
+00:18:12,954 --> 00:18:17,931
+We fill in the scores from the bottom of
+the tree up to the top. Then, at the root,
+
+303
+00:18:17,931 --> 00:18:19,610
+I simply take the best move.
+
+304
+00:18:20,760 --> 00:18:25,986
+Let's work through an example. I can play
+move A, B or C. After each one, my
+
+305
+00:18:25,986 --> 00:18:27,843
+opponent has three replies.
+
+306
+00:18:28,293 --> 00:18:32,645
+The numbers at the bottom are my final
+scores. Which move should I choose?
+
+307
+00:18:33,795 --> 00:18:38,893
+Here is the tree. I am MAX at the top, and
+my opponent, MIN, chooses in the middle.
+
+308
+00:18:39,343 --> 00:18:43,827
+Look at move A. My opponent picks the
+lowest of four, nine and six. So A is
+
+309
+00:18:43,827 --> 00:18:44,485
+worth four.
+
+310
+00:18:44,935 --> 00:18:49,628
+Look at move B. The lowest of two, seven
+and eight is two. So B is worth two.
+
+311
+00:18:50,078 --> 00:18:55,009
+Look at move C. It has a ten, which looks
+tempting. But my opponent would pick
+
+312
+00:18:55,009 --> 00:18:57,033
+three. So C is worth only three.
+
+313
+00:18:57,483 --> 00:19:02,127
+Now it is my turn. The highest of four,
+two and three is four. So I should play
+
+314
+00:19:02,127 --> 00:19:02,539
+move A.
+
+315
+00:19:03,689 --> 00:19:08,437
+The result: play move A. It guarantees me
+a score of at least four, whatever my
+
+316
+00:19:08,437 --> 00:19:09,278
+opponent does.
+
+317
+00:19:09,728 --> 00:19:14,759
+A tip. Do not chase the biggest number on
+the board. The ten under move C will never
+
+318
+00:19:14,759 --> 00:19:17,515
+happen, because my opponent will not allow
+it.
+
+319
+00:19:17,965 --> 00:19:20,717
+Another tip. Always fill the tree from the
+bottom up.
+
+320
+00:19:21,867 --> 00:19:27,349
+Real games are far too big to search to
+the end. So game programs add two ideas.
+
+321
+00:19:27,799 --> 00:19:32,636
+First, they stop at a fixed depth, and use
+an evaluation function to score the
+
+322
+00:19:32,636 --> 00:19:36,418
+position. In chess, that could count the
+value of the pieces.
+
+323
+00:19:36,868 --> 00:19:41,370
+Second, they use pruning. They skip
+branches that cannot possibly change the
+
+324
+00:19:41,370 --> 00:19:41,903
+decision.
+
+325
+00:19:42,353 --> 00:19:47,760
+With both ideas, Deep Blue searched about
+two hundred million chess positions every
+
+326
+00:19:47,760 --> 00:19:49,585
+second, as we saw in Unit 1.
+
+327
+00:19:50,735 --> 00:19:54,575
+Tic-tac-toe shows what minimax can do when
+the tree is small enough.
+
+328
+00:19:55,025 --> 00:19:59,608
+There are two hundred and fifty-five
+thousand, one hundred and sixty-eight
+
+329
+00:19:59,608 --> 00:20:04,006
+possible games of tic-tac-toe. A computer
+can search every one of them.
+
+330
+00:20:04,456 --> 00:20:09,000
+So a minimax player sees every game to the
+end before making its first move.
+
+331
+00:20:09,450 --> 00:20:14,933
+The result: it never loses. If both sides
+play perfectly, every game ends in a draw.
+
+332
+00:20:15,383 --> 00:20:20,202
+Chess is different only in size. It has
+more possible games than there are atoms
+
+333
+00:20:20,202 --> 00:20:23,937
+in the universe, so the search has to stop
+early and estimate.
+
+334
+00:20:25,087 --> 00:20:26,410
+Three mistakes to avoid.
+
+335
+00:20:26,860 --> 00:20:30,273
+First, picking the move with the biggest
+single score underneath it.
+
+336
+00:20:30,723 --> 00:20:35,061
+Second, taking the maximum at the
+opponent's level. On their turn, it is
+
+337
+00:20:35,061 --> 00:20:36,206
+always the minimum.
+
+338
+00:20:36,656 --> 00:20:41,491
+Third, assuming the opponent will make a
+mistake. Minimax plans for their best
+
+339
+00:20:41,491 --> 00:20:44,528
+play. If they do slip, you simply do even
+better.
+
+340
+00:20:45,678 --> 00:20:46,467
+Your turn.
+
+341
+00:20:46,917 --> 00:20:52,138
+Move X leads to scores five and one. Move
+Y leads to scores three and four. The
+
+342
+00:20:52,138 --> 00:20:55,707
+opponent picks the reply. Which move is
+better for me?
+
+343
+00:20:56,157 --> 00:20:57,607
+Pause and apply minimax.
+
+344
+00:20:58,057 --> 00:21:03,113
+X is worth the minimum of five and one,
+which is one. Y is worth the minimum of
+
+345
+00:21:03,113 --> 00:21:05,097
+three and four, which is three.
+
+346
+00:21:05,547 --> 00:21:07,894
+Three beats one, so move Y is better.
+
+347
+00:21:09,044 --> 00:21:12,351
+Now let's put Unit 2 together with one
+bigger example.
+
+348
+00:21:12,801 --> 00:21:17,473
+We'll plan a delivery route across a small
+city, using everything from this unit.
+
+349
+00:21:18,623 --> 00:21:23,713
+Here is the problem. A delivery rider is
+at home, marked H, and must reach the
+
+350
+00:21:23,713 --> 00:21:25,279
+train station, marked T.
+
+351
+00:21:25,729 --> 00:21:29,419
+The other places are the park, the mall,
+the school and the library.
+
+352
+00:21:29,869 --> 00:21:32,835
+The number on each road is the travel time
+in minutes.
+
+353
+00:21:33,285 --> 00:21:37,913
+We want the fastest route. And we want to
+find it without checking every possible
+
+354
+00:21:37,913 --> 00:21:38,255
+route.
+
+355
+00:21:39,405 --> 00:21:43,245
+Step one. Describe it as a search problem,
+as in Lesson 1.
+
+356
+00:21:43,695 --> 00:21:47,109
+The state is the place where the rider is.
+There are six states.
+
+357
+00:21:47,559 --> 00:21:48,903
+The start state is home.
+
+358
+00:21:49,353 --> 00:21:52,787
+The actions are: ride along one road to a
+neighbouring place.
+
+359
+00:21:53,237 --> 00:21:57,077
+The goal is the station. And the cost of a
+route is its total minutes.
+
+360
+00:21:58,227 --> 00:22:01,214
+Step two. Try breadth-first search, from
+Lesson 3.
+
+361
+00:22:01,664 --> 00:22:04,480
+It explores home, and finds the park and
+the mall.
+
+362
+00:22:04,930 --> 00:22:08,557
+It explores the park next, and finds the
+station straight away.
+
+363
+00:22:09,007 --> 00:22:14,063
+So breadth-first search answers: home,
+park, station. That is the fewest roads,
+
+364
+00:22:14,063 --> 00:22:17,647
+just two. But it takes four plus nine,
+thirteen minutes.
+
+365
+00:22:18,097 --> 00:22:22,811
+Fewest roads is not the same as fastest.
+To use the minutes, we need A star.
+
+366
+00:22:23,961 --> 00:22:29,521
+Step three. Run A star, from Lesson 4. Our
+heuristic is the straight-line time to the
+
+367
+00:22:29,521 --> 00:22:33,839
+station: home eight, park six, mall six,
+school four, library two.
+
+368
+00:22:34,289 --> 00:22:39,601
+Explore home. The park gets four plus six,
+ten. The mall gets three plus six, nine.
+
+369
+00:22:40,051 --> 00:22:43,955
+Explore the mall, the smallest. The school
+gets six plus four, ten.
+
+370
+00:22:44,405 --> 00:22:49,282
+The park and the school are tied at ten.
+Explore the park. The station gets
+
+371
+00:22:49,282 --> 00:22:51,167
+thirteen plus zero, thirteen.
+
+372
+00:22:51,617 --> 00:22:54,881
+Explore the school. The library gets eight
+plus two, ten.
+
+373
+00:22:55,331 --> 00:23:00,328
+Explore the library. Now the station can
+be reached in ten, which beats thirteen.
+
+374
+00:23:00,328 --> 00:23:03,289
+The station is the smallest, and it is the
+goal.
+
+375
+00:23:04,439 --> 00:23:06,060
+Step four. Read the answer.
+
+376
+00:23:06,510 --> 00:23:09,774
+A star's route is home, mall, school,
+library, station.
+
+377
+00:23:10,224 --> 00:23:15,573
+It uses four roads instead of two. But it
+takes three plus three plus two plus two:
+
+378
+00:23:15,573 --> 00:23:16,347
+ten minutes.
+
+379
+00:23:16,797 --> 00:23:20,944
+That is three minutes faster than the
+breadth-first route, and A star is
+
+380
+00:23:20,944 --> 00:23:23,133
+guaranteed that nothing faster exists.
+
+381
+00:23:24,283 --> 00:23:28,251
+A real map app solves this same problem,
+at a much larger scale.
+
+382
+00:23:28,701 --> 00:23:33,266
+A country's road map has millions of
+junctions, so the state space is huge.
+
+383
+00:23:33,716 --> 00:23:38,821
+The cost of each road is not fixed. Live
+traffic changes the minutes, so the app
+
+384
+00:23:38,821 --> 00:23:41,119
+searches again as conditions change.
+
+385
+00:23:41,569 --> 00:23:45,731
+And the app works out shortcuts in
+advance, so each search finishes in a
+
+386
+00:23:45,731 --> 00:23:46,945
+fraction of a second.
+
+387
+00:23:47,395 --> 00:23:52,544
+But underneath, it is the search you just
+did by hand: states, actions, costs and a
+
+388
+00:23:52,544 --> 00:23:53,475
+good heuristic.
+
+389
+00:23:54,625 --> 00:23:56,481
+Here are the key terms from this unit.
+
+390
+00:23:56,931 --> 00:24:02,221
+A state is a snapshot of the situation.
+The state space is every possible state.
+
+391
+00:24:02,671 --> 00:24:06,341
+The frontier is the set of nodes found but
+not yet explored.
+
+392
+00:24:06,791 --> 00:24:11,723
+Breadth-first search explores the oldest
+node first. Depth-first search explores
+
+393
+00:24:11,723 --> 00:24:12,401
+the newest.
+
+394
+00:24:12,851 --> 00:24:18,538
+A heuristic estimates the distance to the
+goal. A star explores the smallest g plus
+
+395
+00:24:18,538 --> 00:24:18,675
+h.
+
+396
+00:24:19,125 --> 00:24:23,944
+And minimax picks the move that is best
+for me, assuming my opponent plays their
+
+397
+00:24:23,944 --> 00:24:24,245
+best.
+
+398
+00:24:25,395 --> 00:24:27,166
+Here is Unit 2 in four lines.
+
+399
+00:24:27,616 --> 00:24:30,517
+Describe the problem with states, actions
+and a goal.
+
+400
+00:24:30,967 --> 00:24:35,639
+The choices form a tree that grows
+explosively, so the order of exploring
+
+401
+00:24:35,639 --> 00:24:36,151
+matters.
+
+402
+00:24:36,601 --> 00:24:41,675
+Breadth-first and depth-first search are
+blind. A star uses a heuristic to head
+
+403
+00:24:41,675 --> 00:24:42,767
+towards the goal.
+
+404
+00:24:43,217 --> 00:24:47,739
+And in games, minimax searches the tree
+while assuming the opponent plays well.
+
+405
+00:24:48,889 --> 00:24:50,425
+One last question for you.
+
+406
+00:24:50,875 --> 00:24:56,030
+In the city map, the road from the park to
+the station is rebuilt, and now takes five
+
+407
+00:24:56,030 --> 00:24:59,366
+minutes instead of nine. What is the
+fastest route now?
+
+408
+00:24:59,816 --> 00:25:01,011
+Pause and work it out.
+
+409
+00:25:01,461 --> 00:25:04,959
+Home, park, station now takes four plus
+five: nine minutes.
+
+410
+00:25:05,409 --> 00:25:08,332
+That beats the ten minute route, so the
+answer changes.
+
+411
+00:25:09,482 --> 00:25:14,863
+That's Unit 2. You now know how AI plans
+routes, solves puzzles and plays games by
+
+412
+00:25:14,863 --> 00:25:15,519
+searching.
+
+413
+00:25:15,969 --> 00:25:18,849
+If this helped, subscribe to Sigma AI
+Academy.
+
+414
+00:25:19,299 --> 00:25:23,097
+Next up is Unit 3: knowledge, logic and
+uncertainty.
+

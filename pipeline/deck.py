@@ -1,5 +1,6 @@
 """Data-driven slide deck for Sigma AI Academy. Env: DECK (json of slides), TIMINGS, SLIDES=a:b (chunk)."""
 import json, os, textwrap
+import numpy as np
 from manim import *
 BG, ACC, ON, INK, MUTED, HL, RED, VIO = "#0f1729", "#4cc9f0", "#ffd166", "#f1f5f9", "#94a3b8", "#06d6a0", "#ef476f", "#a78bfa"
 config.background_color = BG; config.frame_rate = 30
@@ -141,6 +142,50 @@ class Deck(Scene):
         sc = min(1.35, 5.3 / g.height, 13.3 / g.width); g.scale(sc).move_to([0, -0.6, 0])
         self.play(*[FadeIn(m) for m in hdr], Create(rule), run_time=0.6)
         self.reveal(s, rowgs)
+    def k_graph(self, s):
+        """nodes {name: [x, y]}, edges [[a, b, label?]], steps[i] applies at sentence i:
+        {hl: [nodes], done: [nodes], edges: [[a, b]], show: [nodes], labels: {node: text}, note: text}"""
+        self.head(s)
+        yo = s.get("yoff", -0.3); sc = s.get("nsc", 1.0); R = 0.44 * sc
+        P = {n: np.array([p[0], p[1] + yo, 0.0]) for n, p in s["nodes"].items()}
+        lab0 = s.get("labels", {}); hide = set(s.get("hide", []))
+        N = {}; E = {}
+        for n, p in P.items():
+            c = Circle(radius=R, stroke_color=MUTED, stroke_width=4, fill_color=BG, fill_opacity=1).move_to(p)
+            ls = str(lab0.get(n, n)).split("\n")
+            t = VGroup(*[txt(l, (0.55 if j == 0 else 0.36) * sc, INK if j == 0 else ON, weight=BOLD) for j, l in enumerate(ls)]).arrange(DOWN, buff=0.06)
+            t = fitw(t, R * 1.6).move_to(p)
+            N[n] = VGroup(c, t).set_z_index(2)
+        for e in s["edges"]:
+            a, b = e[0], e[1]; d = P[b] - P[a]; u = d / np.linalg.norm(d)
+            ln = Line(P[a] + u * R, P[b] - u * R, color=MUTED, stroke_width=4)
+            g = VGroup(ln)
+            if len(e) > 2:
+                nrm = np.array([-u[1], u[0], 0.0]); nrm = nrm if nrm[1] >= 0 else -nrm
+                g.add(txt(str(e[2]), 0.45 * sc, ON, weight=BOLD).move_to((P[a] + P[b]) / 2 + nrm * 0.32))
+            E[frozenset((a, b))] = g
+        vis = lambda e: not (set(e) & hide)
+        self.play(*[FadeIn(g) for k, g in E.items() if vis(k)], *[FadeIn(g) for n, g in N.items() if n not in hide], run_time=0.8)
+        note = None
+        for i, st in enumerate(s.get("steps", [])):
+            if not st or i >= len(self.cue): continue
+            self.until(max(0.0, self.cue[i] - 0.1)); an = []
+            for n in st.get("show", []):
+                hide.discard(n); an.append(FadeIn(N[n]))
+            an += [FadeIn(g) for k, g in E.items() if set(k) & set(st.get("show", [])) and vis(k)]
+            for n in st.get("hl", []): an.append(N[n][0].animate.set_stroke(ON, width=6).set_fill(ON, opacity=0.28))
+            for n in st.get("done", []): an.append(N[n][0].animate.set_stroke(HL, width=6).set_fill(HL, opacity=0.28))
+            for n in st.get("dim", []): an.append(N[n][0].animate.set_stroke(MUTED, width=4).set_fill(BG, opacity=1))
+            for a, b in st.get("edges", []): an.append(E[frozenset((a, b))][0].animate.set_stroke(st.get("ecol", HL), width=8))
+            for n, lb in st.get("labels", {}).items():
+                nt = fitw(txt(str(lb), 0.55 * sc, ON, weight=BOLD), R * 1.6).move_to(P[n]).set_z_index(3)
+                an.append(Transform(N[n][1], nt))
+            if st.get("note"):
+                nn = para(st["note"], 0.55, ON, 62)
+                for l in nn: l.set_x(0)
+                nn.move_to([0, s.get("note_y", -3.25), 0])
+                an += ([FadeOut(note)] if note else []) + [FadeIn(nn)]; note = nn
+            if an: self.play(*an, run_time=0.5)
     def k_timeline(self, s):
         self.head(s)
         pts = s["points"]; n = len(pts)

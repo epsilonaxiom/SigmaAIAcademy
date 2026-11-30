@@ -1,0 +1,81 @@
+See how an AI plans a route, solves a puzzle or picks a move in a game. Learn to describe any problem with states, actions and goals, how search trees grow, how breadth-first and depth-first search explore them, how heuristics and A* search find the best path faster, and how minimax chooses moves in two-player games. Every lesson is followed by a step-by-step worked example with tips and a practice question, and the video ends with one longer example that plans the fastest route across a city. No coding or advanced math needed.
+
+Course: Intro to AI · Unit 2: Solving Problems with Search
+Previous: Intro to AI, Unit 1: What Is AI?
+Next: Intro to AI, Unit 3: Knowledge, Logic and Uncertainty
+
+0:00 Introduction
+0:40 Lesson 1: States, actions and goals
+1:16 Three problems, same four parts
+1:46 Solutions and path cost
+2:15 The state space
+2:43 Abstraction
+3:02 Worked example: the river puzzle
+3:19 Step by step
+3:47 Result and tips
+4:08 Common mistakes
+4:30 Your turn
+4:48 Lesson 2: Search trees
+5:20 Branching factor
+5:43 The combinatorial explosion
+6:06 How long would it take?
+6:33 Frontier and explored set
+6:56 Worked example: how big is the tree?
+7:08 Step by step
+7:23 Result and tips
+7:44 Common mistakes
+8:13 Your turn
+8:26 Lesson 3: Breadth-first and depth-first search
+8:38 The two ideas
+9:11 BFS on a map
+9:37 DFS on the same map
+9:58 Which one to use
+10:27 Where BFS and DFS are used
+11:09 Worked example: trace BFS by hand
+11:24 Step by step
+11:46 Result and tips
+12:05 Common mistakes
+12:27 Your turn
+12:50 Lesson 4: Heuristics and A* search
+13:02 What a heuristic is
+13:29 The A* score: f = g + h
+13:58 Greedy search and A*
+14:30 Admissible heuristics
+14:54 Where A* is used
+15:22 Worked example: run A* by hand
+15:35 Step by step
+16:13 Result and tips
+16:36 Common mistakes
+16:56 Your turn
+17:16 Lesson 5: Playing games with minimax
+17:55 The minimax rule
+18:20 Worked example: minimax on a small tree
+18:33 Step by step
+19:03 Result and tips
+19:21 Minimax in real games
+19:50 Tic-tac-toe: a solved game
+20:25 Common mistakes
+20:45 Your turn
+21:09 Putting Unit 2 together: the fastest delivery route
+21:39 Step 1: describe the problem
+21:58 Step 2: breadth-first search
+22:23 Step 3: A* search
+23:04 Step 4: the answer
+23:24 From our map to a real map app
+23:54 Key terms from Unit 2
+24:25 Unit 2 in four lines
+24:48 Your turn
+
+Intro to AI, the complete course (8 units):
+• Unit 1: What Is AI?
+▶ Unit 2: Solving Problems with Search  (you are here)
+• Unit 3: Knowledge, Logic and Uncertainty
+• Unit 4: Machine Learning
+• Unit 5: Neural Networks
+• Unit 6: AI and Language
+• Unit 7: Generative AI
+• Unit 8: AI, Ethics and Society
+Follow the whole course in order in the "Intro to AI (Full Course)" playlist.
+
+Sigma AI Academy teaches artificial intelligence from the ground up: what AI is, how machine learning and neural networks work, large language models, and how to build with AI.
+#AI #ArtificialIntelligence #SearchAlgorithms
