@@ -1,0 +1,81 @@
+Open up the technology behind modern AI. Learn what an artificial neuron is, how weights, a bias and an activation turn inputs into an output, how neurons are arranged in layers, how a network learns by adjusting its weights with gradient descent and backpropagation, what makes deep learning deep, and where neural networks are strong and where they fail. Every lesson is followed by a step-by-step worked example with tips and a practice question, and the video ends with one longer example that runs and trains a small network by hand. No coding or advanced math needed.
+
+Course: Intro to AI · Unit 5: Neural Networks
+Previous: Intro to AI, Unit 4: Machine Learning
+Next: Intro to AI, Unit 6: AI and Language
+
+0:00 Introduction
+0:41 Lesson 1: The artificial neuron
+0:54 Inspired by the brain
+1:23 Inside one neuron
+1:54 Activation functions
+2:27 Weights and bias hold the knowledge
+2:55 Worked example: run one neuron
+3:19 Step by step
+3:47 Result and tips
+4:02 Common mistakes
+4:19 Your turn
+4:38 Lesson 2: Layers and networks
+4:49 Three kinds of layers
+5:21 The forward pass
+5:47 Why layers help
+6:14 Example: reading a digit
+6:41 Worked example: a forward pass
+7:00 Step by step
+7:33 Result and tips
+7:47 Common mistakes
+8:07 Your turn
+8:28 Lesson 3: How a network learns
+8:40 The training loop
+9:06 Gradient descent
+9:35 Backpropagation
+10:04 Learning rate and epochs
+10:33 Batches
+11:05 Worked example: three steps of learning
+11:27 Step by step
+12:05 Result and tips
+12:22 Common mistakes
+12:45 Your turn
+13:09 Lesson 4: Deep learning
+13:19 Learning in stages
+13:50 Hand-made or learned features
+14:21 Why deep learning took off
+15:05 Types of network
+15:35 Worked example: count the parameters
+15:51 Step by step
+16:22 Result and tips
+16:39 Common mistakes
+16:58 Your turn
+17:20 Lesson 5: Strengths and limits
+17:58 Limits
+18:31 A cautionary tale: wolves and snow
+19:01 Neural network or simpler model
+19:30 Worked example: choose the right tool
+19:51 Step by step
+20:23 Result and tips
+20:41 Common mistakes
+21:03 Your turn
+21:24 Putting Unit 5 together: will the student pass?
+21:35 The problem
+22:01 Step 1: the neurons
+22:35 Step 2: a forward pass
+22:55 Step 3: a mistake
+23:24 Step 4: learn from it
+24:09 Step 5: test and limits
+24:49 Key terms from Unit 5
+25:17 Unit 5 in four lines
+25:42 Your turn
+
+Intro to AI, the complete course (8 units):
+• Unit 1: What Is AI?
+• Unit 2: Solving Problems with Search
+• Unit 3: Knowledge, Logic and Uncertainty
+• Unit 4: Machine Learning
+▶ Unit 5: Neural Networks  (you are here)
+• Unit 6: AI and Language
+• Unit 7: Generative AI
+• Unit 8: AI, Ethics and Society
+Follow the whole course in order in the "Intro to AI (Full Course)" playlist.
+
+Sigma AI Academy teaches artificial intelligence from the ground up: what AI is, how machine learning and neural networks work, large language models, and how to build with AI.
+#AI #NeuralNetworks #DeepLearning

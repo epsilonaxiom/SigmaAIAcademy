@@ -1,0 +1,1967 @@
+1
+00:00:00,000 --> 00:00:02,048
+Welcome to Sigma AI Academy.
+
+2
+00:00:02,498 --> 00:00:05,783
+This is Intro to AI, Unit 5: Neural
+Networks.
+
+3
+00:00:06,233 --> 00:00:11,482
+Neural networks are the engine inside
+image recognition, voice assistants and
+
+4
+00:00:11,482 --> 00:00:14,617
+chatbots. In this unit, we open the engine
+up.
+
+5
+00:00:15,067 --> 00:00:19,761
+First, you'll meet the artificial neuron,
+the small unit everything is built from.
+
+6
+00:00:20,211 --> 00:00:24,051
+Then you'll see how neurons are arranged
+in layers to form a network.
+
+7
+00:00:24,501 --> 00:00:28,682
+You'll learn how a network learns, by
+adjusting its weights a little at a time.
+
+8
+00:00:29,132 --> 00:00:32,460
+You'll find out what makes deep learning
+deep, and why it took off.
+
+9
+00:00:32,910 --> 00:00:36,366
+And you'll see where neural networks are
+strong, and where they fail.
+
+10
+00:00:36,816 --> 00:00:40,763
+After each lesson, we work through an
+example together, step by step.
+
+11
+00:00:41,913 --> 00:00:43,897
+Lesson 1. The artificial neuron.
+
+12
+00:00:44,347 --> 00:00:49,710
+A neural network is built from one simple
+unit, repeated many times. Understand that
+
+13
+00:00:49,710 --> 00:00:53,093
+unit, and you understand the idea of the
+whole thing.
+
+14
+00:00:54,243 --> 00:00:56,761
+The idea was borrowed, loosely, from the
+brain.
+
+15
+00:00:57,211 --> 00:01:01,974
+Your brain has about eighty-six billion
+nerve cells, called neurons. Each one
+
+16
+00:01:01,974 --> 00:01:07,109
+receives signals from other neurons, and
+if the signals are strong enough, it sends
+
+17
+00:01:07,109 --> 00:01:08,347
+a signal of its own.
+
+18
+00:01:08,797 --> 00:01:13,569
+An artificial neuron copies only that
+outline. It takes in some numbers,
+
+19
+00:01:13,569 --> 00:01:16,221
+combines them, and sends out one number.
+
+20
+00:01:16,671 --> 00:01:20,962
+It is a small piece of arithmetic, not a
+living cell. The brain was the
+
+21
+00:01:20,962 --> 00:01:22,836
+inspiration, not the blueprint.
+
+22
+00:01:23,986 --> 00:01:25,757
+Here is one artificial neuron.
+
+23
+00:01:26,207 --> 00:01:29,151
+On the left are its inputs. Each input is
+a number.
+
+24
+00:01:29,601 --> 00:01:34,479
+Each connection has a weight. The weight
+says how much that input matters, and in
+
+25
+00:01:34,479 --> 00:01:39,237
+which direction. A big weight means very
+important. A negative weight means the
+
+26
+00:01:39,237 --> 00:01:40,502
+input counts against.
+
+27
+00:01:40,952 --> 00:01:45,834
+The neuron multiplies each input by its
+weight, adds the results together, and
+
+28
+00:01:45,834 --> 00:01:48,525
+then adds one more number, called the
+bias.
+
+29
+00:01:48,975 --> 00:01:53,219
+Finally, the total goes through an
+activation function, which decides the
+
+30
+00:01:53,219 --> 00:01:53,626
+output.
+
+31
+00:01:54,776 --> 00:01:59,974
+The activation function turns the sum into
+the neuron's output. Here are three common
+
+32
+00:01:59,974 --> 00:02:00,280
+ones.
+
+33
+00:02:00,730 --> 00:02:06,133
+The step function is the simplest. If the
+sum is above zero, the output is one.
+
+34
+00:02:06,133 --> 00:02:10,373
+Otherwise it is zero. The neuron either
+fires, or it does not.
+
+35
+00:02:10,823 --> 00:02:16,857
+ReLU keeps positive sums as they are, and
+turns negative sums into zero. It is the
+
+36
+00:02:16,857 --> 00:02:18,844
+most used activation today.
+
+37
+00:02:19,294 --> 00:02:24,775
+The sigmoid squeezes any sum into a number
+between zero and one. That is handy when
+
+38
+00:02:24,775 --> 00:02:26,227
+we want a probability.
+
+39
+00:02:27,377 --> 00:02:30,791
+Where is the knowledge in a neuron? In its
+weights and its bias.
+
+40
+00:02:31,241 --> 00:02:34,675
+Change the weights, and the same neuron
+makes a different decision.
+
+41
+00:02:35,125 --> 00:02:40,734
+The bias shifts how easily the neuron
+fires. A very negative bias makes it hard
+
+42
+00:02:40,734 --> 00:02:43,787
+to activate. A positive bias makes it
+easy.
+
+43
+00:02:44,237 --> 00:02:48,897
+Together, weights and biases are the
+parameters, the numbers that training
+
+44
+00:02:48,897 --> 00:02:50,786
+adjusts, exactly as in Unit 4.
+
+45
+00:02:51,236 --> 00:02:54,500
+Nobody types these numbers in. The network
+learns them.
+
+46
+00:02:55,650 --> 00:03:00,921
+Let's work through an example. A neuron
+decides whether I go for a run. It has
+
+47
+00:03:00,921 --> 00:03:06,395
+three inputs: is it sunny, am I tired, and
+is a friend coming. One means yes, and
+
+48
+00:03:06,395 --> 00:03:07,341
+zero means no.
+
+49
+00:03:07,791 --> 00:03:13,167
+The weights are three, minus two, and two.
+The bias is minus two. And the activation
+
+50
+00:03:13,167 --> 00:03:18,095
+is the step function. Today it is sunny, I
+am tired, and no friend is coming.
+
+51
+00:03:19,245 --> 00:03:22,018
+We multiply, add, and then apply the
+activation.
+
+52
+00:03:22,468 --> 00:03:25,071
+Sunny is one, times the weight three,
+gives three.
+
+53
+00:03:25,521 --> 00:03:28,678
+Tired is one, times minus two, gives minus
+two.
+
+54
+00:03:29,128 --> 00:03:31,816
+Friend coming is zero, times two, gives
+zero.
+
+55
+00:03:32,266 --> 00:03:37,956
+Add them: three, minus two, plus zero, is
+one. Then add the bias, minus two. The sum
+
+56
+00:03:37,956 --> 00:03:38,837
+is minus one.
+
+57
+00:03:39,287 --> 00:03:44,707
+The step function gives zero for a sum
+that is not above zero. The neuron does
+
+58
+00:03:44,707 --> 00:03:46,305
+not fire. No run today.
+
+59
+00:03:47,455 --> 00:03:50,271
+The result: the output is zero. No run
+today.
+
+60
+00:03:50,721 --> 00:03:55,690
+Notice that the weights tell a story. Sun
+matters most. Being tired counts against.
+
+61
+00:03:55,690 --> 00:03:56,588
+A friend helps.
+
+62
+00:03:57,038 --> 00:04:01,091
+The tip. Do not forget to add the bias
+before you apply the activation.
+
+63
+00:04:02,241 --> 00:04:03,564
+Three mistakes to avoid.
+
+64
+00:04:04,014 --> 00:04:07,363
+First, adding the inputs without
+multiplying by their weights.
+
+65
+00:04:07,813 --> 00:04:09,328
+Second, forgetting the bias.
+
+66
+00:04:09,778 --> 00:04:14,266
+Third, thinking a single neuron
+understands anything. It multiplies and
+
+67
+00:04:14,266 --> 00:04:18,311
+adds. The intelligence comes from many of
+them working together.
+
+68
+00:04:19,461 --> 00:04:20,251
+Your turn.
+
+69
+00:04:20,701 --> 00:04:25,486
+It is the same neuron. Today it is sunny,
+I am tired, and this time a friend is
+
+70
+00:04:25,486 --> 00:04:27,122
+coming. What is the output?
+
+71
+00:04:27,572 --> 00:04:28,767
+Pause and work it out.
+
+72
+00:04:29,217 --> 00:04:31,883
+Three, minus two, plus two, minus two, is
+one.
+
+73
+00:04:32,333 --> 00:04:37,436
+One is above zero, so the output is one.
+The friend tipped the decision: go for a
+
+74
+00:04:37,436 --> 00:04:37,688
+run.
+
+75
+00:04:38,838 --> 00:04:40,694
+Lesson 2. Layers and networks.
+
+76
+00:04:41,144 --> 00:04:46,362
+One neuron can only make a very simple
+decision. The power comes from connecting
+
+77
+00:04:46,362 --> 00:04:47,928
+many neurons, in layers.
+
+78
+00:04:49,078 --> 00:04:52,513
+A neural network is organised into three
+kinds of layers.
+
+79
+00:04:52,963 --> 00:04:58,232
+The input layer receives the data. For a
+photo, that is one number for every pixel.
+
+80
+00:04:58,682 --> 00:05:03,386
+The hidden layers do the work in the
+middle. Each neuron takes the outputs of
+
+81
+00:05:03,386 --> 00:05:06,746
+the layer before it, and passes its own
+output forward.
+
+82
+00:05:07,196 --> 00:05:12,232
+The output layer gives the answer. For
+example, one neuron for each possible
+
+83
+00:05:12,232 --> 00:05:12,828
+category.
+
+84
+00:05:13,278 --> 00:05:17,732
+They are called hidden layers simply
+because we do not see their values
+
+85
+00:05:17,732 --> 00:05:20,681
+directly. We see only the input and the
+output.
+
+86
+00:05:21,831 --> 00:05:24,967
+Running data through the network is called
+a forward pass.
+
+87
+00:05:25,417 --> 00:05:27,081
+Numbers enter at the input layer.
+
+88
+00:05:27,531 --> 00:05:32,352
+The first hidden layer computes its
+outputs, exactly as a single neuron does.
+
+89
+00:05:32,802 --> 00:05:37,389
+Those outputs become the inputs of the
+next layer, and so on, layer by layer.
+
+90
+00:05:37,839 --> 00:05:43,593
+At the end, the output layer produces the
+prediction. A forward pass is just a long
+
+91
+00:05:43,593 --> 00:05:45,881
+chain of multiply, add, activate.
+
+92
+00:05:47,031 --> 00:05:50,850
+Why do layers help? Because each layer can
+build on the one before.
+
+93
+00:05:51,300 --> 00:05:55,844
+One neuron can only draw a single straight
+boundary between yes and no.
+
+94
+00:05:56,294 --> 00:05:59,707
+A hidden layer combines several such
+boundaries into shapes.
+
+95
+00:06:00,157 --> 00:06:04,147
+And another layer combines the shapes into
+still more complex patterns.
+
+96
+00:06:04,597 --> 00:06:09,545
+With enough neurons, a network can
+approximate almost any pattern that links
+
+97
+00:06:09,545 --> 00:06:13,322
+inputs to outputs. That flexibility is its
+great strength.
+
+98
+00:06:14,472 --> 00:06:19,700
+Let's see the layers for a classic task:
+recognising a handwritten digit in a small
+
+99
+00:06:19,700 --> 00:06:22,408
+image, twenty-eight pixels by
+twenty-eight.
+
+100
+00:06:22,858 --> 00:06:27,689
+The input layer has seven hundred and
+eighty-four neurons, one for each pixel's
+
+101
+00:06:27,689 --> 00:06:28,362
+brightness.
+
+102
+00:06:28,812 --> 00:06:31,201
+A hidden layer might have one hundred
+neurons.
+
+103
+00:06:31,651 --> 00:06:36,770
+And the output layer has ten neurons, one
+for each digit from zero to nine. The
+
+104
+00:06:36,770 --> 00:06:40,334
+neuron with the highest output is the
+network's answer.
+
+105
+00:06:41,484 --> 00:06:46,120
+Let's work through an example. This small
+network has two inputs, two hidden
+
+106
+00:06:46,120 --> 00:06:49,292
+neurons, and one output. The inputs are
+two and one.
+
+107
+00:06:49,742 --> 00:06:55,565
+The hidden neurons use ReLU, which turns
+negative sums into zero. The formulas show
+
+108
+00:06:55,565 --> 00:06:59,705
+each neuron's weights and bias. Let's run
+the forward pass.
+
+109
+00:07:00,855 --> 00:07:04,204
+Here is the network. The inputs, two and
+one, sit on the left.
+
+110
+00:07:04,654 --> 00:07:10,100
+The first hidden neuron: one times two,
+plus one times one, minus one. That is
+
+111
+00:07:10,100 --> 00:07:13,102
+two. ReLU keeps it, because it is
+positive.
+
+112
+00:07:13,552 --> 00:07:19,421
+The second hidden neuron: two times two,
+minus three times one, plus zero. That is
+
+113
+00:07:19,421 --> 00:07:21,211
+one. ReLU keeps that too.
+
+114
+00:07:21,661 --> 00:07:27,300
+The output neuron takes the two hidden
+values: one times two, plus two times one,
+
+115
+00:07:27,300 --> 00:07:27,997
+minus one.
+
+116
+00:07:28,447 --> 00:07:32,326
+That is three. The forward pass is
+complete, and the network's output is
+
+117
+00:07:32,326 --> 00:07:32,649
+three.
+
+118
+00:07:33,799 --> 00:07:35,463
+The result: the output is three.
+
+119
+00:07:35,913 --> 00:07:38,921
+A tip. Finish one whole layer before you
+start the next.
+
+120
+00:07:39,371 --> 00:07:44,760
+Another tip. The output neuron uses the
+hidden values, two and one. It never sees
+
+121
+00:07:44,760 --> 00:07:46,689
+the original inputs directly.
+
+122
+00:07:47,839 --> 00:07:49,161
+Three mistakes to avoid.
+
+123
+00:07:49,611 --> 00:07:53,110
+First, feeding the original inputs
+straight into the output layer.
+
+124
+00:07:53,560 --> 00:07:59,115
+Second, forgetting the activation in the
+hidden layer. If a hidden sum is negative,
+
+125
+00:07:59,115 --> 00:08:00,387
+ReLU makes it zero.
+
+126
+00:08:00,837 --> 00:08:05,619
+Third, mixing up which weight belongs to
+which connection. Label them before you
+
+127
+00:08:05,619 --> 00:08:05,978
+start.
+
+128
+00:08:07,128 --> 00:08:07,917
+Your turn.
+
+129
+00:08:08,367 --> 00:08:13,650
+Use the same network with new inputs: x
+one is one, and x two is two. What is the
+
+130
+00:08:13,650 --> 00:08:14,106
+output?
+
+131
+00:08:14,556 --> 00:08:16,135
+Pause and run the forward pass.
+
+132
+00:08:16,585 --> 00:08:22,027
+The first hidden neuron gives two. The
+second gives minus four, which ReLU turns
+
+133
+00:08:22,027 --> 00:08:22,707
+into zero.
+
+134
+00:08:23,157 --> 00:08:27,339
+So the output is two, plus zero, minus
+one. The answer is one.
+
+135
+00:08:28,489 --> 00:08:30,409
+Lesson 3. How a network learns.
+
+136
+00:08:30,859 --> 00:08:35,482
+A new network starts with random weights,
+so its first answers are nonsense.
+
+137
+00:08:35,482 --> 00:08:39,072
+Learning means improving those weights, a
+little at a time.
+
+138
+00:08:40,222 --> 00:08:42,377
+Training repeats one loop, again and
+again.
+
+139
+00:08:42,827 --> 00:08:47,093
+Forward pass. Give the network a training
+example, and let it make a prediction.
+
+140
+00:08:47,543 --> 00:08:52,158
+Measure the loss. The loss is a number
+that says how wrong the prediction was.
+
+141
+00:08:52,158 --> 00:08:53,282
+Zero means perfect.
+
+142
+00:08:53,732 --> 00:08:57,295
+Backward pass. Work out how each weight
+contributed to the error.
+
+143
+00:08:57,745 --> 00:09:02,917
+Update. Nudge every weight a tiny bit in
+the direction that reduces the loss. Then
+
+144
+00:09:02,917 --> 00:09:05,062
+take the next example, and repeat.
+
+145
+00:09:06,212 --> 00:09:10,685
+The method for nudging the weights is
+called gradient descent. Here is a picture
+
+146
+00:09:10,685 --> 00:09:11,076
+for it.
+
+147
+00:09:11,526 --> 00:09:16,122
+Imagine standing on a foggy hillside, and
+you want to reach the bottom of the
+
+148
+00:09:16,122 --> 00:09:17,734
+valley. You cannot see far.
+
+149
+00:09:18,184 --> 00:09:22,694
+So you feel which way the ground slopes
+down under your feet, and take a small
+
+150
+00:09:22,694 --> 00:09:24,776
+step that way. Then you do it again.
+
+151
+00:09:25,226 --> 00:09:29,824
+The height of the hill is the loss. Your
+position is the set of weights. The slope
+
+152
+00:09:29,824 --> 00:09:31,114
+is called the gradient.
+
+153
+00:09:31,564 --> 00:09:34,060
+Step by step, downhill, the loss gets
+smaller.
+
+154
+00:09:35,210 --> 00:09:40,159
+A network has many layers. How do we find
+the slope for a weight buried deep inside?
+
+155
+00:09:40,609 --> 00:09:43,468
+The answer is an algorithm called
+backpropagation.
+
+156
+00:09:43,918 --> 00:09:48,290
+It starts from the error at the output,
+and passes blame backwards through the
+
+157
+00:09:48,290 --> 00:09:49,635
+network, layer by layer.
+
+158
+00:09:50,085 --> 00:09:54,706
+Each weight receives a share of the blame,
+according to how much it contributed to
+
+159
+00:09:54,706 --> 00:09:55,269
+the error.
+
+160
+00:09:55,719 --> 00:10:00,463
+Backpropagation was made popular in
+nineteen eighty-six, and it is still how
+
+161
+00:10:00,463 --> 00:10:03,271
+nearly every neural network is trained
+today.
+
+162
+00:10:04,421 --> 00:10:09,259
+The size of each step is set by a number
+called the learning rate. Choosing it is a
+
+163
+00:10:09,259 --> 00:10:10,075
+balancing act.
+
+164
+00:10:10,525 --> 00:10:15,032
+If the learning rate is too small,
+training crawls. It might take days to get
+
+165
+00:10:15,032 --> 00:10:15,559
+anywhere.
+
+166
+00:10:16,009 --> 00:10:20,948
+If it is too large, the steps overshoot
+the valley, and the loss bounces around,
+
+167
+00:10:20,948 --> 00:10:21,812
+or even grows.
+
+168
+00:10:22,262 --> 00:10:25,569
+A good learning rate makes the loss fall
+quickly and smoothly.
+
+169
+00:10:26,019 --> 00:10:30,470
+Going once through all the training
+examples is called an epoch. Training
+
+170
+00:10:30,470 --> 00:10:32,056
+usually takes many epochs.
+
+171
+00:10:33,206 --> 00:10:38,447
+One practical detail. Networks rarely
+learn from one example at a time, or from
+
+172
+00:10:38,447 --> 00:10:39,841
+all the data at once.
+
+173
+00:10:40,291 --> 00:10:45,046
+Instead, the training data is cut into
+small groups called batches, often
+
+174
+00:10:45,046 --> 00:10:47,587
+thirty-two or sixty-four examples each.
+
+175
+00:10:48,037 --> 00:10:52,636
+The network makes predictions for the
+whole batch, averages the error, and then
+
+176
+00:10:52,636 --> 00:10:53,626
+makes one update.
+
+177
+00:10:54,076 --> 00:10:59,153
+Batches make training faster, because a
+GPU can process the whole batch at once.
+
+178
+00:10:59,603 --> 00:11:04,169
+And they make it steadier, because one odd
+example cannot pull the weights too far.
+
+179
+00:11:05,319 --> 00:11:10,177
+Let's work through an example. A tiny
+model has just one weight. Its prediction
+
+180
+00:11:10,177 --> 00:11:15,098
+is the weight times the input, and the
+input is two. The right answer is ten. We
+
+181
+00:11:15,098 --> 00:11:16,881
+start with a weight of three.
+
+182
+00:11:17,331 --> 00:11:22,520
+The update rule is: new weight equals old
+weight, plus the learning rate, times the
+
+183
+00:11:22,520 --> 00:11:26,270
+error, times the input. The learning rate
+is zero point one.
+
+184
+00:11:27,420 --> 00:11:29,532
+Let's take three steps and watch the
+error.
+
+185
+00:11:29,982 --> 00:11:34,948
+Step one. The weight is three, so the
+prediction is six. The error is ten minus
+
+186
+00:11:34,948 --> 00:11:39,787
+six, which is four. The update is zero
+point one, times four, times two: zero
+
+187
+00:11:39,787 --> 00:11:42,867
+point eight. The new weight is three point
+eight.
+
+188
+00:11:43,317 --> 00:11:48,177
+Step two. The prediction is seven point
+six. The error is two point four. The new
+
+189
+00:11:48,177 --> 00:11:50,037
+weight is four point two eight.
+
+190
+00:11:50,487 --> 00:11:55,343
+Step three. The prediction is eight point
+five six. The error is one point four
+
+191
+00:11:55,343 --> 00:11:55,650
+four.
+
+192
+00:11:56,100 --> 00:12:00,976
+The error went from four, to two point
+four, to one point four four. Each step
+
+193
+00:12:00,976 --> 00:12:04,164
+moves the weight closer to five, the
+perfect value.
+
+194
+00:12:05,314 --> 00:12:09,901
+The result: the error fell from four, to
+two point four, to one point four four.
+
+195
+00:12:10,351 --> 00:12:14,639
+The weight is heading towards five, where
+the prediction would be exactly ten.
+
+196
+00:12:15,089 --> 00:12:19,880
+The tip. Notice that a bigger error gives
+a bigger correction. As the model gets
+
+197
+00:12:19,880 --> 00:12:21,617
+close, its steps get gentler.
+
+198
+00:12:22,767 --> 00:12:24,089
+Three mistakes to avoid.
+
+199
+00:12:24,539 --> 00:12:29,259
+First, expecting one update to fix the
+model. Learning takes thousands or
+
+200
+00:12:29,259 --> 00:12:30,811
+millions of small steps.
+
+201
+00:12:31,261 --> 00:12:36,047
+Second, choosing a learning rate that is
+far too large. The model will overshoot
+
+202
+00:12:36,047 --> 00:12:37,064
+and never settle.
+
+203
+00:12:37,514 --> 00:12:42,218
+Third, thinking the network is told the
+right weights. It is told only how wrong
+
+204
+00:12:42,218 --> 00:12:44,511
+it was. It finds the weights by itself.
+
+205
+00:12:45,661 --> 00:12:46,451
+Your turn.
+
+206
+00:12:46,901 --> 00:12:51,696
+The prediction is the weight times three.
+The right answer is twelve. The current
+
+207
+00:12:51,696 --> 00:12:56,373
+weight is two, and the learning rate is
+zero point one. What is the new weight?
+
+208
+00:12:56,823 --> 00:12:58,017
+Pause and work it out.
+
+209
+00:12:58,467 --> 00:13:00,750
+The prediction is six, so the error is
+six.
+
+210
+00:13:01,200 --> 00:13:06,098
+The update is zero point one, times six,
+times three: one point eight. The new
+
+211
+00:13:06,098 --> 00:13:07,856
+weight is three point eight.
+
+212
+00:13:09,006 --> 00:13:10,649
+Lesson 4. Deep learning.
+
+213
+00:13:11,099 --> 00:13:16,198
+Deep learning simply means using neural
+networks with many hidden layers. The word
+
+214
+00:13:16,198 --> 00:13:18,437
+deep refers to the number of layers.
+
+215
+00:13:19,587 --> 00:13:25,056
+Why are many layers so useful? Because the
+network builds understanding in stages.
+
+216
+00:13:25,056 --> 00:13:27,523
+Take a network that recognises faces.
+
+217
+00:13:27,973 --> 00:13:32,965
+The first layers respond to simple things:
+edges, and patches of light and dark.
+
+218
+00:13:33,415 --> 00:13:38,279
+The middle layers combine the edges into
+parts, such as eyes, noses and mouths.
+
+219
+00:13:38,729 --> 00:13:41,673
+The last layers combine the parts into
+whole faces.
+
+220
+00:13:42,123 --> 00:13:46,414
+Nobody programmed these stages. The
+network discovered them during training,
+
+221
+00:13:46,414 --> 00:13:49,462
+because they were useful for getting the
+answer right.
+
+222
+00:13:50,612 --> 00:13:53,215
+This is the big change from older machine
+learning.
+
+223
+00:13:53,665 --> 00:13:58,652
+Before deep learning, engineers designed
+the features by hand. To detect faces,
+
+224
+00:13:58,652 --> 00:14:01,430
+they wrote code to measure edges and
+shapes.
+
+225
+00:14:01,880 --> 00:14:04,717
+It took years of expert work for each new
+problem.
+
+226
+00:14:05,167 --> 00:14:08,453
+And the results were limited by human
+ideas of what mattered.
+
+227
+00:14:08,903 --> 00:14:13,361
+With deep learning, the raw data goes
+straight in: pixels, sound or text.
+
+228
+00:14:13,811 --> 00:14:15,689
+The network learns its own features.
+
+229
+00:14:16,139 --> 00:14:19,851
+And with enough data, those learned
+features beat the hand-made ones.
+
+230
+00:14:21,001 --> 00:14:25,788
+Neural networks were invented in the
+nineteen fifties. Why did deep learning
+
+231
+00:14:25,788 --> 00:14:30,323
+take off only after two thousand and
+twelve? Three things came together.
+
+232
+00:14:30,773 --> 00:14:35,957
+Data. The internet produced millions of
+labelled photos, and billions of pages of
+
+233
+00:14:35,957 --> 00:14:36,277
+text.
+
+234
+00:14:36,727 --> 00:14:42,164
+Computing power. Graphics chips, called
+GPUs, turned out to be ideal for the huge
+
+235
+00:14:42,164 --> 00:14:44,983
+number of multiplications a network needs.
+
+236
+00:14:45,433 --> 00:14:50,079
+And better methods, such as the ReLU
+activation, that made deep networks
+
+237
+00:14:50,079 --> 00:14:50,724
+trainable.
+
+238
+00:14:51,174 --> 00:14:56,070
+In two thousand and twelve, a deep network
+called AlexNet won a major image
+
+239
+00:14:56,070 --> 00:15:01,358
+recognition contest. It cut the error rate
+from about twenty-six percent to about
+
+240
+00:15:01,358 --> 00:15:04,230
+fifteen. The field changed almost
+overnight.
+
+241
+00:15:05,380 --> 00:15:09,662
+Different kinds of data use different
+designs of network. You will hear three
+
+242
+00:15:09,662 --> 00:15:10,329
+names often.
+
+243
+00:15:10,779 --> 00:15:15,663
+Convolutional networks are built for
+images. They slide small pattern detectors
+
+244
+00:15:15,663 --> 00:15:16,838
+across the picture.
+
+245
+00:15:17,288 --> 00:15:21,850
+Recurrent networks were built for
+sequences, such as sound, reading one step
+
+246
+00:15:21,850 --> 00:15:22,451
+at a time.
+
+247
+00:15:22,901 --> 00:15:27,734
+And transformers, introduced in two
+thousand and seventeen, handle language by
+
+248
+00:15:27,734 --> 00:15:32,691
+letting every word look at every other
+word. They power today's chatbots, and we
+
+249
+00:15:32,691 --> 00:15:33,930
+meet them in Unit 6.
+
+250
+00:15:35,080 --> 00:15:39,844
+Let's work through an example. Take the
+digit-reading network: seven hundred and
+
+251
+00:15:39,844 --> 00:15:43,656
+eighty-four inputs, one hundred hidden
+neurons, and ten outputs.
+
+252
+00:15:44,106 --> 00:15:48,804
+Every neuron connects to every neuron in
+the next layer. How many weights and
+
+253
+00:15:48,804 --> 00:15:50,207
+biases must be learned?
+
+254
+00:15:51,357 --> 00:15:53,235
+We count each layer of connections.
+
+255
+00:15:53,685 --> 00:15:58,507
+From the input layer to the hidden layer,
+there are seven hundred and eighty-four
+
+256
+00:15:58,507 --> 00:16:02,794
+times one hundred weights. That is
+seventy-eight thousand, four hundred.
+
+257
+00:16:03,244 --> 00:16:07,745
+Each of the hundred hidden neurons has one
+bias. That is another hundred.
+
+258
+00:16:08,195 --> 00:16:13,088
+From the hidden layer to the output layer:
+one hundred times ten is one thousand
+
+259
+00:16:13,088 --> 00:16:14,617
+weights. Plus ten biases.
+
+260
+00:16:15,067 --> 00:16:20,291
+The total is seventy-nine thousand, five
+hundred and ten parameters, in what counts
+
+261
+00:16:20,291 --> 00:16:21,424
+as a tiny network.
+
+262
+00:16:22,574 --> 00:16:26,499
+The result: seventy-nine thousand, five
+hundred and ten parameters.
+
+263
+00:16:26,949 --> 00:16:31,131
+And that is tiny. Large language models
+have hundreds of billions.
+
+264
+00:16:31,581 --> 00:16:36,220
+The tip. The number of weights between two
+layers is the number of neurons in one,
+
+265
+00:16:36,220 --> 00:16:37,917
+times the number in the other.
+
+266
+00:16:39,067 --> 00:16:40,389
+Three mistakes to avoid.
+
+267
+00:16:40,839 --> 00:16:45,591
+First, thinking deep means the network
+understands deeply. It only means many
+
+268
+00:16:45,591 --> 00:16:46,023
+layers.
+
+269
+00:16:46,473 --> 00:16:51,854
+Second, assuming more layers is always
+better. A bigger network needs more data,
+
+270
+00:16:51,854 --> 00:16:54,409
+and can overfit, as you saw in Unit 4.
+
+271
+00:16:54,859 --> 00:16:57,761
+Third, forgetting the biases when you
+count parameters.
+
+272
+00:16:58,911 --> 00:16:59,700
+Your turn.
+
+273
+00:17:00,150 --> 00:17:04,806
+A network has ten inputs, five hidden
+neurons, and two outputs. How many
+
+274
+00:17:04,806 --> 00:17:06,358
+parameters does it have?
+
+275
+00:17:06,808 --> 00:17:07,832
+Pause and count.
+
+276
+00:17:08,282 --> 00:17:14,376
+Ten times five is fifty weights, plus five
+biases: fifty-five. Then five times two is
+
+277
+00:17:14,376 --> 00:17:17,029
+ten weights, plus two biases: twelve.
+
+278
+00:17:17,479 --> 00:17:19,036
+The total is sixty-seven.
+
+279
+00:17:20,186 --> 00:17:22,170
+Lesson 5. Strengths and limits.
+
+280
+00:17:22,620 --> 00:17:27,839
+Neural networks are powerful, but they are
+not magic. A good engineer knows both
+
+281
+00:17:27,839 --> 00:17:28,231
+sides.
+
+282
+00:17:29,381 --> 00:17:30,511
+First, the strengths.
+
+283
+00:17:30,961 --> 00:17:36,318
+Neural networks are excellent with messy,
+natural data: images, speech and text.
+
+284
+00:17:36,318 --> 00:17:39,665
+These were the hardest problems for older
+methods.
+
+285
+00:17:40,115 --> 00:17:43,657
+They learn their own features, so no
+expert has to design them.
+
+286
+00:17:44,107 --> 00:17:48,032
+They keep improving as you add more data
+and more computing power.
+
+287
+00:17:48,482 --> 00:17:53,981
+And one design can be reused for many
+tasks. A network trained on general images
+
+288
+00:17:53,981 --> 00:17:57,762
+can be adapted to medical scans with far
+less new data.
+
+289
+00:17:58,912 --> 00:18:00,853
+Now the limits. There are four big ones.
+
+290
+00:18:01,303 --> 00:18:06,321
+They are hungry. They need a great deal of
+data, and a great deal of computing power
+
+291
+00:18:06,321 --> 00:18:07,277
+and electricity.
+
+292
+00:18:07,727 --> 00:18:12,400
+They are black boxes. With millions of
+weights, it is very hard to explain why
+
+293
+00:18:12,400 --> 00:18:14,617
+the network gave a particular answer.
+
+294
+00:18:15,067 --> 00:18:19,651
+They can be confidently wrong. A network
+gives an answer even for things it has
+
+295
+00:18:19,651 --> 00:18:22,321
+never seen, and it does not say: I don't
+know.
+
+296
+00:18:22,771 --> 00:18:28,026
+And they can be fooled. Tiny changes to an
+image, invisible to a person, can make a
+
+297
+00:18:28,026 --> 00:18:30,685
+network see a completely different object.
+
+298
+00:18:31,835 --> 00:18:33,798
+Here is a well-known cautionary tale.
+
+299
+00:18:34,248 --> 00:18:39,339
+In one experiment, researchers trained a
+model to tell wolves from husky dogs. It
+
+300
+00:18:39,339 --> 00:18:40,093
+scored well.
+
+301
+00:18:40,543 --> 00:18:44,665
+Then they looked at what it was using. It
+was not looking at the animals. It was
+
+302
+00:18:44,665 --> 00:18:46,005
+looking at the background.
+
+303
+00:18:46,455 --> 00:18:51,255
+Most of the wolf photos had snow in them.
+The model had learned: snow means wolf.
+
+304
+00:18:51,705 --> 00:18:56,714
+A network takes whatever shortcut the data
+allows. That is why testing on truly
+
+305
+00:18:56,714 --> 00:19:00,771
+different data, and looking inside when we
+can, matters so much.
+
+306
+00:19:01,921 --> 00:19:06,596
+So when should you use a neural network,
+and when a simpler model, like the line
+
+307
+00:19:06,596 --> 00:19:07,297
+from Unit 4?
+
+308
+00:19:07,747 --> 00:19:11,779
+Use a neural network when the data is
+images, sound or language.
+
+309
+00:19:12,229 --> 00:19:14,213
+When you have a large amount of data.
+
+310
+00:19:14,663 --> 00:19:17,522
+And when top accuracy matters more than
+explanation.
+
+311
+00:19:17,972 --> 00:19:21,791
+Use a simpler model when the data is a
+small table of numbers.
+
+312
+00:19:22,241 --> 00:19:24,353
+When you have only a few hundred examples.
+
+313
+00:19:24,803 --> 00:19:29,688
+Or when you must explain every decision,
+for example to a customer or a court.
+
+314
+00:19:30,838 --> 00:19:35,516
+Let's work through an example. Here are
+four projects. For each one: a neural
+
+315
+00:19:35,516 --> 00:19:37,217
+network, or a simpler model?
+
+316
+00:19:37,667 --> 00:19:42,773
+Turn speech into text. Predict rent from
+size, with two hundred examples. Spot
+
+317
+00:19:42,773 --> 00:19:47,945
+defects in a hundred thousand labelled
+product photos. And approve loans, where
+
+318
+00:19:47,945 --> 00:19:50,040
+the law requires an explanation.
+
+319
+00:19:51,190 --> 00:19:55,969
+For each project we ask three questions.
+What kind of data is it? How much is
+
+320
+00:19:55,969 --> 00:19:58,699
+there? And do we need to explain the
+answer?
+
+321
+00:19:59,149 --> 00:20:03,779
+Speech to text. The data is sound, and
+there is plenty of it. A neural network.
+
+322
+00:20:04,229 --> 00:20:09,241
+Rent from size. A small table and two
+hundred examples. A simple model, like a
+
+323
+00:20:09,241 --> 00:20:09,562
+line.
+
+324
+00:20:10,012 --> 00:20:15,153
+Defects in photos. Images, and a hundred
+thousand labelled examples. A neural
+
+325
+00:20:15,153 --> 00:20:15,687
+network.
+
+326
+00:20:16,137 --> 00:20:21,128
+Loan approval. The decision must be
+explained by law. A simpler, explainable
+
+327
+00:20:21,128 --> 00:20:22,835
+model is the safer choice.
+
+328
+00:20:23,985 --> 00:20:28,273
+The result: neural network, simple model,
+neural network, simple model.
+
+329
+00:20:28,723 --> 00:20:32,073
+A tip. Always start with the simplest
+model that could work.
+
+330
+00:20:32,523 --> 00:20:37,877
+Another tip. A neural network costs more
+to build, to run and to explain. It has to
+
+331
+00:20:37,877 --> 00:20:40,651
+earn that cost with clearly better
+results.
+
+332
+00:20:41,801 --> 00:20:43,123
+Three mistakes to avoid.
+
+333
+00:20:43,573 --> 00:20:46,944
+First, using a neural network because it
+sounds impressive.
+
+334
+00:20:47,394 --> 00:20:52,258
+Second, trusting a confident answer on
+input unlike anything in the training
+
+335
+00:20:52,258 --> 00:20:52,578
+data.
+
+336
+00:20:53,028 --> 00:20:57,933
+Third, assuming the network reasons the
+way a person does. It matches patterns. It
+
+337
+00:20:57,933 --> 00:21:02,180
+can be right for reasons you would never
+guess, and wrong for the same.
+
+338
+00:21:03,330 --> 00:21:04,119
+Your turn.
+
+339
+00:21:04,569 --> 00:21:09,634
+A hospital has three hundred patient
+records in a table, and must explain each
+
+340
+00:21:09,634 --> 00:21:13,529
+prediction to doctors. A neural network,
+or a simpler model?
+
+341
+00:21:13,979 --> 00:21:15,089
+Pause and decide.
+
+342
+00:21:15,539 --> 00:21:16,605
+A simpler model.
+
+343
+00:21:17,055 --> 00:21:21,799
+There is little data, it is a table of
+numbers, and explanations are required.
+
+344
+00:21:21,799 --> 00:21:23,562
+All three point the same way.
+
+345
+00:21:24,712 --> 00:21:27,997
+Now let's put Unit 5 together with one
+bigger example.
+
+346
+00:21:28,447 --> 00:21:33,324
+We'll run a small neural network by hand,
+catch it making a mistake, and see how
+
+347
+00:21:33,324 --> 00:21:34,421
+training fixes it.
+
+348
+00:21:35,571 --> 00:21:39,998
+Here is the problem. A school wants to
+predict whether a student will pass an
+
+349
+00:21:39,998 --> 00:21:40,285
+exam.
+
+350
+00:21:40,735 --> 00:21:44,947
+There are two inputs: the hours the
+student studied, and the hours they slept
+
+351
+00:21:44,947 --> 00:21:45,877
+the night before.
+
+352
+00:21:46,327 --> 00:21:49,889
+The network has two hidden neurons and one
+output neuron.
+
+353
+00:21:50,339 --> 00:21:55,331
+If the output is above zero, the network
+predicts pass. Otherwise, it predicts
+
+354
+00:21:55,331 --> 00:21:55,651
+fail.
+
+355
+00:21:56,101 --> 00:22:00,112
+The weights you are about to see came from
+training on last year's students.
+
+356
+00:22:01,262 --> 00:22:04,163
+Step one. Look at each neuron, as in
+Lesson 1.
+
+357
+00:22:04,613 --> 00:22:10,004
+The first hidden neuron takes the study
+hours and subtracts three. ReLU makes it
+
+358
+00:22:10,004 --> 00:22:15,463
+zero for anyone who studied three hours or
+less. We can think of it as a prepared
+
+359
+00:22:15,463 --> 00:22:16,069
+detector.
+
+360
+00:22:16,519 --> 00:22:21,812
+The second hidden neuron takes the sleep
+hours and subtracts six. It is a rested
+
+361
+00:22:21,812 --> 00:22:22,407
+detector.
+
+362
+00:22:22,857 --> 00:22:27,623
+The output neuron takes two times
+prepared, plus one times rested, minus
+
+363
+00:22:27,623 --> 00:22:28,020
+three.
+
+364
+00:22:28,470 --> 00:22:33,190
+So being prepared counts twice as much as
+being rested. The network found that
+
+365
+00:22:33,190 --> 00:22:34,401
+pattern in the data.
+
+366
+00:22:35,551 --> 00:22:40,845
+Step two. Run a forward pass, as in Lesson
+2. Ana studied five hours, and slept
+
+367
+00:22:40,845 --> 00:22:41,247
+eight.
+
+368
+00:22:41,697 --> 00:22:43,553
+Prepared: five minus three is two.
+
+369
+00:22:44,003 --> 00:22:45,773
+Rested: eight minus six is two.
+
+370
+00:22:46,223 --> 00:22:50,511
+Output: two times two, plus one times two,
+minus three. That is three.
+
+371
+00:22:50,961 --> 00:22:54,588
+Three is above zero. The network predicts
+that Ana will pass.
+
+372
+00:22:55,738 --> 00:23:01,177
+Step three. Find a mistake. Ben studied
+four hours and slept five. In real life,
+
+373
+00:23:01,177 --> 00:23:01,925
+Ben passed.
+
+374
+00:23:02,375 --> 00:23:04,188
+Prepared: four minus three is one.
+
+375
+00:23:04,638 --> 00:23:09,587
+Rested: five minus six is minus one, and
+ReLU turns that into zero.
+
+376
+00:23:10,037 --> 00:23:14,389
+Output: two times one, plus zero, minus
+three. That is minus one.
+
+377
+00:23:14,839 --> 00:23:19,746
+Minus one is not above zero, so the
+network predicts fail. But Ben passed. The
+
+378
+00:23:19,746 --> 00:23:23,458
+network is wrong, and that gives us an
+error to learn from.
+
+379
+00:23:24,608 --> 00:23:27,552
+Step four. Learn from the mistake, as in
+Lesson 3.
+
+380
+00:23:28,002 --> 00:23:33,131
+The output was too low. Backpropagation
+passes the blame backwards. The prepared
+
+381
+00:23:33,131 --> 00:23:38,388
+neuron was active, so its weight gets a
+share of the blame. The rested neuron gave
+
+382
+00:23:38,388 --> 00:23:40,567
+zero, so its weight is left alone.
+
+383
+00:23:41,017 --> 00:23:46,628
+A small update raises the prepared weight
+from two to two point five, and the output
+
+384
+00:23:46,628 --> 00:23:49,700
+bias from minus three to minus two point
+five.
+
+385
+00:23:50,150 --> 00:23:55,645
+Run Ben again. Two point five times one,
+minus two point five, is zero. Still not
+
+386
+00:23:55,645 --> 00:24:01,073
+above zero, but closer. One more update
+like this, and Ben is predicted to pass.
+
+387
+00:24:01,523 --> 00:24:06,510
+And Ana? Her output is now four and a
+half. Still a pass. One example nudged the
+
+388
+00:24:06,510 --> 00:24:08,755
+network without breaking the others.
+
+389
+00:24:09,905 --> 00:24:13,510
+Step five. Test it, and know its limits,
+as in Lesson 5.
+
+390
+00:24:13,960 --> 00:24:18,611
+After training on all of last year's
+students, we test on twenty students the
+
+391
+00:24:18,611 --> 00:24:22,899
+network has never seen. It gets eighteen
+right. That is ninety percent.
+
+392
+00:24:23,349 --> 00:24:28,585
+But it knows only two things about each
+student. It knows nothing about illness,
+
+393
+00:24:28,585 --> 00:24:31,007
+exam nerves, or how hard the exam is.
+
+394
+00:24:31,457 --> 00:24:36,707
+With so few inputs and such a small table
+of data, a simple model would do about as
+
+395
+00:24:36,707 --> 00:24:38,668
+well, and be easier to explain.
+
+396
+00:24:39,118 --> 00:24:44,361
+The real point of this example is the
+method. Chatbots and image recognisers do
+
+397
+00:24:44,361 --> 00:24:48,078
+exactly this, with billions of weights
+instead of seven.
+
+398
+00:24:49,228 --> 00:24:51,084
+Here are the key terms from this unit.
+
+399
+00:24:51,534 --> 00:24:56,782
+A neuron multiplies its inputs by weights,
+adds a bias, and applies an activation.
+
+400
+00:24:57,232 --> 00:25:02,412
+A layer is a group of neurons. A forward
+pass runs data through the layers to get a
+
+401
+00:25:02,412 --> 00:25:03,099
+prediction.
+
+402
+00:25:03,549 --> 00:25:05,810
+The loss measures how wrong the prediction
+is.
+
+403
+00:25:06,260 --> 00:25:11,005
+Gradient descent nudges the weights to
+reduce the loss, and backpropagation works
+
+404
+00:25:11,005 --> 00:25:13,172
+out each weight's share of the blame.
+
+405
+00:25:13,622 --> 00:25:16,609
+And deep learning means neural networks
+with many layers.
+
+406
+00:25:17,759 --> 00:25:19,615
+Here is Unit 5 in four lines.
+
+407
+00:25:20,065 --> 00:25:22,582
+A neuron multiplies, adds and activates.
+
+408
+00:25:23,032 --> 00:25:27,154
+Neurons are stacked in layers, and a
+forward pass turns inputs into a
+
+409
+00:25:27,154 --> 00:25:27,811
+prediction.
+
+410
+00:25:28,261 --> 00:25:32,911
+A network learns by measuring its error
+and nudging its weights, again and again.
+
+411
+00:25:33,361 --> 00:25:38,559
+Deep networks are powerful with images,
+sound and text, but they are hungry, hard
+
+412
+00:25:38,559 --> 00:25:41,383
+to explain, and sometimes confidently
+wrong.
+
+413
+00:25:42,533 --> 00:25:44,069
+One last question for you.
+
+414
+00:25:44,519 --> 00:25:50,021
+Use the original network. Cara studied six
+hours, and slept four. Does the network
+
+415
+00:25:50,021 --> 00:25:51,431
+predict pass or fail?
+
+416
+00:25:51,881 --> 00:25:53,459
+Pause and run the forward pass.
+
+417
+00:25:53,909 --> 00:25:58,517
+Prepared is three. Rested is minus two,
+which ReLU turns into zero.
+
+418
+00:25:58,967 --> 00:26:04,434
+The output is six, plus zero, minus three.
+That is three, which is above zero. The
+
+419
+00:26:04,434 --> 00:26:05,901
+network predicts pass.
+
+420
+00:26:07,051 --> 00:26:11,659
+That's Unit 5. You now know what is inside
+a neural network, and how it learns.
+
+421
+00:26:12,109 --> 00:26:14,989
+If this helped, subscribe to Sigma AI
+Academy.
+
+422
+00:26:15,439 --> 00:26:18,169
+Next up is Unit 6: AI and language.
+
