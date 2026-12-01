@@ -1,0 +1,86 @@
+Every answer an AI model gives is a probability. Learn what a probability is and how to estimate one by counting or by simulation, how to combine events with the addition and multiplication rules, what conditional probability means and how Bayes' rule updates a belief with evidence, what a probability distribution and an expected value are, and how a model turns raw scores into probabilities with softmax and is graded with cross-entropy loss. Every lesson is followed by a step-by-step worked example with a trace table, tips and a practice question, and the video ends with one complete Python program: a spam filter built from scratch with Bayes' rule. Every program shown has been run, and its real output is on screen.
+
+Course: Math for AI · Unit 6: Probability
+Previous: Math for AI, Unit 5: Gradients and Gradient Descent
+Next: Math for AI, Unit 7: Statistics and Distributions
+
+0:00 Introduction
+0:49 Lesson 1: What a probability is
+1:25 Counting
+1:46 Two rules
+2:13 By simulation
+2:57 Why AI cares
+3:28 Worked example: probabilities from a dataset
+3:45 Step by step
+4:18 The program
+4:42 Result and tips
+5:02 Common mistakes
+5:24 Your turn
+5:45 Lesson 2: Combining events
+6:27 And: the multiplication rule
+6:58 In NumPy
+7:41 Why AI cares
+8:14 Worked example: a model that is right 90% of the time
+8:31 Step by step
+9:12 The program
+9:28 Result and tips
+9:43 Common mistakes
+10:04 Your turn
+10:32 Lesson 3: Conditional probability and Bayes' rule
+10:44 Given that...
+11:24 The definition
+11:55 Bayes' rule
+12:21 Prior, likelihood, posterior
+12:51 In Python
+13:16 Worked example: a positive test
+13:37 Step by step
+14:17 The program
+14:43 Result and tips
+15:05 Common mistakes
+15:30 Your turn
+15:53 Lesson 4: Distributions and expected value
+16:04 A probability distribution
+16:37 Expected value
+17:15 In NumPy
+17:49 Distributions in AI
+18:24 Worked example: what is an ad view worth?
+18:42 Step by step
+19:13 The program
+19:35 Result and tips
+19:52 Common mistakes
+20:18 Your turn
+20:42 Lesson 5: Softmax and cross-entropy
+21:20 Softmax
+21:59 In NumPy
+22:14 Cross-entropy loss
+22:37 The loss for each probability
+23:13 Worked example: grade one prediction
+23:31 Step by step
+24:10 The program
+24:30 Result and tips
+24:51 Common mistakes
+25:14 Your turn
+25:42 Putting Unit 6 together: a spam filter with Bayes' rule
+25:56 The problem
+26:45 Step 1: count the words
+27:09 Steps 2 and 3: the score
+27:40 Tracing one message
+28:23 The complete program
+28:59 What the program used
+29:29 Key terms from Unit 6
+30:02 Unit 6 in four lines
+30:21 Your turn
+
+Math for AI, the complete course (8 units):
+• Unit 1: Numbers, Functions and Graphs
+• Unit 2: Vectors
+• Unit 3: Matrices
+• Unit 4: Derivatives and Slopes
+• Unit 5: Gradients and Gradient Descent
+▶ Unit 6: Probability  (you are here)
+• Unit 7: Statistics and Distributions
+• Unit 8: The Math Inside a Neural Network
+Follow the whole course in order in the "Math for AI (Full Course)" playlist.
+
+Sigma AI Academy teaches artificial intelligence from the ground up: what AI is, how machine learning and neural networks work, large language models, and how to build with AI.
+#MathForAI #Probability #AI

@@ -1,0 +1,2212 @@
+1
+00:00:00,000 --> 00:00:02,048
+Welcome to Sigma AI Academy.
+
+2
+00:00:02,498 --> 00:00:05,378
+This is Math for AI, Unit 6: probability.
+
+3
+00:00:05,828 --> 00:00:10,741
+Ask an image model what is in a photo, and
+it does not say cat. It says cat, with a
+
+4
+00:00:10,741 --> 00:00:15,714
+probability of ninety-two percent. A spam
+filter, a chatbot, a self-driving car: all
+
+5
+00:00:15,714 --> 00:00:20,628
+of them answer with probabilities, because
+the world is uncertain, and a good model
+
+6
+00:00:20,628 --> 00:00:21,871
+knows how sure it is.
+
+7
+00:00:22,321 --> 00:00:26,097
+First, you'll learn what a probability is,
+and how to estimate one.
+
+8
+00:00:26,547 --> 00:00:29,192
+Then you'll combine events, with two
+simple rules.
+
+9
+00:00:29,642 --> 00:00:32,906
+You'll update a belief with new evidence,
+using Bayes' rule.
+
+10
+00:00:33,356 --> 00:00:38,156
+You'll describe a whole set of outcomes,
+with a distribution and an expected value.
+
+11
+00:00:38,606 --> 00:00:43,299
+And you'll see how a model turns its
+scores into probabilities, and how it is
+
+12
+00:00:43,299 --> 00:00:43,726
+graded.
+
+13
+00:00:44,176 --> 00:00:48,123
+After each lesson, we work through an
+example together, step by step.
+
+14
+00:00:49,273 --> 00:00:51,406
+Lesson 1. What a probability is.
+
+15
+00:00:51,856 --> 00:00:56,613
+A probability measures how likely
+something is, on a scale from zero to one.
+
+16
+00:00:57,763 --> 00:01:02,627
+Four words come up again and again. We'll
+use a six-sided die as the example.
+
+17
+00:01:03,077 --> 00:01:06,747
+An outcome is one thing that can happen.
+The die shows a four.
+
+18
+00:01:07,197 --> 00:01:10,631
+The sample space is the set of all
+outcomes: one to six.
+
+19
+00:01:11,081 --> 00:01:16,379
+An event is a set of outcomes that we care
+about. For example: the die shows an even
+
+20
+00:01:16,379 --> 00:01:16,820
+number.
+
+21
+00:01:17,270 --> 00:01:22,149
+And the probability of an event is a
+number from zero to one. Zero means
+
+22
+00:01:22,149 --> 00:01:24,182
+impossible. One means certain.
+
+23
+00:01:25,332 --> 00:01:30,314
+When every outcome is equally likely, the
+probability of an event is a count: the
+
+24
+00:01:30,314 --> 00:01:34,804
+number of outcomes in the event, divided
+by the total number of outcomes.
+
+25
+00:01:35,254 --> 00:01:40,228
+For an even number, three outcomes out of
+six: one half, or zero point five, or
+
+26
+00:01:40,228 --> 00:01:42,998
+fifty percent. They all mean the same
+thing.
+
+27
+00:01:43,448 --> 00:01:45,752
+We write it as P, then the event in
+brackets.
+
+28
+00:01:46,902 --> 00:01:48,331
+Two rules follow at once.
+
+29
+00:01:48,781 --> 00:01:53,240
+The probabilities of all the outcomes add
+up to one. Something must happen.
+
+30
+00:01:53,690 --> 00:01:58,784
+So the probability that an event does not
+happen is one, minus the probability that
+
+31
+00:01:58,784 --> 00:02:01,178
+it does. This is called the complement.
+
+32
+00:02:01,628 --> 00:02:07,047
+If the chance of rain is zero point three,
+the chance of no rain is zero point seven.
+
+33
+00:02:07,497 --> 00:02:12,062
+The complement is often a shortcut. When
+an event is hard to count, count its
+
+34
+00:02:12,062 --> 00:02:12,595
+opposite.
+
+35
+00:02:13,745 --> 00:02:18,587
+There is a second way to find a
+probability: try it many times, and count.
+
+36
+00:02:18,587 --> 00:02:21,532
+Here, NumPy rolls a die ten thousand
+times.
+
+37
+00:02:21,982 --> 00:02:26,950
+A random number generator, with a seed, so
+that the run can be repeated. And ten
+
+38
+00:02:26,950 --> 00:02:28,937
+thousand rolls, from one to six.
+
+39
+00:02:29,387 --> 00:02:32,565
+The first eight rolls: six, four, four,
+two, and so on.
+
+40
+00:02:33,015 --> 00:02:35,255
+This line marks every roll that is even.
+
+41
+00:02:35,705 --> 00:02:41,169
+The mean of true and false values is the
+fraction that are true. After ten rolls,
+
+42
+00:02:41,169 --> 00:02:44,879
+it is zero point six. After a hundred,
+zero point five.
+
+43
+00:02:45,329 --> 00:02:50,772
+After ten thousand, zero point five zero
+one nine. The more you try, the closer the
+
+44
+00:02:50,772 --> 00:02:55,953
+fraction gets to the true probability.
+That is called the law of large numbers.
+
+45
+00:02:57,103 --> 00:02:58,148
+Why does AI care?
+
+46
+00:02:58,598 --> 00:03:03,807
+A model's answer is a probability. This
+photo is a cat, with probability zero
+
+47
+00:03:03,807 --> 00:03:08,881
+point nine two. This email is spam, with
+probability zero point nine eight.
+
+48
+00:03:09,331 --> 00:03:14,069
+A language model gives a probability to
+every possible next word, and picks from
+
+49
+00:03:14,069 --> 00:03:14,365
+them.
+
+50
+00:03:14,815 --> 00:03:19,615
+A model learns its probabilities from
+data, by something very close to counting.
+
+51
+00:03:20,065 --> 00:03:25,092
+And a probability lets you decide what to
+do. At ninety-nine percent, block the
+
+52
+00:03:25,092 --> 00:03:27,447
+email. At sixty percent, ask a human.
+
+53
+00:03:28,597 --> 00:03:33,886
+Let's work through an example. A dataset
+has five hundred photos: two hundred cats,
+
+54
+00:03:33,886 --> 00:03:38,666
+two hundred and fifty dogs, and fifty
+birds. One photo is picked at random.
+
+55
+00:03:39,116 --> 00:03:44,176
+We'll find the probability of a cat, of
+anything except a dog, and of a cat or a
+
+56
+00:03:44,176 --> 00:03:44,492
+bird.
+
+57
+00:03:45,642 --> 00:03:46,623
+Step by step.
+
+58
+00:03:47,073 --> 00:03:50,999
+A cat: two hundred photos out of five
+hundred. Zero point four.
+
+59
+00:03:51,449 --> 00:03:56,853
+Not a dog: use the complement. The
+probability of a dog is zero point five,
+
+60
+00:03:56,853 --> 00:04:01,177
+so the answer is one minus zero point
+five: zero point five.
+
+61
+00:04:01,627 --> 00:04:06,852
+A cat or a bird: a photo cannot be both,
+so we add the counts. Two hundred and
+
+62
+00:04:06,852 --> 00:04:09,733
+fifty out of five hundred: zero point
+five.
+
+63
+00:04:10,183 --> 00:04:15,448
+The last two answers are equal, and that
+is no accident. Not a dog, and a cat or a
+
+64
+00:04:15,448 --> 00:04:17,053
+bird, are the same event.
+
+65
+00:04:18,203 --> 00:04:19,397
+Here is the program.
+
+66
+00:04:19,847 --> 00:04:23,239
+The counts are in a dictionary, and the
+total is five hundred.
+
+67
+00:04:23,689 --> 00:04:29,266
+This line divides every count by the
+total. Cat: zero point four. Dog: zero
+
+68
+00:04:29,266 --> 00:04:33,951
+point five. Bird: zero point one.
+Together, they add up to one.
+
+69
+00:04:34,401 --> 00:04:37,067
+Not a dog: one, minus zero point five.
+
+70
+00:04:37,517 --> 00:04:41,336
+And a cat or a bird: zero point four, plus
+zero point one.
+
+71
+00:04:42,486 --> 00:04:48,495
+The result: a cat, zero point four. Not a
+dog, zero point five. A cat or a bird,
+
+72
+00:04:48,495 --> 00:04:49,697
+zero point five.
+
+73
+00:04:50,147 --> 00:04:54,136
+A tip. Check that the probabilities of all
+the outcomes add up to one.
+
+74
+00:04:54,586 --> 00:04:59,917
+Another tip. A probability is never below
+zero, or above one. If you get one point
+
+75
+00:04:59,917 --> 00:05:01,477
+two, look for a mistake.
+
+76
+00:05:02,627 --> 00:05:03,949
+Three mistakes to avoid.
+
+77
+00:05:04,399 --> 00:05:08,389
+First, dividing by the wrong total. Always
+ask: out of how many?
+
+78
+00:05:08,839 --> 00:05:14,705
+Second, mixing up zero point four and four
+percent. Zero point four is forty percent.
+
+79
+00:05:15,155 --> 00:05:21,271
+Third, trusting a simulation with very few
+tries. After ten rolls, we had zero point
+
+80
+00:05:21,271 --> 00:05:23,091
+six, not zero point five.
+
+81
+00:05:24,241 --> 00:05:25,031
+Your turn.
+
+82
+00:05:25,481 --> 00:05:30,865
+A test set has eighty emails, and twenty
+of them are spam. One email is picked at
+
+83
+00:05:30,865 --> 00:05:34,654
+random. What is the probability of spam,
+and of not spam?
+
+84
+00:05:35,104 --> 00:05:36,043
+Pause and think.
+
+85
+00:05:36,493 --> 00:05:39,586
+Zero point two five, and zero point seven
+five.
+
+86
+00:05:40,036 --> 00:05:44,153
+Twenty out of eighty is one quarter. The
+complement is three quarters.
+
+87
+00:05:45,303 --> 00:05:47,095
+Lesson 2. Combining events.
+
+88
+00:05:47,545 --> 00:05:52,595
+Real questions involve more than one
+event. This one or that one. This one and
+
+89
+00:05:52,595 --> 00:05:53,177
+that one.
+
+90
+00:05:54,327 --> 00:05:58,317
+Start with or. What is the probability
+that A happens, or B happens?
+
+91
+00:05:58,767 --> 00:06:04,147
+If the two events cannot happen together,
+just add. A die shows a one or a two: one
+
+92
+00:06:04,147 --> 00:06:05,508
+sixth plus one sixth.
+
+93
+00:06:05,958 --> 00:06:10,929
+If they can happen together, adding counts
+the overlap twice. So subtract it once.
+
+94
+00:06:11,379 --> 00:06:16,899
+A die shows an even number, or a number
+above three. Even is three outcomes. Above
+
+95
+00:06:16,899 --> 00:06:22,486
+three is three outcomes. But four and six
+are in both. Three plus three, minus two,
+
+96
+00:06:22,486 --> 00:06:24,371
+is four outcomes out of six.
+
+97
+00:06:24,821 --> 00:06:26,186
+This is the addition rule.
+
+98
+00:06:27,336 --> 00:06:30,579
+Now and. What is the probability that A
+and B both happen?
+
+99
+00:06:31,029 --> 00:06:35,860
+Two events are independent when one tells
+you nothing about the other. Two coin
+
+100
+00:06:35,860 --> 00:06:37,450
+flips. Two rolls of a die.
+
+101
+00:06:37,900 --> 00:06:42,926
+For independent events, multiply. Two
+heads in a row: one half times one half,
+
+102
+00:06:42,926 --> 00:06:44,279
+which is one quarter.
+
+103
+00:06:44,729 --> 00:06:50,006
+Three heads: one eighth. Every extra event
+multiplies by a number below one, so the
+
+104
+00:06:50,006 --> 00:06:51,278
+result shrinks fast.
+
+105
+00:06:51,728 --> 00:06:56,525
+This is the multiplication rule. If the
+events are not independent, we need the
+
+106
+00:06:56,525 --> 00:06:57,253
+next lesson.
+
+107
+00:06:58,403 --> 00:07:02,563
+Let's test both rules, by rolling two dice
+a hundred thousand times.
+
+108
+00:07:03,013 --> 00:07:05,061
+The arrays a and b hold the two dice.
+
+109
+00:07:05,511 --> 00:07:09,693
+This line is true when both dice show a
+six. The ampersand means and.
+
+110
+00:07:10,143 --> 00:07:14,111
+This one is true when at least one shows a
+six. The bar means or.
+
+111
+00:07:14,561 --> 00:07:20,490
+Both sixes happened zero point zero two
+eight of the time. The multiplication rule
+
+112
+00:07:20,490 --> 00:07:26,275
+says one sixth times one sixth: one in
+thirty-six, which is also zero point zero
+
+113
+00:07:26,275 --> 00:07:26,998
+two eight.
+
+114
+00:07:27,448 --> 00:07:33,261
+At least one six: zero point three zero
+four. The addition rule says one sixth,
+
+115
+00:07:33,261 --> 00:07:39,001
+plus one sixth, minus one thirty-sixth:
+zero point three zero six. Close, as a
+
+116
+00:07:39,001 --> 00:07:40,547
+simulation should be.
+
+117
+00:07:41,697 --> 00:07:42,742
+Why does AI care?
+
+118
+00:07:43,192 --> 00:07:48,050
+A language model builds a sentence one
+word at a time. The probability of the
+
+119
+00:07:48,050 --> 00:07:52,088
+whole sentence is the product of the
+probabilities of its words.
+
+120
+00:07:52,538 --> 00:07:58,112
+Multiply fifty numbers below one, and the
+result is tiny. So tiny that a computer
+
+121
+00:07:58,112 --> 00:07:59,557
+can round it to zero.
+
+122
+00:08:00,007 --> 00:08:05,605
+That is why AI works with logarithms of
+probabilities. From Unit 1: the log of a
+
+123
+00:08:05,605 --> 00:08:08,369
+product is a sum of logs. Sums are safe.
+
+124
+00:08:08,819 --> 00:08:12,915
+We'll use that idea in Lesson 5, and again
+in the final program.
+
+125
+00:08:14,065 --> 00:08:18,842
+Let's work through an example. A model
+answers each question correctly with
+
+126
+00:08:18,842 --> 00:08:22,727
+probability zero point nine, and its
+answers are independent.
+
+127
+00:08:23,177 --> 00:08:27,789
+It gets three questions. We'll find the
+probability that all three are right, and
+
+128
+00:08:27,789 --> 00:08:30,238
+the probability that at least one is
+wrong.
+
+129
+00:08:31,388 --> 00:08:32,369
+Step by step.
+
+130
+00:08:32,819 --> 00:08:38,359
+All three right means right, and right,
+and right. The answers are independent, so
+
+131
+00:08:38,359 --> 00:08:43,358
+multiply: zero point nine, three times.
+That is zero point seven two nine.
+
+132
+00:08:43,808 --> 00:08:48,843
+At least one wrong sounds hard. It covers
+one wrong, two wrong, or three wrong. But
+
+133
+00:08:48,843 --> 00:08:51,573
+it is simply the opposite of all three
+right.
+
+134
+00:08:52,023 --> 00:08:57,488
+So use the complement: one, minus zero
+point seven two nine, which is zero point
+
+135
+00:08:57,488 --> 00:08:58,445
+two seven one.
+
+136
+00:08:58,895 --> 00:09:04,544
+And over twenty questions? Zero point nine
+to the power twenty is only zero point one
+
+137
+00:09:04,544 --> 00:09:09,994
+two. A model that is right nine times out
+of ten will almost surely slip somewhere
+
+138
+00:09:09,994 --> 00:09:10,991
+in a long task.
+
+139
+00:09:12,141 --> 00:09:13,335
+Here is the program.
+
+140
+00:09:13,785 --> 00:09:19,518
+p is the probability of one right answer.
+Three in a row is p to the power three:
+
+141
+00:09:19,518 --> 00:09:21,359
+zero point seven two nine.
+
+142
+00:09:21,809 --> 00:09:24,347
+The complement: zero point two seven one.
+
+143
+00:09:24,797 --> 00:09:27,592
+And twenty in a row: zero point one two
+two.
+
+144
+00:09:28,742 --> 00:09:34,169
+The result: all three right, zero point
+seven two nine. At least one wrong, zero
+
+145
+00:09:34,169 --> 00:09:35,526
+point two seven one.
+
+146
+00:09:35,976 --> 00:09:39,752
+A tip. The words at least one usually
+mean: use the complement.
+
+147
+00:09:40,202 --> 00:09:42,442
+Another tip. And multiplies. Or adds.
+
+148
+00:09:43,592 --> 00:09:44,915
+Three mistakes to avoid.
+
+149
+00:09:45,365 --> 00:09:50,756
+First, adding when you should multiply.
+Zero point nine, three times, adds up to
+
+150
+00:09:50,756 --> 00:09:53,855
+two point seven. That cannot be a
+probability.
+
+151
+00:09:54,305 --> 00:09:59,621
+Second, multiplying events that are not
+independent. Rain today and rain tomorrow
+
+152
+00:09:59,621 --> 00:10:00,343
+are linked.
+
+153
+00:10:00,793 --> 00:10:03,502
+Third, forgetting to subtract the overlap
+in an or.
+
+154
+00:10:04,652 --> 00:10:05,441
+Your turn.
+
+155
+00:10:05,891 --> 00:10:11,192
+Two sensors work independently, and each
+one fails with probability zero point one.
+
+156
+00:10:11,192 --> 00:10:15,534
+What is the probability that both fail?
+And that at least one works?
+
+157
+00:10:15,984 --> 00:10:16,923
+Pause and think.
+
+158
+00:10:17,373 --> 00:10:20,487
+Zero point zero one, and zero point nine
+nine.
+
+159
+00:10:20,937 --> 00:10:26,444
+Both failing is zero point one times zero
+point one. At least one working is the
+
+160
+00:10:26,444 --> 00:10:31,263
+opposite of both failing. That is why
+critical systems carry a backup.
+
+161
+00:10:32,413 --> 00:10:35,549
+Lesson 3. Conditional probability, and
+Bayes' rule.
+
+162
+00:10:35,999 --> 00:10:41,112
+Most events are not independent. Knowing
+one thing changes the odds of another.
+
+163
+00:10:41,112 --> 00:10:43,572
+That is exactly what a model exploits.
+
+164
+00:10:44,722 --> 00:10:49,581
+Here are one hundred emails, sorted in two
+ways: spam or not, and whether they
+
+165
+00:10:49,581 --> 00:10:50,951
+contain the word free.
+
+166
+00:10:51,401 --> 00:10:56,948
+Forty are spam, and sixty are not. So the
+probability of spam is zero point four.
+
+167
+00:10:57,398 --> 00:11:02,890
+Now suppose you are told that the email
+contains the word free. Only thirty-six
+
+168
+00:11:02,890 --> 00:11:05,462
+emails do. Of those, thirty are spam.
+
+169
+00:11:05,912 --> 00:11:10,485
+So among the emails with free, the
+probability of spam is thirty out of
+
+170
+00:11:10,485 --> 00:11:12,739
+thirty-six: zero point eight three.
+
+171
+00:11:13,189 --> 00:11:18,256
+That is a conditional probability: the
+probability of spam, given free. The new
+
+172
+00:11:18,256 --> 00:11:22,938
+information shrank the sample space, from
+a hundred emails to thirty-six.
+
+173
+00:11:24,088 --> 00:11:29,528
+Here is the definition. The probability of
+A given B is the probability of both,
+
+174
+00:11:29,528 --> 00:11:31,704
+divided by the probability of B.
+
+175
+00:11:32,154 --> 00:11:37,643
+The vertical bar is read as given. With
+our emails: zero point three, divided by
+
+176
+00:11:37,643 --> 00:11:41,349
+zero point three six, which is zero point
+eight three.
+
+177
+00:11:41,799 --> 00:11:47,193
+The order matters. The probability of spam
+given free is zero point eight three. But
+
+178
+00:11:47,193 --> 00:11:52,010
+the probability of free given spam is
+thirty out of forty: zero point seven
+
+179
+00:11:52,010 --> 00:11:54,257
+five. They are different questions.
+
+180
+00:11:55,407 --> 00:11:57,626
+Bayes' rule connects those two directions.
+
+181
+00:11:58,076 --> 00:12:03,324
+The probability of A given B equals the
+probability of B given A, times the
+
+182
+00:12:03,324 --> 00:12:06,823
+probability of A, divided by the
+probability of B.
+
+183
+00:12:07,273 --> 00:12:12,168
+It matters because one direction is
+usually easy to measure, and the other is
+
+184
+00:12:12,168 --> 00:12:17,382
+the one we want. It is easy to count how
+often spam contains free. What we want is
+
+185
+00:12:17,382 --> 00:12:20,179
+how likely an email with free is to be
+spam.
+
+186
+00:12:21,329 --> 00:12:23,207
+Each part of Bayes' rule has a name.
+
+187
+00:12:23,657 --> 00:12:28,263
+The prior is what you believed before
+seeing the evidence. Forty percent of
+
+188
+00:12:28,263 --> 00:12:29,246
+emails are spam.
+
+189
+00:12:29,696 --> 00:12:34,396
+The likelihood is how well the evidence
+fits. Seventy-five percent of spam
+
+190
+00:12:34,396 --> 00:12:35,285
+contains free.
+
+191
+00:12:35,735 --> 00:12:40,672
+The evidence is how common the clue is
+overall. Thirty-six percent of emails
+
+192
+00:12:40,672 --> 00:12:41,517
+contain free.
+
+193
+00:12:41,967 --> 00:12:46,870
+And the posterior is the updated belief:
+eighty-three percent. Learning from
+
+194
+00:12:46,870 --> 00:12:49,903
+evidence is moving from a prior to a
+posterior.
+
+195
+00:12:51,053 --> 00:12:52,631
+Here is Bayes' rule in Python.
+
+196
+00:12:53,081 --> 00:12:58,305
+The prior, and the two likelihoods: how
+often free appears in spam, and in normal
+
+197
+00:12:58,305 --> 00:12:58,692
+email.
+
+198
+00:12:59,142 --> 00:13:04,359
+The probability of free overall has two
+parts: free and spam, plus free and not
+
+199
+00:13:04,359 --> 00:13:04,689
+spam.
+
+200
+00:13:05,139 --> 00:13:06,973
+That gives zero point three six.
+
+201
+00:13:07,423 --> 00:13:12,471
+And Bayes' rule gives the posterior: zero
+point eight three three. One word moved
+
+202
+00:13:12,471 --> 00:13:15,338
+the belief from forty percent to
+eighty-three.
+
+203
+00:13:16,488 --> 00:13:21,397
+Let's work through a famous example. One
+percent of people have a disease. A test
+
+204
+00:13:21,397 --> 00:13:26,124
+detects ninety percent of the people who
+have it. But it also gives a positive
+
+205
+00:13:26,124 --> 00:13:28,669
+result for five percent of healthy people.
+
+206
+00:13:29,119 --> 00:13:33,785
+You take the test, and it is positive.
+What is the probability that you have the
+
+207
+00:13:33,785 --> 00:13:36,351
+disease? Make a guess before we work it
+out.
+
+208
+00:13:37,501 --> 00:13:40,531
+The easiest way is to imagine ten thousand
+people.
+
+209
+00:13:40,981 --> 00:13:46,017
+One percent are sick: one hundred people.
+The test finds ninety percent of them:
+
+210
+00:13:46,017 --> 00:13:47,402
+ninety true positives.
+
+211
+00:13:47,852 --> 00:13:52,662
+The other nine thousand nine hundred are
+healthy. The test wrongly flags five
+
+212
+00:13:52,662 --> 00:13:56,535
+percent of them: four hundred and
+ninety-five false positives.
+
+213
+00:13:56,985 --> 00:14:02,008
+So five hundred and eighty-five people
+test positive, and only ninety of them are
+
+214
+00:14:02,008 --> 00:14:02,318
+sick.
+
+215
+00:14:02,768 --> 00:14:08,539
+Ninety out of five hundred and eighty-five
+is about zero point one five. A positive
+
+216
+00:14:08,539 --> 00:14:14,240
+test means a fifteen percent chance, not
+ninety. The disease is so rare that false
+
+217
+00:14:14,240 --> 00:14:16,187
+alarms outnumber real cases.
+
+218
+00:14:17,337 --> 00:14:20,025
+Here is the same calculation with Bayes'
+rule.
+
+219
+00:14:20,475 --> 00:14:25,982
+The prior is zero point zero one. The
+test's hit rate is zero point nine, and
+
+220
+00:14:25,982 --> 00:14:29,200
+its false alarm rate is zero point zero
+five.
+
+221
+00:14:29,650 --> 00:14:34,808
+The probability of a positive test,
+counting both the sick and the healthy, is
+
+222
+00:14:34,808 --> 00:14:36,925
+zero point zero five eight five.
+
+223
+00:14:37,375 --> 00:14:42,367
+And the posterior is zero point one five
+four. The same answer as the table.
+
+224
+00:14:43,517 --> 00:14:48,347
+The result: the probability of the
+disease, given a positive test, is zero
+
+225
+00:14:48,347 --> 00:14:51,154
+point one five four. About fifteen
+percent.
+
+226
+00:14:51,604 --> 00:14:55,209
+A tip. When in doubt, imagine ten thousand
+cases, and count.
+
+227
+00:14:55,659 --> 00:15:00,698
+Another tip. A rare event needs strong
+evidence. The same is true for a fraud
+
+228
+00:15:00,698 --> 00:15:04,363
+detector, or any model that looks for
+something unusual.
+
+229
+00:15:05,513 --> 00:15:06,836
+Three mistakes to avoid.
+
+230
+00:15:07,286 --> 00:15:12,296
+First, confusing the probability of A
+given B, with the probability of B given
+
+231
+00:15:12,296 --> 00:15:16,986
+A. Ninety percent of sick people test
+positive. That does not mean ninety
+
+232
+00:15:16,986 --> 00:15:18,913
+percent of positives are sick.
+
+233
+00:15:19,363 --> 00:15:24,488
+Second, ignoring the prior. How rare the
+event is matters as much as how good the
+
+234
+00:15:24,488 --> 00:15:24,995
+test is.
+
+235
+00:15:25,445 --> 00:15:29,029
+Third, forgetting the false positives when
+you compute the evidence.
+
+236
+00:15:30,179 --> 00:15:30,968
+Your turn.
+
+237
+00:15:31,418 --> 00:15:36,905
+Of one hundred emails, twenty are spam.
+The word win appears in ten spam emails,
+
+238
+00:15:36,905 --> 00:15:41,637
+and in two normal emails. What is the
+probability of spam, given win?
+
+239
+00:15:42,087 --> 00:15:43,025
+Pause and think.
+
+240
+00:15:43,475 --> 00:15:46,078
+Ten out of twelve: about zero point eight
+three.
+
+241
+00:15:46,528 --> 00:15:51,343
+Given win, the sample space shrinks to the
+twelve emails that contain it. Ten of
+
+242
+00:15:51,343 --> 00:15:52,245
+those are spam.
+
+243
+00:15:53,395 --> 00:15:56,467
+Lesson 4. Distributions, and expected
+value.
+
+244
+00:15:56,917 --> 00:16:02,057
+So far, we asked about one event at a
+time. A distribution describes every
+
+245
+00:16:02,057 --> 00:16:03,168
+outcome at once.
+
+246
+00:16:04,318 --> 00:16:09,758
+A random variable is a number that depends
+on chance. The result of a die. The reward
+
+247
+00:16:09,758 --> 00:16:12,382
+in a game. The number of clicks on an ad.
+
+248
+00:16:12,832 --> 00:16:17,836
+Its probability distribution lists every
+value it can take, with the probability of
+
+249
+00:16:17,836 --> 00:16:18,379
+each one.
+
+250
+00:16:18,829 --> 00:16:23,351
+The probabilities in a distribution are
+never negative, and they add up to one.
+
+251
+00:16:23,801 --> 00:16:29,527
+For a fair die, each of the six values has
+probability one sixth. That is a uniform
+
+252
+00:16:29,527 --> 00:16:31,183
+distribution: all equal.
+
+253
+00:16:31,633 --> 00:16:36,710
+Most distributions are not uniform. Some
+values are far more likely than others.
+
+254
+00:16:37,860 --> 00:16:41,999
+Here is a distribution that is not
+uniform. A game pays a reward.
+
+255
+00:16:42,449 --> 00:16:47,786
+Seventy percent of the time, the reward is
+zero. Twenty-five percent of the time, it
+
+256
+00:16:47,786 --> 00:16:51,345
+is ten. And five percent of the time, it
+is one hundred.
+
+257
+00:16:51,795 --> 00:16:57,368
+What do you win on average? Multiply each
+value by its probability, and add. Zero,
+
+258
+00:16:57,368 --> 00:16:59,475
+plus two point five, plus five.
+
+259
+00:16:59,925 --> 00:17:05,023
+The total is seven point five. That is the
+expected value: the long-run average.
+
+260
+00:17:05,473 --> 00:17:10,569
+Notice that you never actually win seven
+point five. The expected value is an
+
+261
+00:17:10,569 --> 00:17:13,879
+average over many plays, not a prediction
+for one.
+
+262
+00:17:15,029 --> 00:17:19,701
+In NumPy, a distribution is two arrays:
+the values, and their probabilities.
+
+263
+00:17:20,151 --> 00:17:21,943
+The probabilities add up to one.
+
+264
+00:17:22,393 --> 00:17:27,644
+Multiply matching entries, and add. That
+is a dot product, from Unit 2. The
+
+265
+00:17:27,644 --> 00:17:30,094
+expected value is seven point five.
+
+266
+00:17:30,544 --> 00:17:35,039
+Now let's play. This line draws one
+hundred thousand rewards from the
+
+267
+00:17:35,039 --> 00:17:39,077
+distribution. The first ten are mostly
+zeros, with a few tens.
+
+268
+00:17:39,527 --> 00:17:44,737
+And their average is seven point five one.
+The law of large numbers again: the
+
+269
+00:17:44,737 --> 00:17:48,210
+average of many draws approaches the
+expected value.
+
+270
+00:17:49,360 --> 00:17:51,408
+Distributions are everywhere in AI.
+
+271
+00:17:51,858 --> 00:17:58,184
+A classifier outputs a distribution over
+its classes. Cat, zero point seven. Dog,
+
+272
+00:17:58,184 --> 00:18:01,074
+zero point two. Bird, zero point one.
+
+273
+00:18:01,524 --> 00:18:06,528
+A language model outputs a distribution
+over every word it knows. Then it samples
+
+274
+00:18:06,528 --> 00:18:11,718
+from it, just like the last program. That
+is why the same question can get different
+
+275
+00:18:11,718 --> 00:18:12,212
+answers.
+
+276
+00:18:12,662 --> 00:18:17,702
+The loss that training minimises is an
+expected value: the average loss over the
+
+277
+00:18:17,702 --> 00:18:18,017
+data.
+
+278
+00:18:18,467 --> 00:18:22,925
+And an agent that plays a game learns to
+maximise its expected reward.
+
+279
+00:18:24,075 --> 00:18:28,681
+Let's work through an example. Each time
+an ad is shown, eighty-eight percent of
+
+280
+00:18:28,681 --> 00:18:33,344
+viewers do nothing, which earns zero. Ten
+percent click, which earns fifty cents.
+
+281
+00:18:33,344 --> 00:18:36,107
+And two percent buy, which earns twenty
+dollars.
+
+282
+00:18:36,557 --> 00:18:41,037
+We'll find the expected revenue for one
+view, and then for a thousand views.
+
+283
+00:18:42,187 --> 00:18:47,281
+Step by step. First, check the
+distribution: zero point eight eight, plus
+
+284
+00:18:47,281 --> 00:18:50,699
+zero point one, plus zero point zero two,
+is one.
+
+285
+00:18:51,149 --> 00:18:55,309
+Now multiply each value by its
+probability. Nothing: zero.
+
+286
+00:18:55,759 --> 00:18:59,386
+A click: fifty cents, times zero point
+one, is five cents.
+
+287
+00:18:59,836 --> 00:19:04,508
+A purchase: twenty dollars, times zero
+point zero two, is forty cents.
+
+288
+00:19:04,958 --> 00:19:09,265
+Add them: forty-five cents per view.
+Notice where it comes from. The rare
+
+289
+00:19:09,265 --> 00:19:12,510
+purchase is worth eight times more than
+all the clicks.
+
+290
+00:19:13,660 --> 00:19:14,855
+Here is the program.
+
+291
+00:19:15,305 --> 00:19:17,161
+The values, and their probabilities.
+
+292
+00:19:17,611 --> 00:19:21,728
+The expected value is the dot product:
+zero point four five.
+
+293
+00:19:22,178 --> 00:19:27,124
+For a thousand views, multiply by a
+thousand: four hundred and fifty dollars.
+
+294
+00:19:27,124 --> 00:19:32,583
+No single view earns forty-five cents. But
+a thousand of them will earn very close to
+
+295
+00:19:32,583 --> 00:19:34,061
+four hundred and fifty.
+
+296
+00:19:35,211 --> 00:19:40,216
+The result: forty-five cents per view, and
+about four hundred and fifty dollars per
+
+297
+00:19:40,216 --> 00:19:41,120
+thousand views.
+
+298
+00:19:41,570 --> 00:19:44,642
+A tip. First check that the probabilities
+add up to one.
+
+299
+00:19:45,092 --> 00:19:50,284
+Another tip. Rare outcomes with large
+values can dominate an expected value.
+
+300
+00:19:50,284 --> 00:19:51,513
+Don't ignore them.
+
+301
+00:19:52,663 --> 00:19:53,986
+Three mistakes to avoid.
+
+302
+00:19:54,436 --> 00:19:59,692
+First, averaging the values and ignoring
+the probabilities. The plain average of
+
+303
+00:19:59,692 --> 00:20:04,882
+zero, fifty cents, and twenty dollars is
+almost seven dollars. That is far from
+
+304
+00:20:04,882 --> 00:20:05,999
+forty-five cents.
+
+305
+00:20:06,449 --> 00:20:11,531
+Second, expecting the expected value on
+every single try. It is a long-run
+
+306
+00:20:11,531 --> 00:20:12,081
+average.
+
+307
+00:20:12,531 --> 00:20:17,608
+Third, using percentages as whole numbers.
+Ten percent is zero point one.
+
+308
+00:20:18,758 --> 00:20:19,547
+Your turn.
+
+309
+00:20:19,997 --> 00:20:23,837
+A fair die is rolled. What is the expected
+value of the result?
+
+310
+00:20:24,287 --> 00:20:25,226
+Pause and think.
+
+311
+00:20:25,676 --> 00:20:26,785
+Three point five.
+
+312
+00:20:27,235 --> 00:20:32,118
+Each value has probability one sixth. The
+values add up to twenty-one, and
+
+313
+00:20:32,118 --> 00:20:37,330
+twenty-one divided by six is three point
+five. A die can never show three point
+
+314
+00:20:37,330 --> 00:20:41,486
+five. An expected value does not have to
+be a possible outcome.
+
+315
+00:20:42,636 --> 00:20:45,239
+Lesson 5. Softmax, and cross-entropy.
+
+316
+00:20:45,689 --> 00:20:50,232
+Two questions remain. How does a model
+produce a distribution? And how do we
+
+317
+00:20:50,232 --> 00:20:50,830
+grade one?
+
+318
+00:20:51,980 --> 00:20:57,219
+The last layer of a network produces one
+raw score for each class. These scores are
+
+319
+00:20:57,219 --> 00:20:58,103
+called logits.
+
+320
+00:20:58,553 --> 00:21:03,275
+A score can be any number: large, small,
+or negative. So scores are not
+
+321
+00:21:03,275 --> 00:21:04,206
+probabilities.
+
+322
+00:21:04,656 --> 00:21:09,856
+We need a function that turns any list of
+scores into a distribution: every entry
+
+323
+00:21:09,856 --> 00:21:11,717
+positive, and a total of one.
+
+324
+00:21:12,167 --> 00:21:16,925
+It should also keep the order. The highest
+score must get the highest probability.
+
+325
+00:21:17,375 --> 00:21:19,081
+That function is called softmax.
+
+326
+00:21:20,231 --> 00:21:23,730
+Softmax has two steps. Take the scores
+two, one, and zero.
+
+327
+00:21:24,180 --> 00:21:29,641
+First, raise e to the power of each score.
+From Unit 1, an exponential is always
+
+328
+00:21:29,641 --> 00:21:34,420
+positive. We get seven point three nine,
+two point seven two, and one.
+
+329
+00:21:34,870 --> 00:21:39,222
+Second, divide each one by their total,
+which is eleven point one one.
+
+330
+00:21:39,672 --> 00:21:45,646
+The results are zero point six six five,
+zero point two four five, and zero point
+
+331
+00:21:45,646 --> 00:21:49,187
+zero nine. All positive, and they add up
+to one.
+
+332
+00:21:49,637 --> 00:21:54,825
+The exponential also stretches the gaps. A
+score that is higher by one gets a
+
+333
+00:21:54,825 --> 00:21:58,127
+probability that is two point seven times
+larger.
+
+334
+00:21:59,277 --> 00:22:01,645
+In NumPy, softmax takes two lines.
+
+335
+00:22:02,095 --> 00:22:02,927
+The scores.
+
+336
+00:22:03,377 --> 00:22:08,369
+e to the power of each score, all at once.
+The total is eleven point one one.
+
+337
+00:22:08,819 --> 00:22:13,171
+Divide by the total. The result is a
+distribution, and it sums to one.
+
+338
+00:22:14,321 --> 00:22:18,645
+Now the grading. For each training
+example, we know the correct class. We
+
+339
+00:22:18,645 --> 00:22:22,791
+look at one number: the probability that
+the model gave to that class.
+
+340
+00:22:23,241 --> 00:22:27,590
+The loss is minus the logarithm of that
+probability. It is called the
+
+341
+00:22:27,590 --> 00:22:28,787
+cross-entropy loss.
+
+342
+00:22:29,237 --> 00:22:34,115
+If the model gave the correct class a
+probability of one, the loss is zero. The
+
+343
+00:22:34,115 --> 00:22:36,832
+lower that probability, the higher the
+loss.
+
+344
+00:22:37,982 --> 00:22:43,280
+Here is that loss, for every probability
+from zero to one. The log is the natural
+
+345
+00:22:43,280 --> 00:22:43,934
+logarithm.
+
+346
+00:22:44,384 --> 00:22:49,368
+When the model gives the correct class
+zero point nine, the loss is small: zero
+
+347
+00:22:49,368 --> 00:22:50,251
+point one one.
+
+348
+00:22:50,701 --> 00:22:53,965
+At zero point five, the loss is zero point
+six nine.
+
+349
+00:22:54,415 --> 00:22:59,719
+At zero point one, it is two point three.
+And the curve keeps climbing: at zero
+
+350
+00:22:59,719 --> 00:23:02,607
+point zero one, the loss is four point
+six.
+
+351
+00:23:03,057 --> 00:23:08,018
+So a model that is confident and wrong
+pays a heavy price. Training with this
+
+352
+00:23:08,018 --> 00:23:12,593
+loss, by gradient descent, pushes
+probability toward the right answers.
+
+353
+00:23:13,743 --> 00:23:18,916
+Let's work through an example. A model
+looks at a photo, and gives a score of two
+
+354
+00:23:18,916 --> 00:23:23,897
+to cat, one to dog, and zero point one to
+bird. But the photo is really a dog.
+
+355
+00:23:24,347 --> 00:23:28,739
+We'll turn the scores into probabilities
+with softmax, and then compute the
+
+356
+00:23:28,739 --> 00:23:29,851
+cross-entropy loss.
+
+357
+00:23:31,001 --> 00:23:31,983
+Step by step.
+
+358
+00:23:32,433 --> 00:23:37,695
+Exponentials first: seven point three
+nine, two point seven two, and one point
+
+359
+00:23:37,695 --> 00:23:40,731
+one one. Their total is eleven point two
+one.
+
+360
+00:23:41,181 --> 00:23:47,325
+Divide each by the total. Cat gets zero
+point six five nine. Dog gets zero point
+
+361
+00:23:47,325 --> 00:23:51,165
+two four two. Bird gets zero point zero
+nine nine.
+
+362
+00:23:51,615 --> 00:23:56,802
+The model's best guess is cat, which is
+wrong. The correct class, dog, only got
+
+363
+00:23:56,802 --> 00:23:58,378
+zero point two four two.
+
+364
+00:23:58,828 --> 00:24:04,139
+The loss is minus the log of zero point
+two four two: one point four two. If the
+
+365
+00:24:04,139 --> 00:24:08,919
+photo had been a cat, the loss would have
+been only zero point four two.
+
+366
+00:24:10,069 --> 00:24:11,263
+Here is the program.
+
+367
+00:24:11,713 --> 00:24:12,759
+The three scores.
+
+368
+00:24:13,209 --> 00:24:19,374
+Softmax, in two lines. The probabilities
+are zero point six five nine, zero point
+
+369
+00:24:19,374 --> 00:24:22,723
+two four two, and zero point zero nine
+nine.
+
+370
+00:24:23,173 --> 00:24:28,883
+Dog is at position one. The loss is minus
+the log of that entry: one point four one
+
+371
+00:24:28,883 --> 00:24:29,296
+seven.
+
+372
+00:24:30,446 --> 00:24:36,156
+The result: the probabilities are zero
+point six five nine, zero point two four
+
+373
+00:24:36,156 --> 00:24:41,433
+two, and zero point zero nine nine. The
+loss is one point four one seven.
+
+374
+00:24:41,883 --> 00:24:45,573
+A tip. Only the probability of the correct
+class enters the loss.
+
+375
+00:24:46,023 --> 00:24:50,354
+Another tip. A loss near zero means the
+model was confident, and right.
+
+376
+00:24:51,504 --> 00:24:52,827
+Three mistakes to avoid.
+
+377
+00:24:53,277 --> 00:24:57,600
+First, treating raw scores as
+probabilities. Scores can be negative, and
+
+378
+00:24:57,600 --> 00:24:59,101
+they don't add up to one.
+
+379
+00:24:59,551 --> 00:25:04,392
+Second, taking the log of the highest
+probability, instead of the probability of
+
+380
+00:25:04,392 --> 00:25:05,481
+the correct class.
+
+381
+00:25:05,931 --> 00:25:11,479
+Third, forgetting the minus sign. The log
+of a probability is negative or zero, so
+
+382
+00:25:11,479 --> 00:25:13,441
+the loss is positive or zero.
+
+383
+00:25:14,591 --> 00:25:15,380
+Your turn.
+
+384
+00:25:15,830 --> 00:25:20,748
+A model gives the correct class a
+probability of zero point nine on one
+
+385
+00:25:20,748 --> 00:25:26,150
+photo, and zero point one on another.
+Which loss is larger, and roughly by how
+
+386
+00:25:26,150 --> 00:25:26,497
+much?
+
+387
+00:25:26,947 --> 00:25:27,885
+Pause and think.
+
+388
+00:25:28,335 --> 00:25:32,367
+The second one. About two point three,
+against zero point one one.
+
+389
+00:25:32,817 --> 00:25:37,611
+You can read both from the curve. The
+second loss is about twenty times larger,
+
+390
+00:25:37,611 --> 00:25:41,009
+so that photo will drive most of the next
+weight update.
+
+391
+00:25:42,159 --> 00:25:45,658
+Now let's put Unit 6 together with one
+complete program.
+
+392
+00:25:46,108 --> 00:25:50,942
+It is a spam filter, built from scratch
+with Bayes' rule. This method is called
+
+393
+00:25:50,942 --> 00:25:54,919
+naive Bayes, and it was the first spam
+filter that really worked.
+
+394
+00:25:56,069 --> 00:26:00,965
+Here is the problem. We have seven short
+messages, already labelled: three are
+
+395
+00:26:00,965 --> 00:26:04,794
+spam, and four are normal. A new message
+arrives. Is it spam?
+
+396
+00:26:05,244 --> 00:26:10,653
+The plan has four steps. First, count how
+often each word appears in spam, and in
+
+397
+00:26:10,653 --> 00:26:12,924
+normal messages. That is Lesson 1.
+
+398
+00:26:13,374 --> 00:26:18,200
+Second, turn the counts into likelihoods:
+the probability of each word, given the
+
+399
+00:26:18,200 --> 00:26:18,558
+class.
+
+400
+00:26:19,008 --> 00:26:23,991
+Third, for each class, start from the
+prior, and multiply by the likelihood of
+
+401
+00:26:23,991 --> 00:26:29,101
+every word in the message. That is Bayes'
+rule, with the multiplication rule. To
+
+402
+00:26:29,101 --> 00:26:30,571
+stay safe, we add logs.
+
+403
+00:26:31,021 --> 00:26:35,373
+Fourth, turn the two scores into a
+probability, exactly like softmax.
+
+404
+00:26:35,823 --> 00:26:40,966
+Multiplying the words treats them as
+independent. That is not quite true, which
+
+405
+00:26:40,966 --> 00:26:44,612
+is why the method is called naive. It
+works well anyway.
+
+406
+00:26:45,762 --> 00:26:47,618
+Step one. The data, and the counts.
+
+407
+00:26:48,068 --> 00:26:53,252
+Three spam messages, and four normal ones.
+Normal email is often called ham.
+
+408
+00:26:53,702 --> 00:26:58,966
+A Counter is a dictionary that counts. We
+join the spam messages, split them into
+
+409
+00:26:58,966 --> 00:27:00,721
+words, and count each word.
+
+410
+00:27:01,171 --> 00:27:06,387
+The same for ham. And V is the size of the
+vocabulary: the number of different words
+
+411
+00:27:06,387 --> 00:27:08,125
+overall. There are fourteen.
+
+412
+00:27:09,275 --> 00:27:12,539
+Steps two and three. The score of a
+message, for one class.
+
+413
+00:27:12,989 --> 00:27:15,805
+n is the total number of words seen in
+that class.
+
+414
+00:27:16,255 --> 00:27:20,772
+For each word in the message, the
+likelihood is its count, divided by n. But
+
+415
+00:27:20,772 --> 00:27:25,467
+we add one to the count, and V to the
+total. Without that, a word never seen in
+
+416
+00:27:25,467 --> 00:27:30,221
+a class would have probability zero, and
+wipe out everything else. This trick is
+
+417
+00:27:30,221 --> 00:27:31,231
+called smoothing.
+
+418
+00:27:31,681 --> 00:27:36,792
+We take the log of each likelihood, and
+add them to the log of the prior. A sum of
+
+419
+00:27:36,792 --> 00:27:39,596
+logs, in place of a product of small
+numbers.
+
+420
+00:27:40,746 --> 00:27:44,949
+Let's trace the message free prize by
+hand, with plain probabilities.
+
+421
+00:27:45,399 --> 00:27:50,761
+For spam, the prior is three out of seven.
+Free appears three times in the ten spam
+
+422
+00:27:50,761 --> 00:27:55,090
+words. With smoothing, four out of
+twenty-four. Prize: three out of
+
+423
+00:27:55,090 --> 00:27:58,967
+twenty-four. The product is zero point
+zero zero eight nine.
+
+424
+00:27:59,417 --> 00:28:04,903
+For ham, the prior is four out of seven.
+Neither word ever appears in ham, so with
+
+425
+00:28:04,903 --> 00:28:10,122
+smoothing, each one gets one out of
+twenty-six. The product is zero point zero
+
+426
+00:28:10,122 --> 00:28:11,193
+zero zero eight.
+
+427
+00:28:11,643 --> 00:28:15,269
+Now normalise. Divide the spam product by
+the sum of the two.
+
+428
+00:28:15,719 --> 00:28:20,818
+The result is zero point nine one. The
+filter is ninety-one percent sure that
+
+429
+00:28:20,818 --> 00:28:22,077
+free prize is spam.
+
+430
+00:28:23,227 --> 00:28:27,301
+Here is the complete program, and a real
+run on three new messages.
+
+431
+00:28:27,751 --> 00:28:32,765
+For each message, a is the log score for
+spam, and b is the log score for ham.
+
+432
+00:28:33,215 --> 00:28:38,724
+This line turns the two log scores back
+into a probability. It is a softmax over
+
+433
+00:28:38,724 --> 00:28:39,551
+two classes.
+
+434
+00:28:40,001 --> 00:28:44,225
+Free prize: zero point nine one, as we
+traced by hand. Spam.
+
+435
+00:28:44,675 --> 00:28:48,877
+Lunch at noon: zero point zero three.
+Every word points to ham.
+
+436
+00:28:49,327 --> 00:28:54,423
+And free lunch: zero point five four. One
+word from each side, and the filter is
+
+437
+00:28:54,423 --> 00:28:58,245
+honestly unsure. That is what a good
+probability looks like.
+
+438
+00:28:59,395 --> 00:29:01,571
+This small program holds the whole unit.
+
+439
+00:29:02,021 --> 00:29:04,154
+Counting words gave us probabilities.
+
+440
+00:29:04,604 --> 00:29:09,690
+Bayes' rule turned the probability of a
+word given spam, into the probability of
+
+441
+00:29:09,690 --> 00:29:11,025
+spam given the words.
+
+442
+00:29:11,475 --> 00:29:15,870
+The multiplication rule combined the
+words, and logs kept the numbers safe.
+
+443
+00:29:16,320 --> 00:29:21,744
+And the last line produced a distribution
+over two classes. A modern language model
+
+444
+00:29:21,744 --> 00:29:27,037
+is far larger, but it ends the same way:
+scores, then softmax, then a probability
+
+445
+00:29:27,037 --> 00:29:28,736
+for every possible answer.
+
+446
+00:29:29,886 --> 00:29:31,742
+Here are the key terms from this unit.
+
+447
+00:29:32,192 --> 00:29:36,992
+A probability is a number from zero to
+one, that says how likely an event is.
+
+448
+00:29:37,442 --> 00:29:41,965
+Independent events don't affect each
+other, so their probabilities multiply.
+
+449
+00:29:42,415 --> 00:29:46,660
+A conditional probability is the
+probability of A, once you know B.
+
+450
+00:29:47,110 --> 00:29:50,822
+Bayes' rule turns a prior into a
+posterior, using evidence.
+
+451
+00:29:51,272 --> 00:29:55,411
+The expected value is the long-run average
+of a random variable.
+
+452
+00:29:55,861 --> 00:30:01,193
+Softmax turns scores into a distribution.
+And cross-entropy is the loss that grades
+
+453
+00:30:01,193 --> 00:30:01,386
+it.
+
+454
+00:30:02,536 --> 00:30:04,392
+Here is Unit 6 in four lines.
+
+455
+00:30:04,842 --> 00:30:07,722
+A probability is a count, divided by a
+total.
+
+456
+00:30:08,172 --> 00:30:11,329
+Or adds, and multiplies when the events
+are independent.
+
+457
+00:30:11,779 --> 00:30:14,723
+Bayes' rule updates a belief when evidence
+arrives.
+
+458
+00:30:15,173 --> 00:30:19,735
+And a model answers with a distribution,
+made by softmax, and graded by
+
+459
+00:30:19,735 --> 00:30:20,635
+cross-entropy.
+
+460
+00:30:21,785 --> 00:30:23,321
+One last question for you.
+
+461
+00:30:23,771 --> 00:30:29,222
+A model's scores for two classes are both
+one. What probabilities does softmax give?
+
+462
+00:30:29,222 --> 00:30:32,987
+And what is the cross-entropy loss, if
+class A is correct?
+
+463
+00:30:33,437 --> 00:30:34,375
+Pause and think.
+
+464
+00:30:34,825 --> 00:30:37,876
+One half each, and a loss of zero point
+six nine.
+
+465
+00:30:38,326 --> 00:30:43,858
+Equal scores give equal exponentials, so
+each class gets one half. Minus the log of
+
+466
+00:30:43,858 --> 00:30:49,324
+one half is zero point six nine. That is
+the loss of a model that is just guessing
+
+467
+00:30:49,324 --> 00:30:50,657
+between two classes.
+
+468
+00:30:51,807 --> 00:30:57,319
+That's Unit 6 of Math for AI. You can now
+read, combine, and update probabilities,
+
+469
+00:30:57,319 --> 00:30:59,444
+the language every model speaks.
+
+470
+00:30:59,894 --> 00:31:02,774
+If this helped, subscribe to Sigma AI
+Academy.
+
+471
+00:31:03,224 --> 00:31:07,443
+Next, in Unit 7, we describe whole
+datasets, with statistics and
+
+472
+00:31:07,443 --> 00:31:08,365
+distributions.
+
