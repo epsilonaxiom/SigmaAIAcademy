@@ -1,0 +1,83 @@
+This final unit brings the whole course together inside one neural network. Learn how a single neuron turns inputs into an output with a weighted sum and an activation function, how a layer of neurons is one matrix product, how the forward pass produces a prediction, how cross-entropy loss scores that prediction, how backpropagation uses the chain rule to find the gradient of every weight, and how gradient descent turns those gradients into learning. Every lesson is followed by a step-by-step worked example with a trace table, tips and a practice question, and the video ends with one complete NumPy program that builds a two-layer neural network from scratch and trains it to solve a problem that a single neuron cannot. Every program shown has been run, and its real output is on screen.
+
+Course: Math for AI · Unit 8: The Math Inside a Neural Network
+Previous: Math for AI, Unit 7: Statistics and Distributions
+Next: Machine Learning Foundations, Unit 1
+
+0:00 Introduction
+0:46 Lesson 1: A single neuron
+0:56 Two steps
+1:32 The sigmoid activation
+2:06 In NumPy
+2:33 Reading the weights
+2:59 Worked example: compute a neuron
+3:16 Step by step
+3:46 The program
+4:00 Result and tips
+4:22 Common mistakes
+4:34 Your turn
+5:02 Lesson 2: Layers and the forward pass
+5:13 A layer of neurons
+5:47 A small network
+6:13 The ReLU activation
+6:45 Why activations matter
+7:11 Counting parameters
+7:46 Worked example: a forward pass by hand
+7:56 Step by step: hidden layer
+8:33 The program
+9:17 Result and tips
+9:41 Common mistakes
+9:57 Your turn
+10:20 Lesson 3: The loss
+10:56 How the loss behaves
+11:38 Three facts
+12:17 Worked example: score four predictions
+12:33 Step by step
+13:21 The program
+13:42 Result and tips
+14:04 Common mistakes
+14:27 Your turn
+14:54 Lesson 4: Backpropagation
+15:04 A chain of functions
+15:29 The error
+16:00 The gradients
+16:36 Through hidden layers
+17:13 Worked example: one step of learning
+17:31 Step by step
+18:26 The program
+18:57 Checking with a nudge
+19:32 Result and tips
+19:51 Common mistakes
+20:11 Your turn
+20:42 Lesson 5: The training loop
+21:15 All examples at once
+21:51 Worked example: teach a neuron OR
+22:06 Step by step
+23:00 The program
+23:44 Result and tips
+24:04 Common mistakes
+24:25 Your turn
+25:01 Putting Unit 8 together: a neural network from scratch
+25:15 The problem: XOR
+25:52 The plan
+26:32 Step 1: the forward pass
+27:10 Step 2: the backward pass
+27:49 The complete program
+28:46 The whole course in one program
+29:19 Key terms from Unit 8
+29:47 Unit 8 in four lines
+30:08 Your turn
+
+Math for AI, the complete course (8 units):
+• Unit 1: Numbers, Functions and Graphs
+• Unit 2: Vectors
+• Unit 3: Matrices
+• Unit 4: Derivatives and Slopes
+• Unit 5: Gradients and Gradient Descent
+• Unit 6: Probability
+• Unit 7: Statistics and Distributions
+▶ Unit 8: The Math Inside a Neural Network  (you are here)
+Follow the whole course in order in the "Math for AI (Full Course)" playlist.
+
+Sigma AI Academy teaches artificial intelligence from the ground up: what AI is, how machine learning and neural networks work, large language models, and how to build with AI.
+#MathForAI #NeuralNetworks #AI

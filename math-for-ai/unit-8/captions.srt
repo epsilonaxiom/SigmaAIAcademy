@@ -1,0 +1,2219 @@
+1
+00:00:00,000 --> 00:00:02,048
+Welcome to Sigma AI Academy.
+
+2
+00:00:02,498 --> 00:00:06,530
+This is Math for AI, Unit 8: the math
+inside a neural network.
+
+3
+00:00:06,980 --> 00:00:11,382
+This is the last unit of the course, and
+it is where everything meets. Functions,
+
+4
+00:00:11,382 --> 00:00:15,894
+vectors, matrices, derivatives, gradient
+descent, probability, and statistics. Each
+
+5
+00:00:15,894 --> 00:00:19,970
+one has a job inside a neural network.
+Today you'll see all of them working
+
+6
+00:00:19,970 --> 00:00:24,427
+together, and by the end, you'll build a
+network that learns, with nothing but Num
+
+7
+00:00:24,427 --> 00:00:24,644
+pie.
+
+8
+00:00:25,094 --> 00:00:28,486
+First, a single neuron: a weighted sum,
+and an activation.
+
+9
+00:00:28,936 --> 00:00:32,157
+Then a layer of neurons, which is one
+matrix product.
+
+10
+00:00:32,607 --> 00:00:34,399
+You'll score a prediction, with a loss.
+
+11
+00:00:34,849 --> 00:00:38,135
+You'll find the gradient of every weight,
+with backpropagation.
+
+12
+00:00:38,585 --> 00:00:40,611
+And you'll put it all in a loop that
+learns.
+
+13
+00:00:41,061 --> 00:00:45,008
+After each lesson, we work through an
+example together, step by step.
+
+14
+00:00:46,158 --> 00:00:47,971
+Lesson 1. A single neuron.
+
+15
+00:00:48,421 --> 00:00:53,301
+A neural network is built from one small
+part, repeated many times. So let's
+
+16
+00:00:53,301 --> 00:00:55,035
+understand that part first.
+
+17
+00:00:56,185 --> 00:01:01,091
+A neuron takes some numbers in, and gives
+one number out. It works in two steps.
+
+18
+00:01:01,541 --> 00:01:06,898
+The inputs are a vector, x. They might be
+the pixels of a photo, or the size and age
+
+19
+00:01:06,898 --> 00:01:07,600
+of a house.
+
+20
+00:01:08,050 --> 00:01:13,411
+Step one. Multiply each input by its own
+weight, add the products, and add one more
+
+21
+00:01:13,411 --> 00:01:18,578
+number, called the bias. That is a dot
+product, from Unit 2, plus a constant. We
+
+22
+00:01:18,578 --> 00:01:19,741
+call the result z.
+
+23
+00:01:20,191 --> 00:01:25,135
+Step two. Pass z through a function,
+called the activation. Its output is the
+
+24
+00:01:25,135 --> 00:01:26,484
+output of the neuron.
+
+25
+00:01:26,934 --> 00:01:30,610
+The weights and the bias are the
+parameters. They are the numbers that
+
+26
+00:01:30,610 --> 00:01:31,713
+training will change.
+
+27
+00:01:32,863 --> 00:01:39,149
+A popular activation is the sigmoid, which
+you met in Unit 1. It is one, divided by
+
+28
+00:01:39,149 --> 00:01:41,119
+one plus e to the minus z.
+
+29
+00:01:41,569 --> 00:01:47,479
+It squeezes any number into the range from
+zero to one. At z equals zero, the output
+
+30
+00:01:47,479 --> 00:01:48,886
+is exactly one half.
+
+31
+00:01:49,336 --> 00:01:54,749
+A large positive z gives an output close
+to one. At four, it is zero point nine
+
+32
+00:01:54,749 --> 00:01:55,160
+eight.
+
+33
+00:01:55,610 --> 00:02:00,803
+A large negative z gives an output close
+to zero. Since the output is always
+
+34
+00:02:00,803 --> 00:02:05,381
+between zero and one, we can read it as a
+probability, from Unit 6.
+
+35
+00:02:06,531 --> 00:02:10,221
+Here is a neuron in NumPy. It has two
+inputs: two, and three.
+
+36
+00:02:10,671 --> 00:02:15,002
+It has two weights, zero point five and
+minus one, and a bias of one.
+
+37
+00:02:15,452 --> 00:02:21,531
+The weighted sum is zero point five times
+two, plus minus one times three, plus one.
+
+38
+00:02:21,531 --> 00:02:24,860
+That is one, minus three, plus one: minus
+one.
+
+39
+00:02:25,310 --> 00:02:30,663
+The sigmoid of minus one is zero point two
+six nine. This neuron says: about a
+
+40
+00:02:30,663 --> 00:02:32,585
+twenty-seven percent chance.
+
+41
+00:02:33,735 --> 00:02:35,356
+How should you think about the weights?
+
+42
+00:02:35,806 --> 00:02:40,265
+A large positive weight says: this input
+pushes the answer toward yes.
+
+43
+00:02:40,715 --> 00:02:44,533
+A negative weight says: this input pushes
+the answer toward no.
+
+44
+00:02:44,983 --> 00:02:47,565
+A weight near zero says: ignore this
+input.
+
+45
+00:02:48,015 --> 00:02:53,545
+And the bias shifts the whole decision. It
+sets how easily the neuron says yes when
+
+46
+00:02:53,545 --> 00:02:58,809
+every input is zero. Nobody chooses these
+numbers by hand. Training finds them.
+
+47
+00:02:59,959 --> 00:03:05,664
+Let's work through an example. A neuron
+has three inputs: one, two, and three. Its
+
+48
+00:03:05,664 --> 00:03:11,230
+weights are zero point two, minus zero
+point five, and zero point four. Its bias
+
+49
+00:03:11,230 --> 00:03:12,482
+is zero point one.
+
+50
+00:03:12,932 --> 00:03:15,663
+We'll find its output, with a sigmoid
+activation.
+
+51
+00:03:16,813 --> 00:03:17,794
+Step by step.
+
+52
+00:03:18,244 --> 00:03:24,157
+Multiply each input by its weight. One
+times zero point two is zero point two.
+
+53
+00:03:24,157 --> 00:03:30,222
+Two times minus zero point five is minus
+one. Three times zero point four is one
+
+54
+00:03:30,222 --> 00:03:30,980
+point two.
+
+55
+00:03:31,430 --> 00:03:33,371
+Add the products: zero point four.
+
+56
+00:03:33,821 --> 00:03:36,168
+Add the bias. z is zero point five.
+
+57
+00:03:36,618 --> 00:03:42,614
+Finally, the sigmoid of zero point five is
+zero point six two two. A little above one
+
+58
+00:03:42,614 --> 00:03:45,365
+half, because z is a little above zero.
+
+59
+00:03:46,515 --> 00:03:47,709
+Here is the program.
+
+60
+00:03:48,159 --> 00:03:52,298
+The sigmoid gets its own function, because
+we'll use it all through this unit.
+
+61
+00:03:52,748 --> 00:03:54,604
+The inputs, the weights, and the bias.
+
+62
+00:03:55,054 --> 00:03:59,406
+z is zero point five, and the output is
+zero point six two two.
+
+63
+00:04:00,556 --> 00:04:05,612
+The result: z is zero point five, and the
+output is zero point six two two.
+
+64
+00:04:06,062 --> 00:04:12,241
+A tip. A z of zero always gives exactly
+one half. Positive z means above one half,
+
+65
+00:04:12,241 --> 00:04:14,275
+and negative z means below.
+
+66
+00:04:14,725 --> 00:04:20,101
+Another tip. A neuron with n inputs has n
+weights, and one bias. Count them, and you
+
+67
+00:04:20,101 --> 00:04:20,997
+know its size.
+
+68
+00:04:22,147 --> 00:04:23,470
+Three mistakes to avoid.
+
+69
+00:04:23,920 --> 00:04:25,627
+First, forgetting to add the bias.
+
+70
+00:04:26,077 --> 00:04:30,621
+Second, applying the sigmoid to each
+input. It is applied once, to the sum.
+
+71
+00:04:31,071 --> 00:04:33,780
+Third, losing a minus sign on a negative
+weight.
+
+72
+00:04:34,930 --> 00:04:35,719
+Your turn.
+
+73
+00:04:36,169 --> 00:04:41,904
+A neuron has inputs four and one, weights
+zero point five and minus two, and a bias
+
+74
+00:04:41,904 --> 00:04:45,428
+of zero. What is z? And what is the
+sigmoid output?
+
+75
+00:04:45,878 --> 00:04:46,817
+Pause and think.
+
+76
+00:04:47,267 --> 00:04:49,528
+z is zero, and the output is one half.
+
+77
+00:04:49,978 --> 00:04:55,906
+Four times zero point five is two. One
+times minus two is minus two. They cancel.
+
+78
+00:04:55,906 --> 00:05:01,029
+And the sigmoid of zero is exactly one
+half: the neuron cannot decide.
+
+79
+00:05:02,179 --> 00:05:04,419
+Lesson 2. Layers, and the forward pass.
+
+80
+00:05:04,869 --> 00:05:10,268
+One neuron can only do so much. The power
+comes from using many of them, side by
+
+81
+00:05:10,268 --> 00:05:11,887
+side, and then in a row.
+
+82
+00:05:13,037 --> 00:05:16,451
+A layer is a group of neurons that all
+read the same inputs.
+
+83
+00:05:16,901 --> 00:05:21,543
+Each neuron has its own weights. So a
+layer of three neurons, reading two
+
+84
+00:05:21,543 --> 00:05:23,642
+inputs, has three weight vectors.
+
+85
+00:05:24,092 --> 00:05:29,425
+Put those vectors side by side, as the
+columns of a matrix. We call it W.
+
+86
+00:05:29,875 --> 00:05:36,005
+Now the whole layer is one line: x times
+W, plus b. That is the matrix product from
+
+87
+00:05:36,005 --> 00:05:39,475
+Unit 3. It computes every weighted sum at
+once.
+
+88
+00:05:39,925 --> 00:05:46,113
+This is why AI runs on matrices. A layer
+of a thousand neurons is still one matrix
+
+89
+00:05:46,113 --> 00:05:46,709
+product.
+
+90
+00:05:47,859 --> 00:05:50,974
+Stack layers, and you have a network. Here
+is a small one.
+
+91
+00:05:51,424 --> 00:05:52,875
+The input has two numbers.
+
+92
+00:05:53,325 --> 00:05:58,221
+They feed a layer of three neurons. It is
+called a hidden layer, because we never
+
+93
+00:05:58,221 --> 00:05:59,853
+see its values in the data.
+
+94
+00:06:00,303 --> 00:06:04,889
+The three outputs of the hidden layer feed
+one last neuron, the output layer.
+
+95
+00:06:05,339 --> 00:06:10,012
+And its sigmoid gives the prediction: a
+probability. Computing all of this, from
+
+96
+00:06:10,012 --> 00:06:12,465
+left to right, is called the forward pass.
+
+97
+00:06:13,615 --> 00:06:18,798
+Inside hidden layers, the usual activation
+is not the sigmoid. It is a simpler
+
+98
+00:06:18,798 --> 00:06:23,449
+function, called ReLU. Its name is
+short for rectified linear unit.
+
+99
+00:06:23,899 --> 00:06:26,246
+For a negative input, the output is zero.
+
+100
+00:06:26,696 --> 00:06:32,140
+For a positive input, the output is the
+input itself. So ReLU of minus one is
+
+101
+00:06:32,140 --> 00:06:34,589
+zero, and ReLU of three is three.
+
+102
+00:06:35,039 --> 00:06:40,835
+In code, it is the maximum of zero and z.
+It is cheap to compute, and its slope is
+
+103
+00:06:40,835 --> 00:06:44,298
+simply one or zero. That will matter in
+Lesson 4.
+
+104
+00:06:45,448 --> 00:06:47,901
+Why does a network need activations at
+all?
+
+105
+00:06:48,351 --> 00:06:53,268
+Without them, layer two would simply
+multiply the output of layer one by
+
+106
+00:06:53,268 --> 00:06:58,732
+another matrix. And in Unit 3, you saw
+that two matrix products in a row are the
+
+107
+00:06:58,732 --> 00:06:59,551
+same as one.
+
+108
+00:07:00,001 --> 00:07:04,983
+So a hundred layers without activations
+are worth exactly one layer. The bend in
+
+109
+00:07:04,983 --> 00:07:09,964
+the activation is what lets a network
+learn curves, and not only straight lines.
+
+110
+00:07:11,114 --> 00:07:14,613
+How many parameters does our small network
+have? Let's count.
+
+111
+00:07:15,063 --> 00:07:20,211
+The hidden layer has three neurons with
+two weights each. That is a two by three
+
+112
+00:07:20,211 --> 00:07:22,721
+matrix: six weights. Plus three biases.
+
+113
+00:07:23,171 --> 00:07:27,481
+The output neuron reads three values. So
+three weights, and one bias.
+
+114
+00:07:27,931 --> 00:07:32,477
+The total is thirteen. A network that
+reads a small photo of seven hundred and
+
+115
+00:07:32,477 --> 00:07:37,314
+eighty-four pixels, with one hidden layer
+of a hundred and twenty-eight neurons and
+
+116
+00:07:37,314 --> 00:07:41,627
+ten outputs, has over one hundred
+thousand. And a large language model has
+
+117
+00:07:41,627 --> 00:07:44,891
+billions. But each one is still just a
+weight or a bias.
+
+118
+00:07:46,041 --> 00:07:50,437
+Let's work through an example. We'll push
+the input one, two through our small
+
+119
+00:07:50,437 --> 00:07:51,395
+network, by hand.
+
+120
+00:07:51,845 --> 00:07:55,259
+The weights are given. We go layer by
+layer, from left to right.
+
+121
+00:07:56,409 --> 00:08:01,294
+Step by step. Each row is one hidden
+neuron, with its two weights and its bias.
+
+122
+00:08:01,744 --> 00:08:07,679
+Neuron one. One times one, plus two times
+zero point five, plus zero. That is two.
+
+123
+00:08:07,679 --> 00:08:09,488
+ReLU leaves it at two.
+
+124
+00:08:09,938 --> 00:08:16,021
+Neuron two. One times minus one, plus two
+times one, minus two. That is minus one.
+
+125
+00:08:16,021 --> 00:08:18,023
+ReLU turns it into zero.
+
+126
+00:08:18,473 --> 00:08:24,640
+Neuron three. Zero point five, minus two,
+plus one: minus zero point five. ReLU
+
+127
+00:08:24,640 --> 00:08:25,919
+gives zero again.
+
+128
+00:08:26,369 --> 00:08:30,948
+So the hidden layer outputs two, zero,
+zero. Two of the three neurons are
+
+129
+00:08:30,948 --> 00:08:32,705
+switched off for this input.
+
+130
+00:08:33,855 --> 00:08:36,137
+Here is the whole forward pass in NumPy.
+
+131
+00:08:36,587 --> 00:08:41,665
+The hidden weights are a two by three
+matrix. Each column belongs to one neuron.
+
+132
+00:08:42,115 --> 00:08:47,639
+The output neuron has weights one, minus
+one, and two, and a bias of minus zero
+
+133
+00:08:47,639 --> 00:08:48,408
+point five.
+
+134
+00:08:48,858 --> 00:08:53,931
+These three lines are the forward pass. A
+matrix product, the ReLU, and another
+
+135
+00:08:53,931 --> 00:08:54,426
+product.
+
+136
+00:08:54,876 --> 00:09:00,179
+The hidden sums are two, minus one, and
+minus zero point five, and the ReLU
+
+137
+00:09:00,179 --> 00:09:03,239
+keeps only the two. Just as we found by
+hand.
+
+138
+00:09:03,689 --> 00:09:08,999
+For the output: two times one, minus zero
+point five, is one point five. And the
+
+139
+00:09:08,999 --> 00:09:14,443
+sigmoid of one point five is zero point
+eight one eight. The network predicts yes,
+
+140
+00:09:14,443 --> 00:09:16,766
+with eighty-two percent confidence.
+
+141
+00:09:17,916 --> 00:09:22,708
+The result: the hidden layer gives two,
+zero, zero, and the prediction is zero
+
+142
+00:09:22,708 --> 00:09:24,060
+point eight one eight.
+
+143
+00:09:24,510 --> 00:09:29,983
+A tip. Check the shapes before anything
+else. Two inputs need a weight matrix with
+
+144
+00:09:29,983 --> 00:09:33,854
+two rows. Most bugs in neural network code
+are shape bugs.
+
+145
+00:09:34,304 --> 00:09:39,178
+Another tip. Use ReLU in the hidden
+layers, and a sigmoid at the output, when
+
+146
+00:09:39,178 --> 00:09:40,640
+the answer is yes or no.
+
+147
+00:09:41,790 --> 00:09:43,113
+Three mistakes to avoid.
+
+148
+00:09:43,563 --> 00:09:47,851
+First, skipping the activation between two
+layers. They collapse into one.
+
+149
+00:09:48,301 --> 00:09:51,885
+Second, mixing up the rows and the columns
+of the weight matrix.
+
+150
+00:09:52,335 --> 00:09:56,601
+Third, forgetting that ReLU turns every
+negative value into zero.
+
+151
+00:09:57,751 --> 00:09:58,541
+Your turn.
+
+152
+00:09:58,991 --> 00:10:04,195
+A layer has four inputs, and five neurons.
+How many weights does it have? How many
+
+153
+00:10:04,195 --> 00:10:06,671
+biases? And how many parameters in all?
+
+154
+00:10:07,121 --> 00:10:08,059
+Pause and think.
+
+155
+00:10:08,509 --> 00:10:11,773
+Twenty weights, five biases, and
+twenty-five parameters.
+
+156
+00:10:12,223 --> 00:10:17,694
+Each of the five neurons has four weights,
+so the matrix is four by five. And each
+
+157
+00:10:17,694 --> 00:10:19,029
+neuron has one bias.
+
+158
+00:10:20,179 --> 00:10:21,501
+Lesson 3. The loss.
+
+159
+00:10:21,951 --> 00:10:26,512
+The forward pass gives a prediction.
+Before a network can improve, it needs to
+
+160
+00:10:26,512 --> 00:10:28,501
+know how good that prediction was.
+
+161
+00:10:29,651 --> 00:10:34,889
+In Unit 6, you met cross-entropy: the loss
+is minus the log of the probability that
+
+162
+00:10:34,889 --> 00:10:37,224
+the model gave to the correct answer.
+
+163
+00:10:37,674 --> 00:10:43,090
+With a yes or no question, there are two
+cases. If the true label is one, the model
+
+164
+00:10:43,090 --> 00:10:48,115
+gave the correct answer a probability of
+p. If the label is zero, it gave the
+
+165
+00:10:48,115 --> 00:10:49,877
+correct answer one minus p.
+
+166
+00:10:50,327 --> 00:10:54,871
+Either way, call that probability q. The
+loss is minus the log of q.
+
+167
+00:10:56,021 --> 00:10:57,578
+Here is how that loss behaves.
+
+168
+00:10:58,028 --> 00:11:03,437
+A prediction of zero point nine nine, when
+the label is one, is confident and right.
+
+169
+00:11:03,437 --> 00:11:04,983
+The loss is almost zero.
+
+170
+00:11:05,433 --> 00:11:10,498
+Zero point eight, with a label of one, is
+right, but less sure. The loss is zero
+
+171
+00:11:10,498 --> 00:11:11,385
+point two two.
+
+172
+00:11:11,835 --> 00:11:17,236
+Zero point five means: I don't know. The
+loss is zero point six nine, whatever the
+
+173
+00:11:17,236 --> 00:11:17,829
+label is.
+
+174
+00:11:18,279 --> 00:11:23,879
+Zero point eight with a label of zero is
+wrong. The correct answer got only zero
+
+175
+00:11:23,879 --> 00:11:26,749
+point two. The loss is one point six one.
+
+176
+00:11:27,199 --> 00:11:32,874
+And zero point zero one with a label of
+one is confident and wrong. The loss is
+
+177
+00:11:32,874 --> 00:11:37,759
+four point six. Cross-entropy punishes
+confident mistakes very hard.
+
+178
+00:11:38,909 --> 00:11:40,274
+Three facts about the loss.
+
+179
+00:11:40,724 --> 00:11:46,215
+For a whole dataset, the loss is the mean
+of the losses of its examples. A mean,
+
+180
+00:11:46,215 --> 00:11:47,039
+from Unit 7.
+
+181
+00:11:47,489 --> 00:11:52,289
+The loss is a function of every weight and
+bias in the network. Change any one of
+
+182
+00:11:52,289 --> 00:11:54,422
+them, and the loss changes a little.
+
+183
+00:11:54,872 --> 00:12:00,190
+So training is the problem from Unit 5:
+find the weights at the bottom of the loss
+
+184
+00:12:00,190 --> 00:12:05,638
+surface. The only difference is the number
+of dimensions. Not two, but thousands, or
+
+185
+00:12:05,638 --> 00:12:06,221
+billions.
+
+186
+00:12:06,671 --> 00:12:12,141
+And accuracy cannot do this job. It jumps
+in steps, so it has no useful slope. The
+
+187
+00:12:12,141 --> 00:12:16,143
+loss changes smoothly, and a smooth
+function has a gradient.
+
+188
+00:12:17,293 --> 00:12:22,837
+Let's work through an example. A network
+makes four predictions: zero point nine,
+
+189
+00:12:22,837 --> 00:12:28,174
+zero point two, zero point six, and zero
+point three. The true labels are one,
+
+190
+00:12:28,174 --> 00:12:29,475
+zero, one, and one.
+
+191
+00:12:29,925 --> 00:12:32,165
+We'll find the mean loss, and the
+accuracy.
+
+192
+00:12:33,315 --> 00:12:38,374
+Step by step. For each example, find q,
+the probability given to the correct
+
+193
+00:12:38,374 --> 00:12:38,840
+answer.
+
+194
+00:12:39,290 --> 00:12:45,328
+Example one. The label is one, so q is p:
+zero point nine. The loss is zero point
+
+195
+00:12:45,328 --> 00:12:45,925
+one one.
+
+196
+00:12:46,375 --> 00:12:52,558
+Example two. The label is zero, so q is
+one minus p: zero point eight. The loss is
+
+197
+00:12:52,558 --> 00:12:53,991
+zero point two two.
+
+198
+00:12:54,441 --> 00:12:59,347
+Example three: q is zero point six, and
+the loss is zero point five one.
+
+199
+00:12:59,797 --> 00:13:04,990
+Example four. The label is one, but the
+model said zero point three. The loss is
+
+200
+00:13:04,990 --> 00:13:05,899
+one point two.
+
+201
+00:13:06,349 --> 00:13:11,485
+The four losses add up to two point zero
+four. Divided by four, the mean loss is
+
+202
+00:13:11,485 --> 00:13:16,942
+zero point five one. And three of the four
+predictions are on the correct side of one
+
+203
+00:13:16,942 --> 00:13:19,895
+half, so the accuracy is seventy-five
+percent.
+
+204
+00:13:21,045 --> 00:13:22,240
+Here is the program.
+
+205
+00:13:22,690 --> 00:13:24,311
+The predictions, and the labels.
+
+206
+00:13:24,761 --> 00:13:30,314
+NumPy's where function picks p when the
+label is one, and one minus p otherwise.
+
+207
+00:13:30,314 --> 00:13:30,991
+That is q.
+
+208
+00:13:31,441 --> 00:13:34,961
+The four losses, and their mean: zero
+point five one one.
+
+209
+00:13:35,411 --> 00:13:40,232
+For the accuracy, a prediction above one
+half counts as a one. Three out of four
+
+210
+00:13:40,232 --> 00:13:41,256
+match the labels.
+
+211
+00:13:42,406 --> 00:13:47,095
+The result: the mean loss is zero point
+five one one, and the accuracy is
+
+212
+00:13:47,095 --> 00:13:48,443
+seventy-five percent.
+
+213
+00:13:48,893 --> 00:13:54,690
+A tip. Remember zero point six nine. It is
+the loss of a model that answers one half
+
+214
+00:13:54,690 --> 00:13:58,003
+every time. A yes or no model must get
+below it.
+
+215
+00:13:58,453 --> 00:14:02,589
+Another tip. Watch the loss during
+training, and report the accuracy to
+
+216
+00:14:02,589 --> 00:14:02,997
+people.
+
+217
+00:14:04,147 --> 00:14:05,469
+Three mistakes to avoid.
+
+218
+00:14:05,919 --> 00:14:10,954
+First, using minus log of p when the label
+is zero. Use one minus p.
+
+219
+00:14:11,404 --> 00:14:15,841
+Second, adding the losses, and forgetting
+to divide by the number of examples.
+
+220
+00:14:16,291 --> 00:14:22,074
+Third, letting a prediction reach exactly
+zero. The log of zero is undefined. Real
+
+221
+00:14:22,074 --> 00:14:26,446
+code keeps predictions a tiny distance
+away from zero and one.
+
+222
+00:14:27,596 --> 00:14:28,385
+Your turn.
+
+223
+00:14:28,835 --> 00:14:33,887
+Model A predicts zero point six for an
+example whose label is one. Model B
+
+224
+00:14:33,887 --> 00:14:39,144
+predicts zero point nine. Both are
+correct. Which one has the lower loss, and
+
+225
+00:14:39,144 --> 00:14:39,417
+why?
+
+226
+00:14:39,867 --> 00:14:40,805
+Pause and think.
+
+227
+00:14:41,255 --> 00:14:42,130
+Model B.
+
+228
+00:14:42,580 --> 00:14:47,431
+It gave the correct answer more
+probability, so its loss is zero point
+
+229
+00:14:47,431 --> 00:14:52,836
+one, against zero point five. Accuracy
+cannot tell these two models apart. The
+
+230
+00:14:52,836 --> 00:14:53,460
+loss can.
+
+231
+00:14:54,610 --> 00:14:56,423
+Lesson 4. Backpropagation.
+
+232
+00:14:56,873 --> 00:15:01,482
+We have a loss. To lower it, gradient
+descent needs one thing: the slope of the
+
+233
+00:15:01,482 --> 00:15:03,465
+loss with respect to every weight.
+
+234
+00:15:04,615 --> 00:15:07,815
+Look at how a weight reaches the loss, in
+a single neuron.
+
+235
+00:15:08,265 --> 00:15:10,932
+The weight w changes the weighted sum, z.
+
+236
+00:15:11,382 --> 00:15:14,134
+z changes the prediction, p, through the
+sigmoid.
+
+237
+00:15:14,584 --> 00:15:15,992
+And p changes the loss.
+
+238
+00:15:16,442 --> 00:15:21,482
+That is a chain of three functions. In
+Unit 4, you learned the rule for a chain:
+
+239
+00:15:21,482 --> 00:15:26,270
+multiply the slopes of its links.
+Backpropagation is that rule, applied from
+
+240
+00:15:26,270 --> 00:15:28,538
+the loss, backwards, to each weight.
+
+241
+00:15:29,688 --> 00:15:34,306
+Start at the end of the chain, with two
+links: the slope of the loss with respect
+
+242
+00:15:34,306 --> 00:15:36,301
+to p, and the slope of the sigmoid.
+
+243
+00:15:36,751 --> 00:15:42,426
+Each one is a messy fraction. But multiply
+them, and almost everything cancels. What
+
+244
+00:15:42,426 --> 00:15:46,074
+is left is p minus y: the prediction,
+minus the label.
+
+245
+00:15:46,524 --> 00:15:51,797
+We call it the error. If the model says
+zero point seven and the label is one, the
+
+246
+00:15:51,797 --> 00:15:57,200
+error is minus zero point three. This tidy
+result is the reason that the sigmoid and
+
+247
+00:15:57,200 --> 00:15:59,772
+cross-entropy are always used as a pair.
+
+248
+00:16:00,922 --> 00:16:03,866
+One link remains: from z, back to each
+parameter.
+
+249
+00:16:04,316 --> 00:16:10,529
+z is w times x, plus b. So the slope of z
+with respect to a weight is simply its
+
+250
+00:16:10,529 --> 00:16:11,228
+input, x.
+
+251
+00:16:11,678 --> 00:16:15,868
+By the chain rule, the gradient for a
+weight is the error, times the input of
+
+252
+00:16:15,868 --> 00:16:16,521
+that weight.
+
+253
+00:16:16,971 --> 00:16:22,301
+The slope of z with respect to the bias is
+one. So the gradient for the bias is the
+
+254
+00:16:22,301 --> 00:16:23,136
+error itself.
+
+255
+00:16:23,586 --> 00:16:28,979
+Read that again in plain words. A weight
+is blamed in proportion to the error, and
+
+256
+00:16:28,979 --> 00:16:34,175
+to how large its input was. An input of
+zero gets no blame at all: it played no
+
+257
+00:16:34,175 --> 00:16:35,490
+part in the mistake.
+
+258
+00:16:36,640 --> 00:16:41,281
+What about a network with hidden layers?
+The chain is longer, and the idea is the
+
+259
+00:16:41,281 --> 00:16:41,568
+same.
+
+260
+00:16:42,018 --> 00:16:43,639
+Start with the error at the output.
+
+261
+00:16:44,089 --> 00:16:48,841
+Pass it backwards through the weights of
+the output layer. A hidden neuron with a
+
+262
+00:16:48,841 --> 00:16:52,537
+large weight to the output receives a
+large share of the error.
+
+263
+00:16:52,987 --> 00:16:58,124
+Then pass it through the activation. For
+ReLU, the slope is one where the neuron
+
+264
+00:16:58,124 --> 00:17:00,475
+was active, and zero where it was off.
+
+265
+00:17:00,925 --> 00:17:05,946
+Now each hidden neuron has its own error,
+and its weights get the same recipe:
+
+266
+00:17:05,946 --> 00:17:10,838
+error, times input. The error flows
+backwards, layer by layer. That is where
+
+267
+00:17:10,838 --> 00:17:12,125
+the name comes from.
+
+268
+00:17:13,275 --> 00:17:18,417
+Let's work through an example, with the
+neuron from Lesson 1. Its inputs are two
+
+269
+00:17:18,417 --> 00:17:23,430
+and three, and it predicts zero point two
+six nine. But the true label is one.
+
+270
+00:17:23,880 --> 00:17:28,652
+We'll find the gradients, and take one
+step of gradient descent, with a learning
+
+271
+00:17:28,652 --> 00:17:30,024
+rate of zero point one.
+
+272
+00:17:31,174 --> 00:17:32,155
+Step by step.
+
+273
+00:17:32,605 --> 00:17:38,261
+The error is the prediction minus the
+label: zero point two six nine, minus one.
+
+274
+00:17:38,261 --> 00:17:41,160
+That is minus zero point seven three one.
+
+275
+00:17:41,610 --> 00:17:47,102
+The gradient for each weight is the error
+times its input. Times two: minus one
+
+276
+00:17:47,102 --> 00:17:51,551
+point four six two. Times three: minus two
+point one nine three.
+
+277
+00:17:52,001 --> 00:17:56,652
+The gradient for the bias is the error:
+minus zero point seven three one.
+
+278
+00:17:57,102 --> 00:18:01,994
+Now the update, from Unit 5: each
+parameter, minus the learning rate times
+
+279
+00:18:01,994 --> 00:18:07,216
+its gradient. The gradients are negative,
+so every parameter goes up. The first
+
+280
+00:18:07,216 --> 00:18:11,182
+weight goes from zero point five to zero
+point six four six.
+
+281
+00:18:11,632 --> 00:18:16,720
+With the new parameters, the prediction
+rises from zero point two seven to zero
+
+282
+00:18:16,720 --> 00:18:21,679
+point five one, and the loss falls from
+one point three one to zero point six
+
+283
+00:18:21,679 --> 00:18:25,157
+eight. One step, and the neuron is already
+less wrong.
+
+284
+00:18:26,307 --> 00:18:27,502
+Here is the program.
+
+285
+00:18:27,952 --> 00:18:31,813
+The forward pass gives the prediction,
+zero point two six nine.
+
+286
+00:18:32,263 --> 00:18:37,321
+The error, and the two gradients. This is
+the whole of backpropagation for one
+
+287
+00:18:37,321 --> 00:18:38,877
+neuron: two short lines.
+
+288
+00:18:39,327 --> 00:18:44,665
+The gradient for the weights is minus one
+point four six two and minus two point one
+
+289
+00:18:44,665 --> 00:18:45,364
+nine three.
+
+290
+00:18:45,814 --> 00:18:50,550
+Then the update. Both weights and the bias
+move a small step against their gradients.
+
+291
+00:18:51,000 --> 00:18:56,013
+And a second forward pass shows the new
+prediction: zero point five zero six.
+
+292
+00:18:57,163 --> 00:19:02,152
+Can we trust those formulas? In Unit 4,
+you measured a slope by nudging the input
+
+293
+00:19:02,152 --> 00:19:04,246
+a tiny amount. Let's do that here.
+
+294
+00:19:04,696 --> 00:19:08,813
+This function runs the forward pass, and
+returns the loss, for any weights.
+
+295
+00:19:09,263 --> 00:19:13,359
+We nudge the first weight up by one
+ten-thousandth, and leave the second
+
+296
+00:19:13,359 --> 00:19:13,701
+alone.
+
+297
+00:19:14,151 --> 00:19:19,037
+The loss changes by minus one point four
+six two, per unit of nudge. Exactly the
+
+298
+00:19:19,037 --> 00:19:23,924
+gradient that backpropagation gave us,
+without any nudging. For a network with a
+
+299
+00:19:23,924 --> 00:19:28,628
+million weights, nudging would need a
+million forward passes. Backpropagation
+
+300
+00:19:28,628 --> 00:19:31,132
+gets every gradient in one backward pass.
+
+301
+00:19:32,282 --> 00:19:37,517
+The result: after one step, the loss falls
+from one point three one three to zero
+
+302
+00:19:37,517 --> 00:19:38,810
+point six eight one.
+
+303
+00:19:39,260 --> 00:19:44,193
+A tip. The error is the prediction minus
+the label, in that order. Reverse it, and
+
+304
+00:19:44,193 --> 00:19:45,937
+the model learns to be wrong.
+
+305
+00:19:46,387 --> 00:19:50,739
+Another tip. When you write a new gradient
+formula, check it against a nudge.
+
+306
+00:19:51,889 --> 00:19:53,212
+Three mistakes to avoid.
+
+307
+00:19:53,662 --> 00:19:57,587
+First, adding the gradient, when you
+should subtract it. That walks uphill.
+
+308
+00:19:58,037 --> 00:20:01,024
+Second, forgetting to multiply the error
+by the input.
+
+309
+00:20:01,474 --> 00:20:06,539
+Third, updating one parameter, and then
+using its new value to compute another
+
+310
+00:20:06,539 --> 00:20:10,306
+gradient. Compute all of the gradients
+first. Then update.
+
+311
+00:20:11,456 --> 00:20:12,245
+Your turn.
+
+312
+00:20:12,695 --> 00:20:17,300
+A neuron has inputs one and two. It
+predicts zero point seven, and the label
+
+313
+00:20:17,300 --> 00:20:21,783
+is zero. What is the error? And what are
+the gradients of the two weights?
+
+314
+00:20:22,233 --> 00:20:23,172
+Pause and think.
+
+315
+00:20:23,622 --> 00:20:28,562
+The error is zero point seven. The
+gradients are zero point seven, and one
+
+316
+00:20:28,562 --> 00:20:29,297
+point four.
+
+317
+00:20:29,747 --> 00:20:34,595
+The error is the prediction minus the
+label. Each gradient is the error times
+
+318
+00:20:34,595 --> 00:20:39,758
+its input. Both are positive, so gradient
+descent will lower both weights, and the
+
+319
+00:20:39,758 --> 00:20:41,395
+prediction will come down.
+
+320
+00:20:42,545 --> 00:20:44,251
+Lesson 5. The training loop.
+
+321
+00:20:44,701 --> 00:20:49,331
+One step made the neuron a little less
+wrong. Learning is that step, repeated.
+
+322
+00:20:50,481 --> 00:20:54,705
+Every neural network, of any size, is
+trained with the same four steps.
+
+323
+00:20:55,155 --> 00:20:57,373
+The forward pass: compute the predictions.
+
+324
+00:20:57,823 --> 00:20:59,551
+The loss: measure how wrong they are.
+
+325
+00:21:00,001 --> 00:21:04,396
+The backward pass: backpropagation finds
+the gradient of every parameter.
+
+326
+00:21:04,846 --> 00:21:08,814
+The update: gradient descent moves every
+parameter a small step.
+
+327
+00:21:09,264 --> 00:21:13,963
+Then go back to the start. Thousands of
+times. The loss falls, a little on each
+
+328
+00:21:13,963 --> 00:21:14,320
+round.
+
+329
+00:21:15,470 --> 00:21:20,890
+In practice, we don't train on one example
+at a time. We stack the examples as the
+
+330
+00:21:20,890 --> 00:21:22,211
+rows of a matrix, X.
+
+331
+00:21:22,661 --> 00:21:27,931
+Then X times w, plus b, gives the weighted
+sum of every example at once.
+
+332
+00:21:28,381 --> 00:21:31,346
+The error becomes a vector: one error per
+example.
+
+333
+00:21:31,796 --> 00:21:36,772
+And the gradient of the weights becomes X
+transposed, times the error, divided by
+
+334
+00:21:36,772 --> 00:21:41,564
+the number of examples. The transpose is
+from Unit 3. This one product adds up
+
+335
+00:21:41,564 --> 00:21:46,111
+error times input over all the examples,
+and the division makes it a mean.
+
+336
+00:21:46,561 --> 00:21:49,995
+The code stays the same for four examples,
+or four million.
+
+337
+00:21:51,145 --> 00:21:56,225
+Let's work through an example. We'll teach
+one neuron the OR rule. The answer is one
+
+338
+00:21:56,225 --> 00:21:58,825
+when at least one of the two inputs is
+one.
+
+339
+00:21:59,275 --> 00:22:04,015
+The weights and the bias start at zero.
+We'll do the first round by hand, and let
+
+340
+00:22:04,015 --> 00:22:05,419
+the program do the rest.
+
+341
+00:22:06,569 --> 00:22:08,447
+Step by step, for the first round.
+
+342
+00:22:08,897 --> 00:22:14,427
+With all weights at zero, every z is zero.
+So every prediction is one half, and the
+
+343
+00:22:14,427 --> 00:22:18,091
+loss is zero point six nine: the loss of
+pure guessing.
+
+344
+00:22:18,541 --> 00:22:23,118
+The errors are the predictions minus the
+labels. Plus one half for the first
+
+345
+00:22:23,118 --> 00:22:26,008
+example, and minus one half for the other
+three.
+
+346
+00:22:26,458 --> 00:22:31,623
+For the first weight, multiply each error
+by the first input, and take the mean.
+
+347
+00:22:31,623 --> 00:22:36,852
+Only the last two examples have a first
+input of one. So it is minus one, divided
+
+348
+00:22:36,852 --> 00:22:41,242
+by four: minus zero point two five. The
+second weight gets the same.
+
+349
+00:22:41,692 --> 00:22:46,961
+The gradient of the bias is the mean of
+the errors: also minus zero point two
+
+350
+00:22:46,961 --> 00:22:47,303
+five.
+
+351
+00:22:47,753 --> 00:22:52,776
+With a learning rate of one, all three
+parameters move from zero to plus zero
+
+352
+00:22:52,776 --> 00:22:57,929
+point two five. Positive weights: the
+neuron has started to learn that an input
+
+353
+00:22:57,929 --> 00:22:59,038
+of one means yes.
+
+354
+00:23:00,188 --> 00:23:01,916
+Here is the complete training loop.
+
+355
+00:23:02,366 --> 00:23:04,307
+The four examples, and their labels.
+
+356
+00:23:04,757 --> 00:23:06,443
+The parameters start at zero.
+
+357
+00:23:06,893 --> 00:23:11,394
+Inside the loop: the forward pass. Then
+the error, already divided by four.
+
+358
+00:23:11,844 --> 00:23:15,663
+Then the update of the weights, and of the
+bias. That is all of the learning.
+
+359
+00:23:16,113 --> 00:23:21,659
+Now and then, it prints the loss. It
+starts at zero point six nine three. After
+
+360
+00:23:21,659 --> 00:23:27,345
+ten rounds: zero point three five. After a
+hundred: zero point zero nine. After a
+
+361
+00:23:27,345 --> 00:23:29,873
+thousand: zero point zero zero nine.
+
+362
+00:23:30,323 --> 00:23:35,853
+And the final predictions are zero point
+zero two, zero point nine nine, zero point
+
+363
+00:23:35,853 --> 00:23:41,449
+nine nine, and one. The neuron has learned
+OR. Nobody told it the rule. It found the
+
+364
+00:23:41,449 --> 00:23:43,315
+weights by walking downhill.
+
+365
+00:23:44,465 --> 00:23:50,166
+The result: the loss falls from zero point
+six nine three to zero point zero zero
+
+366
+00:23:50,166 --> 00:23:52,699
+nine, and the neuron has learned OR.
+
+367
+00:23:53,149 --> 00:23:56,349
+A tip. Always print the loss as you train.
+It should fall.
+
+368
+00:23:56,799 --> 00:24:02,127
+Another tip. If the loss rises, or jumps
+around, lower the learning rate. You saw
+
+369
+00:24:02,127 --> 00:24:03,114
+that in Unit 5.
+
+370
+00:24:04,264 --> 00:24:05,587
+Three mistakes to avoid.
+
+371
+00:24:06,037 --> 00:24:10,593
+First, running the loop once, and
+expecting a trained model. Learning takes
+
+372
+00:24:10,593 --> 00:24:11,626
+many small steps.
+
+373
+00:24:12,076 --> 00:24:16,821
+Second, forgetting to divide the gradient
+by the number of examples. The step
+
+374
+00:24:16,821 --> 00:24:18,177
+becomes far too large.
+
+375
+00:24:18,627 --> 00:24:24,238
+Third, judging a model on the same data it
+was trained on. Unit 7 explained why.
+
+376
+00:24:25,388 --> 00:24:26,177
+Your turn.
+
+377
+00:24:26,627 --> 00:24:32,309
+During training, the loss goes: zero point
+six nine, zero point five two, zero point
+
+378
+00:24:32,309 --> 00:24:37,517
+four one, zero point three five, zero
+point three one. Is the model learning?
+
+379
+00:24:37,517 --> 00:24:41,305
+And what would a loss stuck at zero point
+six nine mean?
+
+380
+00:24:41,755 --> 00:24:42,693
+Pause and think.
+
+381
+00:24:43,143 --> 00:24:48,180
+Yes, it is learning. A loss stuck at zero
+point six nine means it is still only
+
+382
+00:24:48,180 --> 00:24:48,754
+guessing.
+
+383
+00:24:49,204 --> 00:24:54,031
+A falling loss is the sign of learning.
+Zero point six nine is the loss of
+
+384
+00:24:54,031 --> 00:24:59,118
+answering one half every time. A model
+stuck there has learned nothing yet. We
+
+385
+00:24:59,118 --> 00:25:00,553
+are about to meet one.
+
+386
+00:25:01,703 --> 00:25:05,954
+Now let's put Unit 8, and the whole
+course, together with one complete
+
+387
+00:25:05,954 --> 00:25:06,439
+program.
+
+388
+00:25:06,889 --> 00:25:11,624
+We'll build a neural network with a hidden
+layer, from scratch, and train it on a
+
+389
+00:25:11,624 --> 00:25:14,079
+problem that a single neuron cannot solve.
+
+390
+00:25:15,229 --> 00:25:20,447
+Here is the problem. It is called
+exclusive or, or XOR. The answer is one
+
+391
+00:25:20,447 --> 00:25:25,383
+when exactly one of the two inputs is one.
+So one, one now gives zero.
+
+392
+00:25:25,833 --> 00:25:30,463
+Let's train the same single neuron on
+these new labels, for a thousand rounds.
+
+393
+00:25:30,913 --> 00:25:35,823
+The predictions are all one half, and the
+weights never moved from zero. The neuron
+
+394
+00:25:35,823 --> 00:25:40,675
+learned nothing. The reason is geometry: a
+single neuron can only split its inputs
+
+395
+00:25:40,675 --> 00:25:44,934
+with one straight line, and no straight
+line separates these four points
+
+396
+00:25:44,934 --> 00:25:45,526
+correctly.
+
+397
+00:25:45,976 --> 00:25:50,820
+For years, this simple problem was a
+famous obstacle. The answer is a hidden
+
+398
+00:25:50,820 --> 00:25:51,203
+layer.
+
+399
+00:25:52,353 --> 00:25:57,229
+Here is the plan. The network has two
+inputs, a hidden layer of four neurons
+
+400
+00:25:57,229 --> 00:26:00,502
+with ReLU, and one output neuron with a
+sigmoid.
+
+401
+00:26:00,952 --> 00:26:06,525
+Step one. Start with small random weights,
+drawn from a normal distribution. That is
+
+402
+00:26:06,525 --> 00:26:06,989
+Unit 7.
+
+403
+00:26:07,439 --> 00:26:13,173
+Step two. The forward pass: two matrix
+products, with an activation after each.
+
+404
+00:26:13,173 --> 00:26:14,479
+Units 1, 2, and 3.
+
+405
+00:26:14,929 --> 00:26:19,559
+Step three. The backward pass: the error
+at the output, sent back through the
+
+406
+00:26:19,559 --> 00:26:21,543
+layers by the chain rule. Unit 4.
+
+407
+00:26:21,993 --> 00:26:25,321
+Step four. The update: gradient descent,
+from Unit 5.
+
+408
+00:26:25,771 --> 00:26:30,245
+And the loss that drives it all is
+cross-entropy, from Unit 6. The whole
+
+409
+00:26:30,245 --> 00:26:31,488
+course, in one loop.
+
+410
+00:26:32,638 --> 00:26:36,985
+Steps one and two. The weights of the
+hidden layer are a two by four matrix of
+
+411
+00:26:36,985 --> 00:26:41,444
+random numbers, and the weights of the
+output layer are four by one. Why random?
+
+412
+00:26:41,444 --> 00:26:45,624
+If every weight started at zero, every
+hidden neuron would compute the same
+
+413
+00:26:45,624 --> 00:26:49,470
+thing, and get the same gradient. They
+would stay identical for ever.
+
+414
+00:26:49,920 --> 00:26:55,375
+The forward pass is two lines. h holds the
+hidden layer, after the ReLU. p holds
+
+415
+00:26:55,375 --> 00:26:56,427
+the predictions.
+
+416
+00:26:56,877 --> 00:27:02,632
+h has four rows and four columns: four
+examples, and four hidden neurons. p has
+
+417
+00:27:02,632 --> 00:27:04,599
+one prediction per example.
+
+418
+00:27:05,049 --> 00:27:09,188
+Before any training, the predictions are
+just noise from the random weights.
+
+419
+00:27:10,338 --> 00:27:13,431
+Step three, the backward pass. It is also
+two lines.
+
+420
+00:27:13,881 --> 00:27:19,025
+d2 is the error at the output: the
+predictions minus the labels, divided by
+
+421
+00:27:19,025 --> 00:27:20,260
+the four examples.
+
+422
+00:27:20,710 --> 00:27:25,812
+d1 is the error of the hidden layer. We
+send d2 back through the output weights,
+
+423
+00:27:25,812 --> 00:27:31,104
+and multiply by the slope of the ReLU:
+one where a hidden neuron was active, and
+
+424
+00:27:31,104 --> 00:27:32,507
+zero where it was off.
+
+425
+00:27:32,957 --> 00:27:38,163
+Each gradient is then the inputs of that
+layer, transposed, times the error of that
+
+426
+00:27:38,163 --> 00:27:43,368
+layer. The same recipe as Lesson 5, used
+twice. And notice the shapes: four by one,
+
+427
+00:27:43,368 --> 00:27:48,573
+and two by four. Each gradient has exactly
+the shape of the weights it will update.
+
+428
+00:27:49,723 --> 00:27:52,283
+Here is the complete program, and a real
+run.
+
+429
+00:27:52,733 --> 00:27:54,973
+The data, and the random starting weights.
+
+430
+00:27:55,423 --> 00:28:00,160
+Inside the loop, the forward pass, and the
+backward pass. The four lines you just
+
+431
+00:28:00,160 --> 00:28:00,394
+saw.
+
+432
+00:28:00,844 --> 00:28:06,176
+Then the update. Each weight matrix moves
+against its gradient, with a learning rate
+
+433
+00:28:06,176 --> 00:28:08,524
+of zero point five. So do the biases.
+
+434
+00:28:08,974 --> 00:28:14,909
+The loss starts at zero point six nine
+six: guessing. After a hundred rounds, it
+
+435
+00:28:14,909 --> 00:28:20,473
+is zero point zero five nine. After two
+thousand, zero point zero zero one.
+
+436
+00:28:20,923 --> 00:28:26,015
+And the final predictions are zero, one,
+one, zero. The network has learned XOR,
+
+437
+00:28:26,015 --> 00:28:31,295
+the problem that a single neuron could not
+touch. The hidden layer built its own new
+
+438
+00:28:31,295 --> 00:28:35,067
+features, and the output neuron drew its
+line through those.
+
+439
+00:28:35,517 --> 00:28:41,285
+Eighteen lines. No library except NumPy.
+Every large model you have heard of trains
+
+440
+00:28:41,285 --> 00:28:44,882
+with this same loop: forward, loss,
+backward, update.
+
+441
+00:28:46,032 --> 00:28:49,509
+Look at how much of this course is inside
+those eighteen lines.
+
+442
+00:28:49,959 --> 00:28:52,818
+Unit 1, functions: the sigmoid and the
+ReLU.
+
+443
+00:28:53,268 --> 00:28:58,175
+Units 2 and 3, vectors and matrices: every
+layer is a matrix product.
+
+444
+00:28:58,625 --> 00:29:02,571
+Unit 4, derivatives: the chain rule gave
+us backpropagation.
+
+445
+00:29:03,021 --> 00:29:06,477
+Unit 5, gradient descent: the update, and
+the learning rate.
+
+446
+00:29:06,927 --> 00:29:11,245
+Unit 6, probability: the output is a
+probability, and the loss is
+
+447
+00:29:11,245 --> 00:29:12,175
+cross-entropy.
+
+448
+00:29:12,625 --> 00:29:17,700
+And Unit 7, statistics: random starting
+weights, and a loss that is a mean over
+
+449
+00:29:17,700 --> 00:29:18,279
+the data.
+
+450
+00:29:19,429 --> 00:29:21,285
+Here are the key terms from this unit.
+
+451
+00:29:21,735 --> 00:29:25,127
+A neuron is a weighted sum, followed by an
+activation.
+
+452
+00:29:25,577 --> 00:29:30,381
+An activation is the function that bends
+the output, such as the sigmoid or the
+
+453
+00:29:30,381 --> 00:29:30,867
+ReLU.
+
+454
+00:29:31,317 --> 00:29:34,475
+The forward pass computes the prediction,
+layer by layer.
+
+455
+00:29:34,925 --> 00:29:37,933
+The loss is one number for how wrong the
+predictions are.
+
+456
+00:29:38,383 --> 00:29:42,372
+Backpropagation is the chain rule, used to
+find every gradient.
+
+457
+00:29:42,822 --> 00:29:46,257
+And the training loop repeats forward,
+loss, backward, update.
+
+458
+00:29:47,407 --> 00:29:49,241
+Here is Unit 8 in four lines.
+
+459
+00:29:49,691 --> 00:29:53,787
+A neuron computes a weighted sum, and
+passes it through an activation.
+
+460
+00:29:54,237 --> 00:29:58,056
+A layer is a matrix product, and a network
+is layers in a row.
+
+461
+00:29:58,506 --> 00:30:02,794
+Backpropagation gives each weight its
+gradient: the error, times the input.
+
+462
+00:30:03,244 --> 00:30:07,084
+And training repeats four steps: forward,
+loss, backward, update.
+
+463
+00:30:08,234 --> 00:30:09,770
+One last question for you.
+
+464
+00:30:10,220 --> 00:30:15,105
+A network is training, and you print the
+loss. It goes: zero point seven, zero
+
+465
+00:30:15,105 --> 00:30:20,428
+point seven one, zero point nine five, one
+point eight, four point two. What is going
+
+466
+00:30:20,428 --> 00:30:22,871
+wrong? And what would you change first?
+
+467
+00:30:23,321 --> 00:30:24,259
+Pause and think.
+
+468
+00:30:24,709 --> 00:30:27,184
+The steps are too big. Lower the learning
+rate.
+
+469
+00:30:27,634 --> 00:30:32,938
+A loss that climbs faster and faster means
+every update overshoots the bottom of the
+
+470
+00:30:32,938 --> 00:30:37,990
+valley, and lands higher on the other
+side. That is the diverging walk from Unit
+
+471
+00:30:37,990 --> 00:30:40,263
+5. A smaller learning rate fixes it.
+
+472
+00:30:41,413 --> 00:30:46,010
+That's Unit 8, and that's Math for AI.
+You started with numbers and functions,
+
+473
+00:30:46,010 --> 00:30:50,664
+and you finished by training a neural
+network from scratch. You now know what is
+
+474
+00:30:50,664 --> 00:30:52,293
+happening inside the models.
+
+475
+00:30:52,743 --> 00:30:55,623
+If this helped, subscribe to Sigma AI
+Academy.
+
+476
+00:30:56,073 --> 00:31:00,897
+Next comes a new course: Machine Learning
+Foundations, where we put this math to
+
+477
+00:31:00,897 --> 00:31:01,983
+work on real data.
+
