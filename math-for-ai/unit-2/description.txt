@@ -1,0 +1,86 @@
+Vectors carry all the data in artificial intelligence. Learn what a vector is and how a house, a photo or a word becomes one, how to add and scale vectors, how to measure a vector's length and the distance between two vectors, what the dot product is and why it is the heart of every neuron, and how cosine similarity compares directions, which is the idea behind embeddings and search by meaning. Every lesson is followed by a step-by-step worked example with a trace table, tips and a practice question, and the video ends with one complete Python program: a tiny movie recommender built from vectors. Every program shown has been run, and its real output is on screen.
+
+Course: Math for AI · Unit 2: Vectors
+Previous: Math for AI, Unit 1: Numbers, Functions and Graphs
+Next: Math for AI, Unit 3: Matrices
+
+0:00 Introduction
+0:44 Lesson 1: What a vector is
+1:28 A vector as a point, and as an arrow
+2:05 A vector in NumPy
+2:26 Everything is a vector
+2:54 Worked example: a picture as a vector
+3:18 The program
+3:44 Step by step
+4:12 Result and tips
+4:34 Common mistakes
+4:59 Your turn
+5:24 Lesson 2: Adding and scaling
+5:37 Adding two vectors
+6:02 Scaling a vector
+6:28 In NumPy
+6:48 Why it matters in AI
+7:19 Worked example: the average student
+7:37 The program
+8:00 Step by step
+8:21 Result and tips
+8:42 Common mistakes
+9:06 Your turn
+9:23 Lesson 3: Length and distance
+9:35 The length of a vector
+10:00 The length formula
+10:21 The distance between two vectors
+10:48 In NumPy
+11:09 Why distance matters
+11:45 Worked example: the nearest song
+12:03 The program
+12:27 Step by step
+12:54 Result and tips
+13:17 Common mistakes
+13:44 Your turn
+14:03 Lesson 4: The dot product
+14:14 The dot product
+14:41 In NumPy
+15:06 What the dot product tells you
+15:47 A neuron is a dot product
+16:28 Worked example: a neuron with three inputs
+16:49 The program
+17:10 Step by step
+17:33 Result and tips
+17:52 Common mistakes
+18:16 Your turn
+18:35 Lesson 5: Cosine similarity and embeddings
+18:46 Direction, not length
+19:20 Cosine similarity
+19:43 Reading the cosine
+20:23 In NumPy
+20:39 Embeddings
+21:17 Worked example: which words are similar?
+21:36 The program
+21:56 Step by step
+22:25 Result and tips
+22:49 Common mistakes
+23:10 Your turn
+23:32 Putting Unit 2 together: a movie recommender
+23:46 The problem
+24:21 Step 1: the vectors
+24:40 Step 2: the cos function
+25:02 Step 4: the best
+25:53 Vectors in modern AI
+26:32 Key terms from Unit 2
+26:57 Unit 2 in four lines
+27:17 Your turn
+
+Math for AI, the complete course (8 units):
+• Unit 1: Numbers, Functions and Graphs
+▶ Unit 2: Vectors  (you are here)
+• Unit 3: Matrices
+• Unit 4: Derivatives and Slopes
+• Unit 5: Gradients and Gradient Descent
+• Unit 6: Probability
+• Unit 7: Statistics and Distributions
+• Unit 8: The Math Inside a Neural Network
+Follow the whole course in order in the "Math for AI (Full Course)" playlist.
+
+Sigma AI Academy teaches artificial intelligence from the ground up: what AI is, how machine learning and neural networks work, large language models, and how to build with AI.
+#MathForAI #LinearAlgebra #AI

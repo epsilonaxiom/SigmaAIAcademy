@@ -1,0 +1,2070 @@
+1
+00:00:00,000 --> 00:00:02,048
+Welcome to Sigma AI Academy.
+
+2
+00:00:02,498 --> 00:00:04,951
+This is Math for AI, Unit 2: vectors.
+
+3
+00:00:05,401 --> 00:00:09,853
+In Unit 1, a model was a function that
+took a number and gave back a number. But
+
+4
+00:00:09,853 --> 00:00:14,472
+real data is never one number. A house has
+a size, a number of rooms, and an age. A
+
+5
+00:00:14,472 --> 00:00:19,146
+photo has millions of pixels. So we need a
+way to handle many numbers as one object.
+
+6
+00:00:19,146 --> 00:00:22,596
+That object is the vector, and it carries
+all the data in AI.
+
+7
+00:00:23,046 --> 00:00:24,731
+First, you'll see what a vector is.
+
+8
+00:00:25,181 --> 00:00:27,037
+Then you'll add vectors, and scale them.
+
+9
+00:00:27,487 --> 00:00:30,069
+You'll measure their length, and the
+distance between them.
+
+10
+00:00:30,519 --> 00:00:34,380
+You'll meet the dot product, the most
+important operation in AI.
+
+11
+00:00:34,830 --> 00:00:38,542
+And you'll compare directions, which is
+how machines compare meanings.
+
+12
+00:00:38,992 --> 00:00:42,939
+After each lesson, we work through an
+example together, step by step.
+
+13
+00:00:44,089 --> 00:00:45,859
+Lesson 1. What a vector is.
+
+14
+00:00:46,309 --> 00:00:50,948
+A vector is an ordered list of numbers.
+That's all. But there are two useful ways
+
+15
+00:00:50,948 --> 00:00:51,749
+to look at it.
+
+16
+00:00:52,899 --> 00:00:55,289
+Here is a house, described for a price
+model.
+
+17
+00:00:55,739 --> 00:01:00,231
+It has one hundred and twenty square
+metres, three rooms, and it is fifteen
+
+18
+00:01:00,231 --> 00:01:04,663
+years old. Written together, in square
+brackets, those three numbers are a
+
+19
+00:01:04,663 --> 00:01:05,083
+vector.
+
+20
+00:01:05,533 --> 00:01:10,497
+Each number is called a component, and the
+order matters. The first is always the
+
+21
+00:01:10,497 --> 00:01:12,765
+size, the second is always the rooms.
+
+22
+00:01:13,215 --> 00:01:17,631
+The number of components is the dimension.
+This vector has dimension three.
+
+23
+00:01:18,081 --> 00:01:24,011
+In notation, a vector gets a bold letter,
+x, and its components get the subscripts
+
+24
+00:01:24,011 --> 00:01:26,977
+you met in Unit 1: x one, x two, x three.
+
+25
+00:01:28,127 --> 00:01:32,560
+The second way to look at a vector is as a
+picture. That only works in two
+
+26
+00:01:32,560 --> 00:01:35,316
+dimensions, but it builds the right
+intuition.
+
+27
+00:01:35,766 --> 00:01:39,827
+Take the vector three, two. Go three to
+the right, and two up. You arrive at a
+
+28
+00:01:39,827 --> 00:01:40,139
+point.
+
+29
+00:01:40,589 --> 00:01:45,595
+Or draw an arrow from the origin to that
+point. The arrow has a length, and it has
+
+30
+00:01:45,595 --> 00:01:46,328
+a direction.
+
+31
+00:01:46,778 --> 00:01:51,454
+Both pictures are the same vector. The
+point view is useful when vectors are
+
+32
+00:01:51,454 --> 00:01:55,823
+data. The arrow view is useful when we add
+them, or compare directions.
+
+33
+00:01:56,273 --> 00:02:01,265
+With three components, you would need a
+third axis. With a thousand, nobody can
+
+34
+00:02:01,265 --> 00:02:04,551
+draw it. But the math works in exactly the
+same way.
+
+35
+00:02:05,701 --> 00:02:08,111
+In Python, a vector is a NumPy array.
+
+36
+00:02:08,561 --> 00:02:09,607
+Here is our house.
+
+37
+00:02:10,057 --> 00:02:14,941
+Its shape is three, with a comma. That is
+NumPy's way of saying: one list, with
+
+38
+00:02:14,941 --> 00:02:15,966
+three components.
+
+39
+00:02:16,416 --> 00:02:21,740
+Square brackets pick out one component.
+Remember that Python counts from zero, so
+
+40
+00:02:21,740 --> 00:02:25,355
+position zero is the size, and position
+two is the age.
+
+41
+00:02:26,505 --> 00:02:31,347
+In AI, absolutely everything is turned
+into a vector before a model sees it.
+
+42
+00:02:31,797 --> 00:02:35,637
+A row of a table is a vector. Each column
+gives one component.
+
+43
+00:02:36,087 --> 00:02:40,333
+A picture is a vector: the brightness of
+every pixel, one after the other.
+
+44
+00:02:40,783 --> 00:02:44,857
+A sound is a vector of loudness values,
+thousands for each second.
+
+45
+00:02:45,307 --> 00:02:50,135
+And a word is a vector too. A language
+model gives every word a list of hundreds
+
+46
+00:02:50,135 --> 00:02:53,755
+of numbers. We'll come back to that at the
+end of this unit.
+
+47
+00:02:54,905 --> 00:03:00,153
+Let's work through an example. A tiny grey
+picture has two rows and two columns of
+
+48
+00:03:00,153 --> 00:03:04,953
+pixels. Each pixel is a brightness, from
+zero for black, to two hundred and
+
+49
+00:03:04,953 --> 00:03:06,297
+fifty-five for white.
+
+50
+00:03:06,747 --> 00:03:11,670
+We'll turn the picture into a vector, and
+then work out the dimension for a picture
+
+51
+00:03:11,670 --> 00:03:15,882
+of twenty-eight by twenty-eight pixels,
+the size of a famous dataset of
+
+52
+00:03:15,882 --> 00:03:17,009
+handwritten digits.
+
+53
+00:03:18,159 --> 00:03:19,353
+Here is the program.
+
+54
+00:03:19,803 --> 00:03:23,195
+The picture is a small table: two rows of
+two pixels.
+
+55
+00:03:23,645 --> 00:03:28,211
+Flatten reads the table row by row, and
+lays the values out in one line.
+
+56
+00:03:28,661 --> 00:03:32,802
+The result is a vector with four
+components: zero, two hundred and
+
+57
+00:03:32,802 --> 00:03:36,127
+fifty-five, one hundred and twenty-eight,
+sixty-four.
+
+58
+00:03:36,577 --> 00:03:40,193
+For a picture of twenty-eight by
+twenty-eight, the dimension is
+
+59
+00:03:40,193 --> 00:03:43,809
+twenty-eight times twenty-eight: seven
+hundred and eighty-four.
+
+60
+00:03:44,959 --> 00:03:47,050
+Let's put a few vectors side by side.
+
+61
+00:03:47,500 --> 00:03:50,081
+A place on a map: two numbers. Dimension
+two.
+
+62
+00:03:50,531 --> 00:03:51,833
+Our house: three numbers.
+
+63
+00:03:52,283 --> 00:03:54,075
+The tiny picture: four pixels.
+
+64
+00:03:54,525 --> 00:03:58,066
+A handwritten digit: seven hundred and
+eighty-four pixels.
+
+65
+00:03:58,516 --> 00:04:03,636
+And a word inside a language model: often
+a thousand numbers or more. Nobody can
+
+66
+00:04:03,636 --> 00:04:09,012
+picture a thousand dimensions, and nobody
+needs to. The rules you learn today in two
+
+67
+00:04:09,012 --> 00:04:11,124
+dimensions stay exactly the same.
+
+68
+00:04:12,274 --> 00:04:16,735
+The result: the tiny picture is a vector
+of dimension four, and a picture of
+
+69
+00:04:16,735 --> 00:04:21,021
+twenty-eight by twenty-eight has dimension
+seven hundred and eighty-four.
+
+70
+00:04:21,471 --> 00:04:24,863
+A tip. In AI, dimension simply means: how
+many numbers.
+
+71
+00:04:25,313 --> 00:04:30,407
+Another tip. Every example must use the
+same order of components. If size comes
+
+72
+00:04:30,407 --> 00:04:33,761
+first for one house, it comes first for
+all of them.
+
+73
+00:04:34,911 --> 00:04:36,233
+Three mistakes to avoid.
+
+74
+00:04:36,683 --> 00:04:41,094
+First, mixing up the order of the
+components. To a model, three rooms and
+
+75
+00:04:41,094 --> 00:04:43,873
+three square metres are very different
+things.
+
+76
+00:04:44,323 --> 00:04:48,420
+Second, thinking a vector must be
+something you can draw. Most can't be
+
+77
+00:04:48,420 --> 00:04:49,805
+drawn, and that is fine.
+
+78
+00:04:50,255 --> 00:04:55,055
+Third, confusing the dimension with the
+values. The vector one million, two
+
+79
+00:04:55,055 --> 00:04:58,639
+million has large values, but its
+dimension is only two.
+
+80
+00:04:59,789 --> 00:05:00,579
+Your turn.
+
+81
+00:05:01,029 --> 00:05:06,245
+A colour is stored as three numbers, from
+zero to two hundred and fifty-five: red,
+
+82
+00:05:06,245 --> 00:05:11,461
+green, and blue. What is the dimension?
+And how do you write pure red as a vector?
+
+83
+00:05:11,911 --> 00:05:12,849
+Pause and think.
+
+84
+00:05:13,299 --> 00:05:18,121
+The dimension is three, and pure red is
+two hundred and fifty-five, zero, zero.
+
+85
+00:05:18,571 --> 00:05:23,211
+All of the red, none of the green, none of
+the blue. And the order matters: red must
+
+86
+00:05:23,211 --> 00:05:23,819
+come first.
+
+87
+00:05:24,969 --> 00:05:26,803
+Lesson 2. Adding, and scaling.
+
+88
+00:05:27,253 --> 00:05:32,296
+There are only two basic things you can do
+with vectors. You can add two of them, and
+
+89
+00:05:32,296 --> 00:05:36,448
+you can multiply one by a number.
+Everything else is built from these.
+
+90
+00:05:37,598 --> 00:05:40,606
+To add two vectors, add them component by
+component.
+
+91
+00:05:41,056 --> 00:05:42,784
+Here is a, the vector three, one.
+
+92
+00:05:43,234 --> 00:05:47,031
+And here is b, the vector one, two. We
+draw it starting where a ends.
+
+93
+00:05:47,481 --> 00:05:52,688
+The sum goes from the start to the finish.
+Three plus one is four. One plus two is
+
+94
+00:05:52,688 --> 00:05:55,545
+three. So a plus b is the vector four,
+three.
+
+95
+00:05:55,995 --> 00:06:01,126
+Think of two moves, one after the other.
+Adding vectors combines them into a single
+
+96
+00:06:01,126 --> 00:06:01,435
+move.
+
+97
+00:06:02,585 --> 00:06:07,402
+To scale a vector, multiply every
+component by the same number. That number
+
+98
+00:06:07,402 --> 00:06:08,623
+is called a scalar.
+
+99
+00:06:09,073 --> 00:06:10,715
+Here is a, the vector two, one.
+
+100
+00:06:11,165 --> 00:06:15,795
+Two times a is four, two. The arrow points
+the same way, and is twice as long.
+
+101
+00:06:16,245 --> 00:06:21,195
+Minus one times a is minus two, minus one.
+The same length, in the opposite
+
+102
+00:06:21,195 --> 00:06:21,855
+direction.
+
+103
+00:06:22,305 --> 00:06:27,457
+So scaling changes the length of a vector,
+and can flip it around. But it never turns
+
+104
+00:06:27,457 --> 00:06:27,639
+it.
+
+105
+00:06:28,789 --> 00:06:31,967
+NumPy does both, exactly as you'd write
+them in math.
+
+106
+00:06:32,417 --> 00:06:33,740
+Two vectors, a and b.
+
+107
+00:06:34,190 --> 00:06:35,683
+a plus b: four, three.
+
+108
+00:06:36,133 --> 00:06:37,605
+Two times a: six, two.
+
+109
+00:06:38,055 --> 00:06:42,748
+And subtraction works the same way,
+component by component: two, minus one.
+
+110
+00:06:42,748 --> 00:06:47,378
+The difference between two vectors will be
+very useful in the next lesson.
+
+111
+00:06:48,528 --> 00:06:52,176
+Why do these two simple operations matter
+so much in AI?
+
+112
+00:06:52,626 --> 00:06:57,453
+Because training is made of them. A
+model's weights form one long vector, with
+
+113
+00:06:57,453 --> 00:06:58,877
+billions of components.
+
+114
+00:06:59,327 --> 00:07:04,126
+At every training step, the model computes
+a second vector, that says how each weight
+
+115
+00:07:04,126 --> 00:07:04,916
+should change.
+
+116
+00:07:05,366 --> 00:07:09,650
+That change is scaled by a small number,
+called the learning rate, and then added
+
+117
+00:07:09,650 --> 00:07:10,443
+to the weights.
+
+118
+00:07:10,893 --> 00:07:15,869
+Scale, then add. Repeat that millions of
+times, and a model has learned. You'll see
+
+119
+00:07:15,869 --> 00:07:18,147
+where the change comes from in Unit 5.
+
+120
+00:07:19,297 --> 00:07:23,751
+Let's work through an example. Three
+students are described by two numbers
+
+121
+00:07:23,751 --> 00:07:27,062
+each: the hours they studied, and the
+hours they slept.
+
+122
+00:07:27,512 --> 00:07:32,855
+We want the average student, as a vector.
+The recipe uses both operations: add the
+
+123
+00:07:32,855 --> 00:07:35,917
+three vectors, then scale the sum by one
+third.
+
+124
+00:07:37,067 --> 00:07:38,262
+Here is the program.
+
+125
+00:07:38,712 --> 00:07:41,016
+The three students are the rows of a
+table.
+
+126
+00:07:41,466 --> 00:07:46,396
+We add the three rows. The total is twelve
+hours of study, and twenty-one hours of
+
+127
+00:07:46,396 --> 00:07:46,757
+sleep.
+
+128
+00:07:47,207 --> 00:07:52,407
+Dividing by three scales the total by one
+third. The average student studied four
+
+129
+00:07:52,407 --> 00:07:53,884
+hours, and slept seven.
+
+130
+00:07:54,334 --> 00:07:59,774
+NumPy can do it in one call. Mean, with
+axis zero, averages down each column.
+
+131
+00:08:00,924 --> 00:08:01,927
+Let's trace it.
+
+132
+00:08:02,377 --> 00:08:04,297
+Start with the first student: two, eight.
+
+133
+00:08:04,747 --> 00:08:08,651
+Add the second. Two plus four is six.
+Eight plus six is fourteen.
+
+134
+00:08:09,101 --> 00:08:13,709
+Add the third. Six plus six is twelve.
+Fourteen plus seven is twenty-one.
+
+135
+00:08:14,159 --> 00:08:19,959
+Now scale by one third. Twelve divided by
+three is four. Twenty-one divided by three
+
+136
+00:08:19,959 --> 00:08:20,580
+is seven.
+
+137
+00:08:21,730 --> 00:08:24,994
+The result: the average student is the
+vector four, seven.
+
+138
+00:08:25,444 --> 00:08:30,500
+A tip. In addition and scaling, each
+component is handled on its own. The hours
+
+139
+00:08:30,500 --> 00:08:33,252
+of study never mix with the hours of
+sleep.
+
+140
+00:08:33,702 --> 00:08:38,554
+Another tip. The average of a group of
+vectors is the centre of the group. Many
+
+141
+00:08:38,554 --> 00:08:41,809
+algorithms describe a whole groupby this
+one vector.
+
+142
+00:08:42,959 --> 00:08:44,281
+Three mistakes to avoid.
+
+143
+00:08:44,731 --> 00:08:49,586
+First, adding vectors of different
+dimensions. It makes no sense, and NumPy
+
+144
+00:08:49,586 --> 00:08:50,342
+will refuse.
+
+145
+00:08:50,792 --> 00:08:56,202
+Second, a trap for programmers. The plus
+sign on plain Python lists does not add
+
+146
+00:08:56,202 --> 00:09:00,328
+them. It joins them into one longer list.
+Use NumPy arrays.
+
+147
+00:09:00,778 --> 00:09:05,535
+Third, scaling only one of the components.
+A scalar multiplies all of them.
+
+148
+00:09:06,685 --> 00:09:07,475
+Your turn.
+
+149
+00:09:07,925 --> 00:09:13,130
+a is the vector one, four. b is the vector
+three, minus two. What is two a, plus b?
+
+150
+00:09:13,580 --> 00:09:14,519
+Pause and think.
+
+151
+00:09:14,969 --> 00:09:15,843
+Five, six.
+
+152
+00:09:16,293 --> 00:09:21,544
+Scale first: two a is two, eight. Then add
+b. Two plus three is five, and eight minus
+
+153
+00:09:21,544 --> 00:09:22,224
+two is six.
+
+154
+00:09:23,374 --> 00:09:25,273
+Lesson 3. Length, and distance.
+
+155
+00:09:25,723 --> 00:09:30,742
+Once data is made of vectors, we can ask a
+very useful question: how far apart are
+
+156
+00:09:30,742 --> 00:09:34,171
+two of them? Things that are close
+together are similar.
+
+157
+00:09:35,321 --> 00:09:38,414
+Start with the length of one vector. Here
+is three, four.
+
+158
+00:09:38,864 --> 00:09:40,165
+It goes three to the right.
+
+159
+00:09:40,615 --> 00:09:44,882
+And four up. Together with the arrow, that
+makes a triangle with a right angle.
+
+160
+00:09:45,332 --> 00:09:50,207
+So we can use the rule of Pythagoras.
+Three squared is nine. Four squared is
+
+161
+00:09:50,207 --> 00:09:55,081
+sixteen. The sum is twenty-five, and the
+square root of twenty-five is five.
+
+162
+00:09:55,531 --> 00:09:59,755
+The length of this vector is five. Another
+name for the length is the norm.
+
+163
+00:10:00,905 --> 00:10:02,761
+Here is the rule for any dimension.
+
+164
+00:10:03,211 --> 00:10:08,227
+Square every component, add the squares,
+and take the square root. The double bars
+
+165
+00:10:08,227 --> 00:10:10,123
+around v mean: the length of v.
+
+166
+00:10:10,573 --> 00:10:15,737
+With two components, it is Pythagoras.
+With a thousand, it is the same sum, only
+
+167
+00:10:15,737 --> 00:10:20,579
+longer. And you already know how to read
+it: a sigma, inside a square root.
+
+168
+00:10:21,729 --> 00:10:25,270
+Now the distance between two vectors.
+Think of them as points.
+
+169
+00:10:25,720 --> 00:10:28,877
+Here is a, at one, one. And here is b, at
+four, five.
+
+170
+00:10:29,327 --> 00:10:34,709
+The step from a to b is the difference, b
+minus a. Four minus one is three. Five
+
+171
+00:10:34,709 --> 00:10:35,919
+minus one is four.
+
+172
+00:10:36,369 --> 00:10:41,108
+The distance is simply the length of that
+difference. We just saw that the length of
+
+173
+00:10:41,108 --> 00:10:42,236
+three, four is five.
+
+174
+00:10:42,686 --> 00:10:47,273
+So the recipe is: subtract, then measure
+the length. It works in any dimension.
+
+175
+00:10:48,423 --> 00:10:53,337
+In NumPy, the length function is called
+norm, and it lives in the linear algebra
+
+176
+00:10:53,337 --> 00:10:53,756
+module.
+
+177
+00:10:54,206 --> 00:10:55,934
+The length of three, four is five.
+
+178
+00:10:56,384 --> 00:11:01,013
+For the distance, subtract first, and take
+the norm of the difference. Five again.
+
+179
+00:11:01,463 --> 00:11:06,268
+It works in three dimensions too. The
+length of one, two, two is three, because
+
+180
+00:11:06,268 --> 00:11:08,397
+one, plus four, plus four, is nine.
+
+181
+00:11:09,547 --> 00:11:12,384
+Distance is one of the most useful tools
+in AI.
+
+182
+00:11:12,834 --> 00:11:17,448
+If two customers have vectors that are
+close together, they probably like the
+
+183
+00:11:17,448 --> 00:11:19,725
+same things. That is a recommendation.
+
+184
+00:11:20,175 --> 00:11:25,736
+If a new flower is close to flowers of one
+species, it is probably that species. That
+
+185
+00:11:25,736 --> 00:11:28,943
+was k nearest neighbours, from the Python
+course.
+
+186
+00:11:29,393 --> 00:11:34,425
+If the points form groups, with large gaps
+between them, a program can find those
+
+187
+00:11:34,425 --> 00:11:37,158
+groups by itself. That is called
+clustering.
+
+188
+00:11:37,608 --> 00:11:42,228
+And if one point is far from all the
+others, something unusual happened. That
+
+189
+00:11:42,228 --> 00:11:44,328
+is how banks spot strange payments.
+
+190
+00:11:45,478 --> 00:11:51,092
+Let's work through an example. A music app
+describes each song with two numbers: its
+
+191
+00:11:51,092 --> 00:11:55,035
+energy, and its happiness. It has three
+songs: A, B, and C.
+
+192
+00:11:55,485 --> 00:12:00,363
+You've just enjoyed a song at four, two.
+Which of the three is the nearest? We need
+
+193
+00:12:00,363 --> 00:12:01,949
+one distance for each song.
+
+194
+00:12:03,099 --> 00:12:04,294
+Here is the program.
+
+195
+00:12:04,744 --> 00:12:08,691
+The three songs are the rows of a table,
+and q is the song you liked.
+
+196
+00:12:09,141 --> 00:12:14,389
+Songs minus q subtracts q from every row
+at once. Then norm, with axis one,
+
+197
+00:12:14,389 --> 00:12:16,629
+measures the length of each row.
+
+198
+00:12:17,079 --> 00:12:21,196
+The distances are five, two point two
+four, and three point one six.
+
+199
+00:12:21,646 --> 00:12:26,595
+Arg min gives the position of the smallest
+one: position one, which is song B.
+
+200
+00:12:27,745 --> 00:12:29,431
+Let's trace the three distances.
+
+201
+00:12:29,881 --> 00:12:34,888
+Song A. The difference is minus three,
+four. Nine plus sixteen is twenty-five,
+
+202
+00:12:34,888 --> 00:12:36,686
+and the square root is five.
+
+203
+00:12:37,136 --> 00:12:42,044
+Song B. The difference is one, two. One
+plus four is five, and the square root is
+
+204
+00:12:42,044 --> 00:12:43,195
+two point two four.
+
+205
+00:12:43,645 --> 00:12:48,844
+Song C. The difference is three, minus
+one. Nine plus one is ten, and the square
+
+206
+00:12:48,844 --> 00:12:50,663
+root is three point one six.
+
+207
+00:12:51,113 --> 00:12:53,481
+The smallest distance belongs to song B.
+
+208
+00:12:54,631 --> 00:12:58,727
+The result: song B is the nearest, at a
+distance of two point two four.
+
+209
+00:12:59,177 --> 00:13:03,249
+A tip. A minus sign in the difference
+disappears when you square it. So it
+
+210
+00:13:03,249 --> 00:13:06,111
+doesn't matter which vector you subtract
+from which.
+
+211
+00:13:06,561 --> 00:13:11,153
+Another tip. If you only want to know
+which is nearest, you can skip the square
+
+212
+00:13:11,153 --> 00:13:15,979
+root. Five is smaller than ten, and it is
+smaller than twenty-five, with or without
+
+213
+00:13:15,979 --> 00:13:16,502
+the root.
+
+214
+00:13:17,652 --> 00:13:18,975
+Three mistakes to avoid.
+
+215
+00:13:19,425 --> 00:13:23,137
+First, forgetting the square root when the
+distance itself is asked for.
+
+216
+00:13:23,587 --> 00:13:28,393
+Second, adding the differences without
+squaring them. Minus three plus four would
+
+217
+00:13:28,393 --> 00:13:31,181
+give one, as if the songs were almost the
+same.
+
+218
+00:13:31,631 --> 00:13:36,475
+Third, comparing components on very
+different scales. If one is a salary in
+
+219
+00:13:36,475 --> 00:13:41,835
+dollars, and another is an age in years,
+the salary decides everything. That is why
+
+220
+00:13:41,835 --> 00:13:43,514
+features are scaled first.
+
+221
+00:13:44,664 --> 00:13:45,453
+Your turn.
+
+222
+00:13:45,903 --> 00:13:47,887
+What is the length of the vector six,
+eight?
+
+223
+00:13:48,337 --> 00:13:49,276
+Pause and think.
+
+224
+00:13:49,726 --> 00:13:50,281
+Ten.
+
+225
+00:13:50,731 --> 00:13:55,586
+Six squared is thirty-six. Eight squared
+is sixty-four. Together that is one
+
+226
+00:13:55,586 --> 00:14:00,313
+hundred, and the square root of one
+hundred is ten. It is our three, four,
+
+227
+00:14:00,313 --> 00:14:02,165
+five triangle, scaled by two.
+
+228
+00:14:03,315 --> 00:14:05,129
+Lesson 4. The dot product.
+
+229
+00:14:05,579 --> 00:14:10,833
+If you counted every calculation inside a
+running AI model, almost all of them
+
+230
+00:14:10,833 --> 00:14:13,493
+would belong to one operation. This one.
+
+231
+00:14:14,643 --> 00:14:19,391
+The dot product takes two vectors of the
+same dimension, and gives back a single
+
+232
+00:14:19,391 --> 00:14:19,806
+number.
+
+233
+00:14:20,256 --> 00:14:25,297
+Multiply the first components together.
+Multiply the second components together.
+
+234
+00:14:25,297 --> 00:14:28,384
+Carry on to the end, and add up all the
+products.
+
+235
+00:14:28,834 --> 00:14:34,386
+You've seen this before. In Unit 1 we
+called it a weighted sum: sigma, w i times
+
+236
+00:14:34,386 --> 00:14:39,591
+x i. The dot product is the same thing,
+with a shorter name and a dot for a
+
+237
+00:14:39,591 --> 00:14:40,077
+symbol.
+
+238
+00:14:41,227 --> 00:14:42,421
+Let's compute one.
+
+239
+00:14:42,871 --> 00:14:45,474
+a is one, two, three. b is four, five,
+six.
+
+240
+00:14:45,924 --> 00:14:51,625
+By hand: one times four, plus two times
+five, plus three times six. That is four,
+
+241
+00:14:51,625 --> 00:14:54,159
+plus ten, plus eighteen: thirty-two.
+
+242
+00:14:54,609 --> 00:14:57,211
+NumPy's dot function gives the same
+answer.
+
+243
+00:14:57,661 --> 00:15:03,118
+And there is a shortcut that you'll see in
+all modern code: the at sign. a at b means
+
+244
+00:15:03,118 --> 00:15:04,851
+the dot product of a and b.
+
+245
+00:15:06,001 --> 00:15:11,357
+The dot product is more than arithmetic.
+It measures how much two vectors point the
+
+246
+00:15:11,357 --> 00:15:13,809
+same way. Take a, the vector two, one.
+
+247
+00:15:14,259 --> 00:15:19,759
+Compare it with b, one, two. They point in
+a similar direction. The dot product is
+
+248
+00:15:19,759 --> 00:15:21,704
+two plus two: four. Positive.
+
+249
+00:15:22,154 --> 00:15:27,877
+Now c, minus one, two. It stands at a
+right angle to a. The dot product is minus
+
+250
+00:15:27,877 --> 00:15:29,237
+two plus two: zero.
+
+251
+00:15:29,687 --> 00:15:35,324
+And d, minus two, minus one, points the
+opposite way. The dot product is minus
+
+252
+00:15:35,324 --> 00:15:38,071
+four, minus one: minus five. Negative.
+
+253
+00:15:38,521 --> 00:15:43,713
+So the sign tells a story. Positive: the
+vectors agree. Zero: they have nothing to
+
+254
+00:15:43,713 --> 00:15:46,499
+do with each other. Negative: they
+disagree.
+
+255
+00:15:47,649 --> 00:15:53,729
+Now look again at the neuron from Unit 1.
+With one input, it computed w x plus b.
+
+256
+00:15:54,179 --> 00:15:59,119
+With many inputs, the inputs form a
+vector, x. And the neuron has one weight
+
+257
+00:15:59,119 --> 00:16:02,499
+for each input, so the weights form a
+vector too, w.
+
+258
+00:16:02,949 --> 00:16:07,472
+The neuron computes the dot product of w
+and x, and adds the bias.
+
+259
+00:16:07,922 --> 00:16:12,750
+Read it with the picture in mind. The
+weights describe a pattern that the neuron
+
+260
+00:16:12,750 --> 00:16:17,699
+is looking for. When the input points the
+same way as the weights, the dot product
+
+261
+00:16:17,699 --> 00:16:19,570
+is large, and the neuron fires.
+
+262
+00:16:20,020 --> 00:16:25,683
+A layer of a network is many neurons, so
+it is many dot products at once. That will
+
+263
+00:16:25,683 --> 00:16:27,252
+be a matrix, in Unit 3.
+
+264
+00:16:28,402 --> 00:16:33,545
+Let's work through an example. A student
+studied five hours, slept seven hours, and
+
+265
+00:16:33,545 --> 00:16:36,210
+missed one class. That is the input
+vector.
+
+266
+00:16:36,660 --> 00:16:42,067
+The neuron's weights are zero point six,
+zero point two, and minus one. Missing a
+
+267
+00:16:42,067 --> 00:16:47,208
+class counts against you. The bias is
+minus three. We'll find z, and then the
+
+268
+00:16:47,208 --> 00:16:48,543
+sigmoid from Unit 1.
+
+269
+00:16:49,693 --> 00:16:50,887
+Here is the program.
+
+270
+00:16:51,337 --> 00:16:53,812
+The input vector, the weight vector, and
+the bias.
+
+271
+00:16:54,262 --> 00:16:57,505
+The dot product of w and x is three point
+four.
+
+272
+00:16:57,955 --> 00:17:00,664
+Adding the bias gives z: zero point four.
+
+273
+00:17:01,114 --> 00:17:06,926
+And the sigmoid of zero point four is zero
+point six. The neuron gives this student a
+
+274
+00:17:06,926 --> 00:17:09,114
+sixty percent chance of passing.
+
+275
+00:17:10,264 --> 00:17:11,800
+Let's trace the dot product.
+
+276
+00:17:12,250 --> 00:17:15,642
+The hours studied: zero point six times
+five is three.
+
+277
+00:17:16,092 --> 00:17:20,039
+The hours slept: zero point two times
+seven is one point four.
+
+278
+00:17:20,489 --> 00:17:25,910
+The classes missed: minus one times one is
+minus one. This input pulls the total
+
+279
+00:17:25,910 --> 00:17:26,249
+down.
+
+280
+00:17:26,699 --> 00:17:31,947
+The sum is three point four. Add the bias,
+minus three, and z is zero point four.
+
+281
+00:17:33,097 --> 00:17:38,217
+The result: z is zero point four, and the
+neuron's output is zero point six.
+
+282
+00:17:38,667 --> 00:17:42,592
+A tip. A negative weight means: this input
+counts against the result.
+
+283
+00:17:43,042 --> 00:17:47,801
+Another tip. The size of a weight shows
+how much its input matters. Here, one
+
+284
+00:17:47,801 --> 00:17:51,447
+missed class costs as much as five hours
+of sleep can earn.
+
+285
+00:17:52,597 --> 00:17:53,920
+Three mistakes to avoid.
+
+286
+00:17:54,370 --> 00:17:59,874
+First, expecting a vector as the answer. A
+dot product is always a single number.
+
+287
+00:18:00,324 --> 00:18:05,471
+Second, writing a star b in NumPy. That
+multiplies the matching components, but
+
+288
+00:18:05,471 --> 00:18:09,284
+does not add them up. You get a vector,
+not the dot product.
+
+289
+00:18:09,734 --> 00:18:14,778
+Third, taking the dot product of vectors
+with different dimensions. Every component
+
+290
+00:18:14,778 --> 00:18:15,750
+needs a partner.
+
+291
+00:18:16,900 --> 00:18:17,689
+Your turn.
+
+292
+00:18:18,139 --> 00:18:23,153
+a is two, minus one, three. b is four,
+five, zero. What is the dot product?
+
+293
+00:18:23,603 --> 00:18:24,541
+Pause and think.
+
+294
+00:18:24,991 --> 00:18:25,631
+Three.
+
+295
+00:18:26,081 --> 00:18:31,991
+Two times four is eight. Minus one times
+five is minus five. And three times zero
+
+296
+00:18:31,991 --> 00:18:34,764
+is zero. Eight, minus five, plus zero.
+
+297
+00:18:35,914 --> 00:18:38,815
+Lesson 5. Cosine similarity, and
+embeddings.
+
+298
+00:18:39,265 --> 00:18:44,256
+Distance asks how far apart two vectors
+are. Sometimes a better question is: do
+
+299
+00:18:44,256 --> 00:18:45,772
+they point the same way?
+
+300
+00:18:46,922 --> 00:18:49,674
+Here is why direction can matter more than
+distance.
+
+301
+00:18:50,124 --> 00:18:55,299
+Imagine counting words in two articles
+about football. The first mentions goal
+
+302
+00:18:55,299 --> 00:18:57,356
+four times, and election twice.
+
+303
+00:18:57,806 --> 00:19:02,825
+The second article is twice as long. It
+mentions goal eight times, and election
+
+304
+00:19:02,825 --> 00:19:03,523
+four times.
+
+305
+00:19:03,973 --> 00:19:08,778
+As points, these two vectors are far
+apart. But they point in exactly the same
+
+306
+00:19:08,778 --> 00:19:13,829
+direction, because the articles are about
+the same thing, in the same proportions.
+
+307
+00:19:14,279 --> 00:19:18,876
+So to compare topics, tastes, or meanings,
+we compare directions, and ignore the
+
+308
+00:19:18,876 --> 00:19:19,335
+lengths.
+
+309
+00:19:20,485 --> 00:19:23,301
+The tool for that is called cosine
+similarity.
+
+310
+00:19:23,751 --> 00:19:28,587
+Take the dot product of the two vectors,
+and divide it by both of their lengths.
+
+311
+00:19:28,587 --> 00:19:33,181
+Dividing by the lengths removes their
+effect, so only the direction is left.
+
+312
+00:19:33,631 --> 00:19:38,749
+The name comes from geometry: the result
+is the cosine of the angle between the two
+
+313
+00:19:38,749 --> 00:19:42,079
+arrows. But you don't need any
+trigonometry to use it.
+
+314
+00:19:43,229 --> 00:19:48,611
+The result always lies between minus one
+and one. Let's compare three vectors with
+
+315
+00:19:48,611 --> 00:19:50,055
+a, which is four, two.
+
+316
+00:19:50,505 --> 00:19:55,761
+b is two, one. Half as long, but in the
+same direction. The cosine is one, the
+
+317
+00:19:55,761 --> 00:19:57,311
+highest possible value.
+
+318
+00:19:57,761 --> 00:20:03,628
+c is one, three. It leans the same way,
+but not exactly. The cosine is zero point
+
+319
+00:20:03,628 --> 00:20:04,353
+seven one.
+
+320
+00:20:04,803 --> 00:20:10,275
+d is minus one, two. It stands at a right
+angle to a, and the cosine is zero. The
+
+321
+00:20:10,275 --> 00:20:12,099
+two have nothing in common.
+
+322
+00:20:12,549 --> 00:20:17,851
+And a vector pointing the opposite way
+would give minus one. So: one means the
+
+323
+00:20:17,851 --> 00:20:22,405
+same direction, zero means unrelated, and
+minus one means opposite.
+
+324
+00:20:23,555 --> 00:20:25,155
+The function takes one line.
+
+325
+00:20:25,605 --> 00:20:28,954
+The dot product, divided by the product of
+the two norms.
+
+326
+00:20:29,404 --> 00:20:31,473
+Here are the four vectors from the
+picture.
+
+327
+00:20:31,923 --> 00:20:37,304
+a and b: one. a and c: zero point seven
+one. a and d: zero. Exactly what the
+
+328
+00:20:37,304 --> 00:20:38,366
+picture showed.
+
+329
+00:20:39,516 --> 00:20:43,548
+Now the most exciting use of vectors in
+modern AI: embeddings.
+
+330
+00:20:43,998 --> 00:20:48,983
+A language model turns every word,
+sentence, or document into a vector, with
+
+331
+00:20:48,983 --> 00:20:53,705
+hundreds or thousands of components. That
+vector is called an embedding.
+
+332
+00:20:54,155 --> 00:20:58,440
+The model learns these vectors during
+training, so that texts with similar
+
+333
+00:20:58,440 --> 00:21:01,045
+meanings get vectors with similar
+directions.
+
+334
+00:21:01,495 --> 00:21:06,061
+To search by meaning, turn the question
+into a vector, and look for the stored
+
+335
+00:21:06,061 --> 00:21:08,578
+vectors with the highest cosine
+similarity.
+
+336
+00:21:09,028 --> 00:21:14,105
+This is how a chatbot finds the right page
+in a company's documents, even when the
+
+337
+00:21:14,105 --> 00:21:16,644
+question uses completely different words.
+
+338
+00:21:17,794 --> 00:21:23,078
+Let's work through an example. Here are
+tiny, made-up embeddings for three words:
+
+339
+00:21:23,078 --> 00:21:27,970
+cat, dog, and pizza. Real ones have a
+thousand components. Ours have three.
+
+340
+00:21:28,420 --> 00:21:33,048
+Is cat closer in meaning to dog, or to
+pizza? We'll compute two cosine
+
+341
+00:21:33,048 --> 00:21:35,097
+similarities, and compare them.
+
+342
+00:21:36,247 --> 00:21:37,442
+Here is the program.
+
+343
+00:21:37,892 --> 00:21:39,023
+The three embeddings.
+
+344
+00:21:39,473 --> 00:21:41,478
+And the cosine function from before.
+
+345
+00:21:41,928 --> 00:21:45,747
+Cat and dog: zero point nine eight. Almost
+the same direction.
+
+346
+00:21:46,197 --> 00:21:51,518
+Cat and pizza: zero point two seven. Much
+lower. According to these vectors, a cat
+
+347
+00:21:51,518 --> 00:21:55,477
+is far more like a dog than like a pizza,
+which sounds right.
+
+348
+00:21:56,627 --> 00:21:58,013
+Let's trace cat and dog.
+
+349
+00:21:58,463 --> 00:22:04,321
+The dot product: zero point seven two,
+plus zero point zero two, plus zero point
+
+350
+00:22:04,321 --> 00:22:07,103
+one two. That is zero point eight six.
+
+351
+00:22:07,553 --> 00:22:12,982
+The length of cat is the square root of
+zero point nine one: about zero point nine
+
+352
+00:22:12,982 --> 00:22:13,313
+five.
+
+353
+00:22:13,763 --> 00:22:18,838
+The length of dog is the square root of
+zero point eight four: about zero point
+
+354
+00:22:18,838 --> 00:22:19,417
+nine two.
+
+355
+00:22:19,867 --> 00:22:24,752
+And zero point eight six, divided by both
+lengths, is zero point nine eight.
+
+356
+00:22:25,902 --> 00:22:31,235
+The result: cat and dog score zero point
+nine eight, and cat and pizza only zero
+
+357
+00:22:31,235 --> 00:22:32,302
+point two seven.
+
+358
+00:22:32,752 --> 00:22:37,783
+A tip. Cosine similarity ignores the
+length of the vectors. Only the direction
+
+359
+00:22:37,783 --> 00:22:38,235
+counts.
+
+360
+00:22:38,685 --> 00:22:43,601
+Another tip. For comparing texts, cosine
+similarity is the usual choice. For
+
+361
+00:22:43,601 --> 00:22:48,647
+measurements, such as the size of a
+flower, plain distance often works better.
+
+362
+00:22:49,797 --> 00:22:51,120
+Three mistakes to avoid.
+
+363
+00:22:51,570 --> 00:22:55,966
+First, forgetting to divide by the
+lengths. Then a long vector looks similar
+
+364
+00:22:55,966 --> 00:22:56,775
+to everything.
+
+365
+00:22:57,225 --> 00:23:02,985
+Second, reading zero as opposite. Zero
+means unrelated. Opposite is minus one.
+
+366
+00:23:03,435 --> 00:23:09,195
+Third, using a vector made only of zeros.
+Its length is zero, and you cannot divide
+
+367
+00:23:09,195 --> 00:23:09,750
+by zero.
+
+368
+00:23:10,900 --> 00:23:11,689
+Your turn.
+
+369
+00:23:12,139 --> 00:23:16,705
+What is the cosine similarity of the
+vectors one, zero, and zero, five?
+
+370
+00:23:17,155 --> 00:23:18,093
+Pause and think.
+
+371
+00:23:18,543 --> 00:23:19,247
+Zero.
+
+372
+00:23:19,697 --> 00:23:25,273
+The dot product is one times zero, plus
+zero times five, which is zero. And zero
+
+373
+00:23:25,273 --> 00:23:30,710
+divided by anything is zero. One arrow
+points right, the other points straight
+
+374
+00:23:30,710 --> 00:23:30,919
+up.
+
+375
+00:23:32,069 --> 00:23:35,461
+Now let's put Unit 2 together with one
+complete program.
+
+376
+00:23:35,911 --> 00:23:41,117
+It is a tiny movie recommender. It uses
+vectors, the dot product, lengths, and
+
+377
+00:23:41,117 --> 00:23:45,255
+cosine similarity, and it works the same
+way as the real ones.
+
+378
+00:23:46,405 --> 00:23:51,589
+Here is the problem. A streaming service
+describes each movie with three numbers,
+
+379
+00:23:51,589 --> 00:23:56,709
+from zero to ten: how much action it has,
+how much comedy, and how much romance.
+
+380
+00:23:57,159 --> 00:24:02,447
+A viewer's taste is a vector of the same
+kind. Ours likes action a lot, comedy
+
+381
+00:24:02,447 --> 00:24:07,600
+quite a bit, and romance hardly at all:
+six, four, one. Which of four movies
+
+382
+00:24:07,600 --> 00:24:08,956
+should we recommend?
+
+383
+00:24:09,406 --> 00:24:13,374
+The plan has four steps. Store the movies,
+and the taste, as vectors.
+
+384
+00:24:13,824 --> 00:24:15,936
+Write the cosine similarity function.
+
+385
+00:24:16,386 --> 00:24:17,730
+Give every movie a score.
+
+386
+00:24:18,180 --> 00:24:20,420
+And recommend the movie with the highest
+score.
+
+387
+00:24:21,570 --> 00:24:22,957
+Step one. The vectors.
+
+388
+00:24:23,407 --> 00:24:25,604
+The names of the four movies go in a list.
+
+389
+00:24:26,054 --> 00:24:31,088
+Their vectors are the rows of a table
+called M. The first movie is nearly all
+
+390
+00:24:31,088 --> 00:24:36,449
+action. The second is a comedy. The third
+is a romance. The fourth is action, with
+
+391
+00:24:36,449 --> 00:24:37,169
+some jokes.
+
+392
+00:24:37,619 --> 00:24:39,795
+And the viewer's taste: six, four, one.
+
+393
+00:24:40,945 --> 00:24:43,014
+Step two. The cosine similarity.
+
+394
+00:24:43,464 --> 00:24:48,541
+The dot product, divided by both lengths.
+The same function as in Lesson 5.
+
+395
+00:24:49,691 --> 00:24:51,035
+Step three. The scores.
+
+396
+00:24:51,485 --> 00:24:56,496
+For each row m of the table, we compute
+the cosine similarity between the taste
+
+397
+00:24:56,496 --> 00:25:01,000
+and that movie. The results go into an
+array, one score for each movie.
+
+398
+00:25:02,150 --> 00:25:03,963
+Step four. The recommendation.
+
+399
+00:25:04,413 --> 00:25:09,308
+argmax gives the position of the highest
+score, and we use that position to look up
+
+400
+00:25:09,308 --> 00:25:09,832
+the name.
+
+401
+00:25:10,982 --> 00:25:13,542
+Here is the complete program, and a real
+run.
+
+402
+00:25:13,992 --> 00:25:19,965
+The four scores. Space Battle: zero point
+eight eight. Laugh Factory: zero point six
+
+403
+00:25:19,965 --> 00:25:25,512
+five. Paris in Spring: zero point three.
+And Spy Chase: zero point nine seven.
+
+404
+00:25:25,962 --> 00:25:28,117
+So the recommendation is Spy Chase.
+
+405
+00:25:28,567 --> 00:25:33,751
+Look at why. Space Battle has even more
+action, but almost no comedy. Spy Chase
+
+406
+00:25:33,751 --> 00:25:38,739
+has the same mix as the viewer's taste:
+mostly action, some comedy, a little
+
+407
+00:25:38,739 --> 00:25:43,530
+romance. Cosine similarity rewards the
+right proportions, not the largest
+
+408
+00:25:43,530 --> 00:25:44,055
+numbers.
+
+409
+00:25:44,505 --> 00:25:49,263
+Real recommenders do exactly this, with
+vectors of hundreds of components that
+
+410
+00:25:49,263 --> 00:25:52,313
+were learned from what millions of people
+watched.
+
+411
+00:25:53,463 --> 00:25:56,193
+Vectors are everywhere in the AI systems
+you use.
+
+412
+00:25:56,643 --> 00:26:01,310
+A recommender compares your taste vector
+with the vectors of movies, songs, or
+
+413
+00:26:01,310 --> 00:26:01,849
+products.
+
+414
+00:26:02,299 --> 00:26:07,301
+A search engine that understands meaning
+compares the embedding of your question
+
+415
+00:26:07,301 --> 00:26:11,929
+with the embeddings of millions of pages.
+Special databases, called vector
+
+416
+00:26:11,929 --> 00:26:14,117
+databases, are built just for that.
+
+417
+00:26:14,567 --> 00:26:19,337
+Inside a language model, a step called
+attention uses dot products to decide
+
+418
+00:26:19,337 --> 00:26:22,098
+which earlier words matter for the next
+one.
+
+419
+00:26:22,548 --> 00:26:27,859
+And every single neuron, in every network,
+computes a dot product. When people say
+
+420
+00:26:27,859 --> 00:26:31,487
+that AI runs on linear algebra, this is
+what they mean.
+
+421
+00:26:32,637 --> 00:26:34,493
+Here are the key terms from this unit.
+
+422
+00:26:34,943 --> 00:26:39,060
+A vector is an ordered list of numbers,
+and its dimension is how many.
+
+423
+00:26:39,510 --> 00:26:42,603
+A scalar is a single number, used to scale
+a vector.
+
+424
+00:26:43,053 --> 00:26:44,909
+The norm is the length of a vector.
+
+425
+00:26:45,359 --> 00:26:49,135
+The dot product multiplies matching
+components, and adds them up.
+
+426
+00:26:49,585 --> 00:26:53,511
+Cosine similarity compares directions,
+from minus one to one.
+
+427
+00:26:53,961 --> 00:26:56,649
+And an embedding is a vector that stands
+for a meaning.
+
+428
+00:26:57,799 --> 00:26:59,569
+Here is Unit 2 in four lines.
+
+429
+00:27:00,019 --> 00:27:03,689
+Data is made of vectors: lists of numbers,
+with a fixed order.
+
+430
+00:27:04,139 --> 00:27:06,571
+Add and scale work component by component.
+
+431
+00:27:07,021 --> 00:27:10,818
+Length is square, add, root. Distance is
+the length of the difference.
+
+432
+00:27:11,268 --> 00:27:15,858
+And the dot product powers every neuron,
+and, divided by the lengths, compares
+
+433
+00:27:15,858 --> 00:27:16,388
+meanings.
+
+434
+00:27:17,538 --> 00:27:19,074
+One last question for you.
+
+435
+00:27:19,524 --> 00:27:25,359
+A new movie, Robot Comedy, has the vector
+five, five, zero. The taste vector is six,
+
+436
+00:27:25,359 --> 00:27:27,929
+four, one. What is their dot product?
+
+437
+00:27:28,379 --> 00:27:29,318
+Pause and think.
+
+438
+00:27:29,768 --> 00:27:30,472
+Fifty.
+
+439
+00:27:30,922 --> 00:27:36,357
+Six times five is thirty. Four times five
+is twenty. And one times zero is zero. To
+
+440
+00:27:36,357 --> 00:27:41,726
+turn that into a cosine similarity, you
+would divide by the two lengths, and you'd
+
+441
+00:27:41,726 --> 00:27:45,066
+get zero point nine seven: another very
+good match.
+
+442
+00:27:46,216 --> 00:27:51,357
+That's Unit 2 of Math for AI. You can now
+add, scale, measure, and compare vectors.
+
+443
+00:27:51,807 --> 00:27:54,687
+If this helped, subscribe to Sigma AI
+Academy.
+
+444
+00:27:55,137 --> 00:28:00,123
+Next, in Unit 3, we stack vectors into
+tables called matrices, and compute a
+
+445
+00:28:00,123 --> 00:28:03,009
+whole layer of a neural network in one
+step.
+

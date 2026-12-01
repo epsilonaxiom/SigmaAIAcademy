@@ -227,10 +227,19 @@ class Deck(Scene):
             g = VGroup(Dot(ax.c2p(*p["p"]), radius=0.1, color=col).set_z_index(3))
             if p.get("label"): g.add(txt(p["label"], 0.38, col, weight=BOLD).next_to(g[0], {"U": UP, "D": DOWN, "L": LEFT, "R": RIGHT, "UR": UR, "UL": UL, "DR": DR, "DL": DL}[p.get("dir", "UR")], buff=0.1).set_z_index(3))
             Pm.append(g)
+        Vm = []
+        for v in s.get("vecs", []):
+            col = PAL[v.get("col", 0) % len(PAL)]
+            g = VGroup(Arrow(ax.c2p(*v.get("a", [0, 0])), ax.c2p(*v["b"]), buff=0, color=col, stroke_width=7, max_tip_length_to_length_ratio=0.12).set_z_index(2))
+            if v.get("label"):
+                mid = (np.array(ax.c2p(*v.get("a", [0, 0]))) + np.array(ax.c2p(*v["b"]))) / 2
+                anchor = Dot(mid if v.get("mid") else ax.c2p(*v["b"]), radius=0.01).set_opacity(0)
+                g.add(txt(v["label"], 0.42, col, weight=BOLD).next_to(anchor, {"U": UP, "D": DOWN, "L": LEFT, "R": RIGHT, "UR": UR, "UL": UL, "DR": DR, "DL": DL}[v.get("dir", "UR")], buff=0.3 if v.get("mid") else 0.14).set_z_index(3))
+            Vm.append(g)
         Sg = [DashedLine(ax.c2p(*sg["a"]), ax.c2p(*sg["b"]), color=PAL[sg.get("col", 1) % len(PAL)], stroke_width=4, dash_length=0.1) for sg in s.get("segs", [])]
         self.play(Create(ax), FadeIn(deco), run_time=0.8)
         s0 = s.get("show0", {})
-        an0 = [Create(C[k][0]) for k in s0.get("curves", [])] + [FadeIn(C[k][1]) for k in s0.get("curves", [])] + [FadeIn(Pm[k]) for k in s0.get("points", [])]
+        an0 = [Create(C[k][0]) for k in s0.get("curves", [])] + [FadeIn(C[k][1]) for k in s0.get("curves", [])] + [FadeIn(Pm[k]) for k in s0.get("points", [])] + [FadeIn(Vm[k]) for k in s0.get("vecs", [])]
         if an0: self.play(*an0, run_time=0.8)
         note = None
         for i, st in enumerate(s.get("steps", [])):
@@ -239,6 +248,7 @@ class Deck(Scene):
             for k in st.get("curves", []): an += [Create(C[k][0]), FadeIn(C[k][1])]
             for k in st.get("points", []): an.append(FadeIn(Pm[k], scale=1.3))
             for k in st.get("segs", []): an.append(Create(Sg[k]))
+            for k in st.get("vecs", []): an += [GrowArrow(Vm[k][0])] + [FadeIn(m) for m in Vm[k][1:]]
             if st.get("note"):
                 nn = para(st["note"], 0.5, ON, 24)
                 fitw(nn, 4.0); nn.move_to([s.get("lx", 4.3), s.get("ny", -2.2), 0])
