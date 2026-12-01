@@ -1,0 +1,87 @@
+Run a deep learning project from start to finish in PyTorch. Set a goal and a way to measure it, split the data into training, validation and test sets, and build a baseline. Write one reusable training function with a best-model checkpoint, then improve step by step: a fully connected network, a convolutional network, and data augmentation that teaches the model to read digits that are not perfectly centered. Finish like a professional: test once, study the mistakes, save the model, load it back and use it. Every lesson is followed by a step-by-step worked example with a trace table, tips and a practice question, and the video ends with the whole project as one complete program. Every program shown has been run, and its real output is on screen.
+
+Course: Deep Learning and Neural Networks · Unit 8: A Complete Deep Learning Project
+Previous: Deep Learning and Neural Networks, Unit 7: Sequences, Embeddings and Attention
+Next: Large Language Models, Unit 1
+
+0:00 Introduction
+0:43 Lesson 1: Goal, data and measure
+0:55 The path
+1:20 The goal
+1:51 Worked example: data, split and measure
+2:05 Three sets of grids
+2:29 Look at the data
+3:00 A shifted image
+3:17 The measure
+3:48 Step by step
+4:09 Result and tips
+4:23 Common mistakes
+4:37 Your turn
+5:00 Lesson 2: A training function and a baseline
+5:11 One function
+5:33 fit, part 1: the loop
+5:48 fit, part 2: the checkpoint
+6:04 The baseline
+6:33 Worked example: baseline and first network
+6:46 The baseline
+7:07 One hidden layer
+7:25 How big are they?
+7:48 Step by step
+8:16 Result and tips
+8:33 Common mistakes
+8:53 Your turn
+9:15 Lesson 3: A better model
+9:26 Which model?
+9:53 Worked example: a convolutional network
+10:08 The CNN
+10:38 Trace the shapes
+11:12 Fit the CNN
+11:28 Step by step
+11:51 Keep a record
+12:13 Result and tips
+12:34 Common mistakes
+12:48 Your turn
+13:13 Lesson 4: Better data: augmentation
+13:59 augment, and fit with augmentation
+14:27 Worked example: the CNN, with augmentation
+14:39 Fit with augmentation
+15:03 Step by step
+15:27 Other augmentations
+15:56 What did not help
+16:32 Result and tips
+16:51 Common mistakes
+17:11 Your turn
+17:29 Lesson 5: Test, inspect, save, use
+17:59 Worked example: finishing the digit reader
+18:12 Test once
+18:35 Inspect the mistakes
+19:05 Save, load and use
+19:43 How sure is the model?
+20:27 Describe the model
+21:01 Step by step
+21:21 Result and tips
+21:34 Common mistakes
+21:54 Your turn
+22:19 Putting it all together: the project in one program
+22:41 Part 1: data
+22:58 Part 2: model and augmentation
+23:17 Part 3: the fit function
+23:37 Part 4: fit, test, save
+23:58 The journey
+24:23 Where it all came from
+24:53 The course in four lines
+25:20 Your turn
+
+Deep Learning and Neural Networks, the complete course (8 units):
+• Unit 1: Tensors and Automatic Differentiation
+• Unit 2: Building Neural Networks
+• Unit 3: Training a Network
+• Unit 4: Batches, Optimizers and Learning Rates
+• Unit 5: Regularizing Deep Networks
+• Unit 6: Convolutional Neural Networks
+• Unit 7: Sequences, Embeddings and Attention
+▶ Unit 8: A Complete Deep Learning Project  (you are here)
+Follow the whole course in order in the "Deep Learning and Neural Networks (Full Course)" playlist.
+
+Sigma AI Academy teaches artificial intelligence from the ground up: what AI is, how machine learning and neural networks work, large language models, and how to build with AI.
+#DeepLearning #PyTorch #MachineLearning
