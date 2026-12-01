@@ -1,0 +1,80 @@
+Self-attention is the idea at the heart of every large language model. In this unit you build it from scratch in PyTorch, one small step at a time. Start with the simplest version, where every token takes an average of the tokens before it. Then let the model choose its own weights with queries, keys and values, and work one example through by hand. Wrap that up as a self-attention head with a causal mask, and prove that no token can see the future. Add several heads, a feed-forward network, residual connections and layer normalization, and you have a complete transformer block. Finally, add position embeddings, train a one-block language model, and look inside it to see which word a head attends to. Every lesson is followed by a step-by-step worked example with a trace table, tips and a practice question, and the video ends with one complete program. Every program shown has been run, and its real output is on screen.
+
+Course: Large Language Models · Unit 4: Self-Attention and the Transformer Block
+Previous: Large Language Models, Unit 3: A Neural Language Model
+Next: Large Language Models, Unit 5: Building a Small GPT
+
+0:00 Introduction
+0:35 Lesson 1: The idea of attention
+0:52 The idea
+1:25 An example
+1:46 Averaging the past
+2:32 Worked example: weights that are not equal
+2:47 From scores to weights
+3:37 Step by step
+3:55 Result and tips
+4:11 Common mistakes
+4:34 Your turn
+4:51 Lesson 2: Queries, keys and values
+5:03 Three vectors
+5:35 Four steps
+5:55 The dot product
+6:18 Worked example: one query, three keys
+6:30 Attention by hand
+7:12 With learned layers
+7:57 Step by step
+8:17 Result and tips
+8:34 Common mistakes
+9:00 Your turn
+9:21 Lesson 3: A self-attention head
+10:02 The Head class
+10:37 Try the head
+11:06 Worked example: can it see the future?
+11:19 Test the mask
+11:47 Step by step
+12:09 Result and tips
+12:27 Common mistakes
+12:49 Your turn
+13:07 Lesson 4: The transformer block
+13:20 Four ingredients
+14:02 Inside a block
+14:20 Why residual?
+14:51 The Block class
+15:30 Worked example: run a block, and count its weights
+15:41 Run a block
+16:15 Step by step
+16:36 Result and tips
+16:55 Common mistakes
+17:17 Your turn
+17:38 Lesson 5: Positions, and a model
+18:19 The model
+18:56 Windows of eight tokens
+19:36 Train it
+20:10 Worked example: what does a head look at?
+20:21 Any length of context
+20:54 Look inside
+21:31 Step by step
+21:45 Result and tips
+21:59 Common mistakes
+22:21 Your turn
+22:41 Putting it all together: a one-block transformer
+22:58 Part 1: text and windows
+23:15 Part 3: model and training
+23:29 Part 4: write
+23:58 Unit 3 and Unit 4
+24:26 The unit in four lines
+24:50 Your turn
+
+Large Language Models, the complete course (8 units):
+• Unit 1: What Is a Language Model?
+• Unit 2: Tokens and Tokenization
+• Unit 3: A Neural Language Model
+▶ Unit 4: Self-Attention and the Transformer Block  (you are here)
+• Unit 5: Building a Small GPT
+• Unit 6: Generating Text: Sampling and Decoding
+• Unit 7: Pretraining, Fine-Tuning and Prompts
+• Unit 8: A Complete Language Model Project
+Follow the whole course in order in the "Large Language Models (Full Course)" playlist.
+
+Sigma AI Academy teaches artificial intelligence from the ground up: what AI is, how machine learning and neural networks work, large language models, and how to build with AI.
+#LLM #Transformer #Attention
