@@ -1,0 +1,1936 @@
+1
+00:00:00,000 --> 00:00:02,048
+Welcome to Sigma AI Academy.
+
+2
+00:00:02,498 --> 00:00:07,533
+This is Machine Learning Foundations, Unit
+5: overfitting and regularization.
+
+3
+00:00:07,983 --> 00:00:12,425
+Since Unit 1, you've kept a test set
+apart, because a model can memorise its
+
+4
+00:00:12,425 --> 00:00:16,749
+training data. In this unit, we look at
+that danger directly. It is called
+
+5
+00:00:16,749 --> 00:00:21,717
+overfitting, and it is the central problem
+of machine learning. Then you'll learn the
+
+6
+00:00:21,717 --> 00:00:23,471
+standard cure: regularization.
+
+7
+00:00:23,921 --> 00:00:26,502
+First, what underfitting and overfitting
+look like.
+
+8
+00:00:26,952 --> 00:00:29,747
+Then the ideas behind them: bias and
+variance.
+
+9
+00:00:30,197 --> 00:00:32,266
+You'll shrink the weights, with ridge
+regression.
+
+10
+00:00:32,716 --> 00:00:35,255
+You'll remove features altogether, with
+the lasso.
+
+11
+00:00:35,705 --> 00:00:38,265
+And you'll choose the right strength, with
+a grid search.
+
+12
+00:00:38,715 --> 00:00:42,661
+After each lesson, we work through an
+example together, step by step.
+
+13
+00:00:43,811 --> 00:00:46,115
+Lesson 1. Underfitting and overfitting.
+
+14
+00:00:46,565 --> 00:00:50,597
+Let's fit three models to the same ten
+points, and see what can go wrong.
+
+15
+00:00:51,747 --> 00:00:57,194
+Here are ten data points. They follow a
+smooth wave, with some random noise added.
+
+16
+00:00:57,194 --> 00:01:00,515
+The noise is important. Real data always
+has some.
+
+17
+00:01:00,965 --> 00:01:05,611
+The first model is a straight line. It
+misses the wave completely. It is too
+
+18
+00:01:05,611 --> 00:01:08,240
+simple for this data. That is
+underfitting.
+
+19
+00:01:08,690 --> 00:01:13,602
+The second model is a curve with a few
+bends: a polynomial of degree three. It
+
+20
+00:01:13,602 --> 00:01:17,885
+follows the wave, and ignores the small
+wiggles. That is a good fit.
+
+21
+00:01:18,335 --> 00:01:23,794
+The third model is a polynomial of degree
+nine. It has enough freedom to pass almost
+
+22
+00:01:23,794 --> 00:01:28,864
+exactly through all ten points, so it
+swings wildly in between. It has learned
+
+23
+00:01:28,864 --> 00:01:30,879
+the noise. That is overfitting.
+
+24
+00:01:32,029 --> 00:01:36,873
+You can't always draw a picture. With many
+features, you diagnose the problem from
+
+25
+00:01:36,873 --> 00:01:41,245
+two numbers: the error on the training
+set, and the error on the test set.
+
+26
+00:01:41,695 --> 00:01:46,409
+An underfitting model is poor on both. It
+has not even learned the training data.
+
+27
+00:01:46,859 --> 00:01:50,550
+A well fitted model is good on both, and
+the two errors are close.
+
+28
+00:01:51,000 --> 00:01:55,994
+An overfitting model is excellent on the
+training set, and much worse on the test
+
+29
+00:01:55,994 --> 00:01:58,829
+set. That gap is the signature of
+overfitting.
+
+30
+00:01:59,979 --> 00:02:01,451
+Why does overfitting happen?
+
+31
+00:02:01,901 --> 00:02:06,495
+The model has too much freedom for the
+amount of data: too many parameters, or
+
+32
+00:02:06,495 --> 00:02:07,555
+too many features.
+
+33
+00:02:08,005 --> 00:02:12,613
+The data is noisy, and a flexible model
+can't tell the pattern from the noise.
+
+34
+00:02:13,063 --> 00:02:17,308
+Or there is too little data. Ten points
+can't pin down ten parameters.
+
+35
+00:02:17,758 --> 00:02:22,717
+So there are three kinds of cure. Get more
+data. Use a simpler model. Or keep the
+
+36
+00:02:22,717 --> 00:02:26,697
+flexible model, and restrain it. The third
+one is regularization.
+
+37
+00:02:27,847 --> 00:02:32,343
+Let's work through an example. We'll
+create ten noisy training points on a
+
+38
+00:02:32,343 --> 00:02:35,441
+wave, and ten fresh test points from the
+same wave.
+
+39
+00:02:35,891 --> 00:02:40,606
+Then we'll fit polynomials of degree one,
+three, and nine, and compare their errors.
+
+40
+00:02:41,756 --> 00:02:42,801
+First, the data.
+
+41
+00:02:43,251 --> 00:02:48,158
+A random generator with a fixed seed, so
+the numbers are the same on every run.
+
+42
+00:02:48,608 --> 00:02:51,979
+Ten values of x, evenly spaced from zero
+to one.
+
+43
+00:02:52,429 --> 00:02:57,911
+y is a sine wave, plus random noise with a
+standard deviation of zero point three.
+
+44
+00:02:58,361 --> 00:03:01,839
+The test set is built the same way, at ten
+different places.
+
+45
+00:03:02,289 --> 00:03:07,584
+Here are the first five training values. A
+clean wave would start at zero and rise
+
+46
+00:03:07,584 --> 00:03:09,393
+smoothly. These jump around.
+
+47
+00:03:10,543 --> 00:03:11,716
+Now the three models.
+
+48
+00:03:12,166 --> 00:03:17,720
+Polynomial features turns x into its
+powers: x, x squared, x cubed, and so on,
+
+49
+00:03:17,720 --> 00:03:22,705
+up to the degree. A linear regression on
+those powers is a polynomial.
+
+50
+00:03:23,155 --> 00:03:26,824
+This helper returns the mean squared error
+of a model on a set.
+
+51
+00:03:27,274 --> 00:03:31,775
+For each degree, build the pipeline, fit
+it on the training points, and print both
+
+52
+00:03:31,775 --> 00:03:32,159
+errors.
+
+53
+00:03:32,609 --> 00:03:37,680
+Degree one: zero point two two on the
+training set, and zero point two on the
+
+54
+00:03:37,680 --> 00:03:40,183
+test set. Both are high. Underfitting.
+
+55
+00:03:40,633 --> 00:03:45,924
+Degree three: zero point zero nine, and
+zero point zero four. Both are low. And
+
+56
+00:03:45,924 --> 00:03:51,215
+degree nine: zero point zero one on the
+training set, the best of all, but zero
+
+57
+00:03:51,215 --> 00:03:55,502
+point four one on the test set. Thirty
+times worse. Overfitting.
+
+58
+00:03:56,652 --> 00:03:58,913
+Step by step. Let's read the three rows.
+
+59
+00:03:59,363 --> 00:04:04,062
+Degree one: both errors are about zero
+point two. The model is equally bad
+
+60
+00:04:04,062 --> 00:04:04,761
+everywhere.
+
+61
+00:04:05,211 --> 00:04:09,943
+Degree three: both errors are small. The
+test error is even a little lower than the
+
+62
+00:04:09,943 --> 00:04:11,312
+training error, by luck.
+
+63
+00:04:11,762 --> 00:04:16,135
+Degree nine: the training error is the
+lowest, and the test error is the highest.
+
+64
+00:04:16,585 --> 00:04:20,607
+If you had only looked at the training
+error, you would have picked the worst
+
+65
+00:04:20,607 --> 00:04:22,644
+model. That is why the test set exists.
+
+66
+00:04:23,794 --> 00:04:28,829
+The result: degree three wins, with a test
+error of zero point zero four four.
+
+67
+00:04:29,279 --> 00:04:32,671
+A tip. Always print the training score
+next to the test score.
+
+68
+00:04:33,121 --> 00:04:37,976
+Another tip. A large gap between them
+means overfitting. Two poor scores mean
+
+69
+00:04:37,976 --> 00:04:38,795
+underfitting.
+
+70
+00:04:39,945 --> 00:04:41,268
+Three mistakes to avoid.
+
+71
+00:04:41,718 --> 00:04:44,491
+First, choosing the model with the best
+training score.
+
+72
+00:04:44,941 --> 00:04:48,397
+Second, thinking that a more complex model
+is always better.
+
+73
+00:04:48,847 --> 00:04:52,453
+Third, blaming the algorithm when there is
+simply too little data.
+
+74
+00:04:53,603 --> 00:04:54,392
+Your turn.
+
+75
+00:04:54,842 --> 00:05:00,412
+Model A has a training accuracy of zero
+point nine nine, and a test accuracy of
+
+76
+00:05:00,412 --> 00:05:05,842
+zero point seven one. Model B has zero
+point seven four, and zero point seven
+
+77
+00:05:05,842 --> 00:05:08,239
+two. What is each model's problem?
+
+78
+00:05:08,689 --> 00:05:09,628
+Pause and think.
+
+79
+00:05:10,078 --> 00:05:14,067
+Model A is overfitting, and model B is
+probably underfitting.
+
+80
+00:05:14,517 --> 00:05:20,190
+Model A has a huge gap: it memorised the
+training set. Model B has no gap, but both
+
+81
+00:05:20,190 --> 00:05:25,931
+scores are mediocre. It may be too simple,
+so a more flexible model is worth trying.
+
+82
+00:05:27,081 --> 00:05:28,937
+Lesson 2. Bias and variance.
+
+83
+00:05:29,387 --> 00:05:33,714
+Underfitting and overfitting have precise
+names, and they pull in opposite
+
+84
+00:05:33,714 --> 00:05:34,357
+directions.
+
+85
+00:05:35,507 --> 00:05:38,622
+A model's error on new data comes from two
+sources.
+
+86
+00:05:39,072 --> 00:05:43,504
+Bias is error from wrong assumptions. A
+straight line assumes the world is
+
+87
+00:05:43,504 --> 00:05:44,043
+straight.
+
+88
+00:05:44,493 --> 00:05:49,384
+A model with high bias misses the pattern,
+however much data it gets. That is
+
+89
+00:05:49,384 --> 00:05:50,210
+underfitting.
+
+90
+00:05:50,660 --> 00:05:53,433
+Its answers are consistent, and
+consistently wrong.
+
+91
+00:05:53,883 --> 00:05:59,272
+Variance is error from sensitivity to the
+training set. A degree nine polynomial
+
+92
+00:05:59,272 --> 00:06:02,438
+changes shape completely if you move one
+point.
+
+93
+00:06:02,888 --> 00:06:07,969
+A model with high variance fits whatever
+it is given, including the noise. That is
+
+94
+00:06:07,969 --> 00:06:08,712
+overfitting.
+
+95
+00:06:09,162 --> 00:06:12,554
+Train it on a different sample, and you
+get a very different model.
+
+96
+00:06:13,704 --> 00:06:18,603
+Here is the picture to remember. The
+horizontal axis is the complexity of the
+
+97
+00:06:18,603 --> 00:06:21,021
+model. The vertical axis is the error.
+
+98
+00:06:21,471 --> 00:06:26,447
+The training error only goes down. A more
+complex model can always fit its own
+
+99
+00:06:26,447 --> 00:06:27,786
+training data better.
+
+100
+00:06:28,236 --> 00:06:33,530
+The test error goes down at first, as the
+model becomes able to capture the pattern.
+
+101
+00:06:33,530 --> 00:06:35,105
+That is the bias falling.
+
+102
+00:06:35,555 --> 00:06:40,678
+Then it turns, and goes back up, as the
+model starts to fit the noise. That is the
+
+103
+00:06:40,678 --> 00:06:41,678
+variance rising.
+
+104
+00:06:42,128 --> 00:06:47,100
+The best model sits at the bottom of the
+test curve. Not too simple, not too
+
+105
+00:06:47,100 --> 00:06:50,960
+complex. Finding that point is the bias
+variance trade-off.
+
+106
+00:06:52,110 --> 00:06:54,329
+Each kind of problem has its own cures.
+
+107
+00:06:54,779 --> 00:07:00,078
+For high bias, give the model more power:
+a more flexible model, more features, or
+
+108
+00:07:00,078 --> 00:07:01,371
+less regularization.
+
+109
+00:07:01,821 --> 00:07:06,810
+For high variance, restrain it: more
+training data, fewer features, a simpler
+
+110
+00:07:06,810 --> 00:07:08,754
+model, or more regularization.
+
+111
+00:07:09,204 --> 00:07:14,247
+Notice that more data helps with variance,
+but not with bias. A straight line stays
+
+112
+00:07:14,247 --> 00:07:16,799
+straight, however many points you give it.
+
+113
+00:07:17,949 --> 00:07:22,808
+Let's work through an example. We'll take
+the same wave data, and fit every degree
+
+114
+00:07:22,808 --> 00:07:23,815
+from one to nine.
+
+115
+00:07:24,265 --> 00:07:26,804
+We're looking for the place where the test
+error turns.
+
+116
+00:07:27,954 --> 00:07:31,837
+Here is the program. The data and the
+helper are the same as before.
+
+117
+00:07:32,287 --> 00:07:34,313
+Loop over the degrees from one to nine.
+
+118
+00:07:34,763 --> 00:07:39,222
+Fit each polynomial, and print the degree,
+the training error, and the test error.
+
+119
+00:07:39,672 --> 00:07:45,124
+Look down the middle column first. The
+training error falls, from zero point two
+
+120
+00:07:45,124 --> 00:07:47,373
+two to about zero point zero one.
+
+121
+00:07:47,823 --> 00:07:53,225
+Now the last column. The test error falls
+to zero point zero four four at degree
+
+122
+00:07:53,225 --> 00:07:58,828
+three, stays near there for a while, and
+then jumps to zero point four five five at
+
+123
+00:07:58,828 --> 00:07:59,706
+degree eight.
+
+124
+00:08:00,856 --> 00:08:02,883
+Step by step. Three zones appear.
+
+125
+00:08:03,333 --> 00:08:06,362
+Degrees one and two: both errors are high.
+High bias.
+
+126
+00:08:06,812 --> 00:08:12,316
+Degrees3 to seven: the test error is
+low and flat, around zero point zero five.
+
+127
+00:08:12,316 --> 00:08:17,361
+Any of these is acceptable, and the
+simplest one, degree three, is the safest
+
+128
+00:08:17,361 --> 00:08:17,820
+choice.
+
+129
+00:08:18,270 --> 00:08:23,189
+Degrees eight and nine: the training error
+drops again, and the test error explodes.
+
+130
+00:08:23,189 --> 00:08:24,009
+High variance.
+
+131
+00:08:24,459 --> 00:08:28,320
+This is the complexity curve from a moment
+ago, in real numbers.
+
+132
+00:08:29,470 --> 00:08:32,499
+The result: degree three is the simplest
+good model.
+
+133
+00:08:32,949 --> 00:08:37,686
+A tip. When several models tie, pick the
+simplest. It is the least likely to
+
+134
+00:08:37,686 --> 00:08:38,496
+surprise you.
+
+135
+00:08:38,946 --> 00:08:43,925
+Another tip. In a real project, make this
+choice with validation data or cross-
+
+136
+00:08:43,925 --> 00:08:46,861
+validation, and keep the test set for the
+end.
+
+137
+00:08:48,011 --> 00:08:49,333
+Three mistakes to avoid.
+
+138
+00:08:49,783 --> 00:08:53,645
+First, expecting more data to fix a model
+that is too simple.
+
+139
+00:08:54,095 --> 00:08:58,916
+Second, adding complexity just because the
+training error fell. It always does.
+
+140
+00:08:59,366 --> 00:09:04,020
+Third, choosing the degree on the test
+set, and then reporting that same test
+
+141
+00:09:04,020 --> 00:09:06,257
+score. It is no longer an honest one.
+
+142
+00:09:07,407 --> 00:09:08,196
+Your turn.
+
+143
+00:09:08,646 --> 00:09:13,550
+You double the training data. The model's
+test error does not improve at all, and
+
+144
+00:09:13,550 --> 00:09:18,636
+its training error is just as high. Is the
+problem bias, or variance? And what would
+
+145
+00:09:18,636 --> 00:09:19,121
+you try?
+
+146
+00:09:19,571 --> 00:09:20,509
+Pause and think.
+
+147
+00:09:20,959 --> 00:09:21,898
+It is bias.
+
+148
+00:09:22,348 --> 00:09:27,305
+Both errors are high, and more data did
+not help. The model is too simple to
+
+149
+00:09:27,305 --> 00:09:32,588
+capture the pattern. Try a more flexible
+model, or add more informative features.
+
+150
+00:09:33,738 --> 00:09:35,509
+Lesson 3. Ridge regression.
+
+151
+00:09:35,959 --> 00:09:40,844
+What if you want to keep a flexible model,
+but stop it from going wild? You change
+
+152
+00:09:40,844 --> 00:09:42,273
+what it is rewarded for.
+
+153
+00:09:43,423 --> 00:09:46,645
+Look inside the degree nine polynomial
+from lesson 1.
+
+154
+00:09:47,095 --> 00:09:51,398
+Its largest weight is about forty
+thousand. Huge positive and negative
+
+155
+00:09:51,398 --> 00:09:55,393
+weights cancel each other, to bend the
+curve through every point.
+
+156
+00:09:55,843 --> 00:09:58,851
+The good model, degree three, has weights
+around twenty.
+
+157
+00:09:59,301 --> 00:10:04,144
+That is a general pattern. Overfitting
+models tend to have very large weights.
+
+158
+00:10:04,594 --> 00:10:10,176
+So here is the idea of regularization: add
+a penalty for large weights to the loss.
+
+159
+00:10:10,176 --> 00:10:15,623
+The model must now justify every large
+weight with a real improvement in the fit.
+
+160
+00:10:16,773 --> 00:10:20,101
+Ridge regression adds one term to the loss
+from Unit 2.
+
+161
+00:10:20,551 --> 00:10:24,701
+The loss is the mean squared error, plus
+alpha, times the sum of the squared
+
+162
+00:10:24,701 --> 00:10:25,138
+weights.
+
+163
+00:10:25,588 --> 00:10:30,540
+Alpha is the strength of the penalty, and
+you choose it. With alpha at zero, this is
+
+164
+00:10:30,540 --> 00:10:35,198
+ordinary linear regression. As alpha
+grows, the weights are pulled toward zero,
+
+165
+00:10:35,198 --> 00:10:39,678
+and the model becomes smoother. This
+penalty on the squares is also called L
+
+166
+00:10:39,678 --> 00:10:43,039
+two regularization, and in neural
+networks, weight decay.
+
+167
+00:10:44,189 --> 00:10:47,495
+Alpha is a dial between the two failures
+from lesson 1.
+
+168
+00:10:47,945 --> 00:10:51,785
+Too small, and the penalty does nothing.
+The model still overfits.
+
+169
+00:10:52,235 --> 00:10:56,879
+Too large, and the weights are crushed
+toward zero. The model can't follow the
+
+170
+00:10:56,879 --> 00:10:58,785
+data any more, and it underfits.
+
+171
+00:10:59,235 --> 00:11:04,222
+In between, there is a value that keeps
+the useful flexibility, and removes the
+
+172
+00:11:04,222 --> 00:11:08,956
+wild swings. Alpha is a setting you
+choose, not something the model learns.
+
+173
+00:11:08,956 --> 00:11:11,544
+Such settings are called hyperparameters.
+
+174
+00:11:12,694 --> 00:11:17,029
+Let's work through an example, small
+enough to do by hand. There are three
+
+175
+00:11:17,029 --> 00:11:19,841
+points, and a model with one weight and no
+bias.
+
+176
+00:11:20,291 --> 00:11:25,433
+For this model, ridge has a simple
+formula: the sum of x times y, divided by
+
+177
+00:11:25,433 --> 00:11:30,915
+the sum of x squared plus alpha. We'll
+find the weight for three values of alpha.
+
+178
+00:11:32,065 --> 00:11:34,177
+Step by step. First, the two sums.
+
+179
+00:11:34,627 --> 00:11:40,100
+x times y: one times two, two times four,
+and three times seven. Two, eight, and
+
+180
+00:11:40,100 --> 00:11:42,563
+twenty-one. The total is thirty-one.
+
+181
+00:11:43,013 --> 00:11:46,341
+x squared: one, four, and nine. The total
+is fourteen.
+
+182
+00:11:46,791 --> 00:11:51,434
+With alpha at zero, the weight is
+thirty-one over fourteen: two point two
+
+183
+00:11:51,434 --> 00:11:53,724
+one. That is ordinary least squares.
+
+184
+00:11:54,174 --> 00:11:58,766
+With alpha at one, the weight is
+thirty-one over fifteen: two point zero
+
+185
+00:11:58,766 --> 00:12:00,297
+seven. A little smaller.
+
+186
+00:12:00,747 --> 00:12:05,604
+With alpha at fourteen, the weight is
+thirty-one over twenty-eight: one point
+
+187
+00:12:05,604 --> 00:12:08,128
+one one. The penalty has cut it in half.
+
+188
+00:12:09,278 --> 00:12:10,473
+Here is the program.
+
+189
+00:12:10,923 --> 00:12:11,947
+The three points.
+
+190
+00:12:12,397 --> 00:12:17,720
+For each alpha, the formula: the sum of x
+times y, over the sum of x squared plus
+
+191
+00:12:17,720 --> 00:12:18,114
+alpha.
+
+192
+00:12:18,564 --> 00:12:24,658
+Two point two one four, two point zero six
+seven, and one point one zero seven. The
+
+193
+00:12:24,658 --> 00:12:29,209
+same as by hand. A larger alpha always
+gives a smaller weight.
+
+194
+00:12:30,359 --> 00:12:35,186
+Now the real test. Let's go back to the
+wave data, keep the wild degree nine
+
+195
+00:12:35,186 --> 00:12:38,551
+polynomial, and replace linear regression
+with ridge.
+
+196
+00:12:39,001 --> 00:12:41,860
+Three values of alpha: tiny, small, and
+large.
+
+197
+00:12:42,310 --> 00:12:43,846
+Everything else is unchanged.
+
+198
+00:12:44,296 --> 00:12:49,944
+With a tiny alpha of zero point zero zero
+zero one, the test error is zero point
+
+199
+00:12:49,944 --> 00:12:55,593
+zero four five. Without the penalty, it
+was zero point four one. The degree nine
+
+200
+00:12:55,593 --> 00:12:58,205
+model is now as good as degree three.
+
+201
+00:12:58,655 --> 00:13:04,056
+With alpha at zero point zero one, the
+test error rises to zero point zero eight.
+
+202
+00:13:04,056 --> 00:13:09,258
+And with alpha at one, both errors are
+above zero point two. Too much penalty,
+
+203
+00:13:09,258 --> 00:13:11,391
+and we are back to underfitting.
+
+204
+00:13:12,541 --> 00:13:17,885
+The result: the weights are two point two
+one four, two point zero six seven, and
+
+205
+00:13:17,885 --> 00:13:23,294
+one point one zero seven. And on the wave,
+ridge cut the test error of degree nine
+
+206
+00:13:23,294 --> 00:13:26,856
+from zero point four one to zero point
+zero four five.
+
+207
+00:13:27,306 --> 00:13:32,191
+A tip. Scale the features before you
+regularize. The penalty treats all weights
+
+208
+00:13:32,191 --> 00:13:35,221
+alike, so the features must be on the same
+scale.
+
+209
+00:13:35,671 --> 00:13:42,127
+Another tip. Try alphas in powers of ten:
+zero point zero one, zero point one, one,
+
+210
+00:13:42,127 --> 00:13:44,460
+ten. The useful range is wide.
+
+211
+00:13:45,610 --> 00:13:46,933
+Three mistakes to avoid.
+
+212
+00:13:47,383 --> 00:13:50,711
+First, regularizing features that are on
+different scales.
+
+213
+00:13:51,161 --> 00:13:56,173
+Second, using the same alpha for every
+dataset. The right value depends on the
+
+214
+00:13:56,173 --> 00:13:56,494
+data.
+
+215
+00:13:56,944 --> 00:14:01,757
+Third, expecting ridge to set weights to
+exactly zero. It shrinks them, but it
+
+216
+00:14:01,757 --> 00:14:02,683
+keeps them all.
+
+217
+00:14:03,833 --> 00:14:04,622
+Your turn.
+
+218
+00:14:05,072 --> 00:14:10,036
+With the same three points, the sum of x
+times y is thirty-one, and the sum of x
+
+219
+00:14:10,036 --> 00:14:14,938
+squared is fourteen. What weight does
+ridge give for an alpha of seventeen? And
+
+220
+00:14:14,938 --> 00:14:17,979
+is it larger or smaller than for an alpha
+of one?
+
+221
+00:14:18,429 --> 00:14:19,367
+Pause and think.
+
+222
+00:14:19,817 --> 00:14:22,249
+The weight is exactly one, and it is
+smaller.
+
+223
+00:14:22,699 --> 00:14:28,027
+Fourteen plus seventeen is thirty-one, and
+thirty-one over thirty-one is one. With
+
+224
+00:14:28,027 --> 00:14:33,095
+alpha at one, the weight was two point
+zero seven. More penalty always means a
+
+225
+00:14:33,095 --> 00:14:34,070
+smaller weight.
+
+226
+00:14:35,220 --> 00:14:36,713
+Lesson 4. The lasso.
+
+227
+00:14:37,163 --> 00:14:42,232
+Ridge keeps every feature, with a smaller
+weight. A close relative goes further, and
+
+228
+00:14:42,232 --> 00:14:43,499
+throws features away.
+
+229
+00:14:44,649 --> 00:14:47,337
+The lasso changes one detail of the
+penalty.
+
+230
+00:14:47,787 --> 00:14:52,813
+Instead of the squares of the weights, it
+adds up their absolute values. This is
+
+231
+00:14:52,813 --> 00:14:54,571
+called L1 regularization.
+
+232
+00:14:55,021 --> 00:15:00,397
+That small change has a large effect. With
+the lasso, weights don't just shrink. Many
+
+233
+00:15:00,397 --> 00:15:05,583
+of them become exactly zero. A weight of
+zero means the feature is ignored, so the
+
+234
+00:15:05,583 --> 00:15:07,544
+lasso selects features for you.
+
+235
+00:15:08,694 --> 00:15:10,145
+Here is how the two compare.
+
+236
+00:15:10,595 --> 00:15:14,093
+Ridge shrinks all the weights smoothly,
+and keeps every feature.
+
+237
+00:15:14,543 --> 00:15:18,106
+It works well when many features each
+carry a little information.
+
+238
+00:15:18,556 --> 00:15:22,779
+And it handles correlated features
+gracefully, by sharing the weight between
+
+239
+00:15:22,779 --> 00:15:23,057
+them.
+
+240
+00:15:23,507 --> 00:15:26,174
+The lasso drives some weights to exactly
+zero.
+
+241
+00:15:26,624 --> 00:15:29,483
+It works well when only a few features
+really matter.
+
+242
+00:15:29,933 --> 00:15:34,899
+And it gives a smaller model, which is
+easier to explain. When two features are
+
+243
+00:15:34,899 --> 00:15:38,231
+correlated, it tends to keep one, and drop
+the other.
+
+244
+00:15:39,381 --> 00:15:44,308
+Let's work through an example. We'll take
+the diabetes data from Unit 2, with its
+
+245
+00:15:44,308 --> 00:15:45,099
+ten features.
+
+246
+00:15:45,549 --> 00:15:50,220
+We'll fit a lasso with three values of
+alpha, count how many features each one
+
+247
+00:15:50,220 --> 00:15:52,375
+keeps, and score it on the test set.
+
+248
+00:15:53,525 --> 00:15:54,720
+Here is the program.
+
+249
+00:15:55,170 --> 00:15:57,965
+Load the data, and hold out a quarter for
+testing.
+
+250
+00:15:58,415 --> 00:16:00,057
+For each alpha, fit a lasso.
+
+251
+00:16:00,507 --> 00:16:04,731
+Count the weights that are not zero. Those
+are the features the model kept.
+
+252
+00:16:05,181 --> 00:16:10,268
+With alpha at zero point one, seven
+features survive, and the test R squared
+
+253
+00:16:10,268 --> 00:16:15,756
+is zero point three five five. With zero
+point five, only four survive. With alpha
+
+254
+00:16:15,756 --> 00:16:20,307
+at one, just two, and the score falls to
+zero point two seven eight.
+
+255
+00:16:20,757 --> 00:16:26,069
+Finally, which four did the middle model
+keep? bmi, the body mass index. bp, the
+
+256
+00:16:26,069 --> 00:16:30,101
+blood pressure. And two blood
+measurements, s3 and s5.
+
+257
+00:16:31,251 --> 00:16:33,512
+Step by step. Let's read the three rows.
+
+258
+00:16:33,962 --> 00:16:38,778
+With alpha at zero point one, the lasso
+drops3 of the ten features, and
+
+259
+00:16:38,778 --> 00:16:43,847
+scores zero point three five five. Plain
+linear regression, with all ten, scores
+
+260
+00:16:43,847 --> 00:16:48,853
+zero point three five nine on this split.
+Almost the same, with fewer features.
+
+261
+00:16:49,303 --> 00:16:54,535
+With alpha at zero point five, it keeps
+four features, and loses only a little:
+
+262
+00:16:54,535 --> 00:16:56,257
+zero point three two nine.
+
+263
+00:16:56,707 --> 00:17:01,687
+With alpha at one, only the body mass
+index and one blood measurement remain.
+
+264
+00:17:01,687 --> 00:17:04,857
+The model is now too simple, and the score
+drops.
+
+265
+00:17:05,307 --> 00:17:10,026
+So the lasso gives you a choice: a
+slightly better score, or a much simpler
+
+266
+00:17:10,026 --> 00:17:15,248
+model. Four measurements instead of ten is
+a real saving, if each one costs a test.
+
+267
+00:17:16,398 --> 00:17:21,674
+The result: seven, four, and two features.
+And four features still score zero point
+
+268
+00:17:21,674 --> 00:17:22,627
+three two nine.
+
+269
+00:17:23,077 --> 00:17:27,003
+A tip. Use the lasso when you suspect that
+many features are useless.
+
+270
+00:17:27,453 --> 00:17:32,633
+Another tip. If you are unsure, try both
+ridge and lasso, and compare them by cross-
+
+271
+00:17:32,633 --> 00:17:33,319
+validation.
+
+272
+00:17:34,469 --> 00:17:35,792
+Three mistakes to avoid.
+
+273
+00:17:36,242 --> 00:17:41,094
+First, reading a dropped feature as having
+no effect. It may simply be correlated
+
+274
+00:17:41,094 --> 00:17:42,471
+with one that was kept.
+
+275
+00:17:42,921 --> 00:17:48,100
+Second, comparing lasso alphas with ridge
+alphas. The two penalties are on different
+
+276
+00:17:48,100 --> 00:17:48,532
+scales.
+
+277
+00:17:48,982 --> 00:17:51,969
+Third, forgetting to scale the features
+before the lasso.
+
+278
+00:17:53,119 --> 00:17:53,908
+Your turn.
+
+279
+00:17:54,358 --> 00:17:59,475
+A dataset has5 hundred features. You
+believe that only about ten of them
+
+280
+00:17:59,475 --> 00:18:01,697
+matter. Ridge, or lasso? And why?
+
+281
+00:18:02,147 --> 00:18:03,085
+Pause and think.
+
+282
+00:18:03,535 --> 00:18:04,367
+The lasso.
+
+283
+00:18:04,817 --> 00:18:10,038
+It sets the weights of useless features to
+exactly zero, and leaves you a small model
+
+284
+00:18:10,038 --> 00:18:15,075
+with the features that count. Ridge would
+keep all five hundred, each with a small
+
+285
+00:18:15,075 --> 00:18:15,505
+weight.
+
+286
+00:18:16,655 --> 00:18:18,554
+Lesson 5. Choosing the strength.
+
+287
+00:18:19,004 --> 00:18:24,570
+Every example so far depended on alpha. So
+how do you choose it? Not by hand, and not
+
+288
+00:18:24,570 --> 00:18:25,617
+on the test set.
+
+289
+00:18:26,767 --> 00:18:31,418
+The standard method is a grid search, with
+the cross-validation from Unit 4.
+
+290
+00:18:31,868 --> 00:18:34,961
+List the values to try. This list is
+called the grid.
+
+291
+00:18:35,411 --> 00:18:38,931
+For each value, run cross-validation on
+the training data.
+
+292
+00:18:39,381 --> 00:18:41,579
+Keep the value with the best average
+score.
+
+293
+00:18:42,029 --> 00:18:46,827
+Then train one final model with that
+value, on all the training data, and test
+
+294
+00:18:46,827 --> 00:18:47,319
+it once.
+
+295
+00:18:48,469 --> 00:18:52,181
+scikit-learn does all of this with one
+class: GridSearchCV.
+
+296
+00:18:52,631 --> 00:18:56,066
+You give it a model, a grid of values, and
+the number of folds.
+
+297
+00:18:56,516 --> 00:19:01,437
+After fit, best_params_ holds the winning
+value, and best_score_ holds its cross-
+
+298
+00:19:01,437 --> 00:19:02,447
+validated score.
+
+299
+00:19:02,897 --> 00:19:07,706
+And the object itself behaves like the
+final, refitted model. You can call
+
+300
+00:19:07,706 --> 00:19:09,851
+predict and score on it directly.
+
+301
+00:19:11,001 --> 00:19:15,844
+Let's work through an example. We'll tune
+a ridge regression on the diabetes data.
+
+302
+00:19:16,294 --> 00:19:21,406
+We'll try five values of alpha, with five
+fold cross-validation, and then score the
+
+303
+00:19:21,406 --> 00:19:22,822
+winner on the test set.
+
+304
+00:19:23,972 --> 00:19:25,167
+Here is the program.
+
+305
+00:19:25,617 --> 00:19:29,734
+The grid is a dictionary: the name of the
+setting, and the values to try.
+
+306
+00:19:30,184 --> 00:19:35,125
+Create the search, with five-folds, and
+fit it on the training set only. That
+
+307
+00:19:35,125 --> 00:19:38,205
+trains twenty-five models, plus one final
+refit.
+
+308
+00:19:38,655 --> 00:19:41,194
+The winner is alpha equals zero point one.
+
+309
+00:19:41,644 --> 00:19:46,836
+Here are the average scores of the five
+values. They rise gently to zero point
+
+310
+00:19:46,836 --> 00:19:52,094
+five one eight at zero point one, then
+fall quickly: zero point four two six at
+
+311
+00:19:52,094 --> 00:19:54,956
+one, and zero point one three eight at
+ten.
+
+312
+00:19:55,406 --> 00:19:59,609
+And the final model scores zero point
+three six nine on the test set.
+
+313
+00:20:00,759 --> 00:20:03,084
+Step by step. Let's read the five scores.
+
+314
+00:20:03,534 --> 00:20:09,264
+At alpha zero point zero zero one, and
+zero point zero one, the penalty is too
+
+315
+00:20:09,264 --> 00:20:13,305
+weak to matter. The score is about zero
+point five one.
+
+316
+00:20:13,755 --> 00:20:17,275
+At zero point one, it peaks at zero point
+five one eight.
+
+317
+00:20:17,725 --> 00:20:23,389
+At one, the model is already underfitting:
+zero point four two six. At ten, it has
+
+318
+00:20:23,389 --> 00:20:26,429
+almost given up: zero point one three
+eight.
+
+319
+00:20:26,879 --> 00:20:31,890
+On the test set, the tuned ridge scores
+zero point three six nine, a little better
+
+320
+00:20:31,890 --> 00:20:36,779
+than the plain model's zero point three
+five nine. With only ten features, there
+
+321
+00:20:36,779 --> 00:20:41,546
+was not much overfitting to remove. The
+capstone gives regularization a harder
+
+322
+00:20:41,546 --> 00:20:41,791
+job.
+
+323
+00:20:42,941 --> 00:20:48,635
+The result: alpha is zero point one, and
+the test R squared is zero point three six
+
+324
+00:20:48,635 --> 00:20:48,978
+nine.
+
+325
+00:20:49,428 --> 00:20:54,163
+A tip. If the winning value is at the edge
+of your grid, widen the grid. The true
+
+326
+00:20:54,163 --> 00:20:55,508
+best may lie beyond it.
+
+327
+00:20:55,958 --> 00:20:58,731
+Another tip. Fit the search on the
+training set only.
+
+328
+00:20:59,881 --> 00:21:01,204
+Three mistakes to avoid.
+
+329
+00:21:01,654 --> 00:21:04,342
+First, choosing alpha by its score on the
+test set.
+
+330
+00:21:04,792 --> 00:21:10,319
+Second, a grid that is too narrow. Zero
+point one, zero point two, zero point
+
+331
+00:21:10,319 --> 00:21:12,472
+three explores almost nothing.
+
+332
+00:21:12,922 --> 00:21:18,270
+Third, reporting best_score_ as the final
+result. It was used to choose, so it is a
+
+333
+00:21:18,270 --> 00:21:20,943
+little optimistic. Report the test score.
+
+334
+00:21:22,093 --> 00:21:22,883
+Your turn.
+
+335
+00:21:23,333 --> 00:21:28,946
+A grid search tries alphas of one, ten,
+and a hundred. The cross-validated scores
+
+336
+00:21:28,946 --> 00:21:34,283
+are zero point six one, zero point six
+eight, and zero point seven four. What
+
+337
+00:21:34,283 --> 00:21:35,599
+should you do next?
+
+338
+00:21:36,049 --> 00:21:36,988
+Pause and think.
+
+339
+00:21:37,438 --> 00:21:38,441
+Widen the grid.
+
+340
+00:21:38,891 --> 00:21:44,102
+The score is still rising at the largest
+value. The best alpha may be a thousand,
+
+341
+00:21:44,102 --> 00:21:46,997
+or more. Add larger values, and search
+again.
+
+342
+00:21:48,147 --> 00:21:51,582
+Now let's put Unit 5 together with one
+complete program.
+
+343
+00:21:52,032 --> 00:21:55,083
+We'll make a model overfit on purpose, and
+then repair it.
+
+344
+00:21:56,233 --> 00:22:01,450
+Here is the plan. We use the diabetes data
+again: ten features, and a disease score
+
+345
+00:22:01,450 --> 00:22:02,142
+to predict.
+
+346
+00:22:02,592 --> 00:22:05,707
+Step one. Fit a plain linear regression,
+as a reference.
+
+347
+00:22:06,157 --> 00:22:11,469
+Step two. Give the model far more freedom.
+Add the square of every feature, and the
+
+348
+00:22:11,469 --> 00:22:16,909
+product of every pair. Ten features become
+sixty-five. Then watch what happens to the
+
+349
+00:22:16,909 --> 00:22:18,253
+two scores. Lesson 1.
+
+350
+00:22:18,703 --> 00:22:23,826
+Step three. Put a lasso on those
+sixty-five features, and tune alpha with a
+
+351
+00:22:23,826 --> 00:22:25,807
+grid search. Lessons 4 and 5.
+
+352
+00:22:26,257 --> 00:22:29,094
+Step four. Compare the three models on the
+test set.
+
+353
+00:22:30,244 --> 00:22:31,929
+Part one: the reference model.
+
+354
+00:22:32,379 --> 00:22:35,451
+Load the data and split it, as in the
+worked examples.
+
+355
+00:22:35,901 --> 00:22:38,504
+Fit a plain linear regression on the ten
+features.
+
+356
+00:22:38,954 --> 00:22:42,937
+There are three hundred and thirty-one
+training patients, and a hundred and
+
+357
+00:22:42,937 --> 00:22:44,053
+eleven test patients.
+
+358
+00:22:44,503 --> 00:22:50,234
+The R squared is zero point five five five
+on the training set, and zero point three
+
+359
+00:22:50,234 --> 00:22:53,783
+five nine on the test set. Remember that
+test score.
+
+360
+00:22:54,933 --> 00:22:56,618
+Part two: overfit on purpose.
+
+361
+00:22:57,068 --> 00:23:02,262
+This helper builds a pipeline around any
+model. Polynomial features of degree two
+
+362
+00:23:02,262 --> 00:23:07,520
+adds the squares and the products. Then a
+standard scaler, because we are going to
+
+363
+00:23:07,520 --> 00:23:08,225
+regularize.
+
+364
+00:23:08,675 --> 00:23:11,043
+First, with a plain linear regression on
+top.
+
+365
+00:23:11,493 --> 00:23:13,712
+The model now has sixty-five features.
+
+366
+00:23:14,162 --> 00:23:17,682
+Its training score went up, to zero point
+six four seven.
+
+367
+00:23:18,132 --> 00:23:22,769
+And its test score went down, to zero
+point two four four. More freedom, a
+
+368
+00:23:22,769 --> 00:23:27,657
+better fit to the training set, and a
+worse model. That is overfitting, in two
+
+369
+00:23:27,657 --> 00:23:28,159
+numbers.
+
+370
+00:23:29,309 --> 00:23:30,567
+Part three: the repair.
+
+371
+00:23:31,017 --> 00:23:35,864
+The same sixty-five features, with a lasso
+on top. In a pipeline, the name of a
+
+372
+00:23:35,864 --> 00:23:39,913
+setting is the name of the step, two
+underscores, and the setting.
+
+373
+00:23:40,363 --> 00:23:45,170
+Search five values of alpha, with five
+fold cross-validation, on the training
+
+374
+00:23:45,170 --> 00:23:45,419
+set.
+
+375
+00:23:45,869 --> 00:23:47,683
+The winner is alpha equals3.
+
+376
+00:23:48,133 --> 00:23:52,871
+The training score is zero point five
+eight one, and the test score is zero
+
+377
+00:23:52,871 --> 00:23:57,672
+point three four eight. The gap has
+shrunk, and the test score has recovered
+
+378
+00:23:57,672 --> 00:23:59,567
+from zero point two four four.
+
+379
+00:24:00,017 --> 00:24:03,601
+And the lasso kept only nineteen of the
+sixty-five features.
+
+380
+00:24:04,751 --> 00:24:07,034
+Here are the three models, side by side.
+
+381
+00:24:07,484 --> 00:24:12,199
+The plain model: ten features, and a test
+score of zero point three five nine.
+
+382
+00:24:12,649 --> 00:24:17,745
+The model with sixty-five features and no
+restraint: the best training score, and by
+
+383
+00:24:17,745 --> 00:24:19,262
+far the worst test score.
+
+384
+00:24:19,712 --> 00:24:24,536
+The tuned lasso: its test score is back to
+zero point three four eight, using
+
+385
+00:24:24,536 --> 00:24:25,664
+nineteen features.
+
+386
+00:24:26,114 --> 00:24:30,693
+And here is the honest conclusion.
+Regularization repaired the overfitting,
+
+387
+00:24:30,693 --> 00:24:35,577
+but the extra features did not beat the
+simple model. On this dataset, there was
+
+388
+00:24:35,577 --> 00:24:40,340
+nothing more to find. Knowing when extra
+complexity doesn't pay is part of the
+
+389
+00:24:40,340 --> 00:24:40,706
+skill.
+
+390
+00:24:41,856 --> 00:24:43,712
+Here are the key terms from this unit.
+
+391
+00:24:44,162 --> 00:24:48,429
+Overfitting: learning the noise. A low
+training error, and a high test error.
+
+392
+00:24:48,879 --> 00:24:51,865
+Underfitting: a model too simple to learn
+the pattern.
+
+393
+00:24:52,315 --> 00:24:55,558
+Bias and variance: the two sources of
+error behind them.
+
+394
+00:24:56,008 --> 00:24:58,760
+Regularization: a penalty on large
+weights.
+
+395
+00:24:59,210 --> 00:25:02,325
+Ridge shrinks the weights. The lasso sets
+some to zero.
+
+396
+00:25:02,775 --> 00:25:06,124
+And a grid search chooses the strength, by
+cross-validation.
+
+397
+00:25:07,274 --> 00:25:09,130
+Here is Unit 5 in four lines.
+
+398
+00:25:09,580 --> 00:25:13,697
+Compare the training score and the test
+score. A gap means overfitting.
+
+399
+00:25:14,147 --> 00:25:16,323
+Complexity trades bias for variance.
+
+400
+00:25:16,773 --> 00:25:19,440
+Ridge and lasso restrain a flexible model.
+
+401
+00:25:19,890 --> 00:25:23,751
+And alpha is chosen by cross-validation,
+never on the test set.
+
+402
+00:25:24,901 --> 00:25:26,437
+One last question for you.
+
+403
+00:25:26,887 --> 00:25:31,832
+A model has two thousand features, and
+three hundred examples. Its training R
+
+404
+00:25:31,832 --> 00:25:37,097
+squared is zero point nine eight, and its
+test R squared is zero point three five.
+
+405
+00:25:37,097 --> 00:25:39,666
+Name the problem, and two things to try.
+
+406
+00:25:40,116 --> 00:25:41,055
+Pause and think.
+
+407
+00:25:41,505 --> 00:25:42,614
+It is overfitting.
+
+408
+00:25:43,064 --> 00:25:48,116
+The gap is enormous, and there are far
+more features than examples. Try a lasso,
+
+409
+00:25:48,116 --> 00:25:53,420
+with alpha tuned by a grid search, to cut
+the features down. And if you can, collect
+
+410
+00:25:53,420 --> 00:25:55,693
+more data. Both attack the variance.
+
+411
+00:25:56,843 --> 00:26:01,368
+That's Unit 5 of Machine Learning
+Foundations. You can spot overfitting,
+
+412
+00:26:01,368 --> 00:26:03,819
+explain it, and bring it under control.
+
+413
+00:26:04,269 --> 00:26:07,149
+If this helped, subscribe to Sigma AI
+Academy.
+
+414
+00:26:07,599 --> 00:26:12,713
+Next, in Unit 6, we leave straight lines
+behind, with decision trees and random
+
+415
+00:26:12,713 --> 00:26:13,231
+forests.
+

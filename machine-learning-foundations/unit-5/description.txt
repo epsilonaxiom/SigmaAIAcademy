@@ -1,0 +1,75 @@
+Overfitting is the central problem of machine learning: a model that memorises its training data and fails on anything new. Learn how to recognise underfitting and overfitting from the training and test errors, what bias and variance mean and how model complexity trades one for the other, how ridge regression shrinks the weights with an L2 penalty, how lasso regression sets weights to exactly zero and selects features, and how to choose the regularization strength with cross-validation and a grid search. Every lesson is followed by a step-by-step worked example with a trace table, tips and a practice question, and the video ends with one complete scikit-learn program that gives a model 65 features, watches it overfit real medical data, and repairs it with a tuned lasso. Every program shown has been run, and its real output is on screen.
+
+Course: Machine Learning Foundations · Unit 5: Overfitting and Regularization
+Previous: Machine Learning Foundations, Unit 4: Evaluating Models
+Next: Machine Learning Foundations, Unit 6: Decision Trees and Random Forests
+
+0:00 Introduction
+0:43 Lesson 1: Underfitting and overfitting
+1:32 Two numbers
+1:59 Why it happens
+2:27 Worked example: three polynomials
+2:41 The data
+3:10 The three fits
+3:56 Step by step
+4:23 Result and tips
+4:39 Common mistakes
+4:53 Your turn
+5:27 Lesson 2: Bias and variance
+6:13 The complexity curve
+6:52 Cures
+7:17 Worked example: find the best degree
+7:27 The program
+8:00 Step by step
+8:29 Result and tips
+8:48 Common mistakes
+9:07 Your turn
+9:33 Lesson 3: Ridge regression
+10:16 The ridge loss
+10:44 The dial
+11:12 Worked example: ridge by hand
+11:32 Step by step
+12:09 The program
+12:30 Ridge rescues degree 9
+13:12 Result and tips
+13:45 Common mistakes
+14:03 Your turn
+14:35 Lesson 4: The lasso
+15:08 Ridge or lasso?
+15:39 Worked example: which features survive?
+15:53 The program
+16:31 Step by step
+17:16 Result and tips
+17:34 Common mistakes
+17:53 Your turn
+18:16 Lesson 5: Choosing the strength
+18:26 Grid search
+18:48 GridSearchCV
+19:11 Worked example: tune a ridge model
+19:23 The program
+20:00 Step by step
+20:42 Result and tips
+20:59 Common mistakes
+21:22 Your turn
+21:48 Putting Unit 5 together: tame 65 features
+22:30 Part 1: reference
+22:54 Part 2: overfit
+23:29 Part 3: repair
+24:04 Three models
+24:41 Key terms from Unit 5
+25:07 Unit 5 in four lines
+25:24 Your turn
+
+Machine Learning Foundations, the complete course (8 units):
+• Unit 1: How Machines Learn from Data
+• Unit 2: Linear Regression
+• Unit 3: Classification and Logistic Regression
+• Unit 4: Evaluating Models
+▶ Unit 5: Overfitting and Regularization  (you are here)
+• Unit 6: Decision Trees and Random Forests
+• Unit 7: Nearest Neighbors and Clustering
+• Unit 8: A Complete Machine Learning Project
+Follow the whole course in order in the "Machine Learning Foundations (Full Course)" playlist.
+
+Sigma AI Academy teaches artificial intelligence from the ground up: what AI is, how machine learning and neural networks work, large language models, and how to build with AI.
+#MachineLearning #Overfitting #AI
