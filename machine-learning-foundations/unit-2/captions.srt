@@ -1,0 +1,1952 @@
+1
+00:00:00,000 --> 00:00:02,048
+Welcome to Sigma AI Academy.
+
+2
+00:00:02,498 --> 00:00:06,338
+This is Machine Learning Foundations, Unit
+2: linear regression.
+
+3
+00:00:06,788 --> 00:00:11,285
+Linear regression predicts a number, by
+drawing the best straight line through the
+
+4
+00:00:11,285 --> 00:00:15,728
+data. It is the oldest model in machine
+learning, and still one of the most used.
+
+5
+00:00:15,728 --> 00:00:20,061
+It is also the ideal place to see every
+part of the workflow in action, because
+
+6
+00:00:20,061 --> 00:00:23,023
+nothing is hidden. You can check every
+number by hand.
+
+7
+00:00:23,473 --> 00:00:24,987
+First, the line as a model.
+
+8
+00:00:25,437 --> 00:00:27,549
+Then how to measure how well a line fits.
+
+9
+00:00:27,999 --> 00:00:30,474
+You'll find the best line, in two
+different ways.
+
+10
+00:00:30,924 --> 00:00:33,121
+You'll extend it from one feature to many.
+
+11
+00:00:33,571 --> 00:00:36,153
+And you'll judge it, with a score called R
+squared.
+
+12
+00:00:36,603 --> 00:00:40,549
+After each lesson, we work through an
+example together, step by step.
+
+13
+00:00:41,699 --> 00:00:43,726
+Lesson 1. A line as a model.
+
+14
+00:00:44,176 --> 00:00:49,013
+In Unit 1, regression meant predicting a
+number. The simplest way to do that is
+
+15
+00:00:49,013 --> 00:00:50,299
+with a straight line.
+
+16
+00:00:51,449 --> 00:00:56,607
+Here are six houses. The horizontal axis
+is the size, in square metres. The
+
+17
+00:00:56,607 --> 00:00:59,427
+vertical axis is the price, in thousands.
+
+18
+00:00:59,877 --> 00:01:04,461
+The points climb from left to right.
+Bigger houses cost more, and the pattern
+
+19
+00:01:04,461 --> 00:01:06,128
+is close to a straight line.
+
+20
+00:01:06,578 --> 00:01:11,622
+So let's draw a line through them. This
+one starts at forty, and rises by two and
+
+21
+00:01:11,622 --> 00:01:13,490
+a half for every square metre.
+
+22
+00:01:13,940 --> 00:01:18,894
+Now the line can answer questions. A house
+of ninety square metres is not in the
+
+23
+00:01:18,894 --> 00:01:23,352
+data. Go up from ninety to the line, and
+read the price: two hundred and
+
+24
+00:01:23,352 --> 00:01:25,396
+sixty-five. That is a prediction.
+
+25
+00:01:26,546 --> 00:01:32,045
+In Math for AI, you wrote a line as w x
+plus b. In machine learning, we read it
+
+26
+00:01:32,045 --> 00:01:32,733
+like this.
+
+27
+00:01:33,183 --> 00:01:36,553
+The prediction is the weight, times the
+feature, plus the bias.
+
+28
+00:01:37,003 --> 00:01:41,835
+The weight, w, is the slope. Here it is
+two point five: each extra square metre
+
+29
+00:01:41,835 --> 00:01:46,605
+adds two and a half thousand to the
+predicted price. The bias, b, is where the
+
+30
+00:01:46,605 --> 00:01:51,742
+line starts, at a size of zero. Together,
+w and b are the parameters. Training means
+
+31
+00:01:51,742 --> 00:01:52,598
+choosing them.
+
+32
+00:01:53,748 --> 00:01:55,007
+Why start with a line?
+
+33
+00:01:55,457 --> 00:01:58,379
+It is simple. Two numbers describe the
+whole model.
+
+34
+00:01:58,829 --> 00:02:03,759
+It is readable. The weight tells you, in
+plain words, how the feature affects the
+
+35
+00:02:03,759 --> 00:02:06,680
+prediction. Few models are this easy to
+explain.
+
+36
+00:02:07,130 --> 00:02:09,391
+It is fast, even on millions of rows.
+
+37
+00:02:09,841 --> 00:02:14,510
+And it is a building block. The neuron
+from Math for AI is a linear model,
+
+38
+00:02:14,510 --> 00:02:19,489
+followed by an activation. Understand the
+line, and you understand the core of a
+
+39
+00:02:19,489 --> 00:02:20,423
+neural network.
+
+40
+00:02:21,573 --> 00:02:27,160
+Let's work through an example. We have the
+six houses, and the line: price equals two
+
+41
+00:02:27,160 --> 00:02:29,658
+point five times the size, plus forty.
+
+42
+00:02:30,108 --> 00:02:33,713
+We'll predict each price, and see how far
+off each prediction is.
+
+43
+00:02:34,863 --> 00:02:35,845
+Step by step.
+
+44
+00:02:36,295 --> 00:02:41,617
+The first house has a size of fifty. Two
+point five times fifty is a hundred and
+
+45
+00:02:41,617 --> 00:02:46,807
+twenty-five. Plus forty: a hundred and
+sixty-five. Its real price is a hundred
+
+46
+00:02:46,807 --> 00:02:49,735
+and fifty. So the model is fifteen too
+high.
+
+47
+00:02:50,185 --> 00:02:54,986
+The second house: two point five times
+sixty, plus forty, is a hundred and
+
+48
+00:02:54,986 --> 00:02:56,414
+ninety. Exactly right.
+
+49
+00:02:56,864 --> 00:03:01,865
+For the house of a hundred square metres,
+the model says two hundred and ninety, and
+
+50
+00:03:01,865 --> 00:03:04,544
+the real price is three hundred. Ten too
+low.
+
+51
+00:03:04,994 --> 00:03:09,662
+The difference, real price minus
+prediction, is called the residual. A
+
+52
+00:03:09,662 --> 00:03:15,063
+negative residual means the model guessed
+too high. A positive one means too low.
+
+53
+00:03:16,213 --> 00:03:17,408
+Here is the program.
+
+54
+00:03:17,858 --> 00:03:20,717
+x holds the sizes, and y holds the prices.
+
+55
+00:03:21,167 --> 00:03:22,404
+The weight and the bias.
+
+56
+00:03:22,854 --> 00:03:26,182
+One line of NumPy predicts all six
+prices at once.
+
+57
+00:03:26,632 --> 00:03:31,048
+The predictions run from a hundred and
+sixty-five to four hundred and fifteen.
+
+58
+00:03:31,498 --> 00:03:36,554
+And the residuals: minus fifteen, zero,
+minus ten, ten, minus ten, and five.
+
+59
+00:03:37,704 --> 00:03:42,899
+The result: the residuals are minus
+fifteen, zero, minus ten, ten, minus ten,
+
+60
+00:03:42,899 --> 00:03:43,507
+and five.
+
+61
+00:03:43,957 --> 00:03:49,109
+A tip. The residual is the real value
+minus the prediction. Keep that order, and
+
+62
+00:03:49,109 --> 00:03:50,783
+the signs will make sense.
+
+63
+00:03:51,233 --> 00:03:55,901
+Another tip. Say the weight in words, with
+its units. Two and a half thousand per
+
+64
+00:03:55,901 --> 00:03:59,532
+square metre. If the sentence sounds
+wrong, something is wrong.
+
+65
+00:04:00,682 --> 00:04:02,005
+Three mistakes to avoid.
+
+66
+00:04:02,455 --> 00:04:07,361
+First, mixing up the weight and the bias.
+The weight multiplies. The bias is added.
+
+67
+00:04:07,811 --> 00:04:12,719
+Second, predicting far outside the range
+of the data. This line was fitted to
+
+68
+00:04:12,719 --> 00:04:17,818
+houses from fifty to a hundred and fifty
+square metres. It knows nothing about a
+
+69
+00:04:17,818 --> 00:04:18,265
+castle.
+
+70
+00:04:18,715 --> 00:04:23,771
+Third, reading the bias as the real price
+of a house with zero size. It is only
+
+71
+00:04:23,771 --> 00:04:25,179
+where the line starts.
+
+72
+00:04:26,329 --> 00:04:27,118
+Your turn.
+
+73
+00:04:27,568 --> 00:04:32,546
+A model for taxi fares says: the fare is
+one point five times the distance in
+
+74
+00:04:32,546 --> 00:04:37,847
+kilometres, plus three. What fare does it
+predict for ten kilometres? And the real
+
+75
+00:04:37,847 --> 00:04:40,304
+fare was twenty. What is the residual?
+
+76
+00:04:40,754 --> 00:04:41,693
+Pause and think.
+
+77
+00:04:42,143 --> 00:04:44,937
+The prediction is eighteen, and the
+residual is two.
+
+78
+00:04:45,387 --> 00:04:50,797
+One point five times ten is fifteen, plus
+three is eighteen. The real fare, twenty,
+
+79
+00:04:50,797 --> 00:04:56,011
+minus the prediction, eighteen, is plus
+two. The model guessed a little too low.
+
+80
+00:04:57,161 --> 00:04:58,847
+Lesson 2. Measuring the fit.
+
+81
+00:04:59,297 --> 00:05:04,235
+Many different lines pass near those six
+points. To choose between them, we need
+
+82
+00:05:04,235 --> 00:05:06,827
+one number that says how well a line fits.
+
+83
+00:05:07,977 --> 00:05:13,128
+Here are the six houses again, with a new
+line. This one is too flat, so its misses
+
+84
+00:05:13,128 --> 00:05:14,121
+are easy to see.
+
+85
+00:05:14,571 --> 00:05:19,497
+Each dashed segment runs straight up or
+down, from a point to the line. Its length
+
+86
+00:05:19,497 --> 00:05:22,081
+is the size of the residual for that
+house.
+
+87
+00:05:22,531 --> 00:05:27,571
+A good line keeps all of these segments
+short. So we need a way to combine six
+
+88
+00:05:27,571 --> 00:05:29,187
+residuals into one score.
+
+89
+00:05:30,337 --> 00:05:35,425
+Could we simply add up the residuals? No.
+Negative and positive ones would cancel,
+
+90
+00:05:35,425 --> 00:05:40,389
+and a terrible line could score zero. You
+met the same problem with the standard
+
+91
+00:05:40,389 --> 00:05:42,561
+deviation, and the fix is the same.
+
+92
+00:05:43,011 --> 00:05:45,379
+Compute the residual for every example.
+
+93
+00:05:45,829 --> 00:05:50,481
+Square each one. Now they are all
+positive, and large misses count much more
+
+94
+00:05:50,481 --> 00:05:51,461
+than small ones.
+
+95
+00:05:51,911 --> 00:05:57,208
+Take the mean of the squares. That is the
+mean squared error, or M S E. This is the
+
+96
+00:05:57,208 --> 00:05:59,633
+loss that linear regression minimises.
+
+97
+00:06:00,083 --> 00:06:05,145
+And for a number in the original units,
+take the square root. That is the root
+
+98
+00:06:05,145 --> 00:06:09,363
+mean squared error, R M S E. Roughly: the
+size of a typical miss.
+
+99
+00:06:10,513 --> 00:06:13,073
+There are three common error scores for
+regression.
+
+100
+00:06:13,523 --> 00:06:18,619
+The M S E is the mean of the squared
+residuals. It is what the model minimises,
+
+101
+00:06:18,619 --> 00:06:21,779
+but its units are squared, so it is hard
+to read.
+
+102
+00:06:22,229 --> 00:06:27,456
+The R M S E is its square root. It is in
+the units of the label. Here, thousands.
+
+103
+00:06:27,906 --> 00:06:33,289
+The M A E, the mean absolute error, is the
+mean of the residuals with their signs
+
+104
+00:06:33,289 --> 00:06:38,605
+removed. It is also in the units of the
+label, and it is less sensitive to a few
+
+105
+00:06:38,605 --> 00:06:39,469
+large misses.
+
+106
+00:06:39,919 --> 00:06:43,119
+For all three, smaller is better, and zero
+is perfect.
+
+107
+00:06:44,269 --> 00:06:49,447
+Let's work through an example. We have two
+candidate lines. Line A is the one we
+
+108
+00:06:49,447 --> 00:06:53,783
+know. Line B says: the price is three
+times the size, with no bias.
+
+109
+00:06:54,233 --> 00:06:57,903
+We'll compute the mean squared error of
+each one, on the six houses.
+
+110
+00:06:59,053 --> 00:07:00,759
+Step by step. Line A first.
+
+111
+00:07:01,209 --> 00:07:06,372
+Its residuals are minus fifteen, zero,
+minus ten, ten, minus ten, and five.
+
+112
+00:07:06,822 --> 00:07:11,694
+Squared: two hundred and twenty-five,
+zero, a hundred, a hundred, a hundred, and
+
+113
+00:07:11,694 --> 00:07:14,801
+twenty-five. They add up to five hundred
+and fifty.
+
+114
+00:07:15,251 --> 00:07:21,133
+Divided by six, the M S E of line A is
+ninety-one point seven. Its square root is
+
+115
+00:07:21,133 --> 00:07:25,853
+nine point six. So line A is typically off
+by about ten thousand.
+
+116
+00:07:26,303 --> 00:07:32,285
+Line B has two residuals of minus thirty,
+on the largest houses. Squared, each one
+
+117
+00:07:32,285 --> 00:07:36,735
+is nine hundred. Its M S E is three
+hundred and thirty-three.
+
+118
+00:07:37,185 --> 00:07:39,937
+Line A has the lower error, so line A fits
+better.
+
+119
+00:07:41,087 --> 00:07:42,282
+Here is the program.
+
+120
+00:07:42,732 --> 00:07:47,726
+This function takes a weight and a bias.
+It computes the six predictions, the six
+
+121
+00:07:47,726 --> 00:07:50,561
+residuals, squares them, and returns the
+mean.
+
+122
+00:07:51,011 --> 00:07:56,278
+Line A scores ninety-one point seven. Line
+B scores three hundred and thirty-three
+
+123
+00:07:56,278 --> 00:07:57,049
+point three.
+
+124
+00:07:57,499 --> 00:08:02,683
+And the square root for line A is nine
+point six: the R M S E, in thousands.
+
+125
+00:08:03,833 --> 00:08:09,129
+The result: an M S E of ninety-one point
+seven for line A, and three hundred and
+
+126
+00:08:09,129 --> 00:08:11,513
+thirty-three point three for line B.
+
+127
+00:08:11,963 --> 00:08:16,549
+A tip. Report the R M S E to people. It is
+in the units of the label.
+
+128
+00:08:16,999 --> 00:08:22,408
+Another tip. Because of the squaring, one
+big miss can dominate the M S E. Look at
+
+129
+00:08:22,408 --> 00:08:25,639
+the largest residuals before you trust the
+score.
+
+130
+00:08:26,789 --> 00:08:28,112
+Three mistakes to avoid.
+
+131
+00:08:28,562 --> 00:08:32,061
+First, adding the residuals without
+squaring them. They cancel.
+
+132
+00:08:32,511 --> 00:08:37,865
+Second, comparing an M S E with an R M S
+E. One is the square of the other.
+
+133
+00:08:38,315 --> 00:08:43,587
+Third, comparing errors across different
+datasets. An error of ten is small for
+
+134
+00:08:43,587 --> 00:08:47,190
+house prices in thousands, and huge for a
+temperature.
+
+135
+00:08:48,340 --> 00:08:49,129
+Your turn.
+
+136
+00:08:49,579 --> 00:08:55,211
+A model makes three predictions. Its
+residuals are two, minus four, and four.
+
+137
+00:08:55,211 --> 00:08:57,771
+What are the M S E and the R M S E?
+
+138
+00:08:58,221 --> 00:08:59,160
+Pause and think.
+
+139
+00:08:59,610 --> 00:09:04,175
+The M S E is twelve, and the R M S E is
+about three point five.
+
+140
+00:09:04,625 --> 00:09:09,199
+The squares are four, sixteen, and
+sixteen. They add up to thirty-six.
+
+141
+00:09:09,199 --> 00:09:14,688
+Divided by three, that is twelve. And the
+square root of twelve is about three point
+
+142
+00:09:14,688 --> 00:09:15,015
+five.
+
+143
+00:09:16,165 --> 00:09:18,234
+Lesson 3. Finding the best line.
+
+144
+00:09:18,684 --> 00:09:23,761
+Line A beat line B. But is there a line
+that beats line A? Training means finding
+
+145
+00:09:23,761 --> 00:09:26,769
+the one line with the lowest mean squared
+error.
+
+146
+00:09:27,919 --> 00:09:33,445
+Here is the M S E on the six houses, as we
+change the weight. The bias is held fixed.
+
+147
+00:09:33,895 --> 00:09:39,089
+It is a bowl, like the loss curves in Math
+for AI. With a weight of two, the line is
+
+148
+00:09:39,089 --> 00:09:41,105
+too flat, and the error is large.
+
+149
+00:09:41,555 --> 00:09:46,078
+With a weight of three point two, the line
+is too steep. The error is large again.
+
+150
+00:09:46,528 --> 00:09:51,544
+The best weight sits at the bottom of the
+bowl: about two point six. Training is the
+
+151
+00:09:51,544 --> 00:09:56,440
+search for that point. And for a linear
+model, the bowl has exactly one bottom, so
+
+152
+00:09:56,440 --> 00:09:58,112
+the search cannot get stuck.
+
+153
+00:09:59,262 --> 00:10:01,139
+There are two ways to reach the bottom.
+
+154
+00:10:01,589 --> 00:10:06,350
+The first is a formula. For a straight
+line, calculus gives the exact answer in
+
+155
+00:10:06,350 --> 00:10:10,809
+one step. It is called least squares,
+because it gives the smallest sum of
+
+156
+00:10:10,809 --> 00:10:11,893
+squared residuals.
+
+157
+00:10:12,343 --> 00:10:17,099
+The second is gradient descent, from Math
+for AI. Start anywhere, and walk
+
+158
+00:10:17,099 --> 00:10:19,191
+downhill, a small step at a time.
+
+159
+00:10:19,641 --> 00:10:24,743
+For linear regression, both arrive at the
+same line. Scikit-learn uses the exact
+
+160
+00:10:24,743 --> 00:10:29,718
+method. Gradient descent matters because
+it also works for models that have no
+
+161
+00:10:29,718 --> 00:10:31,823
+formula, such as neural networks.
+
+162
+00:10:32,973 --> 00:10:37,484
+Here are the least squares formulas for
+one feature. They use ideas from the
+
+163
+00:10:37,484 --> 00:10:38,434
+statistics unit.
+
+164
+00:10:38,884 --> 00:10:43,950
+For the weight: take each point's distance
+from the mean of x, times its distance
+
+165
+00:10:43,950 --> 00:10:48,954
+from the mean of y. Add those products up.
+Then divide by the sum of the squared
+
+166
+00:10:48,954 --> 00:10:49,892
+distances in x.
+
+167
+00:10:50,342 --> 00:10:55,620
+For the bias: the mean of y, minus the
+weight times the mean of x. That makes the
+
+168
+00:10:55,620 --> 00:10:58,747
+line pass exactly through the point of
+averages.
+
+169
+00:10:59,897 --> 00:11:04,764
+Let's work through an example, small
+enough to do by hand. There are four
+
+170
+00:11:04,764 --> 00:11:08,964
+points. x is one, two, three, four. y is
+three, five, six, ten.
+
+171
+00:11:09,414 --> 00:11:12,337
+We'll find the best line with the least
+squares formulas.
+
+172
+00:11:13,487 --> 00:11:18,009
+Step by step. The mean of x is two point
+five, and the mean of y is six.
+
+173
+00:11:18,459 --> 00:11:24,589
+Subtract the means. For x, the distances
+are minus one point five, minus zero point
+
+174
+00:11:24,589 --> 00:11:30,719
+five, zero point five, and one point five.
+For y: minus three, minus one, zero, and
+
+175
+00:11:30,719 --> 00:11:31,089
+four.
+
+176
+00:11:31,539 --> 00:11:37,559
+Multiply each pair: four point five, zero
+point five, zero, and six. They add up to
+
+177
+00:11:37,559 --> 00:11:38,067
+eleven.
+
+178
+00:11:38,517 --> 00:11:44,348
+Square the distances in x: two point two
+five, zero point two five, zero point two
+
+179
+00:11:44,348 --> 00:11:47,903
+five, and two point two five. They add up
+to five.
+
+180
+00:11:48,353 --> 00:11:51,660
+The weight is eleven divided by five: two
+point two.
+
+181
+00:11:52,110 --> 00:11:58,072
+And the bias is six, minus two point two
+times two point five. That is zero point
+
+182
+00:11:58,072 --> 00:12:03,225
+five. The best line is y equals two point
+two x, plus zero point five.
+
+183
+00:12:04,375 --> 00:12:06,892
+Here is the same calculation in NumPy.
+
+184
+00:12:07,342 --> 00:12:09,049
+The distances from the two means.
+
+185
+00:12:09,499 --> 00:12:13,296
+The weight: the sum of the products,
+divided by the sum of the squares.
+
+186
+00:12:13,746 --> 00:12:15,239
+The bias, from the two means.
+
+187
+00:12:15,689 --> 00:12:19,316
+Two point two, and zero point five. The
+same as by hand.
+
+188
+00:12:20,466 --> 00:12:24,583
+In practice, scikit-learn does this for
+you. Let's fit the six houses.
+
+189
+00:12:25,033 --> 00:12:30,642
+The model is called linear regression. One
+detail: scikit-learn expects the features
+
+190
+00:12:30,642 --> 00:12:35,916
+as a table, with one column per feature.
+Reshape turns our list of sizes into a
+
+191
+00:12:35,916 --> 00:12:37,385
+table with one column.
+
+192
+00:12:37,835 --> 00:12:39,734
+Fit finds the best weight and bias.
+
+193
+00:12:40,184 --> 00:12:45,120
+The weight is stored in coef, with an
+underscore at the end. It is two point six
+
+194
+00:12:45,120 --> 00:12:49,994
+two. The bias is stored in intercept:
+twenty-five point three. So the best line
+
+195
+00:12:49,994 --> 00:12:53,325
+is a little steeper than our line A, and
+starts lower.
+
+196
+00:12:53,775 --> 00:12:58,344
+And predict gives the price of a ninety
+square metre house: two hundred and
+
+197
+00:12:58,344 --> 00:12:59,685
+sixty-one point three.
+
+198
+00:13:00,835 --> 00:13:06,380
+The result: by hand, the line is y equals
+two point two x plus zero point five. For
+
+199
+00:13:06,380 --> 00:13:11,591
+the houses, the weight is two point six
+two, and the bias is twenty-five point
+
+200
+00:13:11,591 --> 00:13:11,992
+three.
+
+201
+00:13:12,442 --> 00:13:17,149
+A tip. The best line always passes through
+the point of averages. That is a quick
+
+202
+00:13:17,149 --> 00:13:17,498
+check.
+
+203
+00:13:17,948 --> 00:13:23,051
+Another tip. In scikit-learn, X must be a
+table, with rows and columns, even when
+
+204
+00:13:23,051 --> 00:13:24,689
+there is only one feature.
+
+205
+00:13:25,839 --> 00:13:27,162
+Three mistakes to avoid.
+
+206
+00:13:27,612 --> 00:13:31,473
+First, passing a flat list as X. Reshape
+it into one column.
+
+207
+00:13:31,923 --> 00:13:34,953
+Second, forgetting to subtract the means
+in the formulas.
+
+208
+00:13:35,403 --> 00:13:39,712
+Third, thinking that gradient descent
+finds a different line. For linear
+
+209
+00:13:39,712 --> 00:13:41,867
+regression, it reaches the same one.
+
+210
+00:13:43,017 --> 00:13:43,806
+Your turn.
+
+211
+00:13:44,256 --> 00:13:48,851
+There are three points: one, two. Two,
+four. And three, six. What are the best
+
+212
+00:13:48,851 --> 00:13:51,915
+weight and bias? And what is the M S E of
+that line?
+
+213
+00:13:52,365 --> 00:13:53,303
+Pause and think.
+
+214
+00:13:53,753 --> 00:13:57,572
+The weight is two, and the bias is zero.
+The M S E is zero.
+
+215
+00:13:58,022 --> 00:14:03,505
+Every y is exactly twice its x. So the
+line y equals two x passes through all
+
+216
+00:14:03,505 --> 00:14:08,774
+three points. Every residual is zero, and
+no line can do better than that.
+
+217
+00:14:09,924 --> 00:14:11,609
+Lesson 4. Many features.
+
+218
+00:14:12,059 --> 00:14:17,149
+A price depends on more than the size.
+Linear regression handles extra features
+
+219
+00:14:17,149 --> 00:14:18,566
+without any new ideas.
+
+220
+00:14:19,716 --> 00:14:22,575
+With several features, each one gets its
+own weight.
+
+221
+00:14:23,025 --> 00:14:27,931
+The prediction is the first weight times
+the first feature, plus the second weight
+
+222
+00:14:27,931 --> 00:14:30,982
+times the second feature, and so on, plus
+one bias.
+
+223
+00:14:31,432 --> 00:14:36,466
+That is a weighted sum: the dot product
+from Math for AI. With two features, the
+
+224
+00:14:36,466 --> 00:14:41,251
+model is no longer a line, but a flat
+plane. With more, we can't draw it. The
+
+225
+00:14:41,251 --> 00:14:42,867
+arithmetic stays the same.
+
+226
+00:14:44,017 --> 00:14:48,091
+The weights are now called coefficients,
+and reading them takes a little care.
+
+227
+00:14:48,541 --> 00:14:53,446
+A coefficient says how much the prediction
+changes when its feature goes up by one,
+
+228
+00:14:53,446 --> 00:14:55,987
+while all the other features stay the
+same.
+
+229
+00:14:56,437 --> 00:15:01,289
+Its sign gives the direction. A negative
+coefficient means: more of this feature
+
+230
+00:15:01,289 --> 00:15:02,623
+lowers the prediction.
+
+231
+00:15:03,073 --> 00:15:07,788
+Its size depends on the units of the
+feature. A coefficient for a size in
+
+232
+00:15:07,788 --> 00:15:12,890
+square metres cannot be compared with one
+for an age in years. To compare them,
+
+233
+00:15:12,890 --> 00:15:14,892
+standardise the features first.
+
+234
+00:15:15,342 --> 00:15:20,519
+And when two features move together, such
+as size and number of rooms, the model can
+
+235
+00:15:20,519 --> 00:15:25,511
+split the credit between them in strange
+ways. Read coefficients as hints, not as
+
+236
+00:15:25,511 --> 00:15:25,881
+proof.
+
+237
+00:15:27,031 --> 00:15:31,740
+Let's work through an example. We have
+eight houses, with two features: the size,
+
+238
+00:15:31,740 --> 00:15:32,961
+and the age in years.
+
+239
+00:15:33,411 --> 00:15:37,719
+We'll fit a linear model, read each
+coefficient, and predict the price of a
+
+240
+00:15:37,719 --> 00:15:40,878
+house of a hundred square metres that is
+ten years old.
+
+241
+00:15:42,028 --> 00:15:46,747
+Here is the program. With eight points and
+two features, we let scikit-learn find the
+
+242
+00:15:46,747 --> 00:15:47,191
+weights.
+
+243
+00:15:47,641 --> 00:15:50,947
+Each row of X is one house: its size, and
+its age.
+
+244
+00:15:51,397 --> 00:15:52,933
+y holds the eight prices.
+
+245
+00:15:53,383 --> 00:15:54,813
+Fit, exactly as before.
+
+246
+00:15:55,263 --> 00:16:00,683
+There are two coefficients. Two point five
+five for the size, and minus one point
+
+247
+00:16:00,683 --> 00:16:04,564
+five six for the age. The bias is
+fifty-eight point seven.
+
+248
+00:16:05,014 --> 00:16:09,067
+And the prediction for our house is two
+hundred and ninety-eight point two.
+
+249
+00:16:10,217 --> 00:16:12,308
+Step by step. Let's read that output.
+
+250
+00:16:12,758 --> 00:16:18,004
+The coefficient for the size is two point
+five five. Each extra square metre adds
+
+251
+00:16:18,004 --> 00:16:21,761
+about two and a half thousand, for houses
+of the same age.
+
+252
+00:16:22,211 --> 00:16:27,620
+The coefficient for the age is minus one
+point five six. Each extra year takes off
+
+253
+00:16:27,620 --> 00:16:31,512
+about one and a half thousand, for houses
+of the same size.
+
+254
+00:16:31,962 --> 00:16:37,161
+Now the prediction, by hand. Two point
+five five times a hundred is two hundred
+
+255
+00:16:37,161 --> 00:16:38,149
+and fifty-five.
+
+256
+00:16:38,599 --> 00:16:42,908
+Minus one point five six times ten is
+minus fifteen point six.
+
+257
+00:16:43,358 --> 00:16:47,737
+Add the bias, fifty-eight point seven. The
+total is about two hundred and
+
+258
+00:16:47,737 --> 00:16:52,417
+ninety-eight. The program printed two
+ninety-eight point two, because it keeps
+
+259
+00:16:52,417 --> 00:16:53,257
+more decimals.
+
+260
+00:16:54,407 --> 00:16:59,979
+The result: the price is two point five
+five times the size, minus one point five
+
+261
+00:16:59,979 --> 00:17:03,281
+six times the age, plus fifty-eight point
+seven.
+
+262
+00:17:03,731 --> 00:17:08,403
+A tip. When you explain a coefficient,
+always add: with the other features fixed.
+
+263
+00:17:08,853 --> 00:17:13,768
+Another tip. To compare the importance of
+features, standardise them first. Then
+
+264
+00:17:13,768 --> 00:17:17,024
+every coefficient is measured per standard
+deviation.
+
+265
+00:17:18,174 --> 00:17:19,497
+Three mistakes to avoid.
+
+266
+00:17:19,947 --> 00:17:23,381
+First, comparing the coefficients of
+features in different units.
+
+267
+00:17:23,831 --> 00:17:29,016
+Second, reading a coefficient as cause and
+effect. It is a pattern in the data.
+
+268
+00:17:29,016 --> 00:17:31,575
+Remember: correlation is not causation.
+
+269
+00:17:32,025 --> 00:17:36,934
+Third, giving predict a flat list. It
+needs a table: a list of rows, even for
+
+270
+00:17:36,934 --> 00:17:37,572
+one house.
+
+271
+00:17:38,722 --> 00:17:39,511
+Your turn.
+
+272
+00:17:39,961 --> 00:17:45,163
+A model says: the salary, in thousands, is
+two times the years of experience, plus
+
+273
+00:17:45,163 --> 00:17:50,301
+five times degree, plus thirty. Degree is
+one or zero. Predict the salary for ten
+
+274
+00:17:50,301 --> 00:17:54,361
+years of experience, with a degree. And
+what does the five mean?
+
+275
+00:17:54,811 --> 00:17:55,750
+Pause and think.
+
+276
+00:17:56,200 --> 00:17:59,635
+Fifty-five thousand. And the five is the
+effect of a degree.
+
+277
+00:18:00,085 --> 00:18:04,785
+Twenty, plus five, plus thirty, is
+fifty-five. The coefficient five says
+
+278
+00:18:04,785 --> 00:18:09,877
+that, for the same years of experience, a
+degree goes with five thousand more.
+
+279
+00:18:11,027 --> 00:18:13,075
+Lesson 5. How good is the model?
+
+280
+00:18:13,525 --> 00:18:18,548
+An R M S E of nine point six. Is that
+good? Unit 1 taught you the right
+
+281
+00:18:18,548 --> 00:18:20,458
+question: compared to what?
+
+282
+00:18:21,608 --> 00:18:25,555
+For regression, the baseline is: always
+predict the mean of the labels.
+
+283
+00:18:26,005 --> 00:18:30,712
+The baseline has an error too. Its mean
+squared error is simply the variance of
+
+284
+00:18:30,712 --> 00:18:32,917
+the labels, from the statistics unit.
+
+285
+00:18:33,367 --> 00:18:37,761
+A score called R squared compares the
+model's error with the baseline's error.
+
+286
+00:18:38,211 --> 00:18:42,973
+It is one, minus the model's sum of
+squared errors, divided by the baseline's
+
+287
+00:18:42,973 --> 00:18:44,334
+sum of squared errors.
+
+288
+00:18:44,784 --> 00:18:49,196
+You can read it as: the fraction of the
+variation in the label that the model
+
+289
+00:18:49,196 --> 00:18:49,712
+explains.
+
+290
+00:18:50,862 --> 00:18:52,505
+Here is how to read R squared.
+
+291
+00:18:52,955 --> 00:18:56,901
+One means every prediction is exact. The
+model's error is zero.
+
+292
+00:18:57,351 --> 00:19:02,337
+Zero means the model is no better than
+always predicting the mean. It has learned
+
+293
+00:19:02,337 --> 00:19:03,261
+nothing useful.
+
+294
+00:19:03,711 --> 00:19:09,134
+A value in between, say zero point seven,
+means the model removes seventy percent of
+
+295
+00:19:09,134 --> 00:19:11,007
+the baseline's squared error.
+
+296
+00:19:11,457 --> 00:19:16,598
+And yes, it can be negative: the model is
+worse than the mean. On a test set, that
+
+297
+00:19:16,598 --> 00:19:21,550
+happens more often than you'd think. In
+scikit-learn, the score method of every
+
+298
+00:19:21,550 --> 00:19:23,745
+regression model returns R squared.
+
+299
+00:19:24,895 --> 00:19:30,270
+Let's work through an example. The four
+real values are ten, twenty, thirty, and
+
+300
+00:19:30,270 --> 00:19:35,241
+forty. A model predicted twelve, eighteen,
+thirty-three, and thirty-seven.
+
+301
+00:19:35,691 --> 00:19:37,057
+We'll compute R squared.
+
+302
+00:19:38,207 --> 00:19:39,188
+Step by step.
+
+303
+00:19:39,638 --> 00:19:45,053
+The model's residuals are minus two, two,
+minus three, and three. Their squares are
+
+304
+00:19:45,053 --> 00:19:48,577
+four, four, nine, and nine. They add up to
+twenty-six.
+
+305
+00:19:49,027 --> 00:19:54,046
+The baseline predicts the mean,
+twenty-five, every time. Its residuals are
+
+306
+00:19:54,046 --> 00:19:59,065
+minus fifteen, minus five, five, and
+fifteen. Their squares add up to five
+
+307
+00:19:59,065 --> 00:19:59,608
+hundred.
+
+308
+00:20:00,058 --> 00:20:04,922
+The ratio is twenty-six over five hundred:
+zero point zero five two.
+
+309
+00:20:05,372 --> 00:20:09,992
+One minus that is zero point nine four
+eight. The model explains about
+
+310
+00:20:09,992 --> 00:20:12,433
+ninety-five percent of the variation.
+
+311
+00:20:13,583 --> 00:20:14,778
+Here is the program.
+
+312
+00:20:15,228 --> 00:20:17,191
+The real values, and the predictions.
+
+313
+00:20:17,641 --> 00:20:19,326
+The model's sum of squared errors.
+
+314
+00:20:19,776 --> 00:20:24,253
+The baseline's sum of squared errors: the
+distances from the mean, squared and
+
+315
+00:20:24,253 --> 00:20:24,597
+added.
+
+316
+00:20:25,047 --> 00:20:29,591
+Twenty-six, and five hundred. And R
+squared is zero point nine four eight.
+
+317
+00:20:30,741 --> 00:20:33,856
+The result: R squared is zero point nine
+four eight.
+
+318
+00:20:34,306 --> 00:20:39,721
+A tip. Report R squared and the R M S E
+together. One says how much better than
+
+319
+00:20:39,721 --> 00:20:43,629
+the baseline. The other says how large a
+typical miss is.
+
+320
+00:20:44,079 --> 00:20:49,146
+Another tip. Measure both on the test set.
+On the training set, R squared is always
+
+321
+00:20:49,146 --> 00:20:49,817
+flattering.
+
+322
+00:20:50,967 --> 00:20:52,290
+Three mistakes to avoid.
+
+323
+00:20:52,740 --> 00:20:55,897
+First, trusting an R squared measured on
+the training data.
+
+324
+00:20:56,347 --> 00:21:01,364
+Second, thinking that a high R squared
+means the model is correct. A straight
+
+325
+00:21:01,364 --> 00:21:05,990
+line can score well on data that is
+clearly curved. Plot the residuals.
+
+326
+00:21:06,440 --> 00:21:11,276
+Third, calling a negative R squared
+impossible. It means the model is worse
+
+327
+00:21:11,276 --> 00:21:12,179
+than the mean.
+
+328
+00:21:13,329 --> 00:21:14,118
+Your turn.
+
+329
+00:21:14,568 --> 00:21:19,624
+On a test set, the baseline's squared
+error is one thousand. Model A's squared
+
+330
+00:21:19,624 --> 00:21:24,810
+error is two hundred and fifty. Model B's
+is one thousand two hundred. What is R
+
+331
+00:21:24,810 --> 00:21:26,301
+squared for each model?
+
+332
+00:21:26,751 --> 00:21:27,690
+Pause and think.
+
+333
+00:21:28,140 --> 00:21:33,324
+Zero point seven five for model A, and
+minus zero point two for model B.
+
+334
+00:21:33,774 --> 00:21:38,461
+Model A removes three quarters of the
+baseline's error. Model B makes larger
+
+335
+00:21:38,461 --> 00:21:43,580
+errors than simply predicting the mean. So
+its R squared is negative, and it should
+
+336
+00:21:43,580 --> 00:21:44,505
+be thrown away.
+
+337
+00:21:45,655 --> 00:21:49,047
+Now let's put Unit 2 together with one
+complete program.
+
+338
+00:21:49,497 --> 00:21:54,414
+It predicts how a disease will progress,
+from real patient data, and follows the
+
+339
+00:21:54,414 --> 00:21:55,705
+workflow from Unit 1.
+
+340
+00:21:56,855 --> 00:22:01,324
+Here is the problem. Scikit-learn includes
+data on four hundred and forty-two
+
+341
+00:22:01,324 --> 00:22:06,141
+diabetes patients. For each one, there are
+ten features: age, sex, body mass index,
+
+342
+00:22:06,141 --> 00:22:10,204
+blood pressure, and six blood
+measurements. The label is a number that
+
+343
+00:22:10,204 --> 00:22:13,687
+measures how far the disease has
+progressed, one year later.
+
+344
+00:22:14,137 --> 00:22:18,297
+Step one. Load the data, and split it.
+Lesson 1 of the last unit.
+
+345
+00:22:18,747 --> 00:22:23,846
+Step two. Fit a baseline that always
+predicts the mean, and a linear regression
+
+346
+00:22:23,846 --> 00:22:26,363
+with all ten features. Lessons 3 and 4.
+
+347
+00:22:26,813 --> 00:22:32,495
+Step three. Compare their errors on the
+test set, with the R M S E and R squared.
+
+348
+00:22:32,495 --> 00:22:33,618
+Lessons 2 and 5.
+
+349
+00:22:34,068 --> 00:22:38,036
+Step four. Look at some predictions, and
+read the largest coefficients.
+
+350
+00:22:39,186 --> 00:22:40,359
+Part one: the data.
+
+351
+00:22:40,809 --> 00:22:42,409
+Load it, and take X and y.
+
+352
+00:22:42,859 --> 00:22:47,709
+Hold out twenty percent as the test set.
+We are not going to tune any settings, so
+
+353
+00:22:47,709 --> 00:22:50,134
+this time we don't need a validation set.
+
+354
+00:22:50,584 --> 00:22:55,179
+There are four hundred and forty-two
+patients and ten features. Three hundred
+
+355
+00:22:55,179 --> 00:22:59,416
+and fifty-three patients are for training,
+and eighty-nine for testing.
+
+356
+00:22:59,866 --> 00:23:04,798
+The first four labels are a hundred and
+fifty-one, seventy-five, a hundred and
+
+357
+00:23:04,798 --> 00:23:09,794
+forty-one, and two hundred and six. The
+mean of all the labels is a hundred and
+
+358
+00:23:09,794 --> 00:23:10,426
+fifty-two.
+
+359
+00:23:11,576 --> 00:23:13,005
+Part two: fit, and score.
+
+360
+00:23:13,455 --> 00:23:17,978
+This small function computes the R M S E
+of any model on the test set.
+
+361
+00:23:18,428 --> 00:23:23,319
+The baseline is scikit-learn's dummy
+regressor. It always predicts the mean of
+
+362
+00:23:23,319 --> 00:23:26,705
+the training labels. The model is a linear
+regression.
+
+363
+00:23:27,155 --> 00:23:31,717
+The baseline is typically off by
+seventy-three point three. The model is
+
+364
+00:23:31,717 --> 00:23:36,913
+typically off by fifty-four point seven.
+So the ten features cut the typical error
+
+365
+00:23:36,913 --> 00:23:37,737
+by a quarter.
+
+366
+00:23:38,187 --> 00:23:41,557
+On the training set, R squared is zero
+point five three.
+
+367
+00:23:42,007 --> 00:23:46,999
+On the test set, it is zero point four
+four. That is the honest number. The model
+
+368
+00:23:46,999 --> 00:23:50,882
+explains a little under half of the
+variation between patients.
+
+369
+00:23:52,032 --> 00:23:53,888
+Part three: look inside the model.
+
+370
+00:23:54,338 --> 00:23:58,787
+For the first three test patients, it
+predicts a hundred and nineteen, a hundred
+
+371
+00:23:58,787 --> 00:24:01,122
+and eleven, and a hundred and eighty-five.
+
+372
+00:24:01,572 --> 00:24:06,431
+The real values were seventy-eight, a
+hundred and fifty-two, and two hundred.
+
+373
+00:24:06,431 --> 00:24:11,480
+The predictions go in the right direction,
+and they are off by forty, forty, and
+
+374
+00:24:11,480 --> 00:24:15,140
+fifteen. That is what an R M S E of
+fifty-five looks like.
+
+375
+00:24:15,590 --> 00:24:20,198
+Then the three coefficients that are
+largest in size. In this dataset, the
+
+376
+00:24:20,198 --> 00:24:24,059
+features were standardised in advance, so
+we may compare them.
+
+377
+00:24:24,509 --> 00:24:28,874
+They are s five and s one, two of the
+blood measurements, and b m i, the body
+
+378
+00:24:28,874 --> 00:24:33,635
+mass index. A higher body mass index goes
+with faster progression. Notice that s one
+
+379
+00:24:33,635 --> 00:24:38,339
+is negative and s five is positive. Those
+two blood measurements are correlated, so
+
+380
+00:24:38,339 --> 00:24:41,853
+the model splits the credit between them.
+Read them with care.
+
+381
+00:24:43,003 --> 00:24:44,710
+What did we learn from this model?
+
+382
+00:24:45,160 --> 00:24:49,470
+It beats the baseline clearly: a typical
+error of fifty-five, against
+
+383
+00:24:49,470 --> 00:24:50,344
+seventy-three.
+
+384
+00:24:50,794 --> 00:24:55,943
+But an R squared of zero point four four
+says that more than half of the variation
+
+385
+00:24:55,943 --> 00:25:01,280
+is still unexplained. Predicting a disease
+a year ahead is hard, and ten measurements
+
+386
+00:25:01,280 --> 00:25:02,975
+don't tell the whole story.
+
+387
+00:25:03,425 --> 00:25:08,496
+That is a real result, and an honest one.
+Not every problem has a ninety-nine
+
+388
+00:25:08,496 --> 00:25:09,484
+percent answer.
+
+389
+00:25:09,934 --> 00:25:14,661
+And the model is readable. A doctor can
+look at the coefficients, and see what it
+
+390
+00:25:14,661 --> 00:25:18,105
+relies on. That is the great strength of
+linear regression.
+
+391
+00:25:19,255 --> 00:25:21,111
+Here are the key terms from this unit.
+
+392
+00:25:21,561 --> 00:25:26,297
+Linear regression predicts a number with a
+weighted sum of the features, plus a bias.
+
+393
+00:25:26,747 --> 00:25:29,989
+A residual is the real value minus the
+prediction.
+
+394
+00:25:30,439 --> 00:25:35,668
+The M S E is the mean of the squared
+residuals, and the R M S E is its square
+
+395
+00:25:35,668 --> 00:25:36,007
+root.
+
+396
+00:25:36,457 --> 00:25:40,788
+Least squares is the method that finds the
+line with the smallest squared error.
+
+397
+00:25:41,238 --> 00:25:43,713
+A coefficient is the weight of one
+feature.
+
+398
+00:25:44,163 --> 00:25:47,789
+And R squared compares the model with
+always predicting the mean.
+
+399
+00:25:48,939 --> 00:25:50,710
+Here is Unit 2 in four lines.
+
+400
+00:25:51,160 --> 00:25:54,701
+The model is a weighted sum: w times x,
+plus b.
+
+401
+00:25:55,151 --> 00:25:56,922
+The loss is the mean squared error.
+
+402
+00:25:57,372 --> 00:26:00,913
+The best weights come from least squares,
+or from gradient descent.
+
+403
+00:26:01,363 --> 00:26:06,099
+And the model is judged on a test set,
+with the R M S E and R squared.
+
+404
+00:26:07,249 --> 00:26:08,785
+One last question for you.
+
+405
+00:26:09,235 --> 00:26:15,321
+A model predicts exam scores. On the test
+set, its R M S E is eight points, and its
+
+406
+00:26:15,321 --> 00:26:20,600
+R squared is zero point six. The
+baseline's R M S E is twelve point six.
+
+407
+00:26:20,600 --> 00:26:23,166
+Describe the model in one sentence.
+
+408
+00:26:23,616 --> 00:26:24,555
+Pause and think.
+
+409
+00:26:25,005 --> 00:26:30,064
+It is typically off by eight points, where
+the baseline is off by twelve point six,
+
+410
+00:26:30,064 --> 00:26:33,538
+and it explains sixty percent of the
+variation in scores.
+
+411
+00:26:33,988 --> 00:26:39,252
+That one sentence has everything: the size
+of a typical miss, the comparison with the
+
+412
+00:26:39,252 --> 00:26:43,773
+baseline, and the share explained. It is
+how a careful engineer reports a
+
+413
+00:26:43,773 --> 00:26:44,825
+regression model.
+
+414
+00:26:45,975 --> 00:26:50,510
+That's Unit 2 of Machine Learning
+Foundations. You can fit a line, measure
+
+415
+00:26:50,510 --> 00:26:52,717
+it, and say honestly how good it is.
+
+416
+00:26:53,167 --> 00:26:56,047
+If this helped, subscribe to Sigma AI
+Academy.
+
+417
+00:26:56,497 --> 00:27:01,348
+Next, in Unit 3, we move from predicting
+numbers to predicting categories, with
+
+418
+00:27:01,348 --> 00:27:02,577
+logistic regression.
+

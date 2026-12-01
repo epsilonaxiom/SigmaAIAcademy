@@ -1,0 +1,77 @@
+Linear regression is the first real model in machine learning, and the foundation for many others. Learn how a straight line becomes a model with a weight and a bias, how residuals and the mean squared error measure how well it fits, how the best line is found with the least squares formulas and with gradient descent, how the same idea extends to many features and what each coefficient means, and how R-squared and a baseline tell you whether the model is any good on new data. Every lesson is followed by a step-by-step worked example with a trace table, tips and a practice question, and the video ends with one complete scikit-learn program that predicts the progression of a disease from real patient data, compares the model with a baseline, and reads its coefficients. Every program shown has been run, and its real output is on screen.
+
+Course: Machine Learning Foundations · Unit 2: Linear Regression
+Previous: Machine Learning Foundations, Unit 1: How Machines Learn from Data
+Next: Machine Learning Foundations, Unit 3: Classification and Logistic Regression
+
+0:00 Introduction
+0:41 Lesson 1: A line as a model
+1:26 Weight and bias
+1:53 Why a line?
+2:21 Worked example: predict with a line
+2:34 Step by step
+3:16 The program
+3:37 Result and tips
+4:00 Common mistakes
+4:26 Your turn
+4:57 Lesson 2: Measuring the fit
+5:07 Residuals, in a picture
+5:30 The mean squared error
+6:10 Three error scores
+6:44 Worked example: which line fits better?
+6:59 Step by step
+7:41 The program
+8:03 Result and tips
+8:26 Common mistakes
+8:48 Your turn
+9:16 Lesson 3: Finding the best line
+9:27 The error is a bowl
+9:59 Two ways to the bottom
+10:32 The formulas
+10:59 Worked example: fit a line by hand
+11:13 Step by step
+12:04 The program
+12:20 In scikit-learn
+13:00 Result and tips
+13:25 Common mistakes
+13:43 Your turn
+14:09 Lesson 4: Many features
+14:44 Reading coefficients
+15:27 Worked example: two features: size and age
+15:42 The program
+16:10 Step by step
+16:54 Result and tips
+17:18 Common mistakes
+17:38 Your turn
+18:11 Lesson 5: How good is the model?
+18:21 Compared to the mean
+18:50 Reading R squared
+19:24 Worked example: compute R squared
+19:38 Step by step
+20:13 The program
+20:30 Result and tips
+20:50 Common mistakes
+21:13 Your turn
+21:45 Putting Unit 2 together: predict disease progression
+21:56 The plan
+22:39 Part 1: data
+23:11 Part 2: fit and score
+23:52 Part 3: look inside
+24:43 What we learned
+25:19 Key terms from Unit 2
+25:48 Unit 2 in four lines
+26:07 Your turn
+
+Machine Learning Foundations, the complete course (8 units):
+• Unit 1: How Machines Learn from Data
+▶ Unit 2: Linear Regression  (you are here)
+• Unit 3: Classification and Logistic Regression
+• Unit 4: Evaluating Models
+• Unit 5: Overfitting and Regularization
+• Unit 6: Decision Trees and Random Forests
+• Unit 7: Nearest Neighbors and Clustering
+• Unit 8: A Complete Machine Learning Project
+Follow the whole course in order in the "Machine Learning Foundations (Full Course)" playlist.
+
+Sigma AI Academy teaches artificial intelligence from the ground up: what AI is, how machine learning and neural networks work, large language models, and how to build with AI.
+#MachineLearning #LinearRegression #AI
