@@ -5,7 +5,7 @@ Welcome to Sigma AI Academy.
 2
 00:00:02,498 --> 00:00:08,066
 This is Python Programming for AI, Unit 6:
-Num pie, fast math with arrays.
+NumPy, fast math with arrays.
 
 3
 00:00:08,516 --> 00:00:13,412
@@ -14,17 +14,16 @@ row of numbers. Inside a language model,
 
 4
 00:00:13,412 --> 00:00:18,368
-every word becomes a row of numbers too. A
-I is math on huge collections of numbers,
+every word becomes a row of numbers too. AI is math on huge collections of numbers,
 
 5
 00:00:18,368 --> 00:00:23,205
 and Python lists are too slow for that.
-Num pie is the library that makes it fast.
+NumPy is the library that makes it fast.
 
 6
 00:00:23,205 --> 00:00:26,863
-Pandas, scikit-learn and pie torch are all
+Pandas, scikit-learn and PyTorch are all
 built on its ideas.
 
 7
@@ -62,7 +61,7 @@ Lesson 1. Creating arrays.
 
 14
 00:00:49,168 --> 00:00:54,408
-The heart of Num pie is one new data type:
+The heart of NumPy is one new data type:
 the array. It looks like a list, but it is
 
 15
@@ -71,7 +70,7 @@ built for numbers, and for speed.
 
 16
 00:00:57,593 --> 00:01:00,238
-Let's compare a Python list with a Num pie
+Let's compare a Python list with a NumPy
 array.
 
 17
@@ -116,16 +115,16 @@ Here is your first array.
 
 26
 00:01:26,533 --> 00:01:31,863
-We import Num pie, and give it the short
-name n p. Everyone uses this name, so
+We import NumPy, and give it the short
+name np. Everyone uses this name, so
 
 27
 00:01:31,863 --> 00:01:34,255
-you'll see it in every A I program.
+you'll see it in every AI program.
 
 28
 00:01:34,705 --> 00:01:37,287
-N p dot array turns a list into an array.
+np.array turns a list into an array.
 
 29
 00:01:37,737 --> 00:01:42,153
@@ -144,7 +143,7 @@ The shape, three comma, means one row of
 
 32
 00:01:51,617 --> 00:01:55,575
-three values. The d type, int sixty-four,
+three values. The dtype, int sixty-four,
 means whole numbers.
 
 33
@@ -170,7 +169,7 @@ dot.
 37
 00:02:11,814 --> 00:02:16,965
 You can also ask for a type yourself, with
-the d type argument. A I models nearly
+the dtype argument. AI models nearly
 
 38
 00:02:16,965 --> 00:02:18,491
@@ -178,8 +177,7 @@ always work with floats.
 
 39
 00:02:19,641 --> 00:02:23,993
-You don't always start from a list. Num
-pie can build common arrays for you.
+You don't always start from a list. NumPy can build common arrays for you.
 
 40
 00:02:24,443 --> 00:02:29,649
@@ -201,7 +199,7 @@ array.
 
 44
 00:02:38,529 --> 00:02:44,268
-And lin space gives evenly spaced values
+And linspace gives evenly spaced values
 between two ends. Here, five values from
 
 45
@@ -211,7 +209,7 @@ of a graph.
 
 46
 00:02:49,173 --> 00:02:53,631
-Why are arrays so important in A I?
+Why are arrays so important in AI?
 Because all data ends up as one.
 
 47
@@ -266,7 +264,7 @@ We create the array of four pixel values.
 
 58
 00:03:32,532 --> 00:03:35,199
-Shape and d type: four values, whole
+Shape and dtype: four values, whole
 numbers.
 
 59
@@ -296,7 +294,7 @@ row.
 
 64
 00:03:54,874 --> 00:03:56,751
-D type told us they are integers.
+dtype told us they are integers.
 
 65
 00:03:57,201 --> 00:04:01,937
@@ -314,7 +312,7 @@ two hundred and fifty-five.
 
 68
 00:04:08,252 --> 00:04:13,339
-A tip. Print the shape and the d type
+A tip. Print the shape and the dtype
 whenever you load new data. Most bugs in A
 
 69
@@ -337,7 +335,7 @@ Three mistakes to avoid.
 
 73
 00:04:25,961 --> 00:04:31,125
-First, forgetting the square brackets. N p
+First, forgetting the square brackets. np
 dot array takes one list, not separate
 
 74
@@ -347,7 +345,7 @@ numbers.
 75
 00:04:32,085 --> 00:04:37,285
 Second, mixing numbers and text in one
-array. Num pie turns everything into text,
+array. NumPy turns everything into text,
 
 76
 00:04:37,285 --> 00:04:39,019
@@ -395,7 +393,7 @@ Lesson 2. Math on whole arrays.
 
 86
 00:05:09,896 --> 00:05:14,812
-This is the reason Num pie exists. You
+This is the reason NumPy exists. You
 write the math once, and it is applied to
 
 87
@@ -433,7 +431,7 @@ five adds five to each value. Divided by
 94
 00:05:38,370 --> 00:05:43,648
 ten divides each value. One number is
-stretched across the whole array. Num pie
+stretched across the whole array. NumPy
 
 95
 00:05:43,648 --> 00:05:45,251
@@ -479,8 +477,8 @@ functions take one number at a time.
 
 104
 00:06:18,196 --> 00:06:23,806
-Num pie has its own versions, which take a
-whole array. N p dot square root returns
+NumPy has its own versions, which take a
+whole array. np.square root returns
 
 105
 00:06:23,806 --> 00:06:25,428
@@ -488,7 +486,7 @@ all three roots at once.
 
 106
 00:06:25,878 --> 00:06:31,243
-N p dot exp raises e to each power. You'll
+np.exp raises e to each power. You'll
 need it for the sigmoid function, at the
 
 107
@@ -497,7 +495,7 @@ end of this unit.
 
 108
 00:06:32,792 --> 00:06:38,265
-And n p dot round tidies an array for
+And np.round tidies an array for
 printing. Here it rounds three logarithms
 
 109
@@ -543,7 +541,7 @@ So why write vectorised code?
 118
 00:07:10,428 --> 00:07:15,559
 It is fast. The loop still happens, but
-inside Num pie, in compiled code, not in
+inside NumPy, in compiled code, not in
 
 119
 00:07:15,559 --> 00:07:20,177
@@ -585,7 +583,7 @@ zero to one.
 127
 00:07:43,714 --> 00:07:48,756
 In Unit 4, you wrote a function with a
-comprehension for this. Watch how Num pie
+comprehension for this. Watch how NumPy
 
 128
 00:07:48,756 --> 00:07:49,261
@@ -663,7 +661,7 @@ Three mistakes to avoid.
 144
 00:08:45,678 --> 00:08:50,703
 First, using the math module on an array.
-Use the n p version of the function
+Use the np version of the function
 
 145
 00:08:50,703 --> 00:08:51,225
@@ -672,7 +670,7 @@ instead.
 146
 00:08:51,675 --> 00:08:56,933
 Second, combining two arrays of different
-lengths. Num pie stops with an error about
+lengths. NumPy stops with an error about
 
 147
 00:08:56,933 --> 00:08:57,371
@@ -730,7 +728,7 @@ hundred rows, the scores above a
 159
 00:09:34,127 --> 00:09:38,979
 threshold, the readings that are not
-broken. Num pie makes all of that short.
+broken. NumPy makes all of that short.
 
 160
 00:09:40,129 --> 00:09:43,286
@@ -771,8 +769,7 @@ first value.
 
 168
 00:10:06,609 --> 00:10:10,087
-Now the most useful selection tool in Num
-pie: the mask.
+Now the most useful selection tool in NumPy: the mask.
 
 169
 00:10:10,537 --> 00:10:15,631
@@ -831,7 +828,7 @@ millions of times in every modern model.
 
 181
 00:10:56,925 --> 00:11:02,098
-N p dot where builds a new array from a
+np.where builds a new array from a
 condition: one where the value is greater
 
 182
@@ -1031,13 +1028,12 @@ example, and one column for each feature.
 
 224
 00:13:31,834 --> 00:13:35,464
-In Num pie, a table is an array with two
+In NumPy, a table is an array with two
 dimensions.
 
 225
 00:13:36,614 --> 00:13:41,862
-To make a two-dimensional array, we give n
-p dot array a list of lists. Each inner
+To make a two-dimensional array, we give np.array a list of lists. Each inner
 
 226
 00:13:41,862 --> 00:13:42,886
@@ -1064,7 +1060,7 @@ of values.
 
 231
 00:13:58,549 --> 00:14:01,151
-In A I code, the shape tells you what the
+In AI code, the shape tells you what the
 data is.
 
 232
@@ -1316,7 +1312,7 @@ works, but one pair with a comma is the
 
 286
 00:17:27,826 --> 00:17:30,514
-Num pie way, and it is needed for columns.
+NumPy way, and it is needed for columns.
 
 287
 00:17:30,964 --> 00:17:36,020
@@ -1379,7 +1375,7 @@ be able to build a small model yourself.
 
 300
 00:18:20,357 --> 00:18:22,917
-Num pie can summarise an array in one
+NumPy can summarise an array in one
 call.
 
 301
@@ -1398,7 +1394,7 @@ Min, max and sum you already know.
 
 304
 00:18:37,365 --> 00:18:42,934
-Arg max is different. It does not return
+argmax is different. It does not return
 the largest value. It returns the index
 
 305
@@ -1408,7 +1404,7 @@ index seven.
 
 306
 00:18:47,774 --> 00:18:49,438
-Here is why arg max matters.
+Here is why argmax matters.
 
 307
 00:18:49,888 --> 00:18:54,911
@@ -1421,7 +1417,7 @@ one for dog, and one for bird.
 
 309
 00:18:57,293 --> 00:19:01,858
-Arg max finds the position of the largest
+argmax finds the position of the largest
 probability: index one.
 
 310
@@ -1436,7 +1432,7 @@ ends with this step.
 312
 00:19:09,645 --> 00:19:13,826
 Now the most important calculation in all
-of A I: the dot product.
+of AI: the dot product.
 
 313
 00:19:14,276 --> 00:19:18,927
@@ -1455,7 +1451,7 @@ the dot product.
 
 316
 00:19:26,079 --> 00:19:28,938
-N p dot dot does both steps in one call.
+np.dot does both steps in one call.
 
 317
 00:19:29,388 --> 00:19:34,712
@@ -1653,7 +1649,7 @@ Three mistakes to avoid.
 
 359
 00:22:12,465 --> 00:22:17,798
-First, confusing max with arg max. One is
+First, confusing max with argmax. One is
 the value, and the other is its position.
 
 360
@@ -1676,7 +1672,7 @@ Your turn.
 
 364
 00:22:31,178 --> 00:22:35,551
-We ask an array for its arg max, and its
+We ask an array for its argmax, and its
 max. What does the program print?
 
 365
@@ -1690,7 +1686,7 @@ It prints one, and then nine.
 367
 00:22:39,376 --> 00:22:45,498
 The largest value is nine, so max returns
-nine. It sits at index one, so arg max
+nine. It sits at index one, so argmax
 
 368
 00:22:45,498 --> 00:22:46,416
@@ -1833,7 +1829,7 @@ squeezes each score into a probability
 
 398
 00:24:40,075 --> 00:24:45,408
-between zero and one. With n p dot exp, it
+between zero and one. With np.exp, it
 handles all four scores at once.
 
 399
@@ -1902,7 +1898,7 @@ pattern.
 
 413
 00:25:37,126 --> 00:25:38,939
-Compare this with real A I code.
+Compare this with real AI code.
 
 414
 00:25:39,389 --> 00:25:44,332
@@ -1931,12 +1927,12 @@ weights automatically.
 
 419
 00:26:00,878 --> 00:26:06,338
-And libraries such as pie torch use arrays
+And libraries such as PyTorch use arrays
 that look and behave almost exactly like
 
 420
 00:26:06,338 --> 00:26:11,536
-Num pie arrays. They call them tensors.
+NumPy arrays. They call them tensors.
 What you learned today carries straight
 
 421
