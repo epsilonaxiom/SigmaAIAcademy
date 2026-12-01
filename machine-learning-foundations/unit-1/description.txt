@@ -1,0 +1,80 @@
+Start the Machine Learning Foundations course here. Learn the three kinds of machine learning and the difference between classification and regression, how a table of data becomes features and labels, why every model must be judged on a test set it has never seen, how a simple baseline tells you whether a score is actually good, and the workflow that every machine learning project follows, including the validation set used to make choices. Every lesson is followed by a step-by-step worked example with a trace table, tips and a practice question, and the video ends with one complete scikit-learn program that runs the whole workflow on real medical data: split, baseline, compare three models, choose one, and test it once. Every program shown has been run, and its real output is on screen.
+
+Course: Machine Learning Foundations · Unit 1: How Machines Learn from Data
+Previous: Math for AI, Unit 8: The Math Inside a Neural Network
+Next: Machine Learning Foundations, Unit 2: Linear Regression
+
+0:00 Introduction
+0:45 Lesson 1: Three kinds of learning
+0:59 The three kinds
+1:35 Classification and regression
+2:05 Model, training, prediction
+2:35 Worked example: which kind of learning?
+2:46 Step by step
+3:31 The program
+4:16 Result and tips
+4:39 Common mistakes
+5:00 Your turn
+5:27 Lesson 2: Features and labels
+5:39 Rows, features, labels
+6:11 A real dataset
+6:43 Features must be numbers
+7:13 Choosing features
+7:47 Worked example: from a table to X and y
+7:57 Step by step
+8:23 The program
+8:50 Result and tips
+9:11 Common mistakes
+9:25 Your turn
+9:56 Lesson 3: Training and test sets
+10:07 Memorising is not learning
+10:38 Split, train, test
+11:04 train_test_split
+11:38 Worked example: is the model as good as it looks?
+11:54 Step by step
+12:25 The program
+12:57 Result and tips
+13:19 Common mistakes
+13:38 Your turn
+14:08 Lesson 4: Baselines
+14:43 95% accurate, and useless
+15:13 The baseline habit
+15:45 Worked example: does the model beat the baseline?
+16:09 Step by step
+16:42 The program
+17:08 Result and tips
+17:30 Common mistakes
+17:46 Your turn
+18:14 Lesson 5: The workflow
+18:46 A trap in step 4
+19:21 Three sets
+19:51 Worked example: choose k, the honest way
+20:11 Split three ways
+20:38 Step by step
+21:10 The program
+21:44 Result and tips
+22:10 Common mistakes
+22:32 Your turn
+23:02 Putting Unit 1 together: the whole workflow
+23:13 The plan
+23:47 Part 1: split
+24:09 Part 2: candidates
+24:41 Part 3: choose, then test
+25:29 What the workflow gave us
+26:00 Key terms from Unit 1
+26:31 Unit 1 in four lines
+26:47 Your turn
+
+Machine Learning Foundations, the complete course (8 units):
+▶ Unit 1: How Machines Learn from Data  (you are here)
+• Unit 2: Linear Regression
+• Unit 3: Classification and Logistic Regression
+• Unit 4: Evaluating Models
+• Unit 5: Overfitting and Regularization
+• Unit 6: Decision Trees and Random Forests
+• Unit 7: Nearest Neighbors and Clustering
+• Unit 8: A Complete Machine Learning Project
+Follow the whole course in order in the "Machine Learning Foundations (Full Course)" playlist.
+
+Sigma AI Academy teaches artificial intelligence from the ground up: what AI is, how machine learning and neural networks work, large language models, and how to build with AI.
+#MachineLearning #AI #ScikitLearn

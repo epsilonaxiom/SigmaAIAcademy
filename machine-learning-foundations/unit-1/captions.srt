@@ -1,0 +1,2020 @@
+1
+00:00:00,000 --> 00:00:02,048
+Welcome to Sigma AI Academy.
+
+2
+00:00:02,498 --> 00:00:07,127
+This is Machine Learning Foundations, Unit
+1: how machines learn from data.
+
+3
+00:00:07,577 --> 00:00:12,041
+In the last two courses, you learned
+Python, and the math inside the models.
+
+4
+00:00:12,041 --> 00:00:16,505
+Now we put them to work. This course is
+about the craft of machine learning:
+
+5
+00:00:16,505 --> 00:00:21,438
+taking real data, training a model on it,
+and knowing, honestly, how good that model
+
+6
+00:00:21,438 --> 00:00:21,615
+is.
+
+7
+00:00:22,065 --> 00:00:24,134
+First, the three kinds of machine
+learning.
+
+8
+00:00:24,584 --> 00:00:27,699
+Then how a table of data becomes features
+and labels.
+
+9
+00:00:28,149 --> 00:00:32,010
+You'll see why a model must be tested on
+data it has never seen.
+
+10
+00:00:32,460 --> 00:00:36,684
+You'll learn to ask the most useful
+question in the field: compared to what?
+
+11
+00:00:37,134 --> 00:00:40,035
+And you'll meet the workflow that every
+project follows.
+
+12
+00:00:40,485 --> 00:00:44,432
+After each lesson, we work through an
+example together, step by step.
+
+13
+00:00:45,582 --> 00:00:47,566
+Lesson 1. Three kinds of learning.
+
+14
+00:00:48,016 --> 00:00:53,404
+Machine learning means: a program improves
+at a task by studying examples, without
+
+15
+00:00:53,404 --> 00:00:57,872
+being given the rules. What changes is the
+kind of examples it gets.
+
+16
+00:00:59,022 --> 00:01:00,409
+There are three main kinds.
+
+17
+00:01:00,859 --> 00:01:05,498
+In supervised learning, every example
+comes with the correct answer. An email,
+
+18
+00:01:05,498 --> 00:01:10,315
+and whether it was spam. The model learns
+to produce the answer for new examples.
+
+19
+00:01:10,315 --> 00:01:14,597
+This is by far the most common kind, and
+it is the heart of this course.
+
+20
+00:01:15,047 --> 00:01:19,947
+In unsupervised learning, there are no
+answers. The model looks for structure by
+
+21
+00:01:19,947 --> 00:01:22,642
+itself, such as groups of similar
+customers.
+
+22
+00:01:23,092 --> 00:01:28,395
+In reinforcement learning, a program acts,
+and receives rewards or penalties. It
+
+23
+00:01:28,395 --> 00:01:33,433
+learns by trial and error. That is how
+programs learn to play games, and how
+
+24
+00:01:33,433 --> 00:01:34,825
+robots learn to walk.
+
+25
+00:01:35,975 --> 00:01:40,855
+Supervised learning itself comes in two
+flavours. The difference is the type of
+
+26
+00:01:40,855 --> 00:01:41,287
+answer.
+
+27
+00:01:41,737 --> 00:01:46,987
+In classification, the answer is a
+category. Spam or not spam. Cat, dog, or
+
+28
+00:01:46,987 --> 00:01:50,207
+bird. The possible answers are called
+classes.
+
+29
+00:01:50,657 --> 00:01:55,329
+In regression, the answer is a number. The
+price of a house. Tomorrow's temperature.
+
+30
+00:01:55,779 --> 00:02:00,682
+Ask yourself: is the answer one of a few
+named choices, or a quantity on a scale?
+
+31
+00:02:00,682 --> 00:02:04,739
+That one question decides which models and
+which scores you'll use.
+
+32
+00:02:05,889 --> 00:02:08,171
+Some vocabulary we'll use all the time.
+
+33
+00:02:08,621 --> 00:02:13,997
+A model is a function with parameters, as
+you saw in Math for AI. It turns an input
+
+34
+00:02:13,997 --> 00:02:15,149
+into a prediction.
+
+35
+00:02:15,599 --> 00:02:20,235
+Training, or fitting, means finding the
+parameters that make the predictions match
+
+36
+00:02:20,235 --> 00:02:21,253
+the known answers.
+
+37
+00:02:21,703 --> 00:02:27,036
+A prediction is the model's answer for an
+input. Often, an input it has never seen.
+
+38
+00:02:27,486 --> 00:02:32,632
+In scikit-learn, those two ideas are two
+methods: fit, and predict. Every model in
+
+39
+00:02:32,632 --> 00:02:33,950
+the library has them.
+
+40
+00:02:35,100 --> 00:02:37,788
+Let's work through an example. Here are
+five tasks.
+
+41
+00:02:38,238 --> 00:02:43,126
+For each one, we'll decide which kind of
+learning it is. And if it is supervised:
+
+42
+00:02:43,126 --> 00:02:44,937
+classification, or regression.
+
+43
+00:02:46,087 --> 00:02:50,543
+Step by step. Ask two questions. Do we
+have the correct answers? And what type
+
+44
+00:02:50,543 --> 00:02:51,057
+are they?
+
+45
+00:02:51,507 --> 00:02:56,602
+Predict the price of a used car, from past
+sales. We have the answers, the sale
+
+46
+00:02:56,602 --> 00:03:00,019
+prices, and they are numbers. Supervised,
+regression.
+
+47
+00:03:00,469 --> 00:03:06,028
+Decide whether a scan shows a tumour, from
+scans that doctors have labelled. Answers,
+
+48
+00:03:06,028 --> 00:03:09,429
+and they are categories. Supervised,
+classification.
+
+49
+00:03:09,879 --> 00:03:14,851
+Sort news articles into topics, when
+nobody has labelled them. No answers.
+
+50
+00:03:14,851 --> 00:03:15,725
+Unsupervised.
+
+51
+00:03:16,175 --> 00:03:21,198
+Teach a program to win at chess by playing
+against itself. It gets a reward for
+
+52
+00:03:21,198 --> 00:03:22,660
+winning. Reinforcement.
+
+53
+00:03:23,110 --> 00:03:28,203
+Predict how many bikes a city will rent
+tomorrow. The answer is a count, which is
+
+54
+00:03:28,203 --> 00:03:30,278
+a number. Supervised, regression.
+
+55
+00:03:31,428 --> 00:03:36,182
+Here is a small program that shows
+supervised and unsupervised learning on
+
+56
+00:03:36,182 --> 00:03:37,081
+the same data.
+
+57
+00:03:37,531 --> 00:03:42,011
+There are six points. Three sit near the
+bottom left, and three near the top right.
+
+58
+00:03:42,461 --> 00:03:47,859
+For supervised learning, we also have y:
+the answer for each point. Zero, or one.
+
+59
+00:03:48,309 --> 00:03:53,179
+A nearest neighbours model is trained on
+the points and their answers. Asked about
+
+60
+00:03:53,179 --> 00:03:57,930
+two new points, it predicts zero for the
+first, and one for the second. Correct.
+
+61
+00:03:58,380 --> 00:04:03,929
+For unsupervised learning, k-means gets
+only the points. No answers. We ask it for
+
+62
+00:04:03,929 --> 00:04:04,673
+two groups.
+
+63
+00:04:05,123 --> 00:04:09,980
+It finds the same two groups. But look: it
+calls them one and zero, the other way
+
+64
+00:04:09,980 --> 00:04:14,837
+round. Without answers, a model can find
+the groups. It cannot know what they are
+
+65
+00:04:14,837 --> 00:04:15,257
+called.
+
+66
+00:04:16,407 --> 00:04:21,553
+The result: two regression tasks, one
+classification, one unsupervised, and one
+
+67
+00:04:21,553 --> 00:04:22,465
+reinforcement.
+
+68
+00:04:22,915 --> 00:04:26,627
+A tip. A count, or an amount, is a number.
+So it is regression.
+
+69
+00:04:27,077 --> 00:04:32,112
+Another tip. If you have no labels, ask
+whether you could collect some. A few
+
+70
+00:04:32,112 --> 00:04:37,147
+hundred labelled examples often turn a
+hard unsupervised problem into an easy
+
+71
+00:04:37,147 --> 00:04:38,128
+supervised one.
+
+72
+00:04:39,278 --> 00:04:40,601
+Three mistakes to avoid.
+
+73
+00:04:41,051 --> 00:04:46,107
+First, calling every prediction task
+classification. If the answer is a number,
+
+74
+00:04:46,107 --> 00:04:47,195
+it is regression.
+
+75
+00:04:47,645 --> 00:04:52,470
+Second, treating class numbers as
+quantities. Class two is not twice class
+
+76
+00:04:52,470 --> 00:04:54,557
+one. The numbers are only names.
+
+77
+00:04:55,007 --> 00:04:59,636
+Third, expecting a clustering model to
+name its groups. It only finds them.
+
+78
+00:05:00,786 --> 00:05:01,575
+Your turn.
+
+79
+00:05:02,025 --> 00:05:06,556
+A streaming service wants to predict how
+many minutes a user will watch tonight,
+
+80
+00:05:06,556 --> 00:05:09,897
+from their viewing history. Which kind of
+learning is this?
+
+81
+00:05:10,347 --> 00:05:11,286
+Pause and think.
+
+82
+00:05:11,736 --> 00:05:13,592
+Supervised learning, and regression.
+
+83
+00:05:14,042 --> 00:05:19,098
+Past evenings provide the correct answers,
+so it is supervised. And minutes are a
+
+84
+00:05:19,098 --> 00:05:23,966
+number, so it is regression. If the
+question were: will they watch anything at
+
+85
+00:05:23,966 --> 00:05:26,650
+all, yes or no, it would be
+classification.
+
+86
+00:05:27,800 --> 00:05:29,763
+Lesson 2. Features and labels.
+
+87
+00:05:30,213 --> 00:05:35,481
+A supervised model needs its data in one
+particular shape. Getting it into that
+
+88
+00:05:35,481 --> 00:05:38,149
+shape is the first job in every project.
+
+89
+00:05:39,299 --> 00:05:41,667
+Here is a tiny dataset: four houses.
+
+90
+00:05:42,117 --> 00:05:44,421
+Each row is one example. One house.
+
+91
+00:05:44,871 --> 00:05:49,850
+The columns we use to make the prediction
+are called features. Here, the size, and
+
+92
+00:05:49,850 --> 00:05:50,396
+the city.
+
+93
+00:05:50,846 --> 00:05:55,454
+The column we want to predict is called
+the label, or the target. Here, the price.
+
+94
+00:05:55,904 --> 00:06:01,321
+By convention, the features are stored in
+a table called capital X, and the labels
+
+95
+00:06:01,321 --> 00:06:06,606
+in a list called small y. X has one row
+per example, and one column per feature.
+
+96
+00:06:06,606 --> 00:06:10,240
+That is a matrix, from Math for AI. And y
+is a vector.
+
+97
+00:06:11,390 --> 00:06:16,374
+Let's look at a real dataset that ships
+with scikit-learn. It describes wines from
+
+98
+00:06:16,374 --> 00:06:17,833
+three different growers.
+
+99
+00:06:18,283 --> 00:06:22,778
+The features have a hundred and
+seventy-eight rows, and thirteen columns.
+
+100
+00:06:22,778 --> 00:06:27,765
+So, a hundred and seventy-eight wines,
+with thirteen measurements each. And there
+
+101
+00:06:27,765 --> 00:06:29,120
+is one label per wine.
+
+102
+00:06:29,570 --> 00:06:34,199
+The first three features are the alcohol
+content, the malic acid, and the ash.
+
+103
+00:06:34,649 --> 00:06:39,991
+The first wine has an alcohol content of
+fourteen point two three. Its label is
+
+104
+00:06:39,991 --> 00:06:42,628
+zero: it comes from grower number zero.
+
+105
+00:06:43,778 --> 00:06:47,127
+Models do arithmetic. So every feature
+must be a number.
+
+106
+00:06:47,577 --> 00:06:50,863
+Numbers stay as they are: a size, an age,
+a temperature.
+
+107
+00:06:51,313 --> 00:06:53,809
+A yes or no feature becomes one or zero.
+
+108
+00:06:54,259 --> 00:06:59,402
+A category, such as a city, is harder. We
+must not write Leeds as one and York as
+
+109
+00:06:59,402 --> 00:07:02,387
+two. The model would think York is twice
+Leeds.
+
+110
+00:07:02,837 --> 00:07:08,219
+The fix is to give each category its own
+column, holding a one or a zero. One
+
+111
+00:07:08,219 --> 00:07:12,693
+column for Leeds, one for York. This is
+called one-hot encoding.
+
+112
+00:07:13,843 --> 00:07:16,680
+Choosing features takes judgement. Three
+rules help.
+
+113
+00:07:17,130 --> 00:07:21,681
+A feature must be related to the label.
+The colour of the front door says little
+
+114
+00:07:21,681 --> 00:07:22,591
+about the price.
+
+115
+00:07:23,041 --> 00:07:28,077
+A feature must be available at the moment
+of prediction. To predict a price before
+
+116
+00:07:28,077 --> 00:07:31,148
+the sale, you cannot use the tax paid on
+the sale.
+
+117
+00:07:31,598 --> 00:07:36,423
+And a feature must not contain the answer.
+If one column is the price in another
+
+118
+00:07:36,423 --> 00:07:41,248
+currency, the model will look brilliant,
+and be useless. This is called leakage,
+
+119
+00:07:41,248 --> 00:07:45,891
+and it is the most common way that machine
+learning projects fool themselves.
+
+120
+00:07:47,041 --> 00:07:51,633
+Let's work through an example. We have the
+four houses, with their size, city, and
+
+121
+00:07:51,633 --> 00:07:51,969
+price.
+
+122
+00:07:52,419 --> 00:07:56,302
+We'll build X and y, ready for a model.
+The price is the label.
+
+123
+00:07:57,452 --> 00:07:58,433
+Step by step.
+
+124
+00:07:58,883 --> 00:08:02,809
+The price is the label, so it goes into y,
+and it leaves the table.
+
+125
+00:08:03,259 --> 00:08:05,499
+The size is already a number. It stays.
+
+126
+00:08:05,949 --> 00:08:11,459
+The city is a category with two values. It
+becomes two columns: city Leeds, and city
+
+127
+00:08:11,459 --> 00:08:15,591
+York. The first house is in Leeds, so it
+gets a one and a zero.
+
+128
+00:08:16,041 --> 00:08:21,716
+So X has four rows and three columns, and
+every entry is a number. And y has four
+
+129
+00:08:21,716 --> 00:08:22,207
+prices.
+
+130
+00:08:23,357 --> 00:08:26,663
+Here is the program, using pandas, from
+the Python course.
+
+131
+00:08:27,113 --> 00:08:29,652
+The table is a DataFrame with three
+columns.
+
+132
+00:08:30,102 --> 00:08:34,851
+The function get_dummies does the one-hot
+encoding. We give it the two feature
+
+133
+00:08:34,851 --> 00:08:38,443
+columns, and it replaces the city with one
+column per city.
+
+134
+00:08:38,893 --> 00:08:40,621
+The label is the price column.
+
+135
+00:08:41,071 --> 00:08:45,594
+Here is X: the size, then city Leeds, and
+city York, in ones and zeros.
+
+136
+00:08:46,044 --> 00:08:49,607
+Its shape is four by three. And y holds
+the four prices.
+
+137
+00:08:50,757 --> 00:08:55,766
+The result: X has four rows and three
+columns, all numbers, and y has four
+
+138
+00:08:55,766 --> 00:08:56,239
+prices.
+
+139
+00:08:56,689 --> 00:09:01,456
+A tip. Print the shape of X, and the shape
+of y, before you train anything. The
+
+140
+00:09:01,456 --> 00:09:03,025
+number of rows must match.
+
+141
+00:09:03,475 --> 00:09:08,275
+Another tip. Write down what one row
+means. One house? One sale? One visit?
+
+142
+00:09:08,275 --> 00:09:10,515
+Many bugs come from not being sure.
+
+143
+00:09:11,665 --> 00:09:12,988
+Three mistakes to avoid.
+
+144
+00:09:13,438 --> 00:09:17,491
+First, leaving the label inside X. The
+model will simply copy it.
+
+145
+00:09:17,941 --> 00:09:20,331
+Second, numbering categories one, two,
+three.
+
+146
+00:09:20,781 --> 00:09:24,130
+Third, using a feature that you won't have
+at prediction time.
+
+147
+00:09:25,280 --> 00:09:26,069
+Your turn.
+
+148
+00:09:26,519 --> 00:09:32,415
+A dataset of five hundred patients has
+four columns: age, blood pressure, smoker,
+
+149
+00:09:32,415 --> 00:09:38,384
+yes or no, and diagnosis. We predict the
+diagnosis. What is the shape of X? And of
+
+150
+00:09:38,384 --> 00:09:38,530
+y?
+
+151
+00:09:38,980 --> 00:09:39,919
+Pause and think.
+
+152
+00:09:40,369 --> 00:09:45,147
+X has five hundred rows and three columns.
+y has five hundred labels.
+
+153
+00:09:45,597 --> 00:09:51,102
+The diagnosis is the label, so three
+feature columns remain. Smoker is a yes or
+
+154
+00:09:51,102 --> 00:09:55,283
+no feature, so it becomes a single column
+of ones and zeros.
+
+155
+00:09:56,433 --> 00:09:58,395
+Lesson 3. Training and test sets.
+
+156
+00:09:58,845 --> 00:10:04,147
+Here is the most important idea in this
+course. A model is not judged by how well
+
+157
+00:10:04,147 --> 00:10:06,504
+it handles the data it learned from.
+
+158
+00:10:07,654 --> 00:10:09,809
+Think of a student preparing for an exam.
+
+159
+00:10:10,259 --> 00:10:14,852
+A student who memorises last year's
+answers will score a hundred percent on
+
+160
+00:10:14,852 --> 00:10:15,955
+last year's paper.
+
+161
+00:10:16,405 --> 00:10:21,600
+But the real exam has new questions. Only
+a student who understood the subject will
+
+162
+00:10:21,600 --> 00:10:22,101
+do well.
+
+163
+00:10:22,551 --> 00:10:27,659
+A model is the same. We don't care how it
+does on examples it has already seen. We
+
+164
+00:10:27,659 --> 00:10:31,895
+care how it does on new ones. That ability
+is called generalisation.
+
+165
+00:10:32,345 --> 00:10:37,251
+So we hide part of the data from the model
+during training, and use it as the exam.
+
+166
+00:10:38,401 --> 00:10:39,596
+Here is how it works.
+
+167
+00:10:40,046 --> 00:10:41,689
+Start with all the labelled data.
+
+168
+00:10:42,139 --> 00:10:47,126
+Split it at random into two parts. The
+larger part, usually seventy-five or
+
+169
+00:10:47,126 --> 00:10:51,248
+eighty percent, is the training set. The
+rest is the test set.
+
+170
+00:10:51,698 --> 00:10:53,874
+Train the model on the training set only.
+
+171
+00:10:54,324 --> 00:10:59,434
+Then ask it to predict the test set, and
+compare with the true labels. That score
+
+172
+00:10:59,434 --> 00:11:03,156
+is an honest estimate of how the model
+will do on new data.
+
+173
+00:11:04,306 --> 00:11:08,692
+In scikit-learn, the function train_test_split does the cutting. It has three
+
+174
+00:11:08,692 --> 00:11:10,002
+settings worth knowing.
+
+175
+00:11:10,452 --> 00:11:15,380
+Test size is the fraction to hold out.
+Zero point two five means a quarter.
+
+176
+00:11:15,830 --> 00:11:20,964
+Random state fixes the shuffle, so that
+you get the same split every time you run
+
+177
+00:11:20,964 --> 00:11:24,641
+the program. Without it, your results
+change on every run.
+
+178
+00:11:25,091 --> 00:11:30,155
+Stratify keeps the mix of classes the same
+in both parts. If thirty percent of the
+
+179
+00:11:30,155 --> 00:11:34,973
+wines come from grower one, then so do
+thirty percent of the training set, and
+
+180
+00:11:34,973 --> 00:11:36,888
+thirty percent of the test set.
+
+181
+00:11:38,038 --> 00:11:42,571
+Let's work through an example, with the
+wine data. We'll use a model that
+
+182
+00:11:42,571 --> 00:11:47,538
+memorises: for a new wine, it finds the
+single most similar wine in its training
+
+183
+00:11:47,538 --> 00:11:49,153
+set, and copies its label.
+
+184
+00:11:49,603 --> 00:11:52,952
+We'll compare its accuracy on the training
+set, and on the test set.
+
+185
+00:11:54,102 --> 00:11:55,083
+Step by step.
+
+186
+00:11:55,533 --> 00:12:00,505
+A quarter of a hundred and seventy-eight
+is forty-five wines for the test set. That
+
+187
+00:12:00,505 --> 00:12:03,320
+leaves a hundred and thirty-three for
+training.
+
+188
+00:12:03,770 --> 00:12:09,273
+On the training set, the model is perfect.
+Of course it is. Each wine's most similar
+
+189
+00:12:09,273 --> 00:12:10,255
+wine is itself.
+
+190
+00:12:10,705 --> 00:12:15,228
+On the test set, it gets thirty-two out of
+forty-five. Seventy-one percent.
+
+191
+00:12:15,678 --> 00:12:20,201
+The gap between the two scores is
+twenty-nine points. The training score
+
+192
+00:12:20,201 --> 00:12:24,723
+told us nothing. Only the test score is an
+estimate of real performance.
+
+193
+00:12:25,873 --> 00:12:27,068
+Here is the program.
+
+194
+00:12:27,518 --> 00:12:29,673
+Load the wine data, as X and y.
+
+195
+00:12:30,123 --> 00:12:34,878
+Split it. A quarter goes to the test set,
+with a fixed random state, and stratified
+
+196
+00:12:34,878 --> 00:12:39,404
+by the label. The function returns four
+pieces: the training features, the test
+
+197
+00:12:39,404 --> 00:12:42,325
+features, the training labels, and the
+test labels.
+
+198
+00:12:42,775 --> 00:12:45,421
+The model is fitted on the training pieces
+only.
+
+199
+00:12:45,871 --> 00:12:50,372
+The shapes confirm the split: a hundred
+and thirty-three wines, and forty-five.
+
+200
+00:12:50,822 --> 00:12:55,857
+The training accuracy is one. The test
+accuracy is zero point seven one one.
+
+201
+00:12:57,007 --> 00:13:01,985
+The result: an accuracy of one on the
+training data, and zero point seven one
+
+202
+00:13:01,985 --> 00:13:03,343
+one on the test data.
+
+203
+00:13:03,793 --> 00:13:08,550
+A tip. Always report the test score. A
+training score on its own means nothing.
+
+204
+00:13:09,000 --> 00:13:14,182
+Another tip. A big gap between the two
+scores means the model is memorising. The
+
+205
+00:13:14,182 --> 00:13:17,875
+name for that is overfitting, and Unit 5
+is all about it.
+
+206
+00:13:19,025 --> 00:13:20,347
+Three mistakes to avoid.
+
+207
+00:13:20,797 --> 00:13:23,507
+First, scoring a model on its own training
+data.
+
+208
+00:13:23,957 --> 00:13:29,032
+Second, splitting without shuffling. If
+the data is sorted by label, the test set
+
+209
+00:13:29,032 --> 00:13:32,917
+may contain a single class. train_test_split shuffles for you.
+
+210
+00:13:33,367 --> 00:13:37,569
+Third, forgetting the random state, so
+that your results change every time.
+
+211
+00:13:38,719 --> 00:13:39,509
+Your turn.
+
+212
+00:13:39,959 --> 00:13:44,545
+You have one thousand labelled examples,
+and you hold out twenty percent for
+
+213
+00:13:44,545 --> 00:13:49,072
+testing. How many examples are in each
+part? And a model scores ninety-nine
+
+214
+00:13:49,072 --> 00:13:53,719
+percent on the training set, and seventy
+on the test set. Is it a good model?
+
+215
+00:13:54,169 --> 00:13:55,107
+Pause and think.
+
+216
+00:13:55,557 --> 00:13:59,120
+Eight hundred for training, and two
+hundred for testing. And no.
+
+217
+00:13:59,570 --> 00:14:05,443
+The model has memorised its training data.
+On new data, expect about seventy percent.
+
+218
+00:14:05,443 --> 00:14:07,378
+The ninety-nine is not real.
+
+219
+00:14:08,528 --> 00:14:10,064
+Lesson 4. Baselines.
+
+220
+00:14:10,514 --> 00:14:15,207
+Your model scores ninety percent on the
+test set. Is that good? You cannot know,
+
+221
+00:14:15,207 --> 00:14:17,085
+until you ask: compared to what?
+
+222
+00:14:18,235 --> 00:14:22,910
+A baseline is the simplest possible way to
+make a prediction, without learning
+
+223
+00:14:22,910 --> 00:14:24,528
+anything from the features.
+
+224
+00:14:24,978 --> 00:14:29,927
+For classification, the usual baseline is:
+always predict the most common class.
+
+225
+00:14:30,377 --> 00:14:35,557
+For regression, it is: always predict the
+mean of the training labels. You met both
+
+226
+00:14:35,557 --> 00:14:40,738
+ideas in the statistics unit of Math for AI. A model has only learned something if
+
+227
+00:14:40,738 --> 00:14:42,111
+it beats its baseline.
+
+228
+00:14:43,261 --> 00:14:47,897
+Here is why this matters. Imagine a
+thousand bank transactions, where about
+
+229
+00:14:47,897 --> 00:14:49,319
+five percent are fraud.
+
+230
+00:14:49,769 --> 00:14:53,439
+In this simulated data, forty-five of the
+thousand are fraud.
+
+231
+00:14:53,889 --> 00:14:58,847
+Now take a so-called model that always
+answers: not fraud. It is right nine
+
+232
+00:14:58,847 --> 00:15:03,937
+hundred and fifty-five times. Its accuracy
+is ninety-five and a half percent.
+
+233
+00:15:04,387 --> 00:15:09,443
+And it has never caught a single fraud.
+When one class is rare, a high accuracy
+
+234
+00:15:09,443 --> 00:15:12,579
+can mean nothing at all. The baseline
+exposes it.
+
+235
+00:15:13,729 --> 00:15:14,966
+So make this a habit.
+
+236
+00:15:15,416 --> 00:15:19,789
+Before you train any model, compute the
+baseline score. It takes one line.
+
+237
+00:15:20,239 --> 00:15:25,611
+Then report your model's score next to it.
+Ninety percent against a baseline of fifty
+
+238
+00:15:25,611 --> 00:15:30,287
+is impressive. Ninety against a baseline
+of eighty-nine is almost nothing.
+
+239
+00:15:30,737 --> 00:15:35,972
+A simple model can be a baseline too. If a
+huge neural network barely beats a small
+
+240
+00:15:35,972 --> 00:15:39,377
+decision tree, the tree is probably the
+better choice.
+
+241
+00:15:39,827 --> 00:15:44,126
+And if your model scores below the
+baseline, you have a bug. That is useful
+
+242
+00:15:44,126 --> 00:15:44,585
+to know.
+
+243
+00:15:45,735 --> 00:15:50,618
+Let's work through an example, with real
+medical data that ships with scikit-learn.
+
+244
+00:15:50,618 --> 00:15:54,796
+There are five hundred and sixty-nine
+tumour samples. Three hundred and
+
+245
+00:15:54,796 --> 00:15:58,620
+fifty-seven are benign, and two hundred
+and twelve are malignant.
+
+246
+00:15:59,070 --> 00:16:04,329
+A model scores zero point nine one six on
+a test set of a hundred and forty-three
+
+247
+00:16:04,329 --> 00:16:08,094
+samples. Is that good? We'll compare it
+with the baseline.
+
+248
+00:16:09,244 --> 00:16:10,225
+Step by step.
+
+249
+00:16:10,675 --> 00:16:15,155
+The most common class is benign. So the
+baseline always answers benign.
+
+250
+00:16:15,605 --> 00:16:20,711
+The test set holds ninety benign samples,
+and fifty-three malignant ones. The
+
+251
+00:16:20,711 --> 00:16:26,015
+baseline is right on the ninety. Ninety
+out of a hundred and forty-three is zero
+
+252
+00:16:26,015 --> 00:16:27,275
+point six two nine.
+
+253
+00:16:27,725 --> 00:16:32,444
+The model is right on a hundred and
+thirty-one. That is zero point nine one
+
+254
+00:16:32,444 --> 00:16:32,695
+six.
+
+255
+00:16:33,145 --> 00:16:37,769
+So the model beats the baseline by
+twenty-nine points. It has clearly learned
+
+256
+00:16:37,769 --> 00:16:41,252
+something real from the features. Now we
+can call it good.
+
+257
+00:16:42,402 --> 00:16:43,597
+Here is the program.
+
+258
+00:16:44,047 --> 00:16:45,945
+The data, split as in Lesson 3.
+
+259
+00:16:46,395 --> 00:16:51,181
+Scikit-learn has a ready-made baseline,
+called the dummy classifier. With the
+
+260
+00:16:51,181 --> 00:16:56,465
+strategy most frequent, it always predicts
+the most common class of the training set.
+
+261
+00:16:56,915 --> 00:17:01,011
+The real model is a nearest neighbours
+model, with its default settings.
+
+262
+00:17:01,461 --> 00:17:07,234
+The baseline scores zero point six two
+nine. The model scores zero point nine one
+
+263
+00:17:07,234 --> 00:17:07,519
+six.
+
+264
+00:17:08,669 --> 00:17:14,239
+The result: the baseline scores zero point
+six two nine, and the model zero point
+
+265
+00:17:14,239 --> 00:17:15,133
+nine one six.
+
+266
+00:17:15,583 --> 00:17:20,499
+A tip. Fit the baseline on the training
+set, and score it on the test set, exactly
+
+267
+00:17:20,499 --> 00:17:21,578
+like a real model.
+
+268
+00:17:22,028 --> 00:17:27,034
+Another tip. When one class is rare,
+accuracy is not enough. Unit 4 gives you
+
+269
+00:17:27,034 --> 00:17:28,855
+better scores for that case.
+
+270
+00:17:30,005 --> 00:17:31,327
+Three mistakes to avoid.
+
+271
+00:17:31,777 --> 00:17:34,657
+First, reporting a score with nothing to
+compare it to.
+
+272
+00:17:35,107 --> 00:17:38,947
+Second, being impressed by a high accuracy
+when one class is rare.
+
+273
+00:17:39,397 --> 00:17:44,271
+Third, skipping the baseline because it
+seems too simple. That is exactly why it
+
+274
+00:17:44,271 --> 00:17:44,880
+is useful.
+
+275
+00:17:46,030 --> 00:17:46,819
+Your turn.
+
+276
+00:17:47,269 --> 00:17:52,053
+In a dataset of two hundred emails, a
+hundred and fifty are not spam. What
+
+277
+00:17:52,053 --> 00:17:57,161
+accuracy does the baseline get? And a
+model scores seventy-eight percent. Is it
+
+278
+00:17:57,161 --> 00:17:57,872
+impressive?
+
+279
+00:17:58,322 --> 00:17:59,261
+Pause and think.
+
+280
+00:17:59,711 --> 00:18:03,231
+The baseline gets seventy-five percent. So
+no, not really.
+
+281
+00:18:03,681 --> 00:18:08,054
+Always answering not spam is right a
+hundred and fifty times out of two
+
+282
+00:18:08,054 --> 00:18:12,982
+hundred. The model is only three points
+better than doing nothing clever at all.
+
+283
+00:18:14,132 --> 00:18:15,711
+Lesson 5. The workflow.
+
+284
+00:18:16,161 --> 00:18:20,150
+You now have all the pieces. Let's put
+them in order, and add the last one.
+
+285
+00:18:21,300 --> 00:18:25,033
+Every supervised learning project follows
+the same five steps.
+
+286
+00:18:25,483 --> 00:18:30,070
+One. Define the question, and build X and
+y. That was Lessons 1 and 2.
+
+287
+00:18:30,520 --> 00:18:34,445
+Two. Split the data, before you look at
+anything else. Lesson 3.
+
+288
+00:18:34,895 --> 00:18:37,157
+Three. Compute a baseline. Lesson 4.
+
+289
+00:18:37,607 --> 00:18:39,953
+Four. Train models, and choose the best
+one.
+
+290
+00:18:40,403 --> 00:18:45,353
+Five. Test the chosen model, once, on the
+test set. That number is what you report.
+
+291
+00:18:46,503 --> 00:18:51,030
+Step four hides a trap. Most models have
+settings that you must choose. For a
+
+292
+00:18:51,030 --> 00:18:55,439
+nearest neighbours model: how many
+neighbours, k? These settings are called
+
+293
+00:18:55,439 --> 00:18:56,380
+hyperparameters.
+
+294
+00:18:56,830 --> 00:19:01,929
+The natural idea is to try several values,
+and keep the one with the best test score.
+
+295
+00:19:02,379 --> 00:19:07,325
+But then the test set has helped to build
+the model. You picked the setting that
+
+296
+00:19:07,325 --> 00:19:12,272
+happens to suit those particular examples.
+The test score is no longer an honest
+
+297
+00:19:12,272 --> 00:19:13,941
+exam. It is too optimistic.
+
+298
+00:19:14,391 --> 00:19:17,357
+The test set must stay locked away until
+the very end.
+
+299
+00:19:17,807 --> 00:19:20,836
+So we need a third set of data, for making
+choices.
+
+300
+00:19:21,986 --> 00:19:26,658
+That third set is called the validation
+set. So the data is split three ways.
+
+301
+00:19:27,108 --> 00:19:31,926
+The training set is for fitting the model.
+It is the largest part, often sixty
+
+302
+00:19:31,926 --> 00:19:32,420
+percent.
+
+303
+00:19:32,870 --> 00:19:37,927
+The validation set is for making choices:
+which model, and which settings. You may
+
+304
+00:19:37,927 --> 00:19:39,654
+use it as often as you like.
+
+305
+00:19:40,104 --> 00:19:45,012
+The test set is for the final score. You
+use it once, at the very end, after every
+
+306
+00:19:45,012 --> 00:19:46,269
+choice has been made.
+
+307
+00:19:46,719 --> 00:19:50,282
+Think of it as homework, practice exams,
+and the real exam.
+
+308
+00:19:51,432 --> 00:19:56,200
+Let's work through an example, with the
+wine data. We'll use a nearest neighbours
+
+309
+00:19:56,200 --> 00:20:00,732
+model, with the features standardised
+first. You saw in Math for AI why that
+
+310
+00:20:00,732 --> 00:20:01,203
+matters.
+
+311
+00:20:01,653 --> 00:20:06,445
+Which number of neighbours is best: one,
+three, five, nine, or fifteen? We'll
+
+312
+00:20:06,445 --> 00:20:09,930
+choose it the honest way, and then report
+a final score.
+
+313
+00:20:11,080 --> 00:20:15,825
+First, the three-way split. train_test_split only cuts in two, so we call it
+
+314
+00:20:15,825 --> 00:20:16,200
+twice.
+
+315
+00:20:16,650 --> 00:20:21,319
+The first call sets aside twenty percent
+as the test set. We will not touch it
+
+316
+00:20:21,319 --> 00:20:22,517
+again until the end.
+
+317
+00:20:22,967 --> 00:20:27,573
+The second call cuts the rest into
+training and validation. A quarter of the
+
+318
+00:20:27,573 --> 00:20:30,967
+remaining eighty percent is twenty percent
+of the whole.
+
+319
+00:20:31,417 --> 00:20:36,274
+That gives a hundred and six wines for
+training, thirty-six for validation, and
+
+320
+00:20:36,274 --> 00:20:37,689
+thirty-six for testing.
+
+321
+00:20:38,839 --> 00:20:43,613
+Step by step. For each value of k, we
+train on the training set, and score on
+
+322
+00:20:43,613 --> 00:20:44,791
+the validation set.
+
+323
+00:20:45,241 --> 00:20:49,230
+One neighbour: zero point nine four four.
+Three neighbours: the same.
+
+324
+00:20:49,680 --> 00:20:54,068
+Five neighbours: zero point nine seven
+two. That is thirty-five out of
+
+325
+00:20:54,068 --> 00:20:54,757
+thirty-six.
+
+326
+00:20:55,207 --> 00:20:58,727
+Nine and fifteen fall back to zero point
+nine four four.
+
+327
+00:20:59,177 --> 00:21:04,467
+So we choose five. Only now do we open the
+test set: the model with five neighbours
+
+328
+00:21:04,467 --> 00:21:09,375
+scores zero point nine seven two there as
+well. That is the number we report.
+
+329
+00:21:10,525 --> 00:21:13,810
+Here is the program. It continues from the
+three-way split.
+
+330
+00:21:14,260 --> 00:21:18,974
+A pipeline, from the Python course, chains
+the scaler and the model, so that the
+
+331
+00:21:18,974 --> 00:21:21,684
+scaling is learned from the training set
+only.
+
+332
+00:21:22,134 --> 00:21:26,944
+The loop builds one pipeline for each
+value of k, fits it on the training set,
+
+333
+00:21:26,944 --> 00:21:28,918
+and prints its validation score.
+
+334
+00:21:29,368 --> 00:21:32,739
+Five neighbours is best, with zero point
+nine seven two.
+
+335
+00:21:33,189 --> 00:21:36,943
+Finally, the chosen model is scored on the
+test set. Once.
+
+336
+00:21:37,393 --> 00:21:42,379
+Zero point nine seven two. Because the
+test set played no part in any choice, we
+
+337
+00:21:42,379 --> 00:21:43,751
+can trust that number.
+
+338
+00:21:44,901 --> 00:21:49,976
+The result: five neighbours, with zero
+point nine seven two on validation, and
+
+339
+00:21:49,976 --> 00:21:52,709
+zero point nine seven two on the test set.
+
+340
+00:21:53,159 --> 00:21:56,551
+A tip. Choose on the validation set.
+Report on the test set.
+
+341
+00:21:57,001 --> 00:22:01,925
+Another tip. With thirty-six examples, a
+single mistake moves the score by almost
+
+342
+00:22:01,925 --> 00:22:06,727
+three points. The differences here are
+small, so don't read too much into them.
+
+343
+00:22:06,727 --> 00:22:09,523
+That is the standard error, from Math for
+AI.
+
+344
+00:22:10,673 --> 00:22:11,996
+Three mistakes to avoid.
+
+345
+00:22:12,446 --> 00:22:14,579
+First, choosing settings with the test
+set.
+
+346
+00:22:15,029 --> 00:22:20,485
+Second, testing again and again, until the
+score looks good. Each look turns the test
+
+347
+00:22:20,485 --> 00:22:22,603
+set into one more validation set.
+
+348
+00:22:23,053 --> 00:22:28,378
+Third, scaling with statistics computed on
+the whole dataset. Information from the
+
+349
+00:22:28,378 --> 00:22:31,821
+test set leaks into training. A pipeline
+prevents it.
+
+350
+00:22:32,971 --> 00:22:33,760
+Your turn.
+
+351
+00:22:34,210 --> 00:22:39,369
+You try fifty different settings, and keep
+the one with the best validation score:
+
+352
+00:22:39,369 --> 00:22:44,527
+ninety-four percent. Will the test score
+be exactly ninety-four? Higher, or lower,
+
+353
+00:22:44,527 --> 00:22:45,282
+most likely?
+
+354
+00:22:45,732 --> 00:22:46,671
+Pause and think.
+
+355
+00:22:47,121 --> 00:22:48,422
+Probably a little lower.
+
+356
+00:22:48,872 --> 00:22:54,047
+The best of fifty attempts was partly
+good, and partly lucky on those particular
+
+357
+00:22:54,047 --> 00:22:58,834
+validation examples. The luck does not
+carry over to the test set. That is
+
+358
+00:22:58,834 --> 00:23:00,904
+exactly why the test set exists.
+
+359
+00:23:02,054 --> 00:23:05,467
+Now let's put Unit 1 together with one
+complete program.
+
+360
+00:23:05,917 --> 00:23:10,864
+It runs the whole workflow on the tumour
+data: split, baseline, compare models,
+
+361
+00:23:10,864 --> 00:23:12,680
+choose one, and test it once.
+
+362
+00:23:13,830 --> 00:23:18,859
+Here is the problem. We have five hundred
+and sixty-nine tumour samples, with thirty
+
+363
+00:23:18,859 --> 00:23:23,828
+measurements each, and a label: malignant,
+or benign. We want a model that predicts
+
+364
+00:23:23,828 --> 00:23:26,822
+the label, and an honest estimate of its
+accuracy.
+
+365
+00:23:27,272 --> 00:23:32,371
+Step one. The data is already in the form
+of X and y. We split it three ways.
+
+366
+00:23:32,821 --> 00:23:36,319
+Step two. We define a baseline, and three
+candidate models.
+
+367
+00:23:36,769 --> 00:23:40,936
+Step three. We fit each one on the
+training set, and compare them on the
+
+368
+00:23:40,936 --> 00:23:41,804
+validation set.
+
+369
+00:23:42,254 --> 00:23:46,009
+Step four. We take the winner, and score
+it on the test set. Once.
+
+370
+00:23:47,159 --> 00:23:49,761
+Part one of the program: the data, and the
+split.
+
+371
+00:23:50,211 --> 00:23:52,046
+The data loads as X and y.
+
+372
+00:23:52,496 --> 00:23:54,992
+Twenty percent is set aside as the test
+set.
+
+373
+00:23:55,442 --> 00:23:57,981
+The rest is cut into training and
+validation.
+
+374
+00:23:58,431 --> 00:24:03,665
+X has five hundred and sixty-nine rows and
+thirty columns. The three sets hold three
+
+375
+00:24:03,665 --> 00:24:08,215
+hundred and forty-one, a hundred and
+fourteen, and a hundred and fourteen
+
+376
+00:24:08,215 --> 00:24:08,713
+samples.
+
+377
+00:24:09,863 --> 00:24:14,548
+Part two: the candidates. They go into a
+dictionary, so that we can loop over them
+
+378
+00:24:14,548 --> 00:24:15,005
+by name.
+
+379
+00:24:15,455 --> 00:24:18,249
+The baseline always predicts the most
+common class.
+
+380
+00:24:18,699 --> 00:24:23,724
+The tree is a decision tree, limited to
+three levels of questions. You met it in
+
+381
+00:24:23,724 --> 00:24:27,681
+the Python course, and Unit 6 of this
+course explains it fully.
+
+382
+00:24:28,131 --> 00:24:32,819
+Then two nearest neighbours models. One
+uses the raw features. The other
+
+383
+00:24:32,819 --> 00:24:35,619
+standardises them first, inside a
+pipeline.
+
+384
+00:24:36,069 --> 00:24:40,570
+Nothing is trained yet. These are four
+untrained models, waiting for data.
+
+385
+00:24:41,720 --> 00:24:43,725
+Part three: compare, choose, and test.
+
+386
+00:24:44,175 --> 00:24:48,349
+The loop fits each candidate on the
+training set, and scores it on the
+
+387
+00:24:48,349 --> 00:24:50,853
+validation set. It remembers the best one.
+
+388
+00:24:51,303 --> 00:24:55,868
+The baseline scores zero point six two
+three. That is the number to beat.
+
+389
+00:24:56,318 --> 00:25:01,758
+The tree scores zero point nine three. The
+plain nearest neighbours model, zero point
+
+390
+00:25:01,758 --> 00:25:07,006
+nine three nine. And with scaling: zero
+point nine eight two. Scaling the features
+
+391
+00:25:07,006 --> 00:25:09,054
+was worth four points, for free.
+
+392
+00:25:09,504 --> 00:25:12,789
+So the program chooses the scaled nearest
+neighbours model.
+
+393
+00:25:13,239 --> 00:25:17,509
+And only then, the test set. Zero point
+nine six five. A little below the
+
+394
+00:25:17,509 --> 00:25:22,129
+validation score, as you would expect from
+the winner of a contest. That is our
+
+395
+00:25:22,129 --> 00:25:26,749
+honest estimate: on new samples, this
+model should be right about ninety-six or
+
+396
+00:25:26,749 --> 00:25:28,621
+ninety-seven times in a hundred.
+
+397
+00:25:29,771 --> 00:25:31,435
+Look at what the workflow gave us.
+
+398
+00:25:31,885 --> 00:25:36,322
+The baseline told us that sixty-two
+percent is worth nothing on this data.
+
+399
+00:25:36,772 --> 00:25:41,520
+The validation set let us compare three
+models, and pick one, without touching the
+
+400
+00:25:41,520 --> 00:25:42,041
+test set.
+
+401
+00:25:42,491 --> 00:25:47,291
+The test set gave one honest number, zero
+point nine six five, used once.
+
+402
+00:25:47,741 --> 00:25:52,752
+And a warning. For a medical model,
+accuracy is not the whole story. Missing a
+
+403
+00:25:52,752 --> 00:25:58,020
+malignant tumour is far worse than a false
+alarm. Measuring that difference is the
+
+404
+00:25:58,020 --> 00:25:59,176
+subject of Unit 4.
+
+405
+00:26:00,326 --> 00:26:02,182
+Here are the key terms from this unit.
+
+406
+00:26:02,632 --> 00:26:06,216
+Supervised learning means learning from
+examples with answers.
+
+407
+00:26:06,666 --> 00:26:10,122
+Features are the inputs, X. The label is
+the answer, y.
+
+408
+00:26:10,572 --> 00:26:15,106
+The training set is for fitting, the
+validation set is for choosing, and the
+
+409
+00:26:15,106 --> 00:26:17,015
+test set is for the final score.
+
+410
+00:26:17,465 --> 00:26:21,006
+A baseline is the simplest predictor, and
+the number to beat.
+
+411
+00:26:21,456 --> 00:26:24,208
+Generalisation means doing well on new
+data.
+
+412
+00:26:24,658 --> 00:26:29,297
+And leakage means information about the
+answer, or about the test set, slipping
+
+413
+00:26:29,297 --> 00:26:30,119
+into training.
+
+414
+00:26:31,269 --> 00:26:33,019
+Here is Unit 1 in four lines.
+
+415
+00:26:33,469 --> 00:26:36,839
+Supervised learning needs features, X, and
+labels, y.
+
+416
+00:26:37,289 --> 00:26:41,236
+Split the data before anything else, and
+never train on the test set.
+
+417
+00:26:41,686 --> 00:26:43,350
+Always compare with a baseline.
+
+418
+00:26:43,800 --> 00:26:46,189
+And choose on validation, then test once.
+
+419
+00:26:47,339 --> 00:26:48,875
+One last question for you.
+
+420
+00:26:49,325 --> 00:26:54,339
+A colleague says: I tried twenty models,
+and kept the one with the best test score,
+
+421
+00:26:54,339 --> 00:26:58,870
+ninety-seven percent. So my model is
+ninety-seven percent accurate. What is
+
+422
+00:26:58,870 --> 00:27:00,803
+wrong? And how would you fix it?
+
+423
+00:27:01,253 --> 00:27:02,191
+Pause and think.
+
+424
+00:27:02,641 --> 00:27:07,889
+The test set was used to choose the model,
+so ninety-seven percent is too optimistic.
+
+425
+00:27:08,339 --> 00:27:13,469
+The fix is a validation set. Compare the
+twenty models there, pick one, and only
+
+426
+00:27:13,469 --> 00:27:18,920
+then score it on a test set that has never
+been used. That final number is the one to
+
+427
+00:27:18,920 --> 00:27:19,369
+report.
+
+428
+00:27:20,519 --> 00:27:25,071
+That's Unit 1 of Machine Learning
+Foundations. You know what a model learns
+
+429
+00:27:25,071 --> 00:27:27,196
+from, and how to judge it honestly.
+
+430
+00:27:27,646 --> 00:27:30,526
+If this helped, subscribe to Sigma AI
+Academy.
+
+431
+00:27:30,976 --> 00:27:35,592
+Next, in Unit 2, we build our first real
+model from the ground up: linear
+
+432
+00:27:35,592 --> 00:27:36,288
+regression.
+
