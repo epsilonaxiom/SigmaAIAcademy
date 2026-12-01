@@ -1,0 +1,88 @@
+Train your first machine learning models with scikit-learn. See how a model learns from examples with fit and makes predictions with predict, why data is split into a training set and a test set, how k-nearest neighbours, decision trees, logistic regression and linear regression all share one interface, why features are scaled, and how to judge a model honestly with accuracy, a confusion matrix and a check for overfitting. Every lesson is followed by a step-by-step worked example with a trace table, tips and a practice question, and the video ends with one complete program that trains and tests a model on real medical data. Every program shown has been run, and its real output is on screen.
+
+Course: Python Programming for AI · Unit 8: Your First Machine Learning Model
+Previous: Python Programming for AI, Unit 7: Pandas: Exploring Data
+Next: Math for AI, Unit 1
+
+0:00 Introduction
+0:41 Lesson 1: fit and predict
+0:52 Rules and examples
+1:17 X and y
+1:44 Create, fit, predict
+2:17 The pattern
+2:34 How k nearest neighbours works
+2:57 Worked example: be the model
+3:13 The program
+3:45 Step by step
+4:11 Result and tips
+4:29 Common mistakes
+4:48 Your turn
+5:09 Lesson 2: Training and test data
+5:21 Why we hold data back
+5:50 The iris dataset
+6:24 train_test_split
+6:54 fit and score
+7:14 Worked example: where was the model wrong?
+7:26 The program
+7:52 Step by step
+8:12 Result and tips
+8:28 Common mistakes
+8:47 Your turn
+9:12 Lesson 3: Four models, one interface
+9:24 Three ways to classify
+9:56 Comparing models
+10:25 A decision tree
+10:52 Classification and regression
+11:19 Linear regression
+11:58 Worked example: check the model's arithmetic
+12:11 The program
+12:39 Step by step
+13:00 Result and tips
+13:21 Common mistakes
+13:46 Your turn
+14:09 Lesson 4: Scaling the features
+14:20 Different scales
+14:52 Why scale matters
+15:21 A baseline
+15:36 StandardScaler
+16:02 make_pipeline
+16:31 Worked example: what did scaling buy us?
+16:43 The program
+17:00 Step by step
+17:18 Result and tips
+17:40 Common mistakes
+18:03 Your turn
+18:23 Lesson 5: Judging a model honestly
+19:03 Overfitting explained
+19:29 Confusion matrix
+20:02 predict_proba
+20:37 Worked example: read a confusion matrix
+20:54 The program
+21:19 Step by step
+21:37 Result and tips
+22:00 Common mistakes
+22:17 Your turn
+22:46 Putting Unit 8 together: a model for medical data
+22:58 The problem
+23:33 Step 1: load
+23:54 Step 2: split
+24:17 Step 4: test
+24:29 The complete program
+25:18 The same recipe in modern AI
+25:53 Key terms from Unit 8
+26:17 Unit 8 in four lines
+26:37 Your turn
+
+Python Programming for AI, the complete course (8 units):
+• Unit 1: Getting Started with Python
+• Unit 2: Decisions and Loops
+• Unit 3: Lists and Dictionaries
+• Unit 4: Functions and Modules
+• Unit 5: Working with Text and Files
+• Unit 6: NumPy: Fast Math with Arrays
+• Unit 7: Pandas: Exploring Data
+▶ Unit 8: Your First Machine Learning Model  (you are here)
+Follow the whole course in order in the "Python Programming for AI (Full Course)" playlist.
+
+Sigma AI Academy teaches artificial intelligence from the ground up: what AI is, how machine learning and neural networks work, large language models, and how to build with AI.
+#Python #MachineLearning #AI

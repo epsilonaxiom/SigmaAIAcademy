@@ -23,7 +23,7 @@ def verify(S):
             v = feed.pop(0); print(prompt + v); return v
         g = {"input": fake_input, "__name__": "__main__"}
         try:
-            with contextlib.redirect_stdout(buf): exec("\n".join(s["code"]), g)
+            with contextlib.redirect_stdout(buf): exec("\n".join(s.get("pre", []) + s["code"]), g)
             got = buf.getvalue().rstrip("\n").split("\n") if buf.getvalue() else []
         except Exception as e:
             got = [f"{type(e).__name__}: {e}"] if s.get("err") else ["!!", repr(e)]
