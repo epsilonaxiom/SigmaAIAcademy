@@ -1,0 +1,78 @@
+The final unit brings the whole course together in one project, from a table of raw data to a tested model and a report. Follow the six steps of a real machine learning project: frame the problem and look at the data, prepare it without leaking the test set (missing values, categories and scaling in one ColumnTransformer pipeline), build an honest baseline, compare several models by cross-validation, tune the best one, and test it once before explaining what it learned. The project predicts used-car prices from age, mileage, engine size and fuel type, using a simulated dataset that the program creates itself, so you can run every line at home. Every lesson is followed by a step-by-step worked example with a trace table, tips and a practice question, and the video ends with the complete program on three pages. Every program shown has been run, and its real output is on screen.
+
+Course: Machine Learning Foundations · Unit 8: A Complete Machine Learning Project
+Previous: Machine Learning Foundations, Unit 7: Nearest Neighbors and Clustering
+Next: Deep Learning and Neural Networks, Unit 1
+
+0:00 Introduction
+0:46 Lesson 1: The problem and the data
+1:22 Framing
+2:03 The data
+2:44 Worked example: create the data, and look
+2:57 Creating the data, part 1
+3:30 Creating the data, part 2
+4:11 Looking at the data
+4:42 Step by step
+5:16 Result and tips
+5:35 Common mistakes
+5:48 Your turn
+6:13 Lesson 2: Preparing the data
+6:23 Three tools
+6:53 One-hot encoding
+7:20 Data leakage
+7:52 Worked example: build the preprocessor
+8:06 Split first
+8:37 The preprocessor
+9:10 Step by step
+9:45 Result and tips
+10:03 Common mistakes
+10:24 Your turn
+10:48 Lesson 3: A baseline first
+10:59 Baselines
+11:28 Scoring
+12:02 Worked example: baseline against a first model
+12:17 The program
+12:50 Step by step
+13:22 Result and tips
+13:40 Common mistakes
+13:57 Your turn
+14:26 Lesson 4: Compare and tune
+14:39 The candidates
+15:13 The routine
+15:31 Worked example: three models, then a grid search
+16:14 Tuning the forest
+16:51 Step by step
+17:23 Result and tips
+17:44 Common mistakes
+18:03 Your turn
+18:37 Lesson 5: Test once, and explain
+19:11 The report
+19:31 Worked example: the final test
+19:44 The final score
+20:26 Explain, and use
+21:10 Step by step
+21:56 Result and tips
+22:20 Common mistakes
+22:34 Your turn
+23:06 Putting it all together: the whole project
+23:42 Page 1: prepare
+24:05 Page 2: choose
+24:34 Page 3: test and use
+25:01 The report
+25:38 The whole course
+26:02 Unit 8 in four lines
+26:18 Your turn
+
+Machine Learning Foundations, the complete course (8 units):
+• Unit 1: How Machines Learn from Data
+• Unit 2: Linear Regression
+• Unit 3: Classification and Logistic Regression
+• Unit 4: Evaluating Models
+• Unit 5: Overfitting and Regularization
+• Unit 6: Decision Trees and Random Forests
+• Unit 7: Nearest Neighbors and Clustering
+▶ Unit 8: A Complete Machine Learning Project  (you are here)
+Follow the whole course in order in the "Machine Learning Foundations (Full Course)" playlist.
+
+Sigma AI Academy teaches artificial intelligence from the ground up: what AI is, how machine learning and neural networks work, large language models, and how to build with AI.
+#MachineLearning #DataScience #AI

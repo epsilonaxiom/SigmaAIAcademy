@@ -1,0 +1,2058 @@
+1
+00:00:00,000 --> 00:00:02,048
+Welcome to Sigma AI Academy.
+
+2
+00:00:02,498 --> 00:00:07,469
+This is Machine Learning Foundations, Unit
+8: a complete machine learning project.
+
+3
+00:00:07,919 --> 00:00:12,415
+In seven units, you have collected the
+tools: regression, classification, honest
+
+4
+00:00:12,415 --> 00:00:16,517
+evaluation, regularization, trees,
+forests, and neighbours. In this final
+
+5
+00:00:16,517 --> 00:00:20,732
+unit, there are no new algorithms.
+Instead, we use everything, in order, on
+
+6
+00:00:20,732 --> 00:00:25,172
+one problem, the way a real project runs
+from the first look at the data to the
+
+7
+00:00:25,172 --> 00:00:25,903
+final report.
+
+8
+00:00:26,353 --> 00:00:28,102
+First, the problem, and the data.
+
+9
+00:00:28,552 --> 00:00:32,115
+Then the preparation: missing values,
+categories, and scaling.
+
+10
+00:00:32,565 --> 00:00:35,189
+You'll set a baseline, so you know what
+good means.
+
+11
+00:00:35,639 --> 00:00:38,391
+You'll compare several models, and tune
+the best one.
+
+12
+00:00:38,841 --> 00:00:41,102
+And you'll test once, and explain the
+result.
+
+13
+00:00:41,552 --> 00:00:45,499
+After each lesson, we work through an
+example together, step by step.
+
+14
+00:00:46,649 --> 00:00:48,867
+Lesson 1. The problem, and the data.
+
+15
+00:00:49,317 --> 00:00:53,008
+A project doesn't start with a model. It
+starts with a question.
+
+16
+00:00:54,158 --> 00:00:58,126
+Almost every machine learning project
+follows the same six steps.
+
+17
+00:00:58,576 --> 00:01:02,267
+Frame the problem: what are you
+predicting, from what, and how will you
+
+18
+00:01:02,267 --> 00:01:03,099
+measure success?
+
+19
+00:01:03,549 --> 00:01:05,853
+Look at the data, before you touch a
+model.
+
+20
+00:01:06,303 --> 00:01:08,713
+Prepare the data, so that a model can use
+it.
+
+21
+00:01:09,163 --> 00:01:11,681
+Choose a model, by comparing several
+fairly.
+
+22
+00:01:12,131 --> 00:01:17,266
+Test it once, on data it has never seen.
+And finally, explain and report what you
+
+23
+00:01:17,266 --> 00:01:21,133
+found. Each lesson in this unit is one or
+two of these steps.
+
+24
+00:01:22,283 --> 00:01:27,435
+Here is our problem. A website for used
+cars wants to suggest a fair asking price
+
+25
+00:01:27,435 --> 00:01:29,025
+to people who list a car.
+
+26
+00:01:29,475 --> 00:01:34,104
+The target is the price. It is a number,
+so this is regression, from Unit 2.
+
+27
+00:01:34,554 --> 00:01:39,289
+The features are what a seller can tell
+us: the age of the car in years, the
+
+28
+00:01:39,289 --> 00:01:43,900
+distance driven in thousands of
+kilometres, the engine size in litres, and
+
+29
+00:01:43,900 --> 00:01:44,773
+the fuel type.
+
+30
+00:01:45,223 --> 00:01:49,797
+For the metric, we choose the mean
+absolute error: on average, by how many
+
+31
+00:01:49,797 --> 00:01:54,865
+dollars is the suggestion off? Everyone at
+the company can understand that number.
+
+32
+00:01:55,315 --> 00:02:00,399
+And success means beating a simple
+baseline by a wide margin. We'll define
+
+33
+00:02:00,399 --> 00:02:02,185
+that baseline in lesson 3.
+
+34
+00:02:03,335 --> 00:02:08,346
+A word about the data. Real price data
+belongs to the companies that collect it,
+
+35
+00:02:08,346 --> 00:02:11,228
+so for this unit, the program creates its
+own.
+
+36
+00:02:11,678 --> 00:02:16,606
+It simulates six hundred cars, with a
+fixed random seed. You will get exactly
+
+37
+00:02:16,606 --> 00:02:18,014
+the same cars at home.
+
+38
+00:02:18,464 --> 00:02:23,794
+The prices follow realistic rules: a car
+loses about twelve percent of its value
+
+39
+00:02:23,794 --> 00:02:27,125
+each year, and loses more as it is driven
+further.
+
+40
+00:02:27,575 --> 00:02:32,592
+There is random noise, because two similar
+cars never sell for exactly the same
+
+41
+00:02:32,592 --> 00:02:32,973
+price.
+
+42
+00:02:33,423 --> 00:02:38,250
+And there are gaps: some sellers didn't
+enter the distance. Real tables always
+
+43
+00:02:38,250 --> 00:02:43,140
+have gaps. Everything we do from here on
+is exactly what you would do with real
+
+44
+00:02:43,140 --> 00:02:43,449
+data.
+
+45
+00:02:44,599 --> 00:02:48,695
+Let's work through an example. We'll
+create the table of six hundred cars.
+
+46
+00:02:49,145 --> 00:02:53,528
+Then we'll look at it before any
+modelling: its size, its first rows, its
+
+47
+00:02:53,528 --> 00:02:55,929
+missing values, and the range of prices.
+
+48
+00:02:57,079 --> 00:03:00,429
+Here is the first half of the program. It
+creates the features.
+
+49
+00:03:00,879 --> 00:03:04,569
+A random generator with a fixed seed, and
+six hundred cars.
+
+50
+00:03:05,019 --> 00:03:07,942
+The age: a whole number of years, from one
+to fifteen.
+
+51
+00:03:08,392 --> 00:03:13,185
+The distance, in thousands of kilometres:
+about fifteen thousand a year, more for
+
+52
+00:03:13,185 --> 00:03:15,197
+some drivers, and less for others.
+
+53
+00:03:15,647 --> 00:03:18,549
+The engine size, picked from five common
+sizes.
+
+54
+00:03:18,999 --> 00:03:24,171
+And the fuel type. A little over half of
+the cars run on petrol, thirty percent on
+
+55
+00:03:24,171 --> 00:03:29,153
+diesel, and fifteen percent are electric.
+This column holds words, not numbers.
+
+56
+00:03:30,303 --> 00:03:32,586
+And the second half: the price, and the
+table.
+
+57
+00:03:33,036 --> 00:03:38,092
+Diesel cars sell for a thousand more, and
+electric cars for five thousand more.
+
+58
+00:03:38,542 --> 00:03:43,380
+The price starts at thirty thousand,
+multiplied by zero point eight eight for
+
+59
+00:03:43,380 --> 00:03:48,280
+every year of age. Then forty dollars come
+off per thousand kilometres, larger
+
+60
+00:03:48,280 --> 00:03:51,107
+engines add value, and random noise is
+added.
+
+61
+00:03:51,557 --> 00:03:55,227
+Everything goes into a pandas DataFrame,
+with five columns.
+
+62
+00:03:55,677 --> 00:03:59,986
+Finally, forty-eight cars lose their
+distance value. Those are our gaps.
+
+63
+00:04:00,436 --> 00:04:05,599
+The table has six hundred rows and five
+columns. Remember: in a real project, you
+
+64
+00:04:05,599 --> 00:04:10,761
+never see these rules. You only get the
+table. From here on, we pretend the same.
+
+65
+00:04:11,911 --> 00:04:12,615
+Now, look.
+
+66
+00:04:13,065 --> 00:04:14,516
+Head shows the first rows.
+
+67
+00:04:14,966 --> 00:04:19,518
+Three cars. The first is fifteen years
+old, has two hundred and thirty-eight
+
+68
+00:04:19,518 --> 00:04:24,310
+thousand kilometres, is electric, and
+costs nineteen hundred and eighty dollars.
+
+69
+00:04:24,760 --> 00:04:26,915
+Count the missing values in each column.
+
+70
+00:04:27,365 --> 00:04:31,907
+Forty-eight are missing in the distance
+column, and forty-eight in the whole
+
+71
+00:04:31,907 --> 00:04:33,999
+table. So no other column has gaps.
+
+72
+00:04:34,449 --> 00:04:39,145
+And the prices run from five hundred
+dollars to almost forty thousand, with a
+
+73
+00:04:39,145 --> 00:04:40,913
+median of about ten thousand.
+
+74
+00:04:42,063 --> 00:04:44,538
+Step by step. What did this first look
+tell us?
+
+75
+00:04:44,988 --> 00:04:49,593
+Three columns are numbers, on very
+different scales: age up to fifteen,
+
+76
+00:04:49,593 --> 00:04:53,095
+distance up to a few hundred, engine size
+up to three.
+
+77
+00:04:53,545 --> 00:04:58,960
+One column, the fuel type, is text. A
+model can't multiply the word diesel by a
+
+78
+00:04:58,960 --> 00:05:00,947
+weight. It must be converted.
+
+79
+00:05:01,397 --> 00:05:05,813
+One column has gaps. Most models refuse a
+table with missing values.
+
+80
+00:05:06,263 --> 00:05:10,608
+And the target has a wide range. So we
+already know three jobs for the
+
+81
+00:05:10,608 --> 00:05:15,138
+preparation step: fill the gaps, convert
+the text, and scale the numbers.
+
+82
+00:05:16,288 --> 00:05:20,873
+The result: six hundred cars, four
+features, forty-eight gaps, and one text
+
+83
+00:05:20,873 --> 00:05:21,301
+column.
+
+84
+00:05:21,751 --> 00:05:26,840
+A tip. Look at the actual rows before any
+modelling. Most surprises are visible in
+
+85
+00:05:26,840 --> 00:05:27,895
+the first minute.
+
+86
+00:05:28,345 --> 00:05:32,786
+Another tip. Write down the metric before
+you start, so that you can't change it
+
+87
+00:05:32,786 --> 00:05:34,340
+later to flatter your model.
+
+88
+00:05:35,490 --> 00:05:36,813
+Three mistakes to avoid.
+
+89
+00:05:37,263 --> 00:05:39,823
+First, starting with a model instead of a
+question.
+
+90
+00:05:40,273 --> 00:05:44,518
+Second, choosing a metric that nobody else
+in the project understands.
+
+91
+00:05:44,968 --> 00:05:46,931
+Third, never looking at the raw rows.
+
+92
+00:05:48,081 --> 00:05:48,870
+Your turn.
+
+93
+00:05:49,320 --> 00:05:54,161
+A clinic wants to predict which patients
+will miss their appointment. What is the
+
+94
+00:05:54,161 --> 00:05:57,149
+target? And is this regression, or
+classification?
+
+95
+00:05:57,599 --> 00:05:58,538
+Pause and think.
+
+96
+00:05:58,988 --> 00:06:03,041
+The target is whether the appointment was
+missed, and it is classification.
+
+97
+00:06:03,491 --> 00:06:08,509
+The answer is yes or no: two classes. So
+the metrics come from Unit 4, such as
+
+98
+00:06:08,509 --> 00:06:11,982
+precision and recall, and not the mean
+absolute error.
+
+99
+00:06:13,132 --> 00:06:14,945
+Lesson 2. Preparing the data.
+
+100
+00:06:15,395 --> 00:06:20,596
+In real projects, this step takes most of
+the time. And it hides the most dangerous
+
+101
+00:06:20,596 --> 00:06:22,350
+mistake in machine learning.
+
+102
+00:06:23,500 --> 00:06:26,593
+We have three jobs, and scikit-learn has a
+tool for each.
+
+103
+00:06:27,043 --> 00:06:31,643
+For the gaps: SimpleImputer. It fills
+each missing value with a typical one,
+
+104
+00:06:31,643 --> 00:06:33,614
+such as the median of the column.
+
+105
+00:06:34,064 --> 00:06:39,406
+For the text: one-hot encoder. It turns
+the fuel column into three columns, one
+
+106
+00:06:39,406 --> 00:06:42,043
+per fuel type, holding a one or a zero.
+
+107
+00:06:42,493 --> 00:06:45,693
+For the scales: the standard scaler you
+know from Unit 3.
+
+108
+00:06:46,143 --> 00:06:51,037
+And one more tool ties them together.
+ColumnTransformer sends each column to
+
+109
+00:06:51,037 --> 00:06:52,308
+the right treatment.
+
+110
+00:06:53,458 --> 00:06:55,741
+Here is one-hot encoding on three cars.
+
+111
+00:06:56,191 --> 00:06:58,623
+A petrol car becomes zero, zero, one.
+
+112
+00:06:59,073 --> 00:07:01,654
+A diesel car becomes one, zero, zero.
+
+113
+00:07:02,104 --> 00:07:07,026
+An electric car becomes zero, one, zero.
+Exactly one column is hot, which gives the
+
+114
+00:07:07,026 --> 00:07:11,948
+method its name. Why not simply number the
+fuels one, two, three? Because the model
+
+115
+00:07:11,948 --> 00:07:16,573
+would then believe that electric is three
+times petrol. The categories have no
+
+116
+00:07:16,573 --> 00:07:19,064
+order, and one-hot encoding respects that.
+
+117
+00:07:20,214 --> 00:07:23,478
+Now the dangerous mistake. It is called
+data leakage.
+
+118
+00:07:23,928 --> 00:07:28,549
+The median used to fill the gaps, and the
+mean used for scaling, are learned from
+
+119
+00:07:28,549 --> 00:07:28,835
+data.
+
+120
+00:07:29,285 --> 00:07:33,740
+If you compute them on the whole table,
+the test rows have influenced your
+
+121
+00:07:33,740 --> 00:07:38,074
+preparation. Information has leaked from
+the test set into the training.
+
+122
+00:07:38,524 --> 00:07:42,368
+Your test score then looks a little better
+than the truth, and you can't see it
+
+123
+00:07:42,368 --> 00:07:42,855
+happening.
+
+124
+00:07:43,305 --> 00:07:48,548
+The rule is simple. Split first. Then put
+every preparation step inside a pipeline,
+
+125
+00:07:48,548 --> 00:07:51,454
+so that it learns from the training rows
+only.
+
+126
+00:07:52,604 --> 00:07:57,020
+Let's work through an example. We'll split
+the cars into training and test sets.
+
+127
+00:07:57,470 --> 00:08:02,119
+Then we'll build one preprocessor that
+fills the gaps, scales the numbers, and
+
+128
+00:08:02,119 --> 00:08:05,577
+encodes the fuel type. And we'll look at
+one prepared row.
+
+129
+00:08:06,727 --> 00:08:07,729
+First, the split.
+
+130
+00:08:08,179 --> 00:08:11,763
+X is every column except the price. y is
+the price.
+
+131
+00:08:12,213 --> 00:08:17,427
+Hold out twenty percent for the final
+test. From this line on, the test set is
+
+132
+00:08:17,427 --> 00:08:19,232
+locked away until lesson 5.
+
+133
+00:08:19,682 --> 00:08:23,863
+Four hundred and eighty training cars, and
+a hundred and twenty test cars.
+
+134
+00:08:24,313 --> 00:08:29,277
+Forty-four of the forty-eight gaps are in
+the training set. And the median distance
+
+135
+00:08:29,277 --> 00:08:34,061
+of the training cars is a hundred and
+seventeen thousand kilometres. That is the
+
+136
+00:08:34,061 --> 00:08:35,855
+value that will fill the gaps.
+
+137
+00:08:37,005 --> 00:08:38,285
+Now the preprocessor.
+
+138
+00:08:38,735 --> 00:08:43,620
+For the number columns, a small pipeline:
+fill the gaps with the median, then scale.
+
+139
+00:08:44,070 --> 00:08:49,369
+The ColumnTransformer has two branches.
+Age, distance, and engine size go through
+
+140
+00:08:49,369 --> 00:08:50,662
+the number pipeline.
+
+141
+00:08:51,112 --> 00:08:53,779
+The fuel column goes through the one-hot
+encoder.
+
+142
+00:08:54,229 --> 00:08:59,115
+Fit it on the training set, and transform.
+Four columns have become six: three
+
+143
+00:08:59,115 --> 00:09:01,119
+numbers, and three fuel columns.
+
+144
+00:09:01,569 --> 00:09:06,740
+Here is the first row. Three scaled
+numbers, all slightly below average, and
+
+145
+00:09:06,740 --> 00:09:09,121
+then zero, zero, one: a petrol car.
+
+146
+00:09:10,271 --> 00:09:14,623
+Step by step. Let's follow one column of
+the table through the preprocessor.
+
+147
+00:09:15,073 --> 00:09:20,406
+Age, distance, and engine size: any gap is
+filled with the training median, and then
+
+148
+00:09:20,406 --> 00:09:22,881
+the column is scaled to a mean of zero.
+
+149
+00:09:23,331 --> 00:09:27,363
+Fuel: one text column becomes three
+columns of zeros and ones.
+
+150
+00:09:27,813 --> 00:09:32,251
+In total, four raw columns go in, and six
+prepared columns come out.
+
+151
+00:09:32,701 --> 00:09:37,830
+And the key point: the preprocessor is an
+object that has learned from the training
+
+152
+00:09:37,830 --> 00:09:42,526
+rows. Later, it will apply the same
+medians and the same scaling to the test
+
+153
+00:09:42,526 --> 00:09:44,071
+rows, and to any new car.
+
+154
+00:09:45,221 --> 00:09:49,552
+The result: four hundred and eighty
+training rows, and six prepared columns.
+
+155
+00:09:50,002 --> 00:09:53,053
+A tip. Split before you compute anything
+from the data.
+
+156
+00:09:53,503 --> 00:09:58,853
+Another tip. Keep the preprocessor and the
+model together in one pipeline. Then cross-
+
+157
+00:09:58,853 --> 00:10:02,441
+validation prepares each fold correctly,
+with no leakage.
+
+158
+00:10:03,591 --> 00:10:04,914
+Three mistakes to avoid.
+
+159
+00:10:05,364 --> 00:10:08,073
+First, filling the gaps, or scaling,
+before the split.
+
+160
+00:10:08,523 --> 00:10:13,044
+Second, numbering categories one, two,
+three, which invents an order that isn't
+
+161
+00:10:13,044 --> 00:10:13,387
+there.
+
+162
+00:10:13,837 --> 00:10:18,791
+Third, deleting every row that has a gap.
+Here, that would throw away eight percent
+
+163
+00:10:18,791 --> 00:10:23,267
+of the cars, and the model could never
+price a car with a missing distance.
+
+164
+00:10:24,417 --> 00:10:25,206
+Your turn.
+
+165
+00:10:25,656 --> 00:10:30,314
+A colleague scales the whole table, and
+then splits it into training and test
+
+166
+00:10:30,314 --> 00:10:33,763
+sets. What is this mistake called? And how
+do you fix it?
+
+167
+00:10:34,213 --> 00:10:35,151
+Pause and think.
+
+168
+00:10:35,601 --> 00:10:36,796
+It is data leakage.
+
+169
+00:10:37,246 --> 00:10:42,277
+The mean and the spread were computed with
+the test rows included, so the test set
+
+170
+00:10:42,277 --> 00:10:47,123
+has influenced the training. Split first,
+and put the scaler inside a pipeline.
+
+171
+00:10:48,273 --> 00:10:50,215
+Lesson 3. A baseline first.
+
+172
+00:10:50,665 --> 00:10:55,381
+Suppose your model is off by two thousand
+dollars on average. Is that good? You
+
+173
+00:10:55,381 --> 00:10:58,665
+can't say, until you have something to
+compare it with.
+
+174
+00:10:59,815 --> 00:11:02,972
+A baseline is the simplest prediction you
+can think of.
+
+175
+00:11:03,422 --> 00:11:07,262
+For regression: always predict the average
+price, whatever the car.
+
+176
+00:11:07,712 --> 00:11:12,640
+For classification: always predict the
+most common class. You met this trap in
+
+177
+00:11:12,640 --> 00:11:15,925
+Unit 4, where a useless model scored
+ninety percent.
+
+178
+00:11:16,375 --> 00:11:21,111
+A baseline costs one line of code, and it
+gives every later number its meaning.
+
+179
+00:11:21,561 --> 00:11:25,482
+If your clever model can't beat it
+clearly, something is wrong: with the
+
+180
+00:11:25,482 --> 00:11:27,769
+features, with the data, or with the code.
+
+181
+00:11:28,919 --> 00:11:33,945
+How do we score models, without touching
+the test set? With cross-validation, from
+
+182
+00:11:33,945 --> 00:11:35,661
+Unit 4, on the training set.
+
+183
+00:11:36,111 --> 00:11:41,101
+The scoring is the mean absolute error.
+Scikit learn reports it as a negative
+
+184
+00:11:41,101 --> 00:11:46,287
+number, because its rule is that higher is
+always better. We flip the sign back.
+
+185
+00:11:46,737 --> 00:11:51,698
+The pipeline holds the preprocessor and
+the model. So in each of the five rounds,
+
+186
+00:11:51,698 --> 00:11:56,414
+the medians and the scaling are learned
+again from that round's training part
+
+187
+00:11:56,414 --> 00:11:56,721
+only.
+
+188
+00:11:57,171 --> 00:12:01,651
+That is leakage-free evaluation, and the
+pipeline gives it to you for nothing.
+
+189
+00:12:02,801 --> 00:12:07,153
+Let's work through an example. We'll score
+two models by cross-validation.
+
+190
+00:12:07,603 --> 00:12:12,517
+The first is a baseline that always
+predicts the mean price. The second is a
+
+191
+00:12:12,517 --> 00:12:15,944
+linear regression. How much better is the
+real model?
+
+192
+00:12:17,094 --> 00:12:18,289
+Here is the program.
+
+193
+00:12:18,739 --> 00:12:23,356
+DummyRegressor is scikit-learn's
+baseline. By default, it always predicts
+
+194
+00:12:23,356 --> 00:12:25,352
+the mean of the training prices.
+
+195
+00:12:25,802 --> 00:12:30,175
+This helper takes any model. It builds a
+pipeline with our preprocessor,
+
+196
+00:12:30,625 --> 00:12:34,337
+runs five-fold cross-validation with the
+mean absolute error,
+
+197
+00:12:34,787 --> 00:12:38,755
+and returns the average, with the sign
+flipped, rounded to whole dollars.
+
+198
+00:12:39,205 --> 00:12:43,493
+The baseline is off by eight thousand and
+ninety-five dollars on average.
+
+199
+00:12:43,943 --> 00:12:48,456
+The linear regression is off by one
+thousand nine hundred and sixty-three.
+
+200
+00:12:48,456 --> 00:12:49,554
+Four times better.
+
+201
+00:12:50,704 --> 00:12:53,541
+Step by step. Let's give these numbers
+their meaning.
+
+202
+00:12:53,991 --> 00:12:57,319
+The typical price is about ten to twelve
+thousand dollars.
+
+203
+00:12:57,769 --> 00:13:02,544
+The baseline's error is about eight
+thousand. Knowing nothing about a car, you
+
+204
+00:13:02,544 --> 00:13:04,319
+are off by most of its value.
+
+205
+00:13:04,769 --> 00:13:09,484
+The linear model's error is under two
+thousand. It removes three quarters of the
+
+206
+00:13:09,484 --> 00:13:10,486
+baseline's error.
+
+207
+00:13:10,936 --> 00:13:15,992
+So the features carry real information,
+and the pipeline works. But two thousand
+
+208
+00:13:15,992 --> 00:13:21,048
+dollars is still a lot on a ten thousand
+dollar car. Can other models do better?
+
+209
+00:13:22,198 --> 00:13:26,977
+The result: eight thousand and ninety-five
+dollars for the baseline, and one thousand
+
+210
+00:13:26,977 --> 00:13:30,070
+nine hundred and sixty-three for the
+linear regression.
+
+211
+00:13:30,520 --> 00:13:33,635
+A tip. Always report the baseline next to
+your model.
+
+212
+00:13:34,085 --> 00:13:38,530
+Another tip. An error in dollars is easy
+to explain to people who don't know
+
+213
+00:13:38,530 --> 00:13:39,525
+machine learning.
+
+214
+00:13:40,675 --> 00:13:41,997
+Three mistakes to avoid.
+
+215
+00:13:42,447 --> 00:13:46,650
+First, skipping the baseline, and having
+no idea whether a score is good.
+
+216
+00:13:47,100 --> 00:13:51,431
+Second, forgetting to flip the sign, and
+being puzzled by a negative error.
+
+217
+00:13:51,881 --> 00:13:56,488
+Third, scoring your first model on the
+test set. The test set is still locked
+
+218
+00:13:56,488 --> 00:13:56,787
+away.
+
+219
+00:13:57,937 --> 00:13:58,727
+Your turn.
+
+220
+00:13:59,177 --> 00:14:04,465
+A spam filter reaches ninety-six percent
+accuracy. Ninety-five percent of all
+
+221
+00:14:04,465 --> 00:14:09,685
+emails are not spam. What does the
+baseline score? And is ninety-six percent
+
+222
+00:14:09,685 --> 00:14:10,441
+impressive?
+
+223
+00:14:10,891 --> 00:14:11,829
+Pause and think.
+
+224
+00:14:12,279 --> 00:14:15,095
+The baseline scores ninety-five percent,
+so no.
+
+225
+00:14:15,545 --> 00:14:20,710
+A filter that never says spam is right
+ninety-five percent of the time. The real
+
+226
+00:14:20,710 --> 00:14:25,487
+filter is only one point better. Look at
+its precision and recall instead.
+
+227
+00:14:26,637 --> 00:14:28,535
+Lesson 4. Compare and tune.
+
+228
+00:14:28,985 --> 00:14:34,204
+You now know five families of models.
+Nobody can tell in advance which one suits
+
+229
+00:14:34,204 --> 00:14:37,988
+a dataset. So you try several, under
+identical conditions.
+
+230
+00:14:39,138 --> 00:14:41,549
+Here are our candidates, and what each
+could bring.
+
+231
+00:14:41,999 --> 00:14:47,214
+Ridge regression is the linear model with
+a penalty, from Unit 5. It helps if the
+
+232
+00:14:47,214 --> 00:14:49,017
+linear model is overfitting.
+
+233
+00:14:49,467 --> 00:14:54,680
+Nearest neighbors, from Unit 7, in its
+regression form: the price is the average
+
+234
+00:14:54,680 --> 00:14:56,635
+of the five most similar cars.
+
+235
+00:14:57,085 --> 00:15:02,359
+A random forest, from Unit 6, also in its
+regression form. It can capture curves,
+
+236
+00:15:02,359 --> 00:15:04,573
+and interactions between features.
+
+237
+00:15:05,023 --> 00:15:10,192
+Each one gets the same preprocessor, the
+same folds, and the same metric. That is
+
+238
+00:15:10,192 --> 00:15:12,170
+what makes the comparison fair.
+
+239
+00:15:13,320 --> 00:15:15,581
+Here is the routine for choosing a model.
+
+240
+00:15:16,031 --> 00:15:19,103
+Cross validate every candidate with
+default settings.
+
+241
+00:15:19,553 --> 00:15:20,919
+Keep the best one or two.
+
+242
+00:15:21,369 --> 00:15:23,886
+Tune them with a grid search, as in Unit
+5.
+
+243
+00:15:24,336 --> 00:15:29,110
+Then stop. Each extra experiment is one
+more chance to fit the noise in your
+
+244
+00:15:29,110 --> 00:15:29,989
+training data.
+
+245
+00:15:31,139 --> 00:15:35,831
+Let's work through an example. We'll cross-
+validate ridge, nearest neighbors, and a
+
+246
+00:15:35,831 --> 00:15:36,622
+random forest.
+
+247
+00:15:37,072 --> 00:15:39,973
+Then we'll tune one setting of the winner
+with a grid search.
+
+248
+00:15:41,123 --> 00:15:42,425
+Here is the comparison.
+
+249
+00:15:42,875 --> 00:15:44,731
+Import the two new model classes.
+
+250
+00:15:45,181 --> 00:15:48,274
+A dictionary of candidates, each with
+default settings.
+
+251
+00:15:48,724 --> 00:15:53,435
+Loop over them, and print the cross-
+validated error of each, using the helper
+
+252
+00:15:53,435 --> 00:15:54,292
+from lesson 3.
+
+253
+00:15:54,742 --> 00:15:59,247
+Ridge: one thousand nine hundred and
+sixty-two. One dollar better than the
+
+254
+00:15:59,247 --> 00:16:03,813
+plain linear model. The linear model
+wasn't overfitting, so the penalty has
+
+255
+00:16:03,813 --> 00:16:04,726
+nothing to fix.
+
+256
+00:16:05,176 --> 00:16:09,632
+Nearest neighbors: one thousand five
+hundred and forty-eight. And the random
+
+257
+00:16:09,632 --> 00:16:13,325
+forest: one thousand three hundred and
+eleven. The forest wins.
+
+258
+00:16:14,475 --> 00:16:15,734
+Now let's tune the winner.
+
+259
+00:16:16,184 --> 00:16:19,341
+A pipeline with the preprocessor, and a
+random forest.
+
+260
+00:16:19,791 --> 00:16:25,135
+We tune min_samples_leaf, the smallest
+allowed leaf, from Unit 6. In a pipeline,
+
+261
+00:16:25,135 --> 00:16:29,477
+its full name is the step name, two
+underscores, and the setting.
+
+262
+00:16:29,927 --> 00:16:33,319
+Search three values, with the same folds
+and the same metric.
+
+263
+00:16:33,769 --> 00:16:36,158
+The best value is one, which is the
+default.
+
+264
+00:16:36,608 --> 00:16:41,025
+Here are the three errors: one thousand
+three hundred and eleven, one thousand
+
+265
+00:16:41,025 --> 00:16:45,216
+four hundred and fourteen, and one
+thousand eight hundred and twenty-four.
+
+266
+00:16:45,216 --> 00:16:49,916
+Larger leaves made the forest worse. The
+tuning found nothing better, and that is a
+
+267
+00:16:49,916 --> 00:16:50,539
+result too.
+
+268
+00:16:51,689 --> 00:16:54,099
+Step by step. Here is the full league
+table.
+
+269
+00:16:54,549 --> 00:16:56,960
+The baseline: eight thousand and
+ninety-five.
+
+270
+00:16:57,410 --> 00:17:02,456
+The two linear models: about one thousand
+nine hundred and sixty. They can only draw
+
+271
+00:17:02,456 --> 00:17:05,879
+a straight line through a price that falls
+along a curve.
+
+272
+00:17:06,329 --> 00:17:10,845
+Nearest neighbors: one thousand five
+hundred and forty-eight. It follows the
+
+273
+00:17:10,845 --> 00:17:12,687
+curve, by copying similar cars.
+
+274
+00:17:13,137 --> 00:17:17,796
+The random forest: one thousand three
+hundred and eleven. One third less error
+
+275
+00:17:17,796 --> 00:17:22,097
+than the linear model, and one sixth of
+the baseline. That is our model.
+
+276
+00:17:23,247 --> 00:17:28,161
+The result: the random forest wins, with
+an error of one thousand three hundred and
+
+277
+00:17:28,161 --> 00:17:29,049
+eleven dollars.
+
+278
+00:17:29,499 --> 00:17:33,970
+A tip. Compare with default settings
+first, and tune second. The choice of
+
+279
+00:17:33,970 --> 00:17:36,689
+model usually matters more than its
+settings.
+
+280
+00:17:37,139 --> 00:17:41,666
+Another tip. Tuning did not help is a
+valid result. Don't keep searching until
+
+281
+00:17:41,666 --> 00:17:43,581
+something looks better by chance.
+
+282
+00:17:44,731 --> 00:17:46,054
+Three mistakes to avoid.
+
+283
+00:17:46,504 --> 00:17:50,237
+First, comparing models on different
+splits, or with different metrics.
+
+284
+00:17:50,687 --> 00:17:55,250
+Second, tuning one favourite model for
+hours, and giving the others default
+
+285
+00:17:55,250 --> 00:17:57,258
+settings. That isn't a fair race.
+
+286
+00:17:57,708 --> 00:18:01,983
+Third, picking the winner by its test
+score. The choice is made by cross-
+
+287
+00:18:01,983 --> 00:18:02,636
+validation.
+
+288
+00:18:03,786 --> 00:18:04,575
+Your turn.
+
+289
+00:18:05,025 --> 00:18:10,104
+Two models have cross-validated errors of
+one thousand five hundred dollars, and one
+
+290
+00:18:10,104 --> 00:18:15,001
+thousand four hundred and ninety-five.
+Model A is a small tree that you can read.
+
+291
+00:18:15,001 --> 00:18:19,233
+Model B is a forest of five hundred trees.
+Which one would you choose?
+
+292
+00:18:19,683 --> 00:18:20,622
+Pause and think.
+
+293
+00:18:21,072 --> 00:18:21,883
+Model A.
+
+294
+00:18:22,333 --> 00:18:27,528
+A difference of five dollars is far
+smaller than the variation between folds.
+
+295
+00:18:27,528 --> 00:18:33,262
+It is noise. When two models tie, take the
+simpler one, as in Unit 5. It is easier to
+
+296
+00:18:33,262 --> 00:18:36,029
+explain, faster, and cheaper to maintain.
+
+297
+00:18:37,179 --> 00:18:39,440
+Lesson 5. Test once, and explain.
+
+298
+00:18:39,890 --> 00:18:43,815
+The model is chosen. Now, and only now, we
+unlock the test set.
+
+299
+00:18:44,965 --> 00:18:45,989
+Why only once?
+
+300
+00:18:46,439 --> 00:18:51,039
+Every time you look at a test score and
+change something, a little of the test set
+
+301
+00:18:51,039 --> 00:18:52,498
+leaks into your decisions.
+
+302
+00:18:52,948 --> 00:18:57,279
+After enough rounds, the test score is as
+optimistic as a training score.
+
+303
+00:18:57,729 --> 00:19:02,630
+So the test set answers exactly one
+question: how will the finished model do
+
+304
+00:19:02,630 --> 00:19:03,403
+on new cars?
+
+305
+00:19:03,853 --> 00:19:08,910
+If the answer disappoints you, you may go
+back and improve. But then, honestly, you
+
+306
+00:19:08,910 --> 00:19:10,189
+need fresh test data.
+
+307
+00:19:11,339 --> 00:19:15,777
+A final number is not the end. A good
+report answers four questions.
+
+308
+00:19:16,227 --> 00:19:19,043
+How good is it? The test error, next to
+the baseline.
+
+309
+00:19:19,493 --> 00:19:21,797
+Where does it fail? Look at the largest
+errors.
+
+310
+00:19:22,247 --> 00:19:25,724
+What does it rely on? The feature
+importances, from Unit 6.
+
+311
+00:19:26,174 --> 00:19:30,247
+And what are its limits? What data it was
+trained on, and where it should not be
+
+312
+00:19:30,247 --> 00:19:30,654
+trusted.
+
+313
+00:19:31,804 --> 00:19:36,392
+Let's work through an example. We unlock
+the hundred and twenty test cars, and
+
+314
+00:19:36,392 --> 00:19:38,097
+score the tuned forest, once.
+
+315
+00:19:38,547 --> 00:19:43,513
+Then we'll look at its largest error, at
+what it relies on, and we'll price one new
+
+316
+00:19:43,513 --> 00:19:43,753
+car.
+
+317
+00:19:44,903 --> 00:19:46,311
+Here is the final test.
+
+318
+00:19:46,761 --> 00:19:51,706
+Predict the prices of the test cars. The
+search object holds the best pipeline,
+
+319
+00:19:51,706 --> 00:19:54,398
+already refitted on the whole training
+set.
+
+320
+00:19:54,848 --> 00:20:00,169
+The mean absolute error is one thousand
+one hundred and seventy-two dollars. Cross-
+
+321
+00:20:00,169 --> 00:20:05,165
+validation promised one thousand three
+hundred and eleven, so there is no bad
+
+322
+00:20:05,165 --> 00:20:05,749
+surprise.
+
+323
+00:20:06,199 --> 00:20:11,879
+R-squared is zero point nine seven five.
+The model explains ninety-seven percent of
+
+324
+00:20:11,879 --> 00:20:13,453
+the variation in price.
+
+325
+00:20:13,903 --> 00:20:18,459
+Now the errors themselves. The median
+error is one thousand and twenty-three
+
+326
+00:20:18,459 --> 00:20:23,015
+dollars. Half of the cars are priced
+closer than that. But the worst miss is
+
+327
+00:20:23,015 --> 00:20:25,593
+five thousand two hundred and
+thirty-eight.
+
+328
+00:20:26,743 --> 00:20:28,066
+Now, explain and use.
+
+329
+00:20:28,516 --> 00:20:34,040
+The best pipeline has two steps. Step zero
+is the preprocessor, which knows the names
+
+330
+00:20:34,040 --> 00:20:38,915
+of the six prepared columns. The last step
+is the forest, which knows their
+
+331
+00:20:38,915 --> 00:20:39,695
+importances.
+
+332
+00:20:40,145 --> 00:20:45,158
+Print them side by side, without the short
+prefix that the preprocessor adds to each
+
+333
+00:20:45,158 --> 00:20:45,457
+name.
+
+334
+00:20:45,907 --> 00:20:50,917
+Age dominates, with zero point eight
+seven. Then the engine size, the distance,
+
+335
+00:20:50,917 --> 00:20:52,947
+and whether the car is electric.
+
+336
+00:20:53,397 --> 00:20:59,147
+Finally, a new car: three years old, forty
+thousand kilometres, a one point six litre
+
+337
+00:20:59,147 --> 00:21:03,679
+diesel. It goes in as a raw row, exactly
+as a seller would type it.
+
+338
+00:21:04,129 --> 00:21:08,566
+The pipeline prepares it, and suggests
+twenty-one thousand seven hundred and
+
+339
+00:21:08,566 --> 00:21:09,441
+eighty dollars.
+
+340
+00:21:10,591 --> 00:21:13,151
+Step by step. Let's answer the four
+questions.
+
+341
+00:21:13,601 --> 00:21:18,139
+How good is it? The test error is one
+thousand one hundred and seventy-two
+
+342
+00:21:18,139 --> 00:21:23,228
+dollars. The baseline, on the same cars,
+is off by seven thousand eight hundred and
+
+343
+00:21:23,228 --> 00:21:23,841
+forty-one.
+
+344
+00:21:24,291 --> 00:21:29,034
+Where does it fail? The worst miss is over
+five thousand dollars. A seller should
+
+345
+00:21:29,034 --> 00:21:32,313
+treat the suggestion as a starting point,
+not a verdict.
+
+346
+00:21:32,763 --> 00:21:37,997
+What does it rely on? Mostly the age. The
+distance scores low, but be careful: older
+
+347
+00:21:37,997 --> 00:21:42,734
+cars have driven further, so age and
+distance are correlated, and they share
+
+348
+00:21:42,734 --> 00:21:45,413
+the credit. That was the warning in Unit
+6.
+
+349
+00:21:45,863 --> 00:21:50,782
+And its limits? It has only seen cars up
+to fifteen years old, with these three
+
+350
+00:21:50,782 --> 00:21:55,826
+fuels. For a twenty-five year old classic,
+or a hybrid, its answer means nothing.
+
+351
+00:21:56,976 --> 00:22:01,564
+The result: a test error of one thousand
+one hundred and seventy-two dollars,
+
+352
+00:22:01,564 --> 00:22:05,616
+against seven thousand eight hundred and
+forty-one for the baseline.
+
+353
+00:22:06,066 --> 00:22:08,775
+A tip. Report the limits as clearly as the
+score.
+
+354
+00:22:09,225 --> 00:22:14,280
+Another tip. When you save a model for
+later use, save the whole pipeline, with a
+
+355
+00:22:14,280 --> 00:22:19,209
+library such as joblib. A model without
+its preprocessor can't read a raw row.
+
+356
+00:22:20,359 --> 00:22:21,682
+Three mistakes to avoid.
+
+357
+00:22:22,132 --> 00:22:25,716
+First, testing, tweaking, and testing
+again, on the same test set.
+
+358
+00:22:26,166 --> 00:22:28,790
+Second, reporting the score without the
+baseline.
+
+359
+00:22:29,240 --> 00:22:33,379
+Third, trusting predictions for cases far
+outside the training data.
+
+360
+00:22:34,529 --> 00:22:35,318
+Your turn.
+
+361
+00:22:35,768 --> 00:22:40,704
+A model has a cross-validation error of
+one thousand three hundred dollars, and a
+
+362
+00:22:40,704 --> 00:22:45,396
+test error of two thousand nine hundred.
+What might have gone wrong? Name two
+
+363
+00:22:45,396 --> 00:22:46,371
+possible causes.
+
+364
+00:22:46,821 --> 00:22:47,759
+Pause and think.
+
+365
+00:22:48,209 --> 00:22:51,217
+Leakage, or a test set that differs from
+the training data.
+
+366
+00:22:51,667 --> 00:22:56,113
+If some preparation step saw the
+validation rows, the cross-validation
+
+367
+00:22:56,113 --> 00:23:01,320
+score was too optimistic. Or the test cars
+may come from a different time or place
+
+368
+00:23:01,320 --> 00:23:05,321
+than the training cars. Too much tuning
+can cause the same gap.
+
+369
+00:23:06,471 --> 00:23:09,351
+Now let's put Unit 8, and the whole
+course, together.
+
+370
+00:23:09,801 --> 00:23:13,598
+Here is the entire project as one program,
+on three pages.
+
+371
+00:23:14,748 --> 00:23:19,527
+Here is the plan. The data creation from
+lesson 1 comes first, unchanged.
+
+372
+00:23:19,977 --> 00:23:24,803
+Page one. Split the data, and build the
+preprocessor. Steps one to three of the
+
+373
+00:23:24,803 --> 00:23:25,353
+workflow.
+
+374
+00:23:25,803 --> 00:23:31,136
+Page two. Cross validate four models, the
+baseline included, and choose. Step four.
+
+375
+00:23:31,586 --> 00:23:36,535
+Page three. Fit the winner, test it once,
+and price a new car. Steps five and six.
+
+376
+00:23:36,985 --> 00:23:41,077
+About forty lines, and every one of them
+is something you have learned in this
+
+377
+00:23:41,077 --> 00:23:41,444
+course.
+
+378
+00:23:42,594 --> 00:23:43,874
+Page one: prepare.
+
+379
+00:23:44,324 --> 00:23:47,545
+The imports for splitting, pipelines, and
+preprocessing.
+
+380
+00:23:47,995 --> 00:23:51,387
+Separate the features from the price, and
+hold out twenty percent.
+
+381
+00:23:51,837 --> 00:23:54,227
+The number pipeline: fill the gaps, and
+scale.
+
+382
+00:23:54,677 --> 00:23:58,965
+The ColumnTransformer: numbers on one
+branch, the fuel type on the other.
+
+383
+00:23:59,415 --> 00:24:04,076
+Four hundred and eighty training cars, and
+a hundred and twenty test cars, locked
+
+384
+00:24:04,076 --> 00:24:04,364
+away.
+
+385
+00:24:05,514 --> 00:24:06,730
+Page two: choose.
+
+386
+00:24:07,180 --> 00:24:11,873
+Four models in a list: the baseline, a
+linear regression, nearest neighbors, and
+
+387
+00:24:11,873 --> 00:24:12,812
+a random forest.
+
+388
+00:24:13,262 --> 00:24:17,897
+Each one is put in a pipeline with the
+preprocessor, and cross-validated on the
+
+389
+00:24:17,897 --> 00:24:18,659
+training set.
+
+390
+00:24:19,109 --> 00:24:21,925
+The baseline: eight thousand and
+ninety-five dollars.
+
+391
+00:24:22,375 --> 00:24:26,999
+Then one thousand nine hundred and
+sixty-three, one thousand five hundred and
+
+392
+00:24:26,999 --> 00:24:31,322
+forty-eight, and one thousand three
+hundred and eleven. Model three, the
+
+393
+00:24:31,322 --> 00:24:33,063
+forest, has the lowest error.
+
+394
+00:24:34,213 --> 00:24:35,835
+Page three: test, and use.
+
+395
+00:24:36,285 --> 00:24:41,268
+The final pipeline: the preprocessor, and
+the forest. Fit it on the whole training
+
+396
+00:24:41,268 --> 00:24:41,511
+set.
+
+397
+00:24:41,961 --> 00:24:43,647
+Predict the test cars, once.
+
+398
+00:24:44,097 --> 00:24:48,619
+The mean absolute error is one thousand
+one hundred and seventy-two dollars.
+
+399
+00:24:49,069 --> 00:24:51,203
+And the new car, the three year old
+diesel.
+
+400
+00:24:51,653 --> 00:24:56,635
+Twenty-one thousand seven hundred and
+eighty dollars. From a raw table with gaps
+
+401
+00:24:56,635 --> 00:25:00,122
+and text, to a price for a car the model
+has never seen.
+
+402
+00:25:01,272 --> 00:25:03,213
+Here is the report, in one table.
+
+403
+00:25:03,663 --> 00:25:06,245
+The problem: suggest a price for a used
+car.
+
+404
+00:25:06,695 --> 00:25:11,926
+The data: six hundred cars, four features,
+with gaps filled by the median, and the
+
+405
+00:25:11,926 --> 00:25:13,585
+fuel type one-hot encoded.
+
+406
+00:25:14,035 --> 00:25:19,155
+The model: a random forest, chosen by
+cross-validation over four candidates.
+
+407
+00:25:19,605 --> 00:25:24,081
+The result: an average error of one
+thousand one hundred and seventy-two
+
+408
+00:25:24,081 --> 00:25:28,930
+dollars on unseen cars, against seven
+thousand eight hundred and forty-one for
+
+409
+00:25:28,930 --> 00:25:29,739
+the baseline.
+
+410
+00:25:30,189 --> 00:25:34,842
+And the limits: cars up to fifteen years
+old, three fuel types, and occasional
+
+411
+00:25:34,842 --> 00:25:36,930
+misses of several thousand dollars.
+
+412
+00:25:38,080 --> 00:25:40,213
+And here is the whole course, on one page.
+
+413
+00:25:40,663 --> 00:25:44,674
+Units 1 and 2: how machines learn from
+data, and linear regression.
+
+414
+00:25:45,124 --> 00:25:49,817
+Units 3 and 4: classification, and how to
+evaluate a model honestly.
+
+415
+00:25:50,267 --> 00:25:54,193
+Unit 5: overfitting, and the
+regularization that controls it.
+
+416
+00:25:54,643 --> 00:25:58,269
+Units 6 and 7: trees, forests, neighbours,
+and clustering.
+
+417
+00:25:58,719 --> 00:26:01,493
+And Unit 8: one project that used all of
+it.
+
+418
+00:26:02,643 --> 00:26:04,477
+Here is Unit 8 in four lines.
+
+419
+00:26:04,927 --> 00:26:07,850
+Start with a question and a metric, not
+with a model.
+
+420
+00:26:08,300 --> 00:26:10,625
+Split first, and prepare inside a
+pipeline.
+
+421
+00:26:11,075 --> 00:26:13,977
+Compare against a baseline, by cross-
+validation.
+
+422
+00:26:14,427 --> 00:26:17,392
+And test once, then report the result with
+its limits.
+
+423
+00:26:18,542 --> 00:26:21,038
+One last question for you, and for the
+course.
+
+424
+00:26:21,488 --> 00:26:26,344
+You are given a table of five thousand
+houses, with the size, the district as
+
+425
+00:26:26,344 --> 00:26:31,515
+text, the age, some gaps, and the price.
+List the steps of your project, in order.
+
+426
+00:26:31,965 --> 00:26:32,903
+Pause and think.
+
+427
+00:26:33,353 --> 00:26:37,236
+Frame, look, split, prepare, baseline,
+compare, tune, test, report.
+
+428
+00:26:37,686 --> 00:26:41,604
+Frame the problem, and choose a metric.
+Look at the rows. Split off a test set.
+
+429
+00:26:41,604 --> 00:26:45,522
+Build a preprocessor in a pipeline: fill
+the gaps, one-hot encode the district,
+
+430
+00:26:45,522 --> 00:26:49,391
+scale the numbers. Score a baseline.
+Compare a few models by cross-validation,
+
+431
+00:26:49,391 --> 00:26:53,507
+and tune the best. Test once. And report
+the result, with its limits. If you can do
+
+432
+00:26:53,507 --> 00:26:55,243
+that, you have learned this course.
+
+433
+00:26:56,393 --> 00:27:01,321
+That's Unit 8, and that's Machine Learning
+Foundations. You started by fitting a line
+
+434
+00:27:01,321 --> 00:27:05,901
+to a handful of points, and you finished
+by running a complete project. You now
+
+435
+00:27:05,901 --> 00:27:09,321
+have the working method of a machine
+learning practitioner.
+
+436
+00:27:09,771 --> 00:27:12,651
+If this helped, subscribe to Sigma AI
+Academy.
+
+437
+00:27:13,101 --> 00:27:18,419
+Next comes a new course: Deep Learning and
+Neural Networks, where we build the models
+
+438
+00:27:18,419 --> 00:27:20,547
+behind modern AI, layer by layer.
+
