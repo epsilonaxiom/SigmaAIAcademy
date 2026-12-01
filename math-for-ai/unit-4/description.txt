@@ -1,0 +1,86 @@
+Derivatives are how an AI model knows which way to improve. Learn what a rate of change is, how the slope of a curve at one point becomes the derivative, how to compute a derivative with a tiny step in Python, the power rule and the other rules that give derivatives instantly, how the sign of a slope leads you downhill to the minimum of a loss, and the chain rule, the idea behind backpropagation. Every lesson is followed by a step-by-step worked example with a trace table, tips and a practice question, and the video ends with one complete Python program that trains a model by following the slope of its loss. Every program shown has been run, and its real output is on screen.
+
+Course: Math for AI · Unit 4: Derivatives and Slopes
+Previous: Math for AI, Unit 3: Matrices
+Next: Math for AI, Unit 5: Gradients and Gradient Descent
+
+0:00 Introduction
+0:48 Lesson 1: Rate of change
+1:23 A curve has many slopes
+2:01 In Python
+2:23 Rates of change in AI
+2:57 Worked example: how fast is the loss falling?
+3:12 The program
+3:32 Step by step
+3:55 Result and tips
+4:14 Common mistakes
+4:35 Your turn
+4:55 Lesson 2: The derivative
+5:38 The definition
+6:02 In Python
+6:33 Reading a derivative
+7:09 Worked example: a derivative by tiny steps
+7:22 The program
+7:41 Step by step
+8:07 Result and tips
+8:26 Common mistakes
+8:48 Your turn
+9:09 Lesson 3: Rules for derivatives
+9:44 The power rule
+10:06 Four rules
+10:30 A function and its derivative
+10:58 Why rules matter
+11:32 Worked example: a derivative by the rules
+11:46 Step by step
+12:08 The program
+12:31 Result and tips
+12:49 Common mistakes
+13:08 Your turn
+13:30 Lesson 4: Walking downhill
+14:10 The update rule
+14:32 The learning rate
+14:59 Worked example: three steps downhill
+15:15 The program
+15:39 Step by step
+16:16 On the curve
+16:42 Result and tips
+17:01 Common mistakes
+17:23 Your turn
+17:47 Lesson 5: The chain rule
+17:58 A chain of steps
+18:22 Multiply the rates
+18:50 In Python
+19:09 Backpropagation
+19:46 Worked example: the derivative for one weight
+20:08 The chain
+20:33 Step by step
+21:06 The program
+21:30 Result and tips
+21:47 Common mistakes
+22:09 Your turn
+22:28 Putting Unit 4 together: training with a derivative
+22:41 The problem
+23:15 Step 1: the data
+23:28 Step 2: the loss
+23:45 Step 3: the derivative
+24:09 Step 4: the update
+24:24 The complete program
+24:59 The loss valley
+25:28 Derivatives in modern AI
+26:00 Key terms from Unit 4
+26:26 Unit 4 in four lines
+26:47 Your turn
+
+Math for AI, the complete course (8 units):
+• Unit 1: Numbers, Functions and Graphs
+• Unit 2: Vectors
+• Unit 3: Matrices
+▶ Unit 4: Derivatives and Slopes  (you are here)
+• Unit 5: Gradients and Gradient Descent
+• Unit 6: Probability
+• Unit 7: Statistics and Distributions
+• Unit 8: The Math Inside a Neural Network
+Follow the whole course in order in the "Math for AI (Full Course)" playlist.
+
+Sigma AI Academy teaches artificial intelligence from the ground up: what AI is, how machine learning and neural networks work, large language models, and how to build with AI.
+#MathForAI #Calculus #AI
