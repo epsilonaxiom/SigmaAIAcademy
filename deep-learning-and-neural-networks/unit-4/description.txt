@@ -1,0 +1,78 @@
+Make neural network training fast and reliable. Learn how TensorDataset and DataLoader cut a dataset into shuffled mini-batches, how the training loop changes when every epoch contains many small steps, how to choose a batch size, how to recognize a learning rate that is too small, too large or about right, and how momentum and the Adam optimizer speed training up. Every lesson is followed by a step-by-step worked example with a trace table, tips and a practice question, and the video ends with one complete program that trains a digit classifier with mini-batches and Adam in 15 passes over the data instead of 500. Every program shown has been run, and its real output is on screen.
+
+Course: Deep Learning and Neural Networks · Unit 4: Batches, Optimizers and Learning Rates
+Previous: Deep Learning and Neural Networks, Unit 3: Training a Network
+Next: Deep Learning and Neural Networks, Unit 5: Regularizing Deep Networks
+
+0:00 Introduction
+0:44 Lesson 1: Mini-batches
+0:55 Why mini-batches
+1:36 Two objects
+2:02 DataLoader settings
+2:32 Worked example: batches of digits
+2:47 The dataset
+3:12 The loader
+3:57 Step by step
+4:25 Result and tips
+4:38 Common mistakes
+5:04 Your turn
+5:27 Lesson 2: The loop with batches
+6:08 Reporting the loss
+6:38 Worked example: mini-batches against full batch
+6:56 Training with mini-batches
+7:28 Training with the full batch
+7:56 Step by step
+8:27 Result and tips
+8:46 Common mistakes
+9:12 Your turn
+9:36 Lesson 3: Choosing a batch size
+9:49 The trade
+10:21 In practice
+10:52 Worked example: four batch sizes
+11:10 A train function
+11:31 Four batch sizes
+12:09 Step by step
+12:46 Result and tips
+12:59 Common mistakes
+13:20 Your turn
+13:43 Lesson 4: The learning rate
+14:25 Three learning rates
+15:02 How to search
+15:31 Worked example: three learning rates
+15:49 Three learning rates
+16:31 Step by step
+17:06 Result and tips
+17:20 Common mistakes
+17:42 Your turn
+18:08 Lesson 5: Momentum and Adam
+18:51 Adam
+19:32 Worked example: three optimizers, one race
+19:51 Three optimizers
+20:19 The race
+20:53 Step by step
+21:32 Result and tips
+21:51 Common mistakes
+22:22 Your turn
+22:47 Putting it all together: DigitNet, trained properly
+22:57 The plan
+23:16 Part 1: data and loader
+23:36 Part 2: model, loss, Adam
+23:55 Part 3: training
+24:44 Part 4: the result
+25:03 Reading the result
+25:37 Unit 4 in four lines
+25:53 Your turn
+
+Deep Learning and Neural Networks, the complete course (8 units):
+• Unit 1: Tensors and Automatic Differentiation
+• Unit 2: Building Neural Networks
+• Unit 3: Training a Network
+▶ Unit 4: Batches, Optimizers and Learning Rates  (you are here)
+• Unit 5: Regularizing Deep Networks
+• Unit 6: Convolutional Neural Networks
+• Unit 7: Sequences, Embeddings and Attention
+• Unit 8: A Complete Deep Learning Project
+Follow the whole course in order in the "Deep Learning and Neural Networks (Full Course)" playlist.
+
+Sigma AI Academy teaches artificial intelligence from the ground up: what AI is, how machine learning and neural networks work, large language models, and how to build with AI.
+#DeepLearning #PyTorch #NeuralNetworks

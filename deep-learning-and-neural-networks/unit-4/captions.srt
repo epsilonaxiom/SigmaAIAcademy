@@ -1,0 +1,1961 @@
+1
+00:00:00,000 --> 00:00:02,048
+Welcome to Sigma AI Academy.
+
+2
+00:00:02,498 --> 00:00:07,934
+This is Deep Learning and Neural Networks,
+Unit 4: batches, optimizers, and learning
+
+3
+00:00:07,934 --> 00:00:08,322
+rates.
+
+4
+00:00:08,772 --> 00:00:13,208
+In Unit 3, you trained a network to
+ninety-seven percent. But it needed five
+
+5
+00:00:13,208 --> 00:00:17,761
+hundred passes over the data, and every
+step used all the images at once. That
+
+6
+00:00:17,761 --> 00:00:22,606
+works for a small dataset. It can't work
+for a million images. In this unit, you'll
+
+7
+00:00:22,606 --> 00:00:24,473
+train the way it is really done.
+
+8
+00:00:24,923 --> 00:00:28,465
+First, cutting the data into mini-batches,
+with a DataLoader.
+
+9
+00:00:28,915 --> 00:00:30,643
+Then the training loop with batches.
+
+10
+00:00:31,093 --> 00:00:32,927
+You'll learn how to choose a batch size,
+
+11
+00:00:33,377 --> 00:00:34,785
+how to choose a learning rate,
+
+12
+00:00:35,235 --> 00:00:39,289
+and how better optimizers, momentum and
+Adam, speed everything up.
+
+13
+00:00:39,739 --> 00:00:43,685
+After each lesson, we work through an
+example together, step by step.
+
+14
+00:00:44,835 --> 00:00:46,478
+Lesson 1. mini-batches.
+
+15
+00:00:46,928 --> 00:00:52,155
+So far, one step of training has looked at
+every image. There is a cheaper way to get
+
+16
+00:00:52,155 --> 00:00:54,245
+a gradient that is almost as good.
+
+17
+00:00:55,395 --> 00:00:59,854
+Think about what a gradient is for. It
+tells each parameter which way to move.
+
+18
+00:01:00,304 --> 00:01:05,300
+Computing it on all the data gives the
+exact direction. But it costs one full
+
+19
+00:01:05,300 --> 00:01:08,155
+pass over the data, for a single small
+step.
+
+20
+00:01:08,605 --> 00:01:13,995
+Computing it on a small random sample, say
+thirty-two images, gives a slightly noisy
+
+21
+00:01:13,995 --> 00:01:16,690
+direction, at a tiny fraction of the cost.
+
+22
+00:01:17,140 --> 00:01:21,824
+A noisy direction that points roughly the
+right way is enough, because you'll take
+
+23
+00:01:21,824 --> 00:01:24,052
+many steps, and the noise averages out.
+
+24
+00:01:24,502 --> 00:01:30,010
+That small random sample is called a mini-batch
+. And gradient descent with mini-batches
+
+25
+00:01:30,010 --> 00:01:34,891
+ is what the S in SGD stands for:
+stochastic, meaning random.
+
+26
+00:01:36,041 --> 00:01:38,836
+PyTorch gives you two objects that do
+the cutting.
+
+27
+00:01:39,286 --> 00:01:44,519
+A TensorDataset ties the inputs and the
+labels together, so that example number
+
+28
+00:01:44,519 --> 00:01:47,201
+five always comes with label number five.
+
+29
+00:01:47,651 --> 00:01:52,623
+A DataLoader takes that dataset, shuffles
+it, and hands it out in batches of the
+
+30
+00:01:52,623 --> 00:01:53,667
+size you ask for.
+
+31
+00:01:54,117 --> 00:01:58,689
+You then write a for loop over the loader.
+Each trip around the loop gives you one
+
+32
+00:01:58,689 --> 00:02:01,477
+batch of inputs, and the matching batch of
+labels.
+
+33
+00:02:02,627 --> 00:02:05,315
+The DataLoader has two settings that
+matter now.
+
+34
+00:02:05,765 --> 00:02:08,602
+Batch size: how many examples go into each
+batch.
+
+35
+00:02:09,052 --> 00:02:14,153
+shuffle=True: put the examples in a
+new random order at the start of every
+
+36
+00:02:14,153 --> 00:02:19,191
+epoch. Use it for training data, so that
+the network never sees the same batches
+
+37
+00:02:19,191 --> 00:02:19,569
+twice.
+
+38
+00:02:20,019 --> 00:02:24,435
+For test data, you don't need to shuffle.
+The order doesn't change an accuracy.
+
+39
+00:02:24,885 --> 00:02:29,724
+And one detail: if the batch size doesn't
+divide the number of examples, the last
+
+40
+00:02:29,724 --> 00:02:31,157
+batch is simply smaller.
+
+41
+00:02:32,307 --> 00:02:36,670
+Let's work through an example. We'll put
+the one thousand four hundred and
+
+42
+00:02:36,670 --> 00:02:41,446
+thirty-seven training digits from Unit 3
+into a TensorDataset, and a DataLoader
+
+43
+00:02:41,446 --> 00:02:43,038
+with batches of thirty-two.
+
+44
+00:02:43,488 --> 00:02:46,496
+How many batches are there? And what is
+inside one of them?
+
+45
+00:02:47,646 --> 00:02:52,339
+First, the dataset. The digits are loaded
+and split exactly as in Unit 3.
+
+46
+00:02:52,789 --> 00:02:56,245
+Import the two classes from torch.utils.data
+.
+
+47
+00:02:56,695 --> 00:03:00,791
+Build the TensorDataset from the training
+inputs and the training labels.
+
+48
+00:03:01,241 --> 00:03:04,399
+Its length is one thousand four hundred
+and thirty-seven.
+
+49
+00:03:04,849 --> 00:03:07,814
+Indexing it gives one pair: an image and
+its label.
+
+50
+00:03:08,264 --> 00:03:11,656
+The image has sixty-four values, and the
+label is a six.
+
+51
+00:03:12,806 --> 00:03:13,766
+Now the loader.
+
+52
+00:03:14,216 --> 00:03:18,355
+Batches of thirty-two, shuffled. The seed
+makes the shuffle repeatable.
+
+53
+00:03:18,805 --> 00:03:23,214
+The length of the loader is forty-five.
+That is the number of batches in one
+
+54
+00:03:23,214 --> 00:03:23,562
+epoch.
+
+55
+00:03:24,012 --> 00:03:29,096
+Take the first batch. Next of iter is the
+way to pull a single item out of anything
+
+56
+00:03:29,096 --> 00:03:30,199
+you can loop over.
+
+57
+00:03:30,649 --> 00:03:34,915
+The inputs have the shape thirty-two,
+sixty-four, and the labels thirty-two.
+
+58
+00:03:35,365 --> 00:03:40,300
+The first eight labels are six, eight,
+zero, seven, three, nine, two, one. A
+
+59
+00:03:40,300 --> 00:03:42,768
+random mixture, thanks to the shuffle.
+
+60
+00:03:43,218 --> 00:03:48,691
+And here are the batch sizes over a whole
+epoch: thirty-two, thirty-two, thirty-two,
+
+61
+00:03:48,691 --> 00:03:53,903
+and so on. The last one has twenty-nine.
+Together: one thousand four hundred and
+
+62
+00:03:53,903 --> 00:03:56,509
+thirty-seven. Every image, exactly once.
+
+63
+00:03:57,659 --> 00:04:00,283
+Step by step. Where does forty-five come
+from?
+
+64
+00:04:00,733 --> 00:04:05,164
+One thousand four hundred and
+thirty-seven, divided by thirty-two, is
+
+65
+00:04:05,164 --> 00:04:07,026
+forty-four, with a remainder.
+
+66
+00:04:07,476 --> 00:04:11,764
+Forty-four full batches hold one thousand
+four hundred and eight images.
+
+67
+00:04:12,214 --> 00:04:16,182
+Twenty-nine images are left over. They
+form the last, smaller batch.
+
+68
+00:04:16,632 --> 00:04:22,523
+So one epoch is forty-five batches. In
+Unit 3, one epoch was one step. Now, one
+
+69
+00:04:22,523 --> 00:04:24,461
+epoch is forty-five steps.
+
+70
+00:04:25,611 --> 00:04:29,942
+The result: forty-five batches, and the
+last one has twenty-nine images.
+
+71
+00:04:30,392 --> 00:04:33,421
+A tip. Use shuffle=True for the
+training loader.
+
+72
+00:04:33,871 --> 00:04:37,711
+Another tip. Before you train, pull out
+one batch, and check its shapes.
+
+73
+00:04:38,861 --> 00:04:40,184
+Three mistakes to avoid.
+
+74
+00:04:40,634 --> 00:04:45,427
+First, making one loader for the inputs
+and another for the labels. Their shuffles
+
+75
+00:04:45,427 --> 00:04:50,162
+would differ, and every image would get
+the wrong label. The TensorDataset keeps
+
+76
+00:04:50,162 --> 00:04:50,981
+them together.
+
+77
+00:04:51,431 --> 00:04:53,948
+Second, forgetting to shuffle the training
+data.
+
+78
+00:04:54,398 --> 00:04:59,371
+Third, assuming that every batch has the
+full size. The last one is often smaller,
+
+79
+00:04:59,371 --> 00:05:02,889
+so use the length of the batch, not the
+number thirty-two.
+
+80
+00:05:04,039 --> 00:05:04,828
+Your turn.
+
+81
+00:05:05,278 --> 00:05:10,334
+A dataset has one thousand examples, and
+the batch size is sixty-four. How many
+
+82
+00:05:10,334 --> 00:05:13,982
+batches are there per epoch? And how big
+is the last one?
+
+83
+00:05:14,432 --> 00:05:15,371
+Pause and think.
+
+84
+00:05:15,821 --> 00:05:19,042
+Sixteen batches, and the last one has
+forty examples.
+
+85
+00:05:19,492 --> 00:05:24,934
+Fifteen full batches hold nine hundred and
+sixty examples. The forty that are left
+
+86
+00:05:24,934 --> 00:05:26,660
+form batch number sixteen.
+
+87
+00:05:27,810 --> 00:05:29,730
+Lesson 2. The loop with batches.
+
+88
+00:05:30,180 --> 00:05:35,108
+The five lines of the training step stay
+exactly the same. They simply move one
+
+89
+00:05:35,108 --> 00:05:35,919
+level deeper.
+
+90
+00:05:37,069 --> 00:05:38,925
+The training loop now has two levels.
+
+91
+00:05:39,375 --> 00:05:43,193
+The outer loop counts epochs: full passes
+over the training data.
+
+92
+00:05:43,643 --> 00:05:46,118
+The inner loop walks through the batches
+of the loader.
+
+93
+00:05:46,568 --> 00:05:52,116
+And inside it, the five familiar lines:
+forward, loss, zero_grad, backward, step.
+
+94
+00:05:52,116 --> 00:05:57,390
+The only change is that they use the
+batch, xb and yb, instead of the whole
+
+95
+00:05:57,390 --> 00:05:58,280
+training set.
+
+96
+00:05:58,730 --> 00:06:04,184
+So the parameters are updated after every
+batch. With forty-five batches, one epoch
+
+97
+00:06:04,184 --> 00:06:06,943
+now improves the network forty-five times.
+
+98
+00:06:08,093 --> 00:06:11,336
+One thing needs more care than before:
+reporting the loss.
+
+99
+00:06:11,786 --> 00:06:16,813
+The loss of a single batch is noisy. One
+batch happens to be easy, the next one
+
+100
+00:06:16,813 --> 00:06:19,231
+hard, so the number jumps up and down.
+
+101
+00:06:19,681 --> 00:06:23,116
+What you want to print is the average loss
+over the whole epoch.
+
+102
+00:06:23,566 --> 00:06:28,041
+So add up the loss of each batch,
+multiplied by the number of examples in
+
+103
+00:06:28,041 --> 00:06:32,270
+that batch, and divide by the number of
+training examples at the end.
+
+104
+00:06:32,720 --> 00:06:37,276
+Multiplying by the batch length gives the
+smaller last batch its correct, smaller
+
+105
+00:06:37,276 --> 00:06:37,669
+weight.
+
+106
+00:06:38,819 --> 00:06:44,076
+Let's work through an example. We'll train
+DigitNet for ten epochs, with a learning
+
+107
+00:06:44,076 --> 00:06:46,329
+rate of zero point one, in two ways.
+
+108
+00:06:46,779 --> 00:06:51,862
+First with mini-batches of thirty-two.
+Then with all the images at once, as in
+
+109
+00:06:51,862 --> 00:06:55,120
+Unit 3. Same number of epochs, same
+learning rate.
+
+110
+00:06:56,270 --> 00:06:57,870
+Here is the mini-batch version.
+
+111
+00:06:58,320 --> 00:07:00,539
+The model and the optimizer, as before.
+
+112
+00:07:00,989 --> 00:07:05,319
+The outer loop: ten epochs. At the start
+of each, the total is set to zero.
+
+113
+00:07:05,769 --> 00:07:08,308
+The inner loop walks through the
+forty-five batches.
+
+114
+00:07:08,758 --> 00:07:10,230
+The five lines, on the batch.
+
+115
+00:07:10,680 --> 00:07:13,795
+Add this batch's loss to the total,
+weighted by its size.
+
+116
+00:07:14,245 --> 00:07:19,926
+Every third epoch, print the average. Two
+point two seven, then one point one eight,
+
+117
+00:07:19,926 --> 00:07:22,970
+zero point four five, and zero point two
+six.
+
+118
+00:07:23,420 --> 00:07:27,495
+And the test accuracy after ten epochs:
+zero point eight eight nine.
+
+119
+00:07:28,645 --> 00:07:30,949
+Now the full batch version, from Unit 3.
+
+120
+00:07:31,399 --> 00:07:35,793
+The same model, the same seed, the same
+optimizer, the same learning rate.
+
+121
+00:07:36,243 --> 00:07:40,105
+Ten epochs. Each one is a single step on
+all the training images.
+
+122
+00:07:40,555 --> 00:07:45,350
+After ten epochs, the loss is two point
+two nine. It has hardly moved from its
+
+123
+00:07:45,350 --> 00:07:46,272
+starting value.
+
+124
+00:07:46,722 --> 00:07:52,035
+And the test accuracy is zero point one
+three six. Still guessing. Same data, same
+
+125
+00:07:52,035 --> 00:07:55,405
+number of passes, and a completely
+different result.
+
+126
+00:07:56,555 --> 00:07:59,221
+Step by step. Why is the difference so
+large?
+
+127
+00:07:59,671 --> 00:08:04,259
+Both runs made ten passes over the data.
+They did about the same amount of
+
+128
+00:08:04,259 --> 00:08:04,941
+arithmetic.
+
+129
+00:08:05,391 --> 00:08:08,719
+But the full batch run updated the
+parameters ten times.
+
+130
+00:08:09,169 --> 00:08:13,933
+The mini-batch run updated them four
+hundred and fifty times: forty-five
+
+131
+00:08:13,933 --> 00:08:15,654
+batches, times ten epochs.
+
+132
+00:08:16,104 --> 00:08:20,570
+Each of those updates was based on a
+noisier gradient. But four hundred and
+
+133
+00:08:20,570 --> 00:08:25,333
+fifty rough steps take you much further
+than ten precise ones. That is the whole
+
+134
+00:08:25,333 --> 00:08:26,643
+case for mini-batches.
+
+135
+00:08:27,793 --> 00:08:32,790
+The result: a test accuracy of zero point
+eight eight nine with mini-batches,
+
+136
+00:08:32,790 --> 00:08:35,451
+against zero point one three six without.
+
+137
+00:08:35,901 --> 00:08:40,557
+A tip. The number of steps is the number
+of epochs, times the number of batches per
+
+138
+00:08:40,557 --> 00:08:40,893
+epoch.
+
+139
+00:08:41,343 --> 00:08:45,589
+Another tip. Print the average loss of the
+epoch, not the loss of one batch.
+
+140
+00:08:46,739 --> 00:08:48,061
+Three mistakes to avoid.
+
+141
+00:08:48,511 --> 00:08:54,087
+First, using the whole training set inside
+the inner loop, out of habit, instead of xb
+
+142
+00:08:54,087 --> 00:08:58,154
+and yb. It runs, but every step is a
+full batch step again.
+
+143
+00:08:58,604 --> 00:09:03,252
+Second, resetting the total inside the
+inner loop. It belongs at the start of
+
+144
+00:09:03,252 --> 00:09:03,916
+each epoch.
+
+145
+00:09:04,366 --> 00:09:09,474
+Third, dividing the total by the number of
+batches. We weighted by batch size, so
+
+146
+00:09:09,474 --> 00:09:11,555
+divide by the number of examples.
+
+147
+00:09:12,705 --> 00:09:13,495
+Your turn.
+
+148
+00:09:13,945 --> 00:09:18,582
+A training set has six thousand four
+hundred examples, the batch size is
+
+149
+00:09:18,582 --> 00:09:24,057
+sixty-four, and you train for five epochs.
+How many times are the parameters updated?
+
+150
+00:09:24,507 --> 00:09:25,445
+Pause and think.
+
+151
+00:09:25,895 --> 00:09:27,197
+Five hundred times.
+
+152
+00:09:27,647 --> 00:09:32,752
+Six thousand four hundred, divided by
+sixty-four, is one hundred batches per
+
+153
+00:09:32,752 --> 00:09:35,775
+epoch. Five epochs make five hundred
+updates.
+
+154
+00:09:36,925 --> 00:09:38,951
+Lesson 3. Choosing a batch size.
+
+155
+00:09:39,401 --> 00:09:44,299
+If thirty-two is better than one thousand
+four hundred and thirty-seven, is eight
+
+156
+00:09:44,299 --> 00:09:48,169
+better still? Let's find out what the
+batch size really changes.
+
+157
+00:09:49,319 --> 00:09:50,749
+The batch size is a trade.
+
+158
+00:09:51,199 --> 00:09:55,273
+A small batch gives many updates per
+epoch, and each one is noisy.
+
+159
+00:09:55,723 --> 00:09:59,798
+A large batch gives few updates per epoch,
+and each one is precise.
+
+160
+00:10:00,248 --> 00:10:05,554
+A small batch also means many short trips
+through Python, so an epoch takes longer
+
+161
+00:10:05,554 --> 00:10:10,019
+on the clock. A large batch lets the
+hardware do more work in one go.
+
+162
+00:10:10,469 --> 00:10:15,720
+And memory sets a ceiling. A batch has to
+fit in memory all at once, which matters a
+
+163
+00:10:15,720 --> 00:10:20,346
+great deal once the inputs are large
+images instead of sixty-four numbers.
+
+164
+00:10:21,496 --> 00:10:23,373
+So what do people actually use?
+
+165
+00:10:23,823 --> 00:10:28,974
+Powers of two, by tradition: thirty-two,
+sixty-four, one hundred and twenty-eight,
+
+166
+00:10:28,974 --> 00:10:30,607
+two hundred and fifty-six.
+
+167
+00:10:31,057 --> 00:10:36,433
+Thirty-two or sixty-four is a safe place
+to start for a small dataset like ours.
+
+168
+00:10:36,883 --> 00:10:41,822
+And remember that the batch size and the
+learning rate are linked. A larger batch
+
+169
+00:10:41,822 --> 00:10:46,882
+gives a more reliable gradient, so it can
+take a larger step. If you change one, be
+
+170
+00:10:46,882 --> 00:10:48,467
+ready to retune the other.
+
+171
+00:10:48,917 --> 00:10:51,371
+For the rest of this unit, we keep
+thirty-two.
+
+172
+00:10:52,521 --> 00:10:57,521
+Let's work through an example. We'll train
+DigitNet for five epochs, with a learning
+
+173
+00:10:57,521 --> 00:11:02,226
+rate of zero point one, and four batch
+sizes: eight, thirty-two, one hundred and
+
+174
+00:11:02,226 --> 00:11:04,638
+twenty-eight, and the whole training set.
+
+175
+00:11:05,088 --> 00:11:09,312
+We'll compare the number of batches per
+epoch, the loss, and the test accuracy.
+
+176
+00:11:10,462 --> 00:11:14,494
+We're going to train many times in this
+unit, so let's put the loop into a
+
+177
+00:11:14,494 --> 00:11:14,985
+function.
+
+178
+00:11:15,435 --> 00:11:19,403
+It takes a model, an optimizer, a loader,
+and a number of epochs.
+
+179
+00:11:19,853 --> 00:11:22,882
+The body is exactly the double loop from
+lesson 2.
+
+180
+00:11:23,332 --> 00:11:28,548
+And it returns the average loss of the
+last epoch. Nothing is printed. This slide
+
+181
+00:11:28,548 --> 00:11:30,223
+only defines the function.
+
+182
+00:11:31,373 --> 00:11:32,503
+Now the experiment.
+
+183
+00:11:32,953 --> 00:11:34,681
+Loop over the four batch sizes.
+
+184
+00:11:35,131 --> 00:11:39,121
+For each one: the same seed, a fresh
+model, and a fresh optimizer.
+
+185
+00:11:39,571 --> 00:11:41,128
+A loader with that batch size.
+
+186
+00:11:41,578 --> 00:11:46,507
+Train for five epochs, and print the batch
+size, the number of batches, the loss, and
+
+187
+00:11:46,507 --> 00:11:47,551
+the test accuracy.
+
+188
+00:11:48,001 --> 00:11:53,136
+Batches of eight: one hundred and eighty
+updates per epoch, and an accuracy of zero
+
+189
+00:11:53,136 --> 00:11:54,188
+point eight five.
+
+190
+00:11:54,638 --> 00:11:58,990
+Batches of thirty-two: forty-five updates,
+and zero point seven nine.
+
+191
+00:11:59,440 --> 00:12:04,379
+With one hundred and twenty-eight, only
+twelve updates per epoch, and zero point
+
+192
+00:12:04,379 --> 00:12:08,763
+two five. And the full batch, one update
+per epoch, is still at chance.
+
+193
+00:12:09,913 --> 00:12:12,899
+Step by step. Read the table from top to
+bottom.
+
+194
+00:12:13,349 --> 00:12:17,887
+With a fixed number of epochs, and a fixed
+learning rate, the smaller batch wins,
+
+195
+00:12:17,887 --> 00:12:20,688
+because it gets more updates out of the
+same data.
+
+196
+00:12:21,138 --> 00:12:25,746
+Eight made nine hundred updates in five
+epochs. The full batch made five.
+
+197
+00:12:26,196 --> 00:12:30,835
+But this isn't the whole story. The run
+with batches of eight took about three
+
+198
+00:12:30,835 --> 00:12:34,047
+times as long on the clock as the run with
+thirty-two.
+
+199
+00:12:34,497 --> 00:12:39,279
+And the larger batches aren't hopeless.
+They would simply need a higher learning
+
+200
+00:12:39,279 --> 00:12:43,763
+rate, or more epochs. That link between
+batch size and learning rate is the
+
+201
+00:12:43,763 --> 00:12:45,377
+subject of the next lesson.
+
+202
+00:12:46,527 --> 00:12:50,968
+The result: with the same learning rate,
+the smaller batches learned faster per
+
+203
+00:12:50,968 --> 00:12:51,305
+epoch.
+
+204
+00:12:51,755 --> 00:12:54,145
+A tip. Start with thirty-two or
+sixty-four.
+
+205
+00:12:54,595 --> 00:12:58,328
+Another tip. When you change the batch
+size, retune the learning rate.
+
+206
+00:12:59,478 --> 00:13:00,801
+Three mistakes to avoid.
+
+207
+00:13:01,251 --> 00:13:05,069
+First, judging a batch size after trying
+only one learning rate.
+
+208
+00:13:05,519 --> 00:13:10,591
+Second, choosing a batch that is too large
+for memory. The program stops with an out
+
+209
+00:13:10,591 --> 00:13:11,557
+of memory error.
+
+210
+00:13:12,007 --> 00:13:17,284
+Third, comparing runs that started from
+different random weights. Fix the seed, so
+
+211
+00:13:17,284 --> 00:13:19,729
+that only one thing changes at a time.
+
+212
+00:13:20,879 --> 00:13:21,669
+Your turn.
+
+213
+00:13:22,119 --> 00:13:27,307
+With the same data and the same number of
+epochs, which makes more updates: a batch
+
+214
+00:13:27,307 --> 00:13:31,932
+size of sixteen, or of two hundred and
+fifty-six? And how many times more?
+
+215
+00:13:32,382 --> 00:13:33,321
+Pause and think.
+
+216
+00:13:33,771 --> 00:13:36,651
+Sixteen. It makes sixteen times as many
+updates.
+
+217
+00:13:37,101 --> 00:13:42,101
+Each epoch is cut into sixteen times as
+many batches, and every batch is one
+
+218
+00:13:42,101 --> 00:13:42,562
+update.
+
+219
+00:13:43,712 --> 00:13:45,355
+Lesson 4. The learning rate.
+
+220
+00:13:45,805 --> 00:13:50,242
+If you only have time to tune one setting
+of a neural network, tune this one.
+
+221
+00:13:51,392 --> 00:13:55,531
+You know what the learning rate does from
+Unit 1. It scales every step.
+
+222
+00:13:55,981 --> 00:14:01,115
+Too small, and each update barely changes
+the parameters. The loss falls so slowly
+
+223
+00:14:01,115 --> 00:14:02,743
+that training looks stuck.
+
+224
+00:14:03,193 --> 00:14:08,593
+Too large, and each update overshoots. The
+loss bounces around, or climbs, and the
+
+225
+00:14:08,593 --> 00:14:10,041
+network never settles.
+
+226
+00:14:10,491 --> 00:14:14,417
+In between, there is a range where the
+loss falls quickly and steadily.
+
+227
+00:14:14,867 --> 00:14:20,021
+That range depends on the model, the data,
+the batch size, and the optimizer. So
+
+228
+00:14:20,021 --> 00:14:24,531
+nobody can tell you the right value in
+advance. You find it by trying.
+
+229
+00:14:25,681 --> 00:14:30,596
+Here is what the three cases look like on
+DigitNet. Each curve is the average
+
+230
+00:14:30,596 --> 00:14:32,550
+training loss over five epochs.
+
+231
+00:14:33,000 --> 00:14:38,202
+With a learning rate of zero point zero
+zero one, the curve is flat. The loss
+
+232
+00:14:38,202 --> 00:14:39,891
+stays at two point three.
+
+233
+00:14:40,341 --> 00:14:45,005
+With three, it is flat as well, but for
+the opposite reason. The steps are so
+
+234
+00:14:45,005 --> 00:14:48,639
+large that the network is thrown around,
+and learns nothing.
+
+235
+00:14:49,089 --> 00:14:54,155
+With zero point one, the loss falls from
+two point three to zero point eight.
+
+236
+00:14:54,155 --> 00:14:59,484
+Notice that the two bad curves look almost
+the same. A loss that doesn't move can
+
+237
+00:14:59,484 --> 00:15:01,655
+mean too small, or far too large.
+
+238
+00:15:02,805 --> 00:15:03,978
+So how do you search?
+
+239
+00:15:04,428 --> 00:15:11,300
+Try values that differ by a factor of ten:
+zero point zero zero one, zero point zero
+
+240
+00:15:11,300 --> 00:15:13,345
+one, zero point one, one.
+
+241
+00:15:13,795 --> 00:15:18,249
+Train each for a few epochs only. You
+don't need a finished model, just the
+
+242
+00:15:18,249 --> 00:15:19,555
+direction of the loss.
+
+243
+00:15:20,005 --> 00:15:23,504
+Pick the largest value for which the loss
+still falls steadily.
+
+244
+00:15:23,954 --> 00:15:28,962
+Then, if you want, refine around it, with
+factors of two or three. Tens first, then
+
+245
+00:15:28,962 --> 00:15:29,927
+the fine tuning.
+
+246
+00:15:31,077 --> 00:15:36,668
+Let's work through an example. We'll train
+DigitNet for five epochs with SGD, in
+
+247
+00:15:36,668 --> 00:15:42,057
+batches of thirty-two, with three learning
+rates: zero point zero zero one, zero
+
+248
+00:15:42,057 --> 00:15:43,472
+point one, and three.
+
+249
+00:15:43,922 --> 00:15:48,082
+Then we'll see which of the three actually
+learns, and how the other two fail.
+
+250
+00:15:49,232 --> 00:15:53,765
+Here is the experiment. The loader and the
+train function come from the earlier
+
+251
+00:15:53,765 --> 00:15:54,224
+lessons.
+
+252
+00:15:54,674 --> 00:15:56,317
+Loop over the three learning rates.
+
+253
+00:15:56,767 --> 00:16:01,767
+The same seed and a fresh model each time,
+so the learning rate is the only thing
+
+254
+00:16:01,767 --> 00:16:02,569
+that changes.
+
+255
+00:16:03,019 --> 00:16:05,729
+The optimizer gets the learning rate of
+this round.
+
+256
+00:16:06,179 --> 00:16:07,992
+Train for five epochs, and print.
+
+257
+00:16:08,442 --> 00:16:14,330
+Zero point zero zero one: the loss is two
+point three zero three, and the accuracy
+
+258
+00:16:14,330 --> 00:16:17,274
+zero point one one. Nothing has happened.
+
+259
+00:16:17,724 --> 00:16:22,941
+Zero point one: the loss is zero point
+eight, and the accuracy zero point seven
+
+260
+00:16:22,941 --> 00:16:23,271
+nine.
+
+261
+00:16:23,721 --> 00:16:28,780
+Three: the loss is two point three three,
+and the accuracy zero point one. Nothing
+
+262
+00:16:28,780 --> 00:16:30,014
+learned here either.
+
+263
+00:16:31,164 --> 00:16:34,172
+Step by step. How would you tell the two
+failures apart?
+
+264
+00:16:34,622 --> 00:16:39,929
+Look at the very first epochs. With the
+tiny learning rate, the loss slides down,
+
+265
+00:16:39,929 --> 00:16:45,368
+but only in the third decimal place: two
+point three zero six, two point three zero
+
+266
+00:16:45,368 --> 00:16:47,465
+five, two point three zero four.
+
+267
+00:16:47,915 --> 00:16:52,711
+With the huge one, it starts above its
+natural starting value, at two point four,
+
+268
+00:16:52,711 --> 00:16:54,784
+and then jitters without any trend.
+
+269
+00:16:55,234 --> 00:16:59,501
+A loss that falls smoothly but too slowly
+says: raise the learning rate.
+
+270
+00:16:59,951 --> 00:17:04,847
+A loss that jumps, or sits above the
+logarithm of the number of classes, says:
+
+271
+00:17:04,847 --> 00:17:05,412
+lower it.
+
+272
+00:17:06,562 --> 00:17:11,784
+The result: only the learning rate of zero
+point one learned, reaching zero point
+
+273
+00:17:11,784 --> 00:17:12,493
+seven nine.
+
+274
+00:17:12,943 --> 00:17:15,076
+A tip. Search in factors of ten first.
+
+275
+00:17:15,526 --> 00:17:19,153
+Another tip. A few epochs per trial is
+enough to see the trend.
+
+276
+00:17:20,303 --> 00:17:21,625
+Three mistakes to avoid.
+
+277
+00:17:22,075 --> 00:17:26,406
+First, trying only one learning rate, and
+blaming the model when it fails.
+
+278
+00:17:26,856 --> 00:17:31,886
+Second, reading a flat loss as a sign that
+the model needs more epochs. Check the
+
+279
+00:17:31,886 --> 00:17:33,128
+learning rate first.
+
+280
+00:17:33,578 --> 00:17:38,808
+Third, keeping the old learning rate after
+you change the optimizer. Each optimizer
+
+281
+00:17:38,808 --> 00:17:41,770
+has its own good range, as you're about to
+see.
+
+282
+00:17:42,920 --> 00:17:43,709
+Your turn.
+
+283
+00:17:44,159 --> 00:17:49,398
+During training, the loss prints as two
+point three one, five point eight seven,
+
+284
+00:17:49,398 --> 00:17:54,636
+two point nine, eleven point four, and
+then NaN. Is the learning rate too small,
+
+285
+00:17:54,636 --> 00:17:55,487
+or too large?
+
+286
+00:17:55,937 --> 00:17:56,876
+Pause and think.
+
+287
+00:17:57,326 --> 00:17:58,179
+Too large.
+
+288
+00:17:58,629 --> 00:18:03,381
+The loss jumps, grows, and finally
+overflows to NaN, which stands for not a
+
+289
+00:18:03,381 --> 00:18:06,992
+number. Divide the learning rate by ten,
+and start again.
+
+290
+00:18:08,142 --> 00:18:10,105
+Lesson 5. Momentum and Adam.
+
+291
+00:18:10,555 --> 00:18:15,812
+Plain SGD uses each gradient once, and
+then forgets it. Better optimizers
+
+292
+00:18:15,812 --> 00:18:16,443
+remember.
+
+293
+00:18:17,593 --> 00:18:18,873
+Start with momentum.
+
+294
+00:18:19,323 --> 00:18:24,527
+mini-batch gradients are noisy. One batch
+says go left, the next says go slightly
+
+295
+00:18:24,527 --> 00:18:24,912
+right.
+
+296
+00:18:25,362 --> 00:18:30,142
+Momentum keeps a running average of the
+recent gradients, and steps along that
+
+297
+00:18:30,142 --> 00:18:31,122
+average instead.
+
+298
+00:18:31,572 --> 00:18:36,481
+The noise from the single batches cancels
+out, and the direction that they agree on
+
+299
+00:18:36,481 --> 00:18:41,212
+builds up speed. Think of a heavy ball
+rolling down a valley: it doesn't turn at
+
+300
+00:18:41,212 --> 00:18:42,217
+every small bump.
+
+301
+00:18:42,667 --> 00:18:48,756
+In PyTorch, momentum is one extra
+argument to SGD. Zero point nine is the
+
+302
+00:18:48,756 --> 00:18:49,942
+standard value.
+
+303
+00:18:51,092 --> 00:18:55,977
+Adam goes one step further. Its name comes
+from adaptive moment estimation.
+
+304
+00:18:56,427 --> 00:18:59,755
+Like momentum, it keeps a running average
+of the gradients.
+
+305
+00:19:00,205 --> 00:19:05,181
+In addition, it keeps track of how large
+each parameter's gradients usually are,
+
+306
+00:19:05,181 --> 00:19:08,291
+and scales the step for each parameter
+separately.
+
+307
+00:19:08,741 --> 00:19:13,942
+A parameter whose gradients are always
+tiny gets relatively larger steps. One
+
+308
+00:19:13,942 --> 00:19:16,847
+whose gradients are huge gets smaller
+ones.
+
+309
+00:19:17,297 --> 00:19:22,322
+The effect is that Adam works well over a
+wide range of problems, with little
+
+310
+00:19:22,322 --> 00:19:27,674
+tuning. Its usual learning rate is zero
+point zero zero one, much smaller than for
+
+311
+00:19:27,674 --> 00:19:31,655
+SGD. It is the default choice for most
+deep learning today.
+
+312
+00:19:32,805 --> 00:19:38,117
+Let's work through an example. We'll train
+DigitNet for five epochs, in batches of
+
+313
+00:19:38,117 --> 00:19:43,109
+thirty-two, with three optimizers, all
+with a learning rate of zero point zero
+
+314
+00:19:43,109 --> 00:19:43,365
+one.
+
+315
+00:19:43,815 --> 00:19:49,752
+Plain SGD, SGD with a momentum of zero
+point nine, and Adam. Which one gets
+
+316
+00:19:49,752 --> 00:19:50,428
+furthest?
+
+317
+00:19:51,578 --> 00:19:55,269
+First, a small function that builds an
+optimizer from its name.
+
+318
+00:19:55,719 --> 00:19:59,665
+It takes a name, and the parameters of a
+model, called p for short.
+
+319
+00:20:00,115 --> 00:20:02,313
+For SGD: plain SGD.
+
+320
+00:20:02,763 --> 00:20:08,779
+For momentum: SGD, with momentum=0.9
+. One extra argument.
+
+321
+00:20:09,229 --> 00:20:15,270
+Otherwise: torch.optim.Adam. It is
+created exactly like SGD. Nothing else
+
+322
+00:20:15,270 --> 00:20:17,890
+in your training loop has to change.
+
+323
+00:20:19,040 --> 00:20:19,936
+Now the race.
+
+324
+00:20:20,386 --> 00:20:24,546
+Loop over the three names. The same seed
+and a fresh model each time.
+
+325
+00:20:24,996 --> 00:20:27,855
+Build the optimizer, and train for five
+epochs.
+
+326
+00:20:28,305 --> 00:20:33,373
+Plain SGD: a loss of two point two
+eight, and an accuracy of zero point one
+
+327
+00:20:33,373 --> 00:20:36,795
+eight. At this learning rate, it has
+barely started.
+
+328
+00:20:37,245 --> 00:20:42,856
+With momentum: a loss of one point zero,
+and an accuracy of zero point seven nine.
+
+329
+00:20:43,306 --> 00:20:49,093
+Adam: a loss of zero point one five, and
+an accuracy of zero point nine four. The
+
+330
+00:20:49,093 --> 00:20:52,522
+same model, the same data, the same five
+epochs.
+
+331
+00:20:53,672 --> 00:20:56,552
+Step by step. Let's be fair to plain SGD
+.
+
+332
+00:20:57,002 --> 00:21:02,507
+In lesson 4, with a learning rate of zero
+point one, it reached zero point seven
+
+333
+00:21:02,507 --> 00:21:08,218
+nine in five epochs. Here, at zero point
+zero one, it reaches zero point one eight.
+
+334
+00:21:08,218 --> 00:21:11,039
+It is very sensitive to that one setting.
+
+335
+00:21:11,489 --> 00:21:16,580
+Momentum, at the lower learning rate,
+matches what plain SGD needed a ten
+
+336
+00:21:16,580 --> 00:21:18,209
+times higher rate to do.
+
+337
+00:21:18,659 --> 00:21:19,939
+Adam is ahead of both.
+
+338
+00:21:20,389 --> 00:21:25,380
+The lesson isn't that SGD is bad. Well
+tuned, it trains excellent models. The
+
+339
+00:21:25,380 --> 00:21:30,370
+lesson is that Adam gets you to a good
+result with far less searching, which is
+
+340
+00:21:30,370 --> 00:21:31,760
+why you start with it.
+
+341
+00:21:32,910 --> 00:21:38,843
+The result: Adam reached zero point nine
+four, momentum zero point seven nine, and
+
+342
+00:21:38,843 --> 00:21:41,230
+plain SGD zero point one eight.
+
+343
+00:21:41,680 --> 00:21:43,024
+A tip. Start with Adam.
+
+344
+00:21:43,474 --> 00:21:49,628
+Another tip. For Adam, try a learning rate
+between zero point zero zero one and zero
+
+345
+00:21:49,628 --> 00:21:50,727
+point zero one.
+
+346
+00:21:51,877 --> 00:21:53,200
+Three mistakes to avoid.
+
+347
+00:21:53,650 --> 00:21:59,970
+First, using the learning rate of SGD
+for Adam. Zero point one is fine for SGD
+
+348
+00:21:59,970 --> 00:22:02,973
+, and usually far too large for Adam.
+
+349
+00:22:03,423 --> 00:22:08,338
+Second, comparing optimizers at a single
+learning rate, and calling one of them
+
+350
+00:22:08,338 --> 00:22:10,889
+better. A fair comparison tunes each one.
+
+351
+00:22:11,339 --> 00:22:16,321
+Third, creating a new optimizer in every
+epoch. Momentum and Adam keep their
+
+352
+00:22:16,321 --> 00:22:21,302
+running averages inside the optimizer
+object, and you would throw them away.
+
+353
+00:22:22,452 --> 00:22:23,241
+Your turn.
+
+354
+00:22:23,691 --> 00:22:29,751
+You switch from SGD with a learning rate
+of zero point one, to Adam. Which learning
+
+355
+00:22:29,751 --> 00:22:34,742
+rate would you try first: zero point one,
+or zero point zero zero one?
+
+356
+00:22:35,192 --> 00:22:36,131
+Pause and think.
+
+357
+00:22:36,581 --> 00:22:38,415
+Zero point zero zero one.
+
+358
+00:22:38,865 --> 00:22:44,167
+It is Adam's usual starting value. Adam
+scales its own steps, so it needs a much
+
+359
+00:22:44,167 --> 00:22:46,353
+smaller learning rate than SGD.
+
+360
+00:22:47,503 --> 00:22:49,231
+Now let's put Unit 4 together.
+
+361
+00:22:49,681 --> 00:22:54,579
+We'll train DigitNet once more, this time
+the way a deep learning engineer would:
+
+362
+00:22:54,579 --> 00:22:56,551
+with mini-batches, and with Adam.
+
+363
+00:22:57,701 --> 00:22:58,725
+Here is the plan.
+
+364
+00:22:59,175 --> 00:23:03,121
+Load and split the digits, and wrap the
+training part in a DataLoader.
+
+365
+00:23:03,571 --> 00:23:07,625
+Build DigitNet, with the cross-entropy
+loss, and an Adam optimizer.
+
+366
+00:23:08,075 --> 00:23:12,363
+Train for fifteen epochs, printing the
+average loss and the test accuracy.
+
+367
+00:23:12,813 --> 00:23:14,903
+Then compare the result with Unit 3.
+
+368
+00:23:16,053 --> 00:23:17,845
+Part one: the data, and the loader.
+
+369
+00:23:18,295 --> 00:23:20,023
+The digits, as scaled tensors.
+
+370
+00:23:20,473 --> 00:23:21,860
+The split from Unit 3.
+
+371
+00:23:22,310 --> 00:23:25,254
+The two classes from torch.utils.data
+.
+
+372
+00:23:25,704 --> 00:23:30,589
+And the training set, wrapped in a TensorDataset
+, and a shuffled loader with
+
+373
+00:23:30,589 --> 00:23:35,347
+batches of thirty-two. The accuracy
+function from Unit 3 is loaded as well.
+
+374
+00:23:36,497 --> 00:23:39,099
+Part two: the model, the loss, and the
+optimizer.
+
+375
+00:23:39,549 --> 00:23:41,768
+DigitNet, unchanged since Unit 2.
+
+376
+00:23:42,218 --> 00:23:43,519
+The cross-entropy loss.
+
+377
+00:23:43,969 --> 00:23:45,804
+Fix the seed, and build the model.
+
+378
+00:23:46,254 --> 00:23:51,626
+And Adam, with a learning rate of zero
+point zero one. Compared with Unit 3, this
+
+379
+00:23:51,626 --> 00:23:54,809
+is the only line of the setup that is
+different.
+
+380
+00:23:55,959 --> 00:23:58,561
+Part three: the training loop, with its
+two levels.
+
+381
+00:23:59,011 --> 00:24:03,767
+Fifteen epochs. In each one, the inner
+loop walks through the forty-five batches,
+
+382
+00:24:03,767 --> 00:24:05,646
+and runs the five lines on each.
+
+383
+00:24:06,096 --> 00:24:10,579
+Every second epoch, print the epoch, the
+average training loss, and the test
+
+384
+00:24:10,579 --> 00:24:11,109
+accuracy.
+
+385
+00:24:11,559 --> 00:24:17,077
+After the very first epoch, the test
+accuracy is already zero point seven five.
+
+386
+00:24:17,077 --> 00:24:20,221
+In Unit 3, the first epoch left it at
+chance.
+
+387
+00:24:20,671 --> 00:24:26,452
+By epoch four, it is at zero point nine
+four. By epoch eight, zero point nine six.
+
+388
+00:24:26,902 --> 00:24:31,807
+Look at epoch ten. The loss went up a
+little, and the accuracy dipped. That is
+
+389
+00:24:31,807 --> 00:24:36,523
+the noise of mini-batches, and it is
+normal. Judge the trend, not one line.
+
+390
+00:24:36,973 --> 00:24:42,713
+At the end: a loss of zero point zero one
+eight, and a test accuracy of zero point
+
+391
+00:24:42,713 --> 00:24:43,693
+nine six nine.
+
+392
+00:24:44,843 --> 00:24:46,145
+Part four: the result.
+
+393
+00:24:46,595 --> 00:24:49,667
+The training accuracy: zero point nine
+nine seven.
+
+394
+00:24:50,117 --> 00:24:55,138
+The test accuracy: zero point nine six
+nine, on images that the network never
+
+395
+00:24:55,138 --> 00:24:55,855
+trained on.
+
+396
+00:24:56,305 --> 00:25:00,913
+And the number of updates: forty-five
+batches, times fifteen epochs, is six
+
+397
+00:25:00,913 --> 00:25:02,449
+hundred and seventy-five.
+
+398
+00:25:03,599 --> 00:25:06,671
+Let's put Unit 3 and Unit 4 side by side.
+
+399
+00:25:07,121 --> 00:25:10,919
+The test accuracy is the same: ninety-six
+point nine percent.
+
+400
+00:25:11,369 --> 00:25:16,861
+But Unit 3 needed five hundred passes over
+the training data to get there. This run
+
+401
+00:25:16,861 --> 00:25:21,097
+needed fifteen. That is more than thirty
+times less computation.
+
+402
+00:25:21,547 --> 00:25:26,368
+On a dataset of a million images, that is
+the difference between a day, and a month.
+
+403
+00:25:26,818 --> 00:25:31,768
+What hasn't changed is the gap. The
+training accuracy is higher than the test
+
+404
+00:25:31,768 --> 00:25:36,269
+accuracy again. Training faster doesn't
+cure overfitting. Unit 5 does.
+
+405
+00:25:37,419 --> 00:25:39,253
+Here is Unit 4 in four lines.
+
+406
+00:25:39,703 --> 00:25:43,138
+A DataLoader cuts the data into shuffled
+mini-batches.
+
+407
+00:25:43,588 --> 00:25:47,513
+The loop has two levels, and updates the
+parameters after every batch.
+
+408
+00:25:47,963 --> 00:25:50,694
+Find the learning rate by trying factors
+of ten.
+
+409
+00:25:51,144 --> 00:25:52,296
+And start with Adam.
+
+410
+00:25:53,446 --> 00:25:54,598
+One last question.
+
+411
+00:25:55,048 --> 00:26:00,584
+With Adam and a learning rate of zero
+point zero one, the loss falls fast, but
+
+412
+00:26:00,584 --> 00:26:06,120
+then jitters: zero point zero six, zero
+point zero nine, zero point zero five,
+
+413
+00:26:06,120 --> 00:26:09,811
+zero point zero eight. Name one thing you
+could try.
+
+414
+00:26:10,261 --> 00:26:11,199
+Pause and think.
+
+415
+00:26:11,649 --> 00:26:13,975
+A smaller learning rate, or a larger
+batch.
+
+416
+00:26:14,425 --> 00:26:19,686
+Smaller steps settle more gently. And a
+larger batch gives each step a less noisy
+
+417
+00:26:19,686 --> 00:26:21,699
+gradient. Both calm the jitter.
+
+418
+00:26:22,849 --> 00:26:27,639
+That's Unit 4. You can cut data into mini-batches
+, write the loop with two levels,
+
+419
+00:26:27,639 --> 00:26:31,319
+choose a batch size and a learning rate,
+and pick an optimizer.
+
+420
+00:26:31,769 --> 00:26:34,649
+If this helped, subscribe to Sigma AI
+Academy.
+
+421
+00:26:35,099 --> 00:26:40,662
+Next, Unit 5: regularizing deep networks.
+You'll watch a network overfit, and stop
+
+422
+00:26:40,662 --> 00:26:45,275
+it with a validation set, early stopping,
+dropout, and weight decay.
+
