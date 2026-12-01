@@ -40,7 +40,7 @@ code("Indexing and slicing", ["You reach the items of a list exactly as you reac
  "A slice gives a new, smaller list. One colon three means: from index one, up to but not including index three. Dog and bird.",
  "Leave out the start, and the slice begins at the beginning. Colon two gives the first two items."],
  ['labels = ["cat", "dog", "bird", "fish"]', "print(labels[0])", "print(labels[-1])", "print(labels[1:3])", "print(labels[:2])"], ["cat", "fish", "['dog', 'bird']", "['cat', 'dog']"],
- [{"hl": [0], "note": "cat=0   dog=1   bird=2   fish=3"}, {"hl": [1], "out": 1}, {"hl": [2], "out": 2, "note": "-1 is the last item"}, {"hl": [3], "out": 3, "note": "[1:3] stops before index 3"}, {"hl": [4], "out": 4, "note": "[:2] means the first two items"}], ch="Indexing and slicing", csc=0.54)
+ [{"hl": [0], "note": "cat=0   dog=1   bird=2   fish=3"}, {"hl": [1], "out": 1}, {"hl": [2], "out": 2, "note": "-1 is the last item"}, {"hl": [3], "out": 3, "note": "[1:3] stops before index 3"}, {"hl": [4], "out": 4, "note": "[:2] means the first two items"}], ch="Indexing and slicing", csc=0.66)
 code("Lists can change", ["Here is the big difference between a list and a string. A list can be changed after it is created.",
  "We assign to an index, and the item at that position is replaced. The first score is now zero point eight.",
  "The list is still the same list. Only one item is different.",
@@ -61,7 +61,7 @@ code("The program", ["Here is the program.",
  "The three most recent are a slice. Minus three colon means: start three from the end, and go to the end.",
  "The improvement is first minus latest. We round it, to keep the float tidy."],
  ["losses = [0.9, 0.7, 0.6, 0.5, 0.45]", "first = losses[0]", "latest = losses[-1]", "recent = losses[-3:]", "print(first, latest)", "print(recent)", "print(round(first - latest, 2))"], ["0.9 0.45", "[0.6, 0.5, 0.45]", "0.45"],
- [None, {"hl": [1]}, {"hl": [2], "note": "-1 works for a list of any length"}, {"hl": [3], "note": "[-3:] from three before the end, to the end"}, {"hl": [4, 5, 6], "out": 3}], ch="The program", csc=0.52)
+ [None, {"hl": [1]}, {"hl": [2], "note": "-1 works for a list of any length"}, {"hl": [3], "note": "[-3:] from three before the end, to the end"}, {"hl": [4, 5, 6], "out": 3}], ch="The program", csc=0.64)
 add("table", ["Let's trace it, with the indexes written out.",
  "The list has five items, with indexes zero to four. Counting from the end, they are minus five to minus one.",
  "Index zero is zero point nine.",
@@ -130,7 +130,7 @@ code("The program", ["Here is the program.",
  "Each round halves the loss, and appends the new value to the list.",
  "After the loop, we print the history, and its minimum."],
  ["losses = []", "loss = 1.0", "for epoch in range(4):", "    loss = loss / 2", "    losses.append(loss)", "print(losses)", "print(min(losses))"], ["[0.5, 0.25, 0.125, 0.0625]", "0.0625"],
- [None, {"hl": [0, 1]}, {"hl": [2]}, {"hl": [3, 4]}, {"hl": [5, 6], "out": 2}], ch="The program", csc=0.54)
+ [None, {"hl": [0, 1]}, {"hl": [2]}, {"hl": [3, 4]}, {"hl": [5, 6], "out": 2}], ch="The program", csc=0.66)
 add("table", ["Let's trace the loop. One row for each round.",
  "Round one. The loss becomes zero point five, and the list has one item.",
  "Round two. Zero point two five is appended.",
@@ -203,7 +203,7 @@ add("table", ["Let's trace it. One row for each index.",
  "Index three. Bird and bird. Correct becomes three.",
  "Three out of four is seventy-five percent."],
  ch="Step by step", head="Step by step: the trace table", cols=["i", "predictions[i]", "answers[i]", "Equal?", "correct"], widths=[1.4, 3.2, 3.0, 2.2, 2.2],
- rows=[["0", "cat", "cat", "True", "1"], ["1", "dog", "dog", "True", "2"], ["2", "cat", "dog", "False", "2"], ["3", "bird", "bird", "True", "3"], ["Accuracy", "", "", "3 / 4", "75%"]])
+ rows=[["0", "cat", "cat", "True", "1"], ["1", "dog", "dog", "True", "2"], ["2", "cat", "dog", "False", "2"], ["3", "bird", "bird", "True", "3"], ["", "Accuracy", "", "3 / 4", "75%"]])
 tips(["Result: 3 of 4 correct, an accuracy of 75%", "Tip: loop over items when you have one list; over indexes when you have two", "Tip: this loop is how accuracy is really measured"],
  ["The result: three of four correct, an accuracy of seventy-five percent.",
   "A tip. Loop over the items when you have one list. Loop over the indexes when you need the same position in two lists.",
@@ -250,7 +250,7 @@ code("When a key is missing", ["What happens when you ask for a key that is not 
  "You can also give get a second value, to use as the default.",
  "But square brackets with a missing key stop the program, with a key error."],
  ['ids = {"cat": 0, "dog": 1}', 'print("cat" in ids, "bird" in ids)', 'print(ids.get("bird"))', 'print(ids.get("bird", -1))', 'print(ids["bird"])'], ["True False", "None", "-1", "KeyError: 'bird'"],
- [None, {"hl": [1], "out": 1, "note": "in checks the keys"}, {"hl": [2], "out": 2, "note": "get: no error when the key is missing"}, {"hl": [3], "out": 3, "note": "get(key, default)"}, {"hl": [4], "out": 4}], ch="Missing keys and get()", err=True, csc=0.54)
+ [None, {"hl": [1], "out": 1, "note": "in checks the keys"}, {"hl": [2], "out": 2, "note": "get: no error when the key is missing"}, {"hl": [3], "out": 3, "note": "get(key, default)"}, {"hl": [4], "out": 4}], ch="Missing keys and get()", err=True, csc=0.64)
 worked(4, "from class numbers to names", "Model outputs:  [2, 0, 1, 0]", "0 means cat, 1 means dog, 2 means bird.\nConvert the outputs into a list of names.",
  ["Let's work through an example. A classifier does not output words. It outputs class numbers: here, two, zero, one, zero.", "Zero means cat, one means dog, and two means bird. Let's convert the outputs into a list of names."])
 code("The program", ["Here is the program.",
@@ -289,7 +289,7 @@ code("Looping over a dictionary", ["A for loop over a dictionary visits its keys
  "To get the key and the value together, loop over the items method. It gives a pair in each round, so the loop has two variables, just as with enumerate.",
  "Now each round has the label, and its score."],
  ['scores = {"cat": 0.9, "dog": 0.7, "bird": 0.8}', "for label in scores:", "    print(label)", "for label, score in scores.items():", "    print(label, score)"], ["cat", "dog", "bird", "cat 0.9", "dog 0.7", "bird 0.8"],
- [None, {"hl": [1, 2], "out": 3, "note": "A plain loop visits the keys"}, {"hl": [3], "note": ".items() gives the key and the value"}, {"hl": [4], "out": 6}], ch="Looping over a dictionary", csc=0.5)
+ [None, {"hl": [1, 2], "out": 3, "note": "A plain loop visits the keys"}, {"hl": [3], "note": ".items() gives the key and the value"}, {"hl": [4], "out": 6}], ch="Looping over a dictionary", csc=0.62)
 code("Counting with a dictionary", ["Here is one of the most useful patterns in all of data work: counting how often each value appears.",
  "We start with an empty dictionary.",
  "For each label, we look up its current count. If the label is not there yet, get gives zero.",
@@ -303,7 +303,7 @@ code("The key with the largest value", ["Once you have counts, the next question
  "If this count beats the best count so far, we remember the label, and the count.",
  "Bird wins, with five."],
  ['counts = {"cat": 3, "dog": 2, "bird": 5}', 'best = ""', "best_count = 0", "for label, n in counts.items():", "    if n > best_count:", "        best = label", "        best_count = n", "print(best, best_count)"], ["bird 5"],
- [None, {"hl": [1, 2], "note": "Best so far: nothing yet"}, {"hl": [3]}, {"hl": [4, 5, 6]}, {"hl": [7], "out": 1}], ch="The most common value", csc=0.52)
+ [None, {"hl": [1, 2], "note": "Best so far: nothing yet"}, {"hl": [3]}, {"hl": [4, 5, 6]}, {"hl": [7], "out": 1}], ch="The most common value", csc=0.6)
 code("A list of dictionaries", ["Finally, the two structures work together. A dataset is very often a list of dictionaries: one dictionary for each example.",
  "Here are three film reviews. Each one has a text, and a label: positive or negative.",
  "The length of the list is the number of examples.",
@@ -371,13 +371,13 @@ code("Step 4: encode a sentence", ["Step four. Encode a sentence, with the patte
  ["encoded = []", 'for word in "good fun".split():', "    encoded.append(ids[word])", 'print("Encoded:", encoded)'], [],
  [None, {"hl": [0]}, {"hl": [1, 2]}, {"hl": [3]}], ch="Step 4: encode a sentence", run=False, csc=0.56)
 code("The complete program, running", ["Here is the complete program, and a real run.",
- "The vocabulary has five words, in alphabetical order: bad, cast, film, fun, good.",
+ "The vocabulary has five words. In alphabetical order, they are bad, cast, film, fun and good. So bad has the i d zero, and good has the i d four.",
  "Good was counted three times, even though one of them was written with a capital letter.",
  "And the sentence, good fun, is encoded as four, three: the i d of good, then the i d of fun.",
  "Fourteen lines of Python, and you have built a small version of the tool at the front of every language model."],
- ['reviews = ["good film", "bad film", "Good fun good cast"]', "counts = {}", "for review in reviews:", "    for word in review.lower().split():", "        counts[word] = counts.get(word, 0) + 1", "vocab = sorted(counts)", "ids = {}", "for i, word in enumerate(vocab):", "    ids[word] = i", "print(vocab)", 'print("good:", counts["good"])', "encoded = []", 'for word in "good fun".split():', "    encoded.append(ids[word])", 'print("Encoded:", encoded)'],
- ["['bad', 'cast', 'film', 'fun', 'good']", "good: 3", "Encoded: [4, 3]"],
- [None, {"hl": [5, 9], "out": 1}, {"hl": [10], "out": 2}, {"hl": [11, 12, 13, 14], "out": 3}, {"hl": []}], ch="The complete program", csc=0.4, stack=True, y=-0.5)
+ ['reviews = ["good film", "bad film", "Good fun good cast"]', "counts = {}", "for review in reviews:", "    for word in review.lower().split():", "        counts[word] = counts.get(word, 0) + 1", "vocab = sorted(counts)", "ids = {}", "for i, word in enumerate(vocab):", "    ids[word] = i", 'print(len(vocab), "words")', 'print("good:", counts["good"])', "encoded = []", 'for word in "good fun".split():', "    encoded.append(ids[word])", 'print("Encoded:", encoded)'],
+ ["5 words", "good: 3", "Encoded: [4, 3]"],
+ [None, {"hl": [5, 9], "out": 1}, {"hl": [10], "out": 2}, {"hl": [11, 12, 13, 14], "out": 3}, {"hl": []}], ch="The complete program", csc=0.42, side=True, y=-0.62, maxh=5.35)
 add("bullets", ["Compare this with a real language model.",
  "A real model also has a vocabulary, but with tens of thousands of entries.",
  "Its entries are tokens, which are often pieces of words, as you saw in our Intro to A I course.",
@@ -400,13 +400,49 @@ add("bullets", ["Here is Unit 3 in four lines.",
  "And the counting pattern turns raw data into a summary."],
  ch="Unit 3 in four lines", head="Unit 3 in four lines",
  items=["A list keeps items in order: index, slice, change, append", "A for loop visits every item and can build a new list", "A dictionary looks a value up by its key", "counts[x] = counts.get(x, 0) + 1 summarises data"])
-practice('The program encodes "good fun". What happens if we try to encode\n"good story" instead, and how could you handle it?',
+practice('The program encodes "good fun".\nWhat happens if we encode "good story" instead?\nHow could you handle it?',
  'A KeyError: "story" is not in the vocabulary.\nUse  ids.get(word, -1)  to give unknown words the id -1.',
  ["One last question for you.", "The program encodes, good fun. What happens if we try to encode, good story, instead? And how could you handle it?",
   "Pause and think.", "It stops with a key error, because the word story is not in the vocabulary.", "One answer is to use get, with a default such as minus one. Real models do something similar: they keep a special token for unknown words."], a_at=3)
 add("outro", ["That's Unit 3. You can now store, search and summarise data.",
  "If this helped, subscribe to Sigma AI Academy.",
  "Next up is Unit 4: functions and modules."], next="Unit 4: Functions and Modules")
+
+def ins(after_head, kind, say, ch, **k):
+    i = next(j for j, x in enumerate(S) if x.get("head") == after_head)
+    S.insert(i + 1, dict(kind=kind, say=say, ch=ch, **k))
+
+ins("An index that does not exist", "compare", ["Lists and strings have a lot in common, so let's put them side by side.",
+ "Both are sequences. Both are indexed from zero, and both can be sliced.",
+ "The len function, the word in, and a for loop work on both.",
+ "So everything you learned about strings in Unit 1 carries over.",
+ "But there are two differences. A string holds only characters, while a list can hold values of any type.",
+ "And a list can be changed in place, while a string cannot.",
+ "That is why data that grows or changes, such as a history of losses, always lives in a list."],
+ "Strings and lists compared", head="Strings and lists compared",
+ left=dict(title="The same", items=["Indexed from 0, and sliceable", "len(), in and for all work", "Negative indexes count from the end"]),
+ right=dict(title="Different", items=["A list holds any type of value", "A list can be changed in place", "A string cannot: it is immutable"]))
+ins("Two names, one list", "code", ["A list can even hold other lists. This is how a table of numbers, or an image, is stored.",
+ "Here is a tiny image, three pixels by three. Each inner list is one row of pixels.",
+ "The length of the outer list is the number of rows: three.",
+ "One index gives a whole row.",
+ "And two indexes, one after the other, give a single pixel. First the row, then the position in that row. Row zero, position one, is two hundred and fifty-five.",
+ "In Unit 6, you will meet num pie arrays, which store grids like this far more efficiently. But the idea of rows inside a list starts here."],
+ "Lists inside lists", head="Lists inside lists", code=["image = [", "    [0, 255, 0],", "    [255, 255, 255],", "    [0, 255, 0],", "]", "print(len(image))", "print(image[1])", "print(image[0][1])"], out=["3", "[255, 255, 255]", "255"],
+ steps=[None, {"hl": [1, 2, 3], "note": "Each inner list is one row"}, {"hl": [5], "out": 1}, {"hl": [6], "out": 2, "note": "One index: a whole row"}, {"hl": [7], "out": 3, "note": "Two indexes: [row][position]"}, None], csc=0.56)
+ins("Lists inside lists", "code", ["Python has one more sequence, which you will see in every A I library: the tuple.",
+ "A tuple is written with round brackets. It works like a list that cannot be changed.",
+ "It is used for small, fixed groups of values that belong together, such as the shape of an image: twenty-eight pixels by twenty-eight.",
+ "You index a tuple just like a list.",
+ "And you can unpack it: one line gives each value its own name. You have already used this idea, in a for loop with two variables."],
+ "Tuples", head="Tuples: fixed groups of values", code=["shape = (28, 28)", "print(shape[0])", "height, width = shape", "print(height * width)"], out=["28", "784"],
+ steps=[None, {"hl": [0], "note": "Round brackets: a tuple cannot be changed"}, {"hl": [0], "note": "The shape of an image: 28 by 28 pixels"}, {"hl": [1], "out": 1}, {"hl": [2, 3], "out": 2, "note": "Unpacking: one name for each value"}], csc=0.6)
+ins("When a key is missing", "code", ["A few more tools complete the picture.",
+ "The keys method gives all the keys, and the values method gives all the values. Wrapping them in list turns them into ordinary lists.",
+ "So you can take the values of a dictionary, and use sum, min or max on them.",
+ "And the word del removes a pair completely. Here the learning rate is deleted, and two pairs remain."],
+ "keys, values and del", head="keys, values and del", code=['config = {"batch": 32, "lr": 0.01, "epochs": 10}', "print(list(config.keys()))", "print(list(config.values()))", "print(max(config.values()))", 'del config["lr"]', "print(config)"], out=["['batch', 'lr', 'epochs']", "[32, 0.01, 10]", "32", "{'batch': 32, 'epochs': 10}"],
+ steps=[None, {"hl": [1, 2], "out": 2, "note": "list(...) turns them into ordinary lists"}, {"hl": [3], "out": 3}, {"hl": [4, 5], "out": 4, "note": "del removes a key and its value"}], csc=0.6)
 
 if __name__ == "__main__":
     verify(S); print(len(S), sum(len(' '.join(x['say']).split()) for x in S), len(META['title']))

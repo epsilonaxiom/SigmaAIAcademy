@@ -1,0 +1,2021 @@
+1
+00:00:00,000 --> 00:00:02,048
+Welcome to Sigma AI Academy.
+
+2
+00:00:02,498 --> 00:00:07,063
+This is Python Programming for AI, Unit 3:
+Lists and Dictionaries.
+
+3
+00:00:07,513 --> 00:00:12,633
+So far, each variable has held one value.
+But A I works on data: thousands of
+
+4
+00:00:12,633 --> 00:00:18,018
+scores, labels and words. In this unit,
+you'll learn the two structures that hold
+
+5
+00:00:18,018 --> 00:00:18,351
+them.
+
+6
+00:00:18,801 --> 00:00:21,105
+First, lists: many values, kept in order.
+
+7
+00:00:21,555 --> 00:00:24,221
+Then the tools that change, measure and
+sort a list.
+
+8
+00:00:24,671 --> 00:00:27,658
+You'll loop over lists, and build new
+lists from old ones.
+
+9
+00:00:28,108 --> 00:00:31,223
+You'll meet dictionaries, which look a
+value up by its name.
+
+10
+00:00:31,673 --> 00:00:34,467
+And you'll loop over dictionaries, and use
+them to count.
+
+11
+00:00:34,917 --> 00:00:38,864
+After each lesson, we work through an
+example together, step by step.
+
+12
+00:00:40,014 --> 00:00:41,273
+Lesson 1. Lists.
+
+13
+00:00:41,723 --> 00:00:46,871
+A list is a single variable that holds
+many values, in a fixed order. A dataset,
+
+14
+00:00:46,871 --> 00:00:51,891
+a set of predictions, the losses from a
+training run: in Python, each of these
+
+15
+00:00:51,891 --> 00:00:53,307
+starts life as a list.
+
+16
+00:00:54,457 --> 00:00:57,998
+We write a list with square brackets, and
+commas between the items.
+
+17
+00:00:58,448 --> 00:01:00,069
+This list holds three scores.
+
+18
+00:01:00,519 --> 00:01:04,509
+This one holds three strings. A list can
+hold values of any type.
+
+19
+00:01:04,959 --> 00:01:07,775
+Printing a list shows all of it, brackets
+included.
+
+20
+00:01:08,225 --> 00:01:11,915
+The len function gives the number of
+items. Labels has three.
+
+21
+00:01:12,365 --> 00:01:17,249
+And a pair of empty brackets makes an
+empty list, with a length of zero. That is
+
+22
+00:01:17,249 --> 00:01:18,531
+how most lists begin.
+
+23
+00:01:19,681 --> 00:01:25,076
+You reach the items of a list exactly as
+you reached the characters of a string in
+
+24
+00:01:25,076 --> 00:01:29,025
+Unit 1. Each item has an index, and the
+first index is zero.
+
+25
+00:01:29,475 --> 00:01:31,821
+Index zero is the first item: cat.
+
+26
+00:01:32,271 --> 00:01:34,767
+Index minus one is the last item: fish.
+
+27
+00:01:35,217 --> 00:01:40,780
+A slice gives a new, smaller list. One
+colon three means: from index one, up to
+
+28
+00:01:40,780 --> 00:01:43,879
+but not including index three. Dog and
+bird.
+
+29
+00:01:44,329 --> 00:01:49,119
+Leave out the start, and the slice begins
+at the beginning. Colon two gives the
+
+30
+00:01:49,119 --> 00:01:50,089
+first two items.
+
+31
+00:01:51,239 --> 00:01:56,204
+Here is the big difference between a list
+and a string. A list can be changed after
+
+32
+00:01:56,204 --> 00:01:57,041
+it is created.
+
+33
+00:01:57,491 --> 00:02:02,626
+We assign to an index, and the item at
+that position is replaced. The first score
+
+34
+00:02:02,626 --> 00:02:04,147
+is now zero point eight.
+
+35
+00:02:04,597 --> 00:02:08,203
+The list is still the same list. Only one
+item is different.
+
+36
+00:02:08,653 --> 00:02:13,667
+Try the same thing with a string, and
+Python refuses, with a type error. Strings
+
+37
+00:02:13,667 --> 00:02:18,368
+cannot be changed in place. The technical
+words are mutable, for lists, and
+
+38
+00:02:18,368 --> 00:02:19,810
+immutable, for strings.
+
+39
+00:02:20,960 --> 00:02:23,285
+What if you ask for an index that is not
+there?
+
+40
+00:02:23,735 --> 00:02:27,639
+This list has three items, so its indexes
+are zero, one and two.
+
+41
+00:02:28,089 --> 00:02:32,569
+Asking for index three gives an index
+error: list index out of range.
+
+42
+00:02:33,019 --> 00:02:37,935
+Remember this message. You will see it
+often, and the cause is nearly always the
+
+43
+00:02:37,935 --> 00:02:40,699
+same: the last index is the length minus
+one.
+
+44
+00:02:41,849 --> 00:02:46,073
+Lists and strings have a lot in common, so
+let's put them side by side.
+
+45
+00:02:46,523 --> 00:02:50,939
+Both are sequences. Both are indexed from
+zero, and both can be sliced.
+
+46
+00:02:51,389 --> 00:02:54,760
+The len function, the word in, and a for
+loop work on both.
+
+47
+00:02:55,210 --> 00:02:58,794
+So everything you learned about strings in
+Unit 1 carries over.
+
+48
+00:02:59,244 --> 00:03:03,989
+But there are two differences. A string
+holds only characters, while a list can
+
+49
+00:03:03,989 --> 00:03:05,431
+hold values of any type.
+
+50
+00:03:05,881 --> 00:03:08,910
+And a list can be changed in place, while
+a string cannot.
+
+51
+00:03:09,360 --> 00:03:14,772
+That is why data that grows or changes,
+such as a history of losses, always lives
+
+52
+00:03:14,772 --> 00:03:15,440
+in a list.
+
+53
+00:03:16,590 --> 00:03:21,631
+Let's work through an example. A training
+run recorded five losses, one for each
+
+54
+00:03:21,631 --> 00:03:22,009
+epoch.
+
+55
+00:03:22,459 --> 00:03:26,872
+Let's find the first loss, the latest
+loss, the three most recent losses, and
+
+56
+00:03:26,872 --> 00:03:28,133
+the total improvement.
+
+57
+00:03:29,283 --> 00:03:30,478
+Here is the program.
+
+58
+00:03:30,928 --> 00:03:32,763
+The first loss is at index zero.
+
+59
+00:03:33,213 --> 00:03:37,671
+The latest is at index minus one. That
+works however long the list is.
+
+60
+00:03:38,121 --> 00:03:43,192
+The three most recent are a slice. Minus
+three colon means: start three from the
+
+61
+00:03:43,192 --> 00:03:44,649
+end, and go to the end.
+
+62
+00:03:45,099 --> 00:03:49,707
+The improvement is first minus latest. We
+round it, to keep the float tidy.
+
+63
+00:03:50,857 --> 00:03:53,012
+Let's trace it, with the indexes written
+out.
+
+64
+00:03:53,462 --> 00:03:59,088
+The list has five items, with indexes zero
+to four. Counting from the end, they are
+
+65
+00:03:59,088 --> 00:04:00,715
+minus five to minus one.
+
+66
+00:04:01,165 --> 00:04:03,213
+Index zero is zero point nine.
+
+67
+00:04:03,663 --> 00:04:06,437
+Index minus one is zero point four five.
+
+68
+00:04:06,887 --> 00:04:11,367
+The slice from minus three takes the items
+at indexes two, three and four.
+
+69
+00:04:11,817 --> 00:04:17,043
+And zero point nine minus zero point four
+five is zero point four five.
+
+70
+00:04:18,193 --> 00:04:23,630
+The result: a first loss of zero point
+nine, a latest loss of zero point four
+
+71
+00:04:23,630 --> 00:04:27,089
+five, and an improvement of zero point
+four five.
+
+72
+00:04:27,539 --> 00:04:32,766
+A tip. Use index minus one for the latest
+item. You do not need to know the length.
+
+73
+00:04:33,216 --> 00:04:38,272
+Another tip. A slice always gives a list,
+even when it contains only one item.
+
+74
+00:04:39,422 --> 00:04:40,745
+Three mistakes to avoid.
+
+75
+00:04:41,195 --> 00:04:46,123
+First, using the length as an index. The
+last index is the length minus one.
+
+76
+00:04:46,573 --> 00:04:51,319
+Second, using round brackets instead of
+square ones. Python then thinks you are
+
+77
+00:04:51,319 --> 00:04:52,461
+calling a function.
+
+78
+00:04:52,911 --> 00:04:56,153
+Third, forgetting that a slice stops
+before its end index.
+
+79
+00:04:57,303 --> 00:04:58,093
+Your turn.
+
+80
+00:04:58,543 --> 00:05:02,639
+A list holds five batch sizes. What do
+these three print lines show?
+
+81
+00:05:03,089 --> 00:05:04,027
+Pause and think.
+
+82
+00:05:04,477 --> 00:05:09,341
+Index zero is eight. The slice one colon
+three gives sixteen and thirty-two.
+
+83
+00:05:09,791 --> 00:05:12,821
+And index minus one is two hundred and
+fifty-six.
+
+84
+00:05:13,971 --> 00:05:16,253
+Lesson 2. Changing and measuring lists.
+
+85
+00:05:16,703 --> 00:05:21,390
+Lists come with methods that add and
+remove items, and Python has functions
+
+86
+00:05:21,390 --> 00:05:23,765
+that measure a whole list in one step.
+
+87
+00:05:24,915 --> 00:05:29,587
+The method you will use most is append. It
+adds one item to the end of a list.
+
+88
+00:05:30,037 --> 00:05:31,530
+We start with an empty list.
+
+89
+00:05:31,980 --> 00:05:36,417
+Each append adds one loss. The list grows:
+one item, then two, then three.
+
+90
+00:05:36,867 --> 00:05:39,705
+Printing shows all three, in the order
+they were added.
+
+91
+00:05:40,155 --> 00:05:45,199
+This is how results are collected in A I
+code. Start with an empty list, and append
+
+92
+00:05:45,199 --> 00:05:47,387
+one result in every round of a loop.
+
+93
+00:05:48,537 --> 00:05:50,243
+Three more methods change a list.
+
+94
+00:05:50,693 --> 00:05:55,670
+Insert puts an item at a chosen index.
+Here, ant goes to index zero, and
+
+95
+00:05:55,670 --> 00:05:57,605
+everything else moves along.
+
+96
+00:05:58,055 --> 00:06:02,877
+Remove deletes the first item that equals
+the value you give. Dog is gone.
+
+97
+00:06:03,327 --> 00:06:07,743
+Pop removes the last item, and hands it
+back to you, so that you can store it.
+
+98
+00:06:08,193 --> 00:06:12,161
+The list now holds ant and cat, and the
+variable last holds bird.
+
+99
+00:06:13,311 --> 00:06:15,444
+Now the functions that measure a whole
+list.
+
+100
+00:06:15,894 --> 00:06:17,430
+Sum adds up all the numbers.
+
+101
+00:06:17,880 --> 00:06:20,419
+Min and max give the smallest and the
+largest.
+
+102
+00:06:20,869 --> 00:06:25,788
+There is no average function built in, but
+you already know how to make one: the sum
+
+103
+00:06:25,788 --> 00:06:27,077
+divided by the length.
+
+104
+00:06:27,527 --> 00:06:32,322
+And the word in asks whether a value is in
+the list. All of these are loops that
+
+105
+00:06:32,322 --> 00:06:33,521
+Python runs for you.
+
+106
+00:06:34,671 --> 00:06:37,295
+There are two ways to sort, and the
+difference matters.
+
+107
+00:06:37,745 --> 00:06:40,604
+The function sorted gives back a new,
+sorted list.
+
+108
+00:06:41,054 --> 00:06:42,867
+The original list is untouched.
+
+109
+00:06:43,317 --> 00:06:48,113
+The method sort changes the list itself,
+and gives nothing back. With reverse
+
+110
+00:06:48,113 --> 00:06:51,040
+equals True, it sorts from largest to
+smallest.
+
+111
+00:06:51,490 --> 00:06:56,119
+So use sorted when you still need the
+original order, and sort when you do not.
+
+112
+00:06:57,269 --> 00:06:59,765
+Here is a surprise that catches every
+beginner.
+
+113
+00:07:00,215 --> 00:07:04,375
+This line does not copy the list. It gives
+the same list a second name.
+
+114
+00:07:04,825 --> 00:07:09,373
+So when we append through b, the list
+called a changes too. There is only one
+
+115
+00:07:09,373 --> 00:07:09,668
+list.
+
+116
+00:07:10,118 --> 00:07:13,062
+To get a real, separate copy, use the copy
+method.
+
+117
+00:07:13,512 --> 00:07:18,529
+Now appending to c leaves a alone. Keep
+this in mind whenever you pass data
+
+118
+00:07:18,529 --> 00:07:21,405
+around: a second name is not a second
+list.
+
+119
+00:07:22,555 --> 00:07:27,543
+A list can even hold other lists. This is
+how a table of numbers, or an image, is
+
+120
+00:07:27,543 --> 00:07:27,974
+stored.
+
+121
+00:07:28,424 --> 00:07:33,355
+Here is a tiny image, three pixels by
+three. Each inner list is one row of
+
+122
+00:07:33,355 --> 00:07:33,821
+pixels.
+
+123
+00:07:34,271 --> 00:07:37,194
+The length of the outer list is the number
+of rows: three.
+
+124
+00:07:37,644 --> 00:07:39,265
+One index gives a whole row.
+
+125
+00:07:39,715 --> 00:07:45,284
+And two indexes, one after the other, give
+a single pixel. First the row, then the
+
+126
+00:07:45,284 --> 00:07:50,446
+position in that row. Row zero, position
+one, is two hundred and fifty-five.
+
+127
+00:07:50,896 --> 00:07:56,028
+In Unit 6, you will meet num pie arrays,
+which store grids like this far more
+
+128
+00:07:56,028 --> 00:08:00,027
+efficiently. But the idea of rows inside a
+list starts here.
+
+129
+00:08:01,177 --> 00:08:06,126
+Python has one more sequence, which you
+will see in every A I library: the tuple.
+
+130
+00:08:06,576 --> 00:08:11,483
+A tuple is written with round brackets. It
+works like a list that cannot be changed.
+
+131
+00:08:11,933 --> 00:08:16,737
+It is used for small, fixed groups of
+values that belong together, such as the
+
+132
+00:08:16,737 --> 00:08:20,125
+shape of an image: twenty-eight pixels by
+twenty-eight.
+
+133
+00:08:20,575 --> 00:08:22,537
+You index a tuple just like a list.
+
+134
+00:08:22,987 --> 00:08:28,209
+And you can unpack it: one line gives each
+value its own name. You have already used
+
+135
+00:08:28,209 --> 00:08:30,945
+this idea, in a for loop with two
+variables.
+
+136
+00:08:32,095 --> 00:08:36,803
+Let's work through an example. A loss
+starts at one point zero, and halves in
+
+137
+00:08:36,803 --> 00:08:38,025
+each of four epochs.
+
+138
+00:08:38,475 --> 00:08:43,073
+We'll store the loss after every epoch in
+a list. Then we'll print the list, and its
+
+139
+00:08:43,073 --> 00:08:43,894
+smallest value.
+
+140
+00:08:45,044 --> 00:08:46,239
+Here is the program.
+
+141
+00:08:46,689 --> 00:08:50,358
+We create an empty list before the loop,
+and set the starting loss.
+
+142
+00:08:50,808 --> 00:08:52,237
+The loop runs four times.
+
+143
+00:08:52,687 --> 00:08:56,250
+Each round halves the loss, and appends
+the new value to the list.
+
+144
+00:08:56,700 --> 00:08:59,409
+After the loop, we print the history, and
+its minimum.
+
+145
+00:09:00,559 --> 00:09:03,119
+Let's trace the loop. One row for each
+round.
+
+146
+00:09:03,569 --> 00:09:08,007
+Round one. The loss becomes zero point
+five, and the list has one item.
+
+147
+00:09:08,457 --> 00:09:11,123
+Round two. Zero point two five is
+appended.
+
+148
+00:09:11,573 --> 00:09:13,813
+Round three. Zero point one two five.
+
+149
+00:09:14,263 --> 00:09:19,675
+Round four. Zero point zero six two five.
+The list now has four items, and the
+
+150
+00:09:19,675 --> 00:09:21,410
+smallest is the last one.
+
+151
+00:09:22,560 --> 00:09:28,043
+The result: a list of four losses, with a
+minimum of zero point zero six two five.
+
+152
+00:09:28,493 --> 00:09:33,200
+A tip. Create the empty list before the
+loop. Inside the loop, it would be emptied
+
+153
+00:09:33,200 --> 00:09:34,061
+in every round.
+
+154
+00:09:34,511 --> 00:09:39,119
+Another tip. A list like this is exactly
+what a training chart is drawn from.
+
+155
+00:09:40,269 --> 00:09:41,591
+Three mistakes to avoid.
+
+156
+00:09:42,041 --> 00:09:46,879
+First, storing the result of append.
+Append changes the list, and returns
+
+157
+00:09:46,879 --> 00:09:50,788
+nothing, so your list is replaced by the
+empty value, None.
+
+158
+00:09:51,238 --> 00:09:53,094
+Second, the same mistake with sort.
+
+159
+00:09:53,544 --> 00:09:56,296
+Third, expecting b equals a to make a
+copy.
+
+160
+00:09:57,446 --> 00:09:58,235
+Your turn.
+
+161
+00:09:58,685 --> 00:10:02,973
+We append, remove, and then sort in
+reverse. What does this program print?
+
+162
+00:10:03,423 --> 00:10:04,597
+Pause and trace it.
+
+163
+00:10:05,047 --> 00:10:10,438
+After append, the list is four, one, five,
+two, three. Removing one, and popping the
+
+164
+00:10:10,438 --> 00:10:12,620
+last item, leaves four, five, two.
+
+165
+00:10:13,070 --> 00:10:15,331
+Sorted in reverse, that is five, four,
+two.
+
+166
+00:10:16,481 --> 00:10:18,401
+Lesson 3. Looping over lists.
+
+167
+00:10:18,851 --> 00:10:23,534
+A list and a for loop belong together. The
+loop visits every item, and you decide
+
+168
+00:10:23,534 --> 00:10:24,633
+what to do with it.
+
+169
+00:10:25,783 --> 00:10:31,132
+In Unit 2, a for loop visited the numbers
+of a range, or the characters of a string.
+
+170
+00:10:31,132 --> 00:10:34,380
+It visits the items of a list in just the
+same way.
+
+171
+00:10:34,830 --> 00:10:37,006
+Read it as: for each label, in labels.
+
+172
+00:10:37,456 --> 00:10:42,021
+The body runs once for each item, and the
+variable label holds that item.
+
+173
+00:10:42,471 --> 00:10:44,882
+So we get each label in capitals, in
+order.
+
+174
+00:10:45,332 --> 00:10:49,887
+Notice the names. The list has a plural
+name, and the loop variable has the
+
+175
+00:10:49,887 --> 00:10:52,863
+singular. It makes the code read like a
+sentence.
+
+176
+00:10:54,013 --> 00:10:59,130
+Sometimes you need the position as well as
+the item. The function enumerate gives you
+
+177
+00:10:59,130 --> 00:10:59,431
+both.
+
+178
+00:10:59,881 --> 00:11:04,452
+The loop now has two variables. The first
+receives the index, and the second
+
+179
+00:11:04,452 --> 00:11:05,535
+receives the item.
+
+180
+00:11:05,985 --> 00:11:09,761
+So each round prints a number and a label,
+starting from zero.
+
+181
+00:11:10,211 --> 00:11:15,227
+In A I, this is how you report which
+example went wrong: example number seven
+
+182
+00:11:15,227 --> 00:11:17,443
+was a dog, but the model said cat.
+
+183
+00:11:18,593 --> 00:11:23,705
+Very often, a loop builds a new list from
+an old one. First, filtering: keeping only
+
+184
+00:11:23,705 --> 00:11:24,801
+some of the items.
+
+185
+00:11:25,251 --> 00:11:27,405
+We start with an empty list called passed.
+
+186
+00:11:27,855 --> 00:11:29,242
+The loop looks at each score.
+
+187
+00:11:29,692 --> 00:11:33,724
+If the score is at least zero point six,
+we append it to the new list.
+
+188
+00:11:34,174 --> 00:11:39,134
+Two of the four scores pass. It is the
+accumulator pattern from Unit 2, with a
+
+189
+00:11:39,134 --> 00:11:40,723
+list in place of a total.
+
+190
+00:11:41,873 --> 00:11:46,764
+This pattern is so common that Python has
+a short form for it, called a list
+
+191
+00:11:46,764 --> 00:11:49,596
+comprehension. It builds a list in one
+line.
+
+192
+00:11:50,046 --> 00:11:55,362
+Read it from the middle. For each p in
+pixels, calculate p divided by two hundred
+
+193
+00:11:55,362 --> 00:11:58,643
+and fifty-five. Collect the results in a
+new list.
+
+194
+00:11:59,093 --> 00:12:04,039
+Images store brightness as numbers from
+zero to two hundred and fifty-five.
+
+195
+00:12:04,039 --> 00:12:09,380
+Dividing by two hundred and fifty-five
+scales them to between zero and one, which
+
+196
+00:12:09,380 --> 00:12:11,424
+is what neural networks prefer.
+
+197
+00:12:11,874 --> 00:12:17,122
+A comprehension can also filter, with an
+if at the end. This keeps only the pixels
+
+198
+00:12:17,122 --> 00:12:18,786
+brighter than one hundred.
+
+199
+00:12:19,236 --> 00:12:24,261
+You will see comprehensions everywhere in
+A I code. For now, it is enough to be able
+
+200
+00:12:24,261 --> 00:12:25,039
+to read them.
+
+201
+00:12:26,189 --> 00:12:29,986
+One string method gives you a list, and A
+I uses it all the time.
+
+202
+00:12:30,436 --> 00:12:35,154
+Split cuts a string into words, wherever
+there is a space, and returns them as a
+
+203
+00:12:35,154 --> 00:12:35,449
+list.
+
+204
+00:12:35,899 --> 00:12:38,267
+The sentence becomes a list of three
+strings.
+
+205
+00:12:38,717 --> 00:12:43,881
+And now everything you know about lists
+works on text. We can count the words, or
+
+206
+00:12:43,881 --> 00:12:48,789
+take the last one. Cutting text into
+pieces is the first thing every language
+
+207
+00:12:48,789 --> 00:12:49,491
+model does.
+
+208
+00:12:50,641 --> 00:12:54,904
+Let's work through an example. A
+classifier made four predictions, and we
+
+209
+00:12:54,904 --> 00:12:56,657
+have the four correct answers.
+
+210
+00:12:57,107 --> 00:13:00,179
+How many predictions are correct, and what
+is the accuracy?
+
+211
+00:13:01,329 --> 00:13:02,523
+Here is the program.
+
+212
+00:13:02,973 --> 00:13:07,577
+We have two lists of the same length, so
+we need to look at the same position in
+
+213
+00:13:07,577 --> 00:13:11,144
+both. For that, we loop over the indexes:
+range of the length.
+
+214
+00:13:11,594 --> 00:13:15,967
+When the prediction and the answer at
+index i are equal, we count one more.
+
+215
+00:13:16,417 --> 00:13:19,489
+Then we print the count, and the accuracy
+as a percentage.
+
+216
+00:13:20,639 --> 00:13:22,986
+Let's trace it. One row for each index.
+
+217
+00:13:23,436 --> 00:13:27,105
+Index zero. Cat and cat. Equal, so correct
+becomes one.
+
+218
+00:13:27,555 --> 00:13:30,414
+Index one. Dog and dog. Correct becomes
+two.
+
+219
+00:13:30,864 --> 00:13:35,774
+Index two. The model said cat, but the
+answer is dog. Not equal, so the count
+
+220
+00:13:35,774 --> 00:13:36,603
+stays at two.
+
+221
+00:13:37,053 --> 00:13:40,018
+Index three. Bird and bird. Correct
+becomes three.
+
+222
+00:13:40,468 --> 00:13:42,708
+Three out of four is seventy-five percent.
+
+223
+00:13:43,858 --> 00:13:47,933
+The result: three of four correct, an
+accuracy of seventy-five percent.
+
+224
+00:13:48,383 --> 00:13:53,183
+A tip. Loop over the items when you have
+one list. Loop over the indexes when you
+
+225
+00:13:53,183 --> 00:13:55,316
+need the same position in two lists.
+
+226
+00:13:55,766 --> 00:14:00,365
+Another tip. This small loop is how
+accuracy is really measured: compare each
+
+227
+00:14:00,365 --> 00:14:02,635
+prediction with its answer, and count.
+
+228
+00:14:03,785 --> 00:14:05,108
+Three mistakes to avoid.
+
+229
+00:14:05,558 --> 00:14:10,557
+First, adding or removing items from a
+list while you are looping over it. Build
+
+230
+00:14:10,557 --> 00:14:11,745
+a new list instead.
+
+231
+00:14:12,195 --> 00:14:17,133
+Second, looping over the length itself. A
+number is not a sequence. You need range
+
+232
+00:14:17,133 --> 00:14:17,976
+of the length.
+
+233
+00:14:18,426 --> 00:14:21,477
+Third, mixing up the index with the item
+at that index.
+
+234
+00:14:22,627 --> 00:14:23,416
+Your turn.
+
+235
+00:14:23,866 --> 00:14:28,400
+This loop doubles each number, and keeps
+the result only if it is above fifteen.
+
+236
+00:14:28,400 --> 00:14:29,477
+What does it print?
+
+237
+00:14:29,927 --> 00:14:31,100
+Pause and trace it.
+
+238
+00:14:31,550 --> 00:14:36,753
+Five doubles to ten, which is not kept.
+Ten doubles to twenty, and twenty doubles
+
+239
+00:14:36,753 --> 00:14:37,331
+to forty.
+
+240
+00:14:37,781 --> 00:14:40,405
+So it prints a list containing twenty and
+forty.
+
+241
+00:14:41,555 --> 00:14:43,155
+Lesson 4. Dictionaries.
+
+242
+00:14:43,605 --> 00:14:48,917
+A list finds a value by its position. A
+dictionary finds a value by a name, called
+
+243
+00:14:48,917 --> 00:14:53,775
+a key. It works like a real dictionary:
+you look up a word, and you get its
+
+244
+00:14:53,775 --> 00:14:54,293
+meaning.
+
+245
+00:14:55,443 --> 00:15:00,936
+We write a dictionary with curly brackets.
+Each entry is a pair: a key, a colon, and
+
+246
+00:15:00,936 --> 00:15:01,459
+a value.
+
+247
+00:15:01,909 --> 00:15:07,550
+This dictionary describes a model. It has
+three keys: name, layers and accuracy. It
+
+248
+00:15:07,550 --> 00:15:10,336
+is common to write one pair on each line.
+
+249
+00:15:10,786 --> 00:15:15,223
+To get a value, we put its key in square
+brackets. The name is cat detector.
+
+250
+00:15:15,673 --> 00:15:18,020
+The accuracy is zero point eight seven.
+
+251
+00:15:18,470 --> 00:15:20,689
+And the length is the number of pairs:
+three.
+
+252
+00:15:21,839 --> 00:15:23,119
+So when do you use which?
+
+253
+00:15:23,569 --> 00:15:27,323
+Use a list for a sequence of similar
+things, where the order matters.
+
+254
+00:15:27,773 --> 00:15:30,120
+You reach an item by its position, a
+number.
+
+255
+00:15:30,570 --> 00:15:32,661
+Scores, losses, words in a sentence.
+
+256
+00:15:33,111 --> 00:15:36,033
+Use a dictionary for named pieces of
+information.
+
+257
+00:15:36,483 --> 00:15:39,193
+You reach a value by its key, usually a
+string.
+
+258
+00:15:39,643 --> 00:15:44,059
+The settings of a model, the count for
+each word, the name for each class number.
+
+259
+00:15:45,209 --> 00:15:47,790
+A dictionary can change, just as a list
+can.
+
+260
+00:15:48,240 --> 00:15:51,952
+Assign to a key that does not exist yet,
+and a new pair is added.
+
+261
+00:15:52,402 --> 00:15:57,477
+Assign to a key that does exist, and its
+value is replaced. Each key can appear
+
+262
+00:15:57,477 --> 00:15:58,119
+only once.
+
+263
+00:15:58,569 --> 00:16:03,156
+Printing shows all the pairs. The model
+now has three keys, and sixteen layers.
+
+264
+00:16:04,306 --> 00:16:06,909
+What happens when you ask for a key that
+is not there?
+
+265
+00:16:07,359 --> 00:16:12,244
+First, you can check. The word in asks
+whether a key is in the dictionary. Cat
+
+266
+00:16:12,244 --> 00:16:13,247
+is. Bird is not.
+
+267
+00:16:13,697 --> 00:16:18,393
+The get method looks a key up safely. If
+the key is missing, it gives back the
+
+268
+00:16:18,393 --> 00:16:20,801
+special value None, instead of an error.
+
+269
+00:16:21,251 --> 00:16:24,856
+You can also give get a second value, to
+use as the default.
+
+270
+00:16:25,306 --> 00:16:29,359
+But square brackets with a missing key
+stop the program, with a key error.
+
+271
+00:16:30,509 --> 00:16:32,515
+A few more tools complete the picture.
+
+272
+00:16:32,965 --> 00:16:37,957
+The keys method gives all the keys, and
+the values method gives all the values.
+
+273
+00:16:37,957 --> 00:16:41,306
+Wrapping them in list turns them into
+ordinary lists.
+
+274
+00:16:41,756 --> 00:16:46,256
+So you can take the values of a
+dictionary, and use sum, min or max on
+
+275
+00:16:46,256 --> 00:16:46,577
+them.
+
+276
+00:16:47,027 --> 00:16:51,235
+And the word del removes a pair
+completely. Here the learning rate is
+
+277
+00:16:51,235 --> 00:16:53,065
+deleted, and two pairs remain.
+
+278
+00:16:54,215 --> 00:16:58,829
+Let's work through an example. A
+classifier does not output words. It
+
+279
+00:16:58,829 --> 00:17:02,172
+outputs class numbers: here, two, zero,
+one, zero.
+
+280
+00:17:02,622 --> 00:17:08,002
+Zero means cat, one means dog, and two
+means bird. Let's convert the outputs into
+
+281
+00:17:08,002 --> 00:17:09,065
+a list of names.
+
+282
+00:17:10,215 --> 00:17:11,409
+Here is the program.
+
+283
+00:17:11,859 --> 00:17:16,720
+The dictionary holds the lookup. Notice
+that the keys are numbers this time. Keys
+
+284
+00:17:16,720 --> 00:17:18,281
+do not have to be strings.
+
+285
+00:17:18,731 --> 00:17:20,672
+We start an empty list for the names.
+
+286
+00:17:21,122 --> 00:17:24,621
+For each number in the outputs, we look up
+its name, and append it.
+
+287
+00:17:25,071 --> 00:17:27,055
+The result is bird, cat, dog, cat.
+
+288
+00:17:28,205 --> 00:17:29,293
+Let's trace the loop.
+
+289
+00:17:29,743 --> 00:17:32,473
+The first output is two. Names of two is
+bird.
+
+290
+00:17:32,923 --> 00:17:34,843
+The second is zero. That is cat.
+
+291
+00:17:35,293 --> 00:17:36,680
+The third is one: dog.
+
+292
+00:17:37,130 --> 00:17:41,768
+And the fourth is zero again: cat. The
+same key can be looked up as often as you
+
+293
+00:17:41,768 --> 00:17:42,058
+like.
+
+294
+00:17:43,208 --> 00:17:45,064
+The result: bird, cat, dog, cat.
+
+295
+00:17:45,514 --> 00:17:50,855
+A tip. A dictionary can replace a long if,
+el if chain. One lookup instead of many
+
+296
+00:17:50,855 --> 00:17:51,637
+comparisons.
+
+297
+00:17:52,087 --> 00:17:56,585
+Another tip. Every real classifier comes
+with a lookup like this, from class
+
+298
+00:17:56,585 --> 00:17:57,591
+numbers to names.
+
+299
+00:17:58,741 --> 00:18:00,063
+Three mistakes to avoid.
+
+300
+00:18:00,513 --> 00:18:04,929
+First, asking for a missing key with
+square brackets. Check with in, or use
+
+301
+00:18:04,929 --> 00:18:05,164
+get.
+
+302
+00:18:05,614 --> 00:18:10,540
+Second, forgetting the quotation marks
+around a string key. Python then looks for
+
+303
+00:18:10,540 --> 00:18:12,121
+a variable with that name.
+
+304
+00:18:12,571 --> 00:18:17,520
+Third, expecting two entries with the same
+key. The second replaces the first.
+
+305
+00:18:18,670 --> 00:18:19,459
+Your turn.
+
+306
+00:18:19,909 --> 00:18:24,250
+We create a dictionary of settings, and
+then assign to two keys. What does the
+
+307
+00:18:24,250 --> 00:18:25,029
+program print?
+
+308
+00:18:25,479 --> 00:18:26,418
+Pause and think.
+
+309
+00:18:26,868 --> 00:18:31,625
+The key epochs is new, so a pair is added.
+The dictionary now has three pairs.
+
+310
+00:18:32,075 --> 00:18:35,787
+The key batch exists, so its value is
+replaced by sixty-four.
+
+311
+00:18:36,937 --> 00:18:39,753
+Lesson 5. Looping and counting with
+dictionaries.
+
+312
+00:18:40,203 --> 00:18:45,291
+Dictionaries are the natural tool for
+summarising data: how many of each label,
+
+313
+00:18:45,291 --> 00:18:47,094
+how often each word appears.
+
+314
+00:18:48,244 --> 00:18:52,532
+A for loop over a dictionary visits its
+keys, in the order they were added.
+
+315
+00:18:52,982 --> 00:18:55,158
+So this loop prints cat, dog and bird.
+
+316
+00:18:55,608 --> 00:19:00,133
+To get the key and the value together,
+loop over the items method. It gives a
+
+317
+00:19:00,133 --> 00:19:04,483
+pair in each round, so the loop has two
+variables, just as with enumerate.
+
+318
+00:19:04,933 --> 00:19:07,215
+Now each round has the label, and its
+score.
+
+319
+00:19:08,365 --> 00:19:13,613
+Here is one of the most useful patterns in
+all of data work: counting how often each
+
+320
+00:19:13,613 --> 00:19:14,488
+value appears.
+
+321
+00:19:14,938 --> 00:19:16,794
+We start with an empty dictionary.
+
+322
+00:19:17,244 --> 00:19:22,026
+For each label, we look up its current
+count. If the label is not there yet, get
+
+323
+00:19:22,026 --> 00:19:22,684
+gives zero.
+
+324
+00:19:23,134 --> 00:19:26,121
+Then we add one, and store the new count
+under that label.
+
+325
+00:19:26,571 --> 00:19:31,710
+The first cat gives zero plus one. The
+next cat finds one, and makes it two. In
+
+326
+00:19:31,710 --> 00:19:34,443
+the end, we have three cats, and two dogs.
+
+327
+00:19:35,593 --> 00:19:39,923
+Once you have counts, the next question is
+usually: which is the most common?
+
+328
+00:19:40,373 --> 00:19:42,955
+We use the best so far pattern from Unit
+2.
+
+329
+00:19:43,405 --> 00:19:45,623
+The loop visits each label, with its
+count.
+
+330
+00:19:46,073 --> 00:19:50,575
+If this count beats the best count so far,
+we remember the label, and the count.
+
+331
+00:19:51,025 --> 00:19:52,369
+Bird wins, with five.
+
+332
+00:19:53,519 --> 00:19:58,436
+Finally, the two structures work together.
+A dataset is very often a list of
+
+333
+00:19:58,436 --> 00:20:01,412
+dictionaries: one dictionary for each
+example.
+
+334
+00:20:01,862 --> 00:20:07,281
+Here are three film reviews. Each one has
+a text, and a label: positive or negative.
+
+335
+00:20:07,731 --> 00:20:10,312
+The length of the list is the number of
+examples.
+
+336
+00:20:10,762 --> 00:20:15,562
+To reach one value, use two sets of
+brackets. First the index of the example,
+
+337
+00:20:15,562 --> 00:20:16,373
+then the key.
+
+338
+00:20:16,823 --> 00:20:21,782
+And a loop with an if selects the rows we
+want. Here, the texts of the positive
+
+339
+00:20:21,782 --> 00:20:22,284
+reviews.
+
+340
+00:20:23,434 --> 00:20:27,744
+Let's work through an example. Here is a
+sentence: the cat saw the dog and the
+
+341
+00:20:27,744 --> 00:20:28,021
+bird.
+
+342
+00:20:28,471 --> 00:20:32,780
+How many times does the word, the, appear?
+And how many different words are there?
+
+343
+00:20:33,930 --> 00:20:35,125
+Here is the program.
+
+344
+00:20:35,575 --> 00:20:39,927
+Split turns the sentence into a list of
+words, and the loop visits each one.
+
+345
+00:20:40,377 --> 00:20:44,302
+For each word, we take its count so far,
+or zero, and add one.
+
+346
+00:20:44,752 --> 00:20:47,461
+The count for the word, the, answers the
+first question.
+
+347
+00:20:47,911 --> 00:20:52,116
+And the length of the dictionary is the
+number of different words, because each
+
+348
+00:20:52,116 --> 00:20:53,287
+key appears only once.
+
+349
+00:20:54,437 --> 00:20:56,165
+Let's trace the first five words.
+
+350
+00:20:56,615 --> 00:21:01,202
+The. It is not in the dictionary, so get
+gives zero. Its count becomes one.
+
+351
+00:21:01,652 --> 00:21:03,039
+Cat. New as well. One.
+
+352
+00:21:03,489 --> 00:21:04,299
+Saw. One.
+
+353
+00:21:04,749 --> 00:21:08,312
+The, again. This time get finds one, so
+the count becomes two.
+
+354
+00:21:08,762 --> 00:21:13,756
+Dog. One. The loop carries on like this to
+the end. The third, the, takes that count
+
+355
+00:21:13,756 --> 00:21:16,847
+to three, and the dictionary finishes with
+six keys.
+
+356
+00:21:17,997 --> 00:21:22,136
+The result: the word, the, appears three
+times, and there are six different words.
+
+357
+00:21:22,586 --> 00:21:27,031
+A tip. The counting line is worth learning
+by heart. You will write it again and
+
+358
+00:21:27,031 --> 00:21:27,365
+again.
+
+359
+00:21:27,815 --> 00:21:32,368
+Another tip. The keys of this dictionary
+are the vocabulary of the text: every
+
+360
+00:21:32,368 --> 00:21:34,236
+different word that it contains.
+
+361
+00:21:35,386 --> 00:21:36,709
+Three mistakes to avoid.
+
+362
+00:21:37,159 --> 00:21:42,311
+First, adding one to a count that does not
+exist yet. That gives a key error. Use
+
+363
+00:21:42,311 --> 00:21:44,092
+get, with a default of zero.
+
+364
+00:21:44,542 --> 00:21:47,614
+Second, creating the empty dictionary
+inside the loop.
+
+365
+00:21:48,064 --> 00:21:52,731
+Third, looping over a dictionary, and
+expecting the values. A plain loop gives
+
+366
+00:21:52,731 --> 00:21:53,269
+the keys.
+
+367
+00:21:54,419 --> 00:21:55,209
+Your turn.
+
+368
+00:21:55,659 --> 00:22:00,091
+A string is a sequence of characters, so
+this loop counts the letters of the word
+
+369
+00:22:00,091 --> 00:22:01,568
+banana. What does it print?
+
+370
+00:22:02,018 --> 00:22:03,191
+Pause and trace it.
+
+371
+00:22:03,641 --> 00:22:06,735
+The letter b appears once, a three times,
+and n twice.
+
+372
+00:22:07,185 --> 00:22:11,067
+The keys appear in the order they were
+first seen: b, then a, then n.
+
+373
+00:22:12,217 --> 00:22:15,652
+Now let's put Unit 3 together with one
+complete program.
+
+374
+00:22:16,102 --> 00:22:21,128
+It uses everything from this unit: lists,
+loops over lists, dictionaries, counting,
+
+375
+00:22:21,128 --> 00:22:21,734
+and split.
+
+376
+00:22:22,884 --> 00:22:27,811
+Here is the problem. A language model
+cannot read words. It can only work with
+
+377
+00:22:27,811 --> 00:22:32,548
+numbers. So before any training, every
+word has to be replaced by a number.
+
+378
+00:22:32,998 --> 00:22:37,934
+We have three short film reviews. We want
+to count the words, build the vocabulary,
+
+379
+00:22:37,934 --> 00:22:42,811
+give each word an i d number, and then use
+those numbers to encode a new sentence.
+
+380
+00:22:43,261 --> 00:22:45,629
+We'll plan it in four steps. Count the
+words.
+
+381
+00:22:46,079 --> 00:22:48,938
+Build the vocabulary. Give each word an i
+d.
+
+382
+00:22:49,388 --> 00:22:50,668
+And encode a sentence.
+
+383
+00:22:51,818 --> 00:22:54,335
+Step one. Count the words, from Lesson 5.
+
+384
+00:22:54,785 --> 00:22:56,556
+The reviews are a list of strings.
+
+385
+00:22:57,006 --> 00:23:01,315
+We need two loops, one inside the other.
+The outer loop visits each review.
+
+386
+00:23:01,765 --> 00:23:06,149
+The inner loop visits each word of that
+review. We make the review lower case
+
+387
+00:23:06,149 --> 00:23:10,533
+first, so that Good with a capital, and
+good without, count as the same word.
+
+388
+00:23:10,983 --> 00:23:12,583
+And inside, the counting line.
+
+389
+00:23:13,733 --> 00:23:14,971
+Steps two and three.
+
+390
+00:23:15,421 --> 00:23:20,777
+The vocabulary is the list of different
+words. Sorted, given a dictionary, returns
+
+391
+00:23:20,777 --> 00:23:22,802
+its keys in alphabetical order.
+
+392
+00:23:23,252 --> 00:23:26,772
+Next, a second dictionary, to hold the i d
+of each word.
+
+393
+00:23:27,222 --> 00:23:32,740
+Enumerate gives each word its position in
+the vocabulary, and we store that position
+
+394
+00:23:32,740 --> 00:23:37,142
+as the i d. The first word gets zero, the
+next gets one, and so on.
+
+395
+00:23:38,292 --> 00:23:41,961
+Step four. Encode a sentence, with the
+pattern from Lesson 4.
+
+396
+00:23:42,411 --> 00:23:43,777
+We start an empty list.
+
+397
+00:23:44,227 --> 00:23:47,981
+For each word of the sentence, we look up
+its i d, and append it.
+
+398
+00:23:48,431 --> 00:23:53,111
+The sentence has become a list of numbers.
+That list is what a model actually
+
+399
+00:23:53,111 --> 00:23:53,658
+receives.
+
+400
+00:23:54,808 --> 00:23:57,368
+Here is the complete program, and a real
+run.
+
+401
+00:23:57,818 --> 00:24:03,171
+The vocabulary has five words. In
+alphabetical order, they are bad, cast,
+
+402
+00:24:03,171 --> 00:24:08,378
+film, fun and good. So bad has the i d
+zero, and good has the i d four.
+
+403
+00:24:08,828 --> 00:24:13,340
+Good was counted three times, even though
+one of them was written with a capital
+
+404
+00:24:13,340 --> 00:24:13,735
+letter.
+
+405
+00:24:14,185 --> 00:24:19,738
+And the sentence, good fun, is encoded as
+four, three: the i d of good, then the i d
+
+406
+00:24:19,738 --> 00:24:20,201
+of fun.
+
+407
+00:24:20,651 --> 00:24:25,135
+Fourteen lines of Python, and you have
+built a small version of the tool at the
+
+408
+00:24:25,135 --> 00:24:26,837
+front of every language model.
+
+409
+00:24:27,987 --> 00:24:30,227
+Compare this with a real language model.
+
+410
+00:24:30,677 --> 00:24:35,541
+A real model also has a vocabulary, but
+with tens of thousands of entries.
+
+411
+00:24:35,991 --> 00:24:41,021
+Its entries are tokens, which are often
+pieces of words, as you saw in our Intro
+
+412
+00:24:41,021 --> 00:24:41,901
+to A I course.
+
+413
+00:24:42,351 --> 00:24:46,788
+It keeps the same kind of dictionary, from
+each token to its i d number.
+
+414
+00:24:47,238 --> 00:24:52,389
+And every prompt you type is encoded into
+a list of numbers before the model sees
+
+415
+00:24:52,389 --> 00:24:57,222
+it. The scale is different. The idea is
+exactly the one you just programmed.
+
+416
+00:24:58,372 --> 00:25:00,228
+Here are the key terms from this unit.
+
+417
+00:25:00,678 --> 00:25:04,091
+A list is an ordered collection of items,
+reached by index.
+
+418
+00:25:04,541 --> 00:25:08,488
+A dictionary is a collection of key and
+value pairs, reached by key.
+
+419
+00:25:08,938 --> 00:25:11,199
+A method such as append changes a list.
+
+420
+00:25:11,649 --> 00:25:14,465
+A list comprehension builds a list in one
+line.
+
+421
+00:25:14,915 --> 00:25:18,179
+And a vocabulary is the set of different
+words in a text.
+
+422
+00:25:19,329 --> 00:25:21,143
+Here is Unit 3 in four lines.
+
+423
+00:25:21,593 --> 00:25:26,478
+A list keeps items in order. You index it,
+slice it, change it, and append to it.
+
+424
+00:25:26,928 --> 00:25:30,149
+A for loop visits every item, and can
+build a new list.
+
+425
+00:25:30,599 --> 00:25:32,946
+A dictionary looks a value up by its key.
+
+426
+00:25:33,396 --> 00:25:36,596
+And the counting pattern turns raw data
+into a summary.
+
+427
+00:25:37,746 --> 00:25:39,282
+One last question for you.
+
+428
+00:25:39,732 --> 00:25:44,481
+The program encodes, good fun. What
+happens if we try to encode, good story,
+
+429
+00:25:44,481 --> 00:25:46,793
+instead? And how could you handle it?
+
+430
+00:25:47,243 --> 00:25:48,182
+Pause and think.
+
+431
+00:25:48,632 --> 00:25:53,197
+It stops with a key error, because the
+word story is not in the vocabulary.
+
+432
+00:25:53,647 --> 00:25:58,614
+One answer is to use get, with a default
+such as minus one. Real models do
+
+433
+00:25:58,614 --> 00:26:02,842
+something similar: they keep a special
+token for unknown words.
+
+434
+00:26:03,992 --> 00:26:07,683
+That's Unit 3. You can now store, search
+and summarise data.
+
+435
+00:26:08,133 --> 00:26:11,013
+If this helped, subscribe to Sigma AI
+Academy.
+
+436
+00:26:11,463 --> 00:26:14,492
+Next up is Unit 4: functions and modules.
+

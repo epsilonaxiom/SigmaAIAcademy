@@ -1,0 +1,91 @@
+Learn the two data structures that hold almost all data in Python AI code. See how lists store values in order, how to index, slice, change, sort and loop over them, how list comprehensions build new lists, how dictionaries look values up by key, and how to count with a dictionary. Every lesson is followed by a step-by-step worked example with a trace table, tips and a practice question, and the video ends with one complete program that turns text into numbers, the first step of every language model. Every program shown has been run, and its real output is on screen.
+
+Course: Python Programming for AI · Unit 3: Lists and Dictionaries
+Previous: Python Programming for AI, Unit 2: Decisions and Loops
+Next: Python Programming for AI, Unit 4: Functions and Modules
+
+0:00 Introduction
+0:40 Lesson 1: Lists
+0:54 Creating a list
+1:19 Indexing and slicing
+1:51 Lists can change
+2:20 IndexError
+2:41 Strings and lists compared
+3:16 Worked example: read a training history
+3:29 The program
+3:50 Step by step
+4:18 Result and tips
+4:39 Common mistakes
+4:57 Your turn
+5:13 Lesson 2: Changing and measuring lists
+5:24 append
+5:48 insert, remove, pop
+6:13 sum, min, max, in
+6:34 sorted() and sort()
+6:57 Names and copies
+7:22 Lists inside lists
+8:01 Tuples
+8:32 Worked example: record a training run
+8:45 The program
+9:00 Step by step
+9:22 Result and tips
+9:40 Common mistakes
+9:57 Your turn
+10:16 Lesson 3: Looping over lists
+10:54 enumerate
+11:18 Filtering a list
+11:41 List comprehensions
+12:26 split()
+12:50 Worked example: score a classifier
+13:01 The program
+13:20 Step by step
+13:43 Result and tips
+14:03 Common mistakes
+14:22 Your turn
+14:41 Lesson 4: Dictionaries
+14:55 Creating a dictionary
+15:21 List or dictionary?
+15:45 Adding and changing entries
+16:04 Missing keys and get()
+16:30 keys, values and del
+16:54 Worked example: from class numbers to names
+17:10 The program
+17:28 Step by step
+17:43 Result and tips
+17:58 Common mistakes
+18:18 Your turn
+18:36 Lesson 5: Looping and counting with dictionaries
+18:48 Looping over a dictionary
+19:08 Counting with a dictionary
+19:35 The most common value
+19:53 A list of dictionaries
+20:23 Worked example: count the words
+20:33 The program
+20:54 Step by step
+21:17 Result and tips
+21:35 Common mistakes
+21:54 Your turn
+22:12 Putting Unit 3 together: text into numbers
+22:22 The problem
+22:51 Step 1: count the words
+23:13 Steps 2 and 3: vocabulary and ids
+23:38 Step 4: encode a sentence
+23:54 The complete program
+24:27 The same pattern in real AI code
+24:58 Key terms from Unit 3
+25:19 Unit 3 in four lines
+25:37 Your turn
+
+Python Programming for AI, the complete course (8 units):
+• Unit 1: Getting Started with Python
+• Unit 2: Decisions and Loops
+▶ Unit 3: Lists and Dictionaries  (you are here)
+• Unit 4: Functions and Modules
+• Unit 5: Working with Text and Files
+• Unit 6: NumPy: Fast Math with Arrays
+• Unit 7: Pandas: Exploring Data
+• Unit 8: Your First Machine Learning Model
+Follow the whole course in order in the "Python Programming for AI (Full Course)" playlist.
+
+Sigma AI Academy teaches artificial intelligence from the ground up: what AI is, how machine learning and neural networks work, large language models, and how to build with AI.
+#Python #AI #LearnPython
