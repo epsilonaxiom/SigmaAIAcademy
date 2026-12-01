@@ -1,0 +1,84 @@
+Start the Large Language Models course here. A language model does one thing: it predicts the next word. In this unit you build a complete language model from scratch in plain Python, and it is small enough to understand completely. Turn text into words and pairs, count which word follows which, turn the counts into probabilities, and generate new sentences by sampling. Then learn how language models are scored, with loss and perplexity, see why unseen word pairs are a problem, and rebuild the very same model as a tiny neural network in PyTorch, trained with the loop from the Deep Learning course. Every lesson is followed by a step-by-step worked example with a trace table, tips and a practice question, and the video ends with one complete program. Every program shown has been run, and its real output is on screen.
+
+Course: Large Language Models · Unit 1: What Is a Language Model?
+Previous: Deep Learning and Neural Networks, Unit 8: A Complete Deep Learning Project
+Next: Large Language Models, Unit 2: Tokens and Tokenization
+
+0:00 Introduction
+0:41 Lesson 1: Predicting the next word
+1:20 The loop
+1:41 Why prediction is enough
+2:08 Four words to know
+2:43 Worked example: text, words and pairs
+2:55 A tiny text
+3:19 The vocabulary
+3:37 Pairs to learn from
+4:01 Step by step
+4:15 Result and tips
+4:32 Common mistakes
+4:52 Your turn
+5:06 Lesson 2: Counting: a bigram model
+5:44 Counting
+6:07 N-gram models
+6:32 Worked example: from counts to probabilities
+6:44 prob(a, b)
+7:07 A whole row
+7:38 How full is the table?
+8:10 Step by step
+8:28 Result and tips
+8:42 Common mistakes
+9:03 Your turn
+9:18 Lesson 3: Generating text
+9:49 generate
+10:15 Worked example: writing with the bigram model
+10:25 Sampling
+10:53 Greedy decoding
+11:26 One word of memory
+11:54 Step by step
+12:12 Result and tips
+12:26 Common mistakes
+12:45 Your turn
+13:02 Lesson 4: Scoring text: loss and perplexity
+13:13 Scoring a model
+13:50 Worked example: the loss of a sentence
+14:00 The probability of each step
+14:25 Loss and perplexity
+14:57 New sentences, and the whole text
+15:29 A pair it has never seen
+16:11 Step by step
+16:32 Result and tips
+16:53 Common mistakes
+17:14 Your turn
+17:32 Lesson 5: The same model as a neural network
+17:46 A table that learns
+18:21 Worked example: train the table
+18:34 Words to numbers
+19:07 Train the table
+19:46 What did it learn?
+20:10 Why the neural version?
+20:45 Step by step
+21:03 Result and tips
+21:21 Common mistakes
+21:42 Your turn
+22:00 Putting it all together: a complete language model
+22:23 Part 1: data
+22:35 Part 2: training
+22:47 Part 3: generate
+23:10 Part 4: score
+23:27 Small and large
+23:56 The road ahead
+24:22 Your turn
+
+Large Language Models, the complete course (8 units):
+▶ Unit 1: What Is a Language Model?  (you are here)
+• Unit 2: Tokens and Tokenization
+• Unit 3: A Neural Language Model
+• Unit 4: Self-Attention and the Transformer Block
+• Unit 5: Building a Small GPT
+• Unit 6: Generating Text: Sampling and Decoding
+• Unit 7: Pretraining, Fine-Tuning and Prompts
+• Unit 8: A Complete Language Model Project
+Follow the whole course in order in the "Large Language Models (Full Course)" playlist.
+
+Sigma AI Academy teaches artificial intelligence from the ground up: what AI is, how machine learning and neural networks work, large language models, and how to build with AI.
+#LLM #LanguageModels #AI
