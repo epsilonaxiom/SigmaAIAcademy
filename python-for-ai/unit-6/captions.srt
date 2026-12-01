@@ -1,0 +1,2060 @@
+1
+00:00:00,000 --> 00:00:02,048
+Welcome to Sigma AI Academy.
+
+2
+00:00:02,498 --> 00:00:08,066
+This is Python Programming for AI, Unit 6:
+Num pie, fast math with arrays.
+
+3
+00:00:08,516 --> 00:00:13,412
+A photo is a grid of numbers. A sound is a
+row of numbers. Inside a language model,
+
+4
+00:00:13,412 --> 00:00:18,368
+every word becomes a row of numbers too. A
+I is math on huge collections of numbers,
+
+5
+00:00:18,368 --> 00:00:23,205
+and Python lists are too slow for that.
+Num pie is the library that makes it fast.
+
+6
+00:00:23,205 --> 00:00:26,863
+Pandas, scikit-learn and pie torch are all
+built on its ideas.
+
+7
+00:00:27,313 --> 00:00:28,806
+First, you'll create arrays.
+
+8
+00:00:29,256 --> 00:00:31,496
+Then you'll do math on a whole array at
+once.
+
+9
+00:00:31,946 --> 00:00:34,442
+You'll pick out values with slices and
+masks.
+
+10
+00:00:34,892 --> 00:00:37,601
+You'll work with tables, as
+two-dimensional arrays.
+
+11
+00:00:38,051 --> 00:00:41,422
+And you'll meet statistics, the dot
+product, and random numbers.
+
+12
+00:00:41,872 --> 00:00:45,819
+After each lesson, we work through an
+example together, step by step.
+
+13
+00:00:46,969 --> 00:00:48,718
+Lesson 1. Creating arrays.
+
+14
+00:00:49,168 --> 00:00:54,408
+The heart of Num pie is one new data type:
+the array. It looks like a list, but it is
+
+15
+00:00:54,408 --> 00:00:56,443
+built for numbers, and for speed.
+
+16
+00:00:57,593 --> 00:01:00,238
+Let's compare a Python list with a Num pie
+array.
+
+17
+00:01:00,688 --> 00:01:04,853
+A list can hold anything: numbers,
+strings, even other lists, all mixed
+
+18
+00:01:04,853 --> 00:01:05,381
+together.
+
+19
+00:01:05,831 --> 00:01:07,133
+It can grow and shrink.
+
+20
+00:01:07,583 --> 00:01:11,209
+But math on a list needs a loop, and loops
+in Python are slow.
+
+21
+00:01:11,659 --> 00:01:15,350
+An array holds values of one single type,
+usually numbers.
+
+22
+00:01:15,800 --> 00:01:17,677
+Its size is fixed when you create it.
+
+23
+00:01:18,127 --> 00:01:23,193
+In return, math on the whole array happens
+in one step, and it can be a hundred times
+
+24
+00:01:23,193 --> 00:01:23,610
+faster.
+
+25
+00:01:24,760 --> 00:01:26,083
+Here is your first array.
+
+26
+00:01:26,533 --> 00:01:31,863
+We import Num pie, and give it the short
+name n p. Everyone uses this name, so
+
+27
+00:01:31,863 --> 00:01:34,255
+you'll see it in every A I program.
+
+28
+00:01:34,705 --> 00:01:37,287
+N p dot array turns a list into an array.
+
+29
+00:01:37,737 --> 00:01:42,153
+When printed, an array has no commas. That
+is how you can tell it from a list.
+
+30
+00:01:42,603 --> 00:01:45,931
+Its type is n d array, short for
+n-dimensional array.
+
+31
+00:01:46,381 --> 00:01:51,617
+Every array has a shape, and a data type.
+The shape, three comma, means one row of
+
+32
+00:01:51,617 --> 00:01:55,575
+three values. The d type, int sixty-four,
+means whole numbers.
+
+33
+00:01:56,725 --> 00:01:59,243
+An array has one type for all of its
+values.
+
+34
+00:01:59,693 --> 00:02:02,637
+A list of whole numbers becomes an array
+of integers.
+
+35
+00:02:03,087 --> 00:02:08,348
+If even one value has a decimal point, the
+whole array becomes floats. Look at the
+
+36
+00:02:08,348 --> 00:02:11,364
+output: two, with a dot, and three, with a
+dot.
+
+37
+00:02:11,814 --> 00:02:16,965
+You can also ask for a type yourself, with
+the d type argument. A I models nearly
+
+38
+00:02:16,965 --> 00:02:18,491
+always work with floats.
+
+39
+00:02:19,641 --> 00:02:23,993
+You don't always start from a list. Num
+pie can build common arrays for you.
+
+40
+00:02:24,443 --> 00:02:29,649
+Zeros makes an array filled with zeros.
+Models often start from arrays like this.
+
+41
+00:02:30,099 --> 00:02:31,613
+Ones does the same with ones.
+
+42
+00:02:32,063 --> 00:02:37,650
+A range works like range from Unit 2:
+start, stop, and step. But it returns an
+
+43
+00:02:37,650 --> 00:02:38,079
+array.
+
+44
+00:02:38,529 --> 00:02:44,268
+And lin space gives evenly spaced values
+between two ends. Here, five values from
+
+45
+00:02:44,268 --> 00:02:48,023
+zero to one. It is perfect for the x axis
+of a graph.
+
+46
+00:02:49,173 --> 00:02:53,631
+Why are arrays so important in A I?
+Because all data ends up as one.
+
+47
+00:02:54,081 --> 00:02:58,735
+A grey photo is a grid of brightness
+values, from zero to two hundred and
+
+48
+00:02:58,735 --> 00:02:59,436
+fifty-five.
+
+49
+00:02:59,886 --> 00:03:03,939
+A sound is a long row of measurements,
+thousands for every second.
+
+50
+00:03:04,389 --> 00:03:07,568
+A table of customers is rows and columns
+of numbers.
+
+51
+00:03:08,018 --> 00:03:12,942
+And inside a language model, every token
+becomes a row of numbers called an
+
+52
+00:03:12,942 --> 00:03:15,634
+embedding. Different data, one data type.
+
+53
+00:03:16,784 --> 00:03:21,392
+Let's work through an example. One row of
+a grey photo holds four pixels.
+
+54
+00:03:21,842 --> 00:03:26,525
+Before we do anything with new data, we
+inspect it: its shape, its type, and its
+
+55
+00:03:26,525 --> 00:03:26,877
+range.
+
+56
+00:03:28,027 --> 00:03:29,221
+Here is the program.
+
+57
+00:03:29,671 --> 00:03:32,082
+We create the array of four pixel values.
+
+58
+00:03:32,532 --> 00:03:35,199
+Shape and d type: four values, whole
+numbers.
+
+59
+00:03:35,649 --> 00:03:38,827
+Len and indexing work exactly as they do
+for a list.
+
+60
+00:03:39,277 --> 00:03:44,650
+And min and max are methods of the array.
+The values run from zero to two hundred
+
+61
+00:03:44,650 --> 00:03:47,768
+and fifty-five, the full range of a grey
+pixel.
+
+62
+00:03:48,918 --> 00:03:51,243
+Let's go through what we asked, and what
+we learned.
+
+63
+00:03:51,693 --> 00:03:54,424
+Shape told us there are four values in one
+row.
+
+64
+00:03:54,874 --> 00:03:56,751
+D type told us they are integers.
+
+65
+00:03:57,201 --> 00:04:01,937
+Min and max told us the range. Black is
+zero, and white is two hundred and
+
+66
+00:04:01,937 --> 00:04:02,641
+fifty-five.
+
+67
+00:04:03,791 --> 00:04:07,802
+The result: four integers, from zero to
+two hundred and fifty-five.
+
+68
+00:04:08,252 --> 00:04:13,339
+A tip. Print the shape and the d type
+whenever you load new data. Most bugs in A
+
+69
+00:04:13,339 --> 00:04:14,737
+I code are shape bugs.
+
+70
+00:04:15,187 --> 00:04:19,885
+Another tip. The comma in the shape, four
+comma, tells you the array has one
+
+71
+00:04:19,885 --> 00:04:23,038
+dimension. In Lesson 4, shapes get a
+second number.
+
+72
+00:04:24,188 --> 00:04:25,511
+Three mistakes to avoid.
+
+73
+00:04:25,961 --> 00:04:31,125
+First, forgetting the square brackets. N p
+dot array takes one list, not separate
+
+74
+00:04:31,125 --> 00:04:31,635
+numbers.
+
+75
+00:04:32,085 --> 00:04:37,285
+Second, mixing numbers and text in one
+array. Num pie turns everything into text,
+
+76
+00:04:37,285 --> 00:04:39,019
+and the math stops working.
+
+77
+00:04:39,469 --> 00:04:44,626
+Third, expecting an append method. An
+array has a fixed size. Collect values in
+
+78
+00:04:44,626 --> 00:04:47,042
+a list first, and convert at the end.
+
+79
+00:04:48,192 --> 00:04:48,981
+Your turn.
+
+80
+00:04:49,431 --> 00:04:52,994
+Two ready-made arrays are created. What
+does the program print?
+
+81
+00:04:53,444 --> 00:04:54,383
+Pause and think.
+
+82
+00:04:54,833 --> 00:04:58,075
+It prints the shape, three comma, and then
+float sixty-four.
+
+83
+00:04:58,525 --> 00:05:03,618
+A range of three gives zero, one, two:
+three values. And zeros always makes
+
+84
+00:05:03,618 --> 00:05:06,333
+floats, unless you ask for another type.
+
+85
+00:05:07,483 --> 00:05:09,446
+Lesson 2. Math on whole arrays.
+
+86
+00:05:09,896 --> 00:05:14,812
+This is the reason Num pie exists. You
+write the math once, and it is applied to
+
+87
+00:05:14,812 --> 00:05:15,549
+every value.
+
+88
+00:05:16,699 --> 00:05:19,878
+Let's multiply a list by two, and then an
+array by two.
+
+89
+00:05:20,328 --> 00:05:25,469
+For a list, times two means repeat. We get
+the three prices twice. That is not what
+
+90
+00:05:25,469 --> 00:05:26,088
+we wanted.
+
+91
+00:05:26,538 --> 00:05:28,351
+Now we turn the list into an array.
+
+92
+00:05:28,801 --> 00:05:32,641
+For an array, times two means: multiply
+every value by two.
+
+93
+00:05:33,091 --> 00:05:38,370
+The same goes for every operator. Plus
+five adds five to each value. Divided by
+
+94
+00:05:38,370 --> 00:05:43,648
+ten divides each value. One number is
+stretched across the whole array. Num pie
+
+95
+00:05:43,648 --> 00:05:45,251
+calls this broadcasting.
+
+96
+00:05:46,401 --> 00:05:49,111
+You can also combine two arrays of the
+same shape.
+
+97
+00:05:49,561 --> 00:05:54,011
+Plus adds them value by value: the first
+with the first, the second with the
+
+98
+00:05:54,011 --> 00:05:55,065
+second, and so on.
+
+99
+00:05:55,515 --> 00:05:57,861
+Times multiplies them value by value.
+
+100
+00:05:58,311 --> 00:06:01,405
+Division works the same way, and always
+gives floats.
+
+101
+00:06:01,855 --> 00:06:06,934
+And two stars square every value. To do
+this with lists, you would need a loop, or
+
+102
+00:06:06,934 --> 00:06:11,519
+a comprehension. Here there is none. This
+style is called vectorised code.
+
+103
+00:06:12,669 --> 00:06:17,746
+In Unit 4, you used the math module. Its
+functions take one number at a time.
+
+104
+00:06:18,196 --> 00:06:23,806
+Num pie has its own versions, which take a
+whole array. N p dot square root returns
+
+105
+00:06:23,806 --> 00:06:25,428
+all three roots at once.
+
+106
+00:06:25,878 --> 00:06:31,243
+N p dot exp raises e to each power. You'll
+need it for the sigmoid function, at the
+
+107
+00:06:31,243 --> 00:06:32,342
+end of this unit.
+
+108
+00:06:32,792 --> 00:06:38,265
+And n p dot round tidies an array for
+printing. Here it rounds three logarithms
+
+109
+00:06:38,265 --> 00:06:39,789
+to two decimal places.
+
+110
+00:06:40,939 --> 00:06:42,902
+Comparisons are vectorised too.
+
+111
+00:06:43,352 --> 00:06:48,777
+Asking whether the scores are greater than
+zero point five gives an array of true and
+
+112
+00:06:48,777 --> 00:06:50,883
+false, one answer for each score.
+
+113
+00:06:51,333 --> 00:06:56,338
+Now a neat trick. True counts as one, and
+false as zero. So the sum of the answers
+
+114
+00:06:56,338 --> 00:06:57,925
+counts how many were true.
+
+115
+00:06:58,375 --> 00:07:02,620
+And the mean of the answers is the
+fraction that were true. That is how
+
+116
+00:07:02,620 --> 00:07:07,164
+accuracy is calculated in real code: the
+mean of an array of true and false.
+
+117
+00:07:08,314 --> 00:07:09,978
+So why write vectorised code?
+
+118
+00:07:10,428 --> 00:07:15,559
+It is fast. The loop still happens, but
+inside Num pie, in compiled code, not in
+
+119
+00:07:15,559 --> 00:07:20,177
+Python. For a million values, the
+difference can be a factor of fifty or
+
+120
+00:07:20,177 --> 00:07:20,497
+more.
+
+121
+00:07:20,947 --> 00:07:24,297
+It is short. One line replaces a loop of
+three or four.
+
+122
+00:07:24,747 --> 00:07:26,560
+It reads like the math in a textbook.
+
+123
+00:07:27,010 --> 00:07:32,021
+There is one rule to remember. The shapes
+must fit: two arrays of the same shape, or
+
+124
+00:07:32,021 --> 00:07:33,751
+an array and a single number.
+
+125
+00:07:34,901 --> 00:07:40,043
+Let's work through an example. Models work
+best with small numbers, so pixel values
+
+126
+00:07:40,043 --> 00:07:43,264
+are usually brought into the range from
+zero to one.
+
+127
+00:07:43,714 --> 00:07:48,756
+In Unit 4, you wrote a function with a
+comprehension for this. Watch how Num pie
+
+128
+00:07:48,756 --> 00:07:49,261
+does it.
+
+129
+00:07:50,411 --> 00:07:51,605
+Here is the program.
+
+130
+00:07:52,055 --> 00:07:53,399
+The same four pixels.
+
+131
+00:07:53,849 --> 00:07:58,292
+One line does the scaling: the whole
+array, divided by two hundred and
+
+132
+00:07:58,292 --> 00:07:58,991
+fifty-five.
+
+133
+00:07:59,441 --> 00:08:01,659
+The values now run from zero to one.
+
+134
+00:08:02,109 --> 00:08:06,013
+And one more question: how many pixels are
+brighter than half? Just one.
+
+135
+00:08:07,163 --> 00:08:09,169
+Let's trace what happened to each pixel.
+
+136
+00:08:09,619 --> 00:08:13,053
+Zero divided by two hundred and fifty-five
+is zero.
+
+137
+00:08:13,503 --> 00:08:18,858
+Fifty-one becomes zero point two, and one
+hundred and two becomes zero point four.
+
+138
+00:08:19,308 --> 00:08:24,428
+Two hundred and fifty-five becomes one,
+and it is the only value above one half.
+
+139
+00:08:25,578 --> 00:08:29,418
+The result: zero, zero point two, zero
+point four, and one.
+
+140
+00:08:29,868 --> 00:08:35,032
+A tip. If you find yourself writing a for
+loop over an array, stop, and look for a
+
+141
+00:08:35,032 --> 00:08:37,740
+vectorised way. There almost always is
+one.
+
+142
+00:08:38,190 --> 00:08:42,755
+Another tip. Division always gives floats,
+even when the array held integers.
+
+143
+00:08:43,905 --> 00:08:45,228
+Three mistakes to avoid.
+
+144
+00:08:45,678 --> 00:08:50,703
+First, using the math module on an array.
+Use the n p version of the function
+
+145
+00:08:50,703 --> 00:08:51,225
+instead.
+
+146
+00:08:51,675 --> 00:08:56,933
+Second, combining two arrays of different
+lengths. Num pie stops with an error about
+
+147
+00:08:56,933 --> 00:08:57,371
+shapes.
+
+148
+00:08:57,821 --> 00:09:03,133
+Third, expecting list behaviour. An array
+times two is multiplied, not repeated.
+
+149
+00:09:04,283 --> 00:09:05,072
+Your turn.
+
+150
+00:09:05,522 --> 00:09:10,705
+The same list is multiplied by two, first
+as a list, and then as an array. What does
+
+151
+00:09:10,705 --> 00:09:11,815
+the program print?
+
+152
+00:09:12,265 --> 00:09:13,204
+Pause and think.
+
+153
+00:09:13,654 --> 00:09:18,414
+First the list, repeated: one, two, three,
+one, two, three. Then the array: two,
+
+154
+00:09:18,414 --> 00:09:19,009
+four, six.
+
+155
+00:09:19,459 --> 00:09:24,181
+A list is repeated, and an array is
+multiplied. The commas in the output tell
+
+156
+00:09:24,181 --> 00:09:25,347
+you which is which.
+
+157
+00:09:26,497 --> 00:09:29,078
+Lesson 3. Indexing, slicing, and masks.
+
+158
+00:09:29,528 --> 00:09:34,127
+Data work is mostly selection: the first
+hundred rows, the scores above a
+
+159
+00:09:34,127 --> 00:09:38,979
+threshold, the readings that are not
+broken. Num pie makes all of that short.
+
+160
+00:09:40,129 --> 00:09:43,286
+Indexing and slicing work just as they do
+for lists.
+
+161
+00:09:43,736 --> 00:09:47,448
+Index zero is the first value, and minus
+one is the last.
+
+162
+00:09:47,898 --> 00:09:53,100
+A slice takes a run of values. One colon
+three starts at index one, and stops
+
+163
+00:09:53,100 --> 00:09:54,383
+before index three.
+
+164
+00:09:54,833 --> 00:09:59,489
+Leave out the start, or the end, and the
+slice runs from the beginning, or to the
+
+165
+00:09:59,489 --> 00:09:59,719
+end.
+
+166
+00:10:00,169 --> 00:10:04,721
+And unlike a string, an array can be
+changed in place. Here we replace the
+
+167
+00:10:04,721 --> 00:10:05,459
+first value.
+
+168
+00:10:06,609 --> 00:10:10,087
+Now the most useful selection tool in Num
+pie: the mask.
+
+169
+00:10:10,537 --> 00:10:15,631
+We compare the ages with eighteen. As you
+saw in Lesson 2, that gives an array of
+
+170
+00:10:15,631 --> 00:10:17,769
+true and false. We call it a mask.
+
+171
+00:10:18,219 --> 00:10:20,651
+Here is the mask: one answer for each age.
+
+172
+00:10:21,101 --> 00:10:25,924
+Put the mask inside the square brackets,
+and you get only the values where the mask
+
+173
+00:10:25,924 --> 00:10:27,202
+is true. Three adults.
+
+174
+00:10:27,652 --> 00:10:33,185
+Usually the comparison is written directly
+inside the brackets. Read it as: ages,
+
+175
+00:10:33,185 --> 00:10:35,439
+where ages is less than eighteen.
+
+176
+00:10:36,589 --> 00:10:39,405
+A mask can also choose which values to
+change.
+
+177
+00:10:39,855 --> 00:10:43,588
+This line says: wherever the data is
+negative, set it to zero.
+
+178
+00:10:44,038 --> 00:10:49,013
+The two negative values are replaced, and
+the others are untouched. This exact
+
+179
+00:10:49,013 --> 00:10:53,924
+operation has a name in neural networks:
+it is called rel you, and it is used
+
+180
+00:10:53,924 --> 00:10:56,475
+millions of times in every modern model.
+
+181
+00:10:56,925 --> 00:11:02,098
+N p dot where builds a new array from a
+condition: one where the value is greater
+
+182
+00:11:02,098 --> 00:11:06,568
+than five, and zero everywhere else. That
+is how scores become labels.
+
+183
+00:11:07,718 --> 00:11:10,470
+One warning, which you met with lists in
+Unit 3.
+
+184
+00:11:10,920 --> 00:11:15,357
+B equals a does not copy the array. Both
+names point to the same array.
+
+185
+00:11:15,807 --> 00:11:18,666
+C is a real copy, made with the copy
+method.
+
+186
+00:11:19,116 --> 00:11:20,183
+We change b.
+
+187
+00:11:20,633 --> 00:11:26,156
+A has changed as well, because a and b are
+the same array. Only c kept the original
+
+188
+00:11:26,156 --> 00:11:31,280
+values. Slices behave the same way: a
+slice of an array shares its data. When
+
+189
+00:11:31,280 --> 00:11:34,009
+you need an independent array, call copy.
+
+190
+00:11:35,159 --> 00:11:39,022
+Let's work through an example. A
+temperature sensor writes minus
+
+191
+00:11:39,022 --> 00:11:40,833
+ninety-nine whenever it fails.
+
+192
+00:11:41,283 --> 00:11:45,920
+We want the mean temperature, using only
+the good readings, and we want to know how
+
+193
+00:11:45,920 --> 00:11:46,702
+many were bad.
+
+194
+00:11:47,852 --> 00:11:49,047
+Here is the program.
+
+195
+00:11:49,497 --> 00:11:52,270
+Five readings, and two of them are the
+failure code.
+
+196
+00:11:52,720 --> 00:11:56,603
+A mask keeps the readings that are not
+equal to minus ninety-nine.
+
+197
+00:11:57,053 --> 00:11:58,439
+Three good readings remain.
+
+198
+00:11:58,889 --> 00:12:01,343
+The difference in length tells us that two
+were bad.
+
+199
+00:12:01,793 --> 00:12:06,241
+And the mean of the good readings is
+twenty-two degrees. With the bad values
+
+200
+00:12:06,241 --> 00:12:08,875
+left in, the mean would have been below
+zero.
+
+201
+00:12:10,025 --> 00:12:11,220
+Let's trace the mask.
+
+202
+00:12:11,670 --> 00:12:16,427
+Twenty-one is not the failure code, so the
+mask is true, and the value is kept.
+
+203
+00:12:16,877 --> 00:12:18,456
+Twenty-two is kept as well.
+
+204
+00:12:18,906 --> 00:12:23,801
+Minus ninety-nine equals the failure code.
+The mask is false, and the value is
+
+205
+00:12:23,801 --> 00:12:24,303
+dropped.
+
+206
+00:12:24,753 --> 00:12:27,569
+Twenty-three is kept, and the last reading
+is dropped.
+
+207
+00:12:28,719 --> 00:12:31,578
+The result: two bad readings, and a mean
+of twenty-two.
+
+208
+00:12:32,028 --> 00:12:36,465
+A tip. Read data, square brackets, mask,
+as: data, where the mask is true.
+
+209
+00:12:36,915 --> 00:12:41,978
+Another tip. Always count what a mask
+removes, just as you counted skipped lines
+
+210
+00:12:41,978 --> 00:12:42,611
+in Unit 5.
+
+211
+00:12:43,761 --> 00:12:45,084
+Three mistakes to avoid.
+
+212
+00:12:45,534 --> 00:12:49,267
+First, using a mask that was built from an
+array of a different length.
+
+213
+00:12:49,717 --> 00:12:54,133
+Second, forgetting copy, and changing the
+original data by accident.
+
+214
+00:12:54,583 --> 00:12:59,891
+Third, joining two masks with the words
+and, or or. For arrays, use the symbols
+
+215
+00:12:59,891 --> 00:13:03,586
+ampersand and bar, and put each comparison
+in brackets.
+
+216
+00:13:04,736 --> 00:13:05,525
+Your turn.
+
+217
+00:13:05,975 --> 00:13:10,285
+An array is doubled, and then a mask is
+applied. What does the program print?
+
+218
+00:13:10,735 --> 00:13:11,673
+Pause and think.
+
+219
+00:13:12,123 --> 00:13:13,361
+It prints six and eight.
+
+220
+00:13:13,811 --> 00:13:19,031
+A times two is two, four, six, eight. The
+mask, a greater than two, is true for the
+
+221
+00:13:19,031 --> 00:13:22,301
+last two positions. So the last two values
+are kept.
+
+222
+00:13:23,451 --> 00:13:25,521
+Lesson 4. Two-dimensional arrays.
+
+223
+00:13:25,971 --> 00:13:31,834
+Real datasets are tables: one row for each
+example, and one column for each feature.
+
+224
+00:13:31,834 --> 00:13:35,464
+In Num pie, a table is an array with two
+dimensions.
+
+225
+00:13:36,614 --> 00:13:41,862
+To make a two-dimensional array, we give n
+p dot array a list of lists. Each inner
+
+226
+00:13:41,862 --> 00:13:42,886
+list is one row.
+
+227
+00:13:43,336 --> 00:13:45,789
+This array has two rows, and three
+columns.
+
+228
+00:13:46,239 --> 00:13:48,501
+When printed, it is laid out as a grid.
+
+229
+00:13:48,951 --> 00:13:54,084
+The shape now has two numbers: rows first,
+then columns. N dim is the number of
+
+230
+00:13:54,084 --> 00:13:57,399
+dimensions, and size is the total number
+of values.
+
+231
+00:13:58,549 --> 00:14:01,151
+In A I code, the shape tells you what the
+data is.
+
+232
+00:14:01,601 --> 00:14:06,285
+A shape of one hundred by three is a
+table: one hundred examples, with three
+
+233
+00:14:06,285 --> 00:14:07,148
+features each.
+
+234
+00:14:07,598 --> 00:14:11,843
+Twenty-eight by twenty-eight is a small
+grey image: a grid of pixels.
+
+235
+00:14:12,293 --> 00:14:16,987
+A colour image has a third dimension, of
+size three, for red, green and blue.
+
+236
+00:14:17,437 --> 00:14:22,264
+And a batch of thirty-two colour images
+has four dimensions. You'll meet arrays
+
+237
+00:14:22,264 --> 00:14:26,909
+like that in the deep learning course. The
+rules of this lesson still apply.
+
+238
+00:14:28,059 --> 00:14:32,795
+To pick a value, give two indexes,
+separated by a comma: row, then column.
+
+239
+00:14:33,245 --> 00:14:35,165
+Row zero, column two, is three.
+
+240
+00:14:35,615 --> 00:14:37,599
+One index alone gives a whole row.
+
+241
+00:14:38,049 --> 00:14:43,679
+A colon means all. So colon, comma, zero,
+means all rows, column zero: the first
+
+242
+00:14:43,679 --> 00:14:44,171
+column.
+
+243
+00:14:44,621 --> 00:14:50,028
+And slices work in both directions. All
+rows, columns one onwards, gives a smaller
+
+244
+00:14:50,028 --> 00:14:50,424
+table.
+
+245
+00:14:51,574 --> 00:14:56,831
+Sum, mean, min and max can work on the
+whole table, or along one direction. You
+
+246
+00:14:56,831 --> 00:14:58,827
+choose with the axis argument.
+
+247
+00:14:59,277 --> 00:15:01,923
+With no axis, sum adds everything:
+twenty-one.
+
+248
+00:15:02,373 --> 00:15:08,337
+Axis zero runs down the rows. So sum, axis
+zero, adds each column, and gives one
+
+249
+00:15:08,337 --> 00:15:09,605
+total per column.
+
+250
+00:15:10,055 --> 00:15:15,473
+Axis one runs across the columns. Sum,
+axis one, gives one total per row.
+
+251
+00:15:15,923 --> 00:15:21,521
+The same goes for mean. Mean, axis zero,
+is the mean of each column. In a dataset,
+
+252
+00:15:21,521 --> 00:15:23,774
+that is the mean of each feature.
+
+253
+00:15:24,924 --> 00:15:28,145
+Reshape rearranges the same values into a
+new shape.
+
+254
+00:15:28,595 --> 00:15:31,134
+A range of six gives a row of six values.
+
+255
+00:15:31,584 --> 00:15:36,560
+Reshape, two, three, lays them out as two
+rows of three. The values fill the first
+
+256
+00:15:36,560 --> 00:15:37,835
+row, then the second.
+
+257
+00:15:38,285 --> 00:15:43,139
+The new shape must hold exactly the same
+number of values. Three by two works,
+
+258
+00:15:43,139 --> 00:15:45,069
+because three times two is six.
+
+259
+00:15:45,519 --> 00:15:51,184
+And dot capital T is the transpose: rows
+become columns. A two by three table
+
+260
+00:15:51,184 --> 00:15:52,729
+becomes three by two.
+
+261
+00:15:53,879 --> 00:15:58,736
+Let's work through an example. Three
+students took three tests. Each row holds
+
+262
+00:15:58,736 --> 00:16:02,285
+the marks of one student, and each column
+holds one test.
+
+263
+00:16:02,735 --> 00:16:06,553
+We want the mean mark of each student, and
+the mean mark of each test.
+
+264
+00:16:07,703 --> 00:16:08,898
+Here is the program.
+
+265
+00:16:09,348 --> 00:16:11,588
+The table: three rows, and three columns.
+
+266
+00:16:12,038 --> 00:16:17,315
+Mean, axis one, works across each row.
+That gives one mean per student: eighty,
+
+267
+00:16:17,315 --> 00:16:18,651
+seventy, and ninety.
+
+268
+00:16:19,101 --> 00:16:24,785
+Mean, axis zero, works down each column.
+One mean per test: seventy, eighty, and
+
+269
+00:16:24,785 --> 00:16:26,845
+ninety. The tests got easier.
+
+270
+00:16:27,295 --> 00:16:30,538
+And max, axis zero, is the best mark on
+each test.
+
+271
+00:16:31,688 --> 00:16:32,840
+Let's check the numbers.
+
+272
+00:16:33,290 --> 00:16:38,274
+For the first student, seventy plus eighty
+plus ninety is two hundred and forty.
+
+273
+00:16:38,274 --> 00:16:40,330
+Divided by three, that is eighty.
+
+274
+00:16:40,780 --> 00:16:45,068
+The second student: two hundred and ten,
+divided by three, is seventy.
+
+275
+00:16:45,518 --> 00:16:49,550
+The third: two hundred and seventy,
+divided by three, is ninety.
+
+276
+00:16:49,1000 --> 00:16:55,548
+For the columns, we add downwards instead.
+The first test: seventy, fifty and ninety,
+
+277
+00:16:55,548 --> 00:16:57,701
+which also has a mean of seventy.
+
+278
+00:16:58,851 --> 00:17:03,714
+The result: the students average eighty,
+seventy and ninety, and the tests average
+
+279
+00:17:03,714 --> 00:17:05,315
+seventy, eighty and ninety.
+
+280
+00:17:05,765 --> 00:17:10,931
+A tip. Axis zero gives one result per
+column. If you remember only one thing
+
+281
+00:17:10,931 --> 00:17:12,699
+about axes, remember that.
+
+282
+00:17:13,149 --> 00:17:17,484
+Another tip. Check the shape of the
+result. Three results from a table with
+
+283
+00:17:17,484 --> 00:17:19,911
+three columns: you summarised the columns.
+
+284
+00:17:21,061 --> 00:17:22,384
+Three mistakes to avoid.
+
+285
+00:17:22,834 --> 00:17:27,826
+First, using two pairs of brackets. It
+works, but one pair with a comma is the
+
+286
+00:17:27,826 --> 00:17:30,514
+Num pie way, and it is needed for columns.
+
+287
+00:17:30,964 --> 00:17:36,020
+Second, mixing up axis zero and axis one.
+Check the shape of what comes back.
+
+288
+00:17:36,470 --> 00:17:41,670
+Third, reshaping to a shape that holds a
+different number of values. Six values
+
+289
+00:17:41,670 --> 00:17:43,382
+cannot become four by two.
+
+290
+00:17:44,532 --> 00:17:45,321
+Your turn.
+
+291
+00:17:45,771 --> 00:17:50,928
+Six values are reshaped into two rows, and
+summed along axis zero. What does the
+
+292
+00:17:50,928 --> 00:17:51,830
+program print?
+
+293
+00:17:52,280 --> 00:17:53,219
+Pause and think.
+
+294
+00:17:53,669 --> 00:17:55,290
+It prints three, five, seven.
+
+295
+00:17:55,740 --> 00:18:01,351
+The two rows are zero, one, two, and
+three, four, five. Axis zero gives one
+
+296
+00:18:01,351 --> 00:18:06,513
+result per column: zero plus three, one
+plus four, and two plus five.
+
+297
+00:18:07,663 --> 00:18:11,397
+Lesson 5. Statistics, the dot product, and
+random numbers.
+
+298
+00:18:11,847 --> 00:18:16,813
+These three tools appear in every machine
+learning model. After this lesson, you'll
+
+299
+00:18:16,813 --> 00:18:19,207
+be able to build a small model yourself.
+
+300
+00:18:20,357 --> 00:18:22,917
+Num pie can summarise an array in one
+call.
+
+301
+00:18:23,367 --> 00:18:29,044
+Mean is the average. S t d is the standard
+deviation: a measure of how spread out the
+
+302
+00:18:29,044 --> 00:18:34,588
+values are. Here the mean is five, and a
+typical value lies about two away from it.
+
+303
+00:18:35,038 --> 00:18:36,915
+Min, max and sum you already know.
+
+304
+00:18:37,365 --> 00:18:42,934
+Arg max is different. It does not return
+the largest value. It returns the index
+
+305
+00:18:42,934 --> 00:18:46,624
+where the largest value is. Nine sits at
+index seven.
+
+306
+00:18:47,774 --> 00:18:49,438
+Here is why arg max matters.
+
+307
+00:18:49,888 --> 00:18:54,911
+An image model looks at a photo, and
+returns three probabilities: one for cat,
+
+308
+00:18:54,911 --> 00:18:56,843
+one for dog, and one for bird.
+
+309
+00:18:57,293 --> 00:19:01,858
+Arg max finds the position of the largest
+probability: index one.
+
+310
+00:19:02,308 --> 00:19:07,257
+And index one, in the list of names, is
+dog. Every classifier you have ever used
+
+311
+00:19:07,257 --> 00:19:08,495
+ends with this step.
+
+312
+00:19:09,645 --> 00:19:13,826
+Now the most important calculation in all
+of A I: the dot product.
+
+313
+00:19:14,276 --> 00:19:18,927
+We have three inputs, and three weights. A
+weight says how much its input matters.
+
+314
+00:19:19,377 --> 00:19:21,873
+First, we multiply each input by its
+weight.
+
+315
+00:19:22,323 --> 00:19:25,629
+Then we add up the results. That total is
+the dot product.
+
+316
+00:19:26,079 --> 00:19:28,938
+N p dot dot does both steps in one call.
+
+317
+00:19:29,388 --> 00:19:34,712
+Add one more number, called the bias, and
+you have computed an artificial neuron. A
+
+318
+00:19:34,712 --> 00:19:38,817
+large neural network repeats this
+calculation billions of times.
+
+319
+00:19:39,967 --> 00:19:42,634
+The dot product also works on a whole
+table.
+
+320
+00:19:43,084 --> 00:19:47,351
+Here are three examples, with two features
+each. And one set of two weights.
+
+321
+00:19:47,801 --> 00:19:52,761
+The at sign is the matrix multiplication
+operator. It takes the dot product of
+
+322
+00:19:52,761 --> 00:19:54,478
+every row with the weights.
+
+323
+00:19:54,928 --> 00:20:00,752
+Three rows, three results. Row one: one
+times ten, plus two times one, is twelve.
+
+324
+00:20:00,752 --> 00:20:04,635
+So a model can score a whole dataset in a
+single line.
+
+325
+00:20:05,785 --> 00:20:11,072
+Finally, random numbers. Models start with
+random weights, and data is shuffled at
+
+326
+00:20:11,072 --> 00:20:11,523
+random.
+
+327
+00:20:11,973 --> 00:20:17,624
+We create a random generator, with a seed.
+As in Unit 4, the seed makes the results
+
+328
+00:20:17,624 --> 00:20:18,373
+repeatable.
+
+329
+00:20:18,823 --> 00:20:22,791
+Integers gives random whole numbers. Here,
+five rolls of a die.
+
+330
+00:20:23,241 --> 00:20:25,695
+Random gives floats between zero and one.
+
+331
+00:20:26,145 --> 00:20:31,004
+And normal draws from the bell curve,
+centred on zero. This is the usual way to
+
+332
+00:20:31,004 --> 00:20:33,526
+choose the starting weights of a network.
+
+333
+00:20:34,676 --> 00:20:39,798
+Let's work through an example. Features
+come in very different sizes: an age might
+
+334
+00:20:39,798 --> 00:20:44,858
+be forty, and an income forty thousand.
+Models learn better when every feature is
+
+335
+00:20:44,858 --> 00:20:45,983
+on the same scale.
+
+336
+00:20:46,433 --> 00:20:51,631
+The standard fix is to subtract the mean,
+and divide by the standard deviation. It
+
+337
+00:20:51,631 --> 00:20:53,153
+is called standardising.
+
+338
+00:20:54,303 --> 00:20:55,497
+Here is the program.
+
+339
+00:20:55,947 --> 00:20:56,907
+Four values.
+
+340
+00:20:57,357 --> 00:21:02,526
+One vectorised line: subtract the mean
+from every value, then divide every value
+
+341
+00:21:02,526 --> 00:21:04,205
+by the standard deviation.
+
+342
+00:21:04,655 --> 00:21:08,474
+The mean was five, and the standard
+deviation about two point two.
+
+343
+00:21:08,924 --> 00:21:14,293
+The new values are centred on zero. The
+smallest is minus one point three four,
+
+344
+00:21:14,293 --> 00:21:17,351
+and the largest is plus one point three
+four.
+
+345
+00:21:17,801 --> 00:21:22,281
+And when we check, the new mean is zero,
+and the new standard deviation is one.
+
+346
+00:21:23,431 --> 00:21:24,839
+Let's trace each value.
+
+347
+00:21:25,289 --> 00:21:30,914
+Two minus the mean of five is minus three.
+Divided by two point two three six, that
+
+348
+00:21:30,914 --> 00:21:32,947
+is minus one point three four.
+
+349
+00:21:33,397 --> 00:21:37,749
+Four is one below the mean, and becomes
+minus zero point four five.
+
+350
+00:21:38,199 --> 00:21:39,650
+Six is one above the mean.
+
+351
+00:21:40,100 --> 00:21:44,867
+And eight is three above. The new numbers
+say how far each value is from the
+
+352
+00:21:44,867 --> 00:21:47,439
+average, measured in standard deviations.
+
+353
+00:21:48,589 --> 00:21:52,215
+The result: a mean of zero, and a standard
+deviation of one.
+
+354
+00:21:52,665 --> 00:21:57,453
+A tip. Standardise each feature before you
+train most models. It is one of the
+
+355
+00:21:57,453 --> 00:21:59,663
+cheapest ways to get better results.
+
+356
+00:22:00,113 --> 00:22:05,365
+Another tip. For a table, use axis zero to
+get the mean and spread of every column,
+
+357
+00:22:05,365 --> 00:22:09,542
+and standardise them all in one line.
+You'll see that in a moment.
+
+358
+00:22:10,692 --> 00:22:12,015
+Three mistakes to avoid.
+
+359
+00:22:12,465 --> 00:22:17,798
+First, confusing max with arg max. One is
+the value, and the other is its position.
+
+360
+00:22:18,248 --> 00:22:22,742
+Second, taking the dot product of two
+arrays with different lengths. There must
+
+361
+00:22:22,742 --> 00:22:24,392
+be one weight for each input.
+
+362
+00:22:24,842 --> 00:22:28,789
+Third, forgetting the seed, and then being
+unable to repeat a result.
+
+363
+00:22:29,939 --> 00:22:30,728
+Your turn.
+
+364
+00:22:31,178 --> 00:22:35,551
+We ask an array for its arg max, and its
+max. What does the program print?
+
+365
+00:22:36,001 --> 00:22:36,940
+Pause and think.
+
+366
+00:22:37,390 --> 00:22:38,926
+It prints one, and then nine.
+
+367
+00:22:39,376 --> 00:22:45,498
+The largest value is nine, so max returns
+nine. It sits at index one, so arg max
+
+368
+00:22:45,498 --> 00:22:46,416
+returns one.
+
+369
+00:22:47,566 --> 00:22:51,065
+Now let's put Unit 6 together with one
+complete program.
+
+370
+00:22:51,515 --> 00:22:56,379
+It uses everything from this unit: a
+two-dimensional array, axes, vectorised
+
+371
+00:22:56,379 --> 00:22:58,555
+math, the dot product, and a mask.
+
+372
+00:22:59,705 --> 00:23:04,419
+Here is the problem. For four students, we
+know two things: how many hours they
+
+373
+00:23:04,419 --> 00:23:08,238
+studied, and how many hours they slept. We
+also know who passed.
+
+374
+00:23:08,688 --> 00:23:13,516
+We'll build a single artificial neuron
+that predicts pass or fail from the two
+
+375
+00:23:13,516 --> 00:23:18,654
+features, and we'll measure its accuracy.
+The weights are given to us. In Unit 8, a
+
+376
+00:23:18,654 --> 00:23:20,635
+model will learn them by itself.
+
+377
+00:23:21,085 --> 00:23:23,837
+The plan has four steps. Put the data in
+arrays.
+
+378
+00:23:24,287 --> 00:23:25,929
+Standardise the two features.
+
+379
+00:23:26,379 --> 00:23:29,131
+Compute a score, and turn it into a
+probability.
+
+380
+00:23:29,581 --> 00:23:32,653
+And turn the probabilities into
+predictions, and check them.
+
+381
+00:23:33,803 --> 00:23:35,105
+Step one. The data.
+
+382
+00:23:35,555 --> 00:23:40,572
+Capital X is the table of features: four
+rows, one for each student, and two
+
+383
+00:23:40,572 --> 00:23:46,117
+columns. Hours studied, and hours slept. A
+capital letter for a table is a tradition
+
+384
+00:23:46,117 --> 00:23:47,437
+in machine learning.
+
+385
+00:23:47,887 --> 00:23:51,877
+Small y holds the answers: one for passed,
+zero for failed.
+
+386
+00:23:53,027 --> 00:23:57,935
+Step two. Standardise, as in the last
+worked example, but for both columns at
+
+387
+00:23:57,935 --> 00:23:58,253
+once.
+
+388
+00:23:58,703 --> 00:24:04,265
+X dot mean, axis zero, gives two numbers:
+the mean of each column. Subtracting them
+
+389
+00:24:04,265 --> 00:24:09,157
+from X uses broadcasting: the two means
+are stretched down all four rows.
+
+390
+00:24:09,607 --> 00:24:15,255
+Dividing by the standard deviation of each
+column works the same way. Capital Z is
+
+391
+00:24:15,255 --> 00:24:16,839
+the standardised table.
+
+392
+00:24:17,989 --> 00:24:19,354
+Step three. The neuron.
+
+393
+00:24:19,804 --> 00:24:24,461
+Two weights, one for each feature.
+Studying counts three times as much as
+
+394
+00:24:24,461 --> 00:24:26,311
+sleeping. And a bias of zero.
+
+395
+00:24:26,761 --> 00:24:32,505
+Z at w takes the dot product of every row
+with the weights, and we add the bias. One
+
+396
+00:24:32,505 --> 00:24:34,078
+score for each student.
+
+397
+00:24:34,528 --> 00:24:40,075
+Then the sigmoid function, from Unit 4,
+squeezes each score into a probability
+
+398
+00:24:40,075 --> 00:24:45,408
+between zero and one. With n p dot exp, it
+handles all four scores at once.
+
+399
+00:24:46,558 --> 00:24:48,307
+Step four. Decide, and check.
+
+400
+00:24:48,757 --> 00:24:54,103
+Probs greater than zero point five is a
+mask. As type int turns true and false
+
+401
+00:24:54,103 --> 00:24:56,501
+into one and zero: our predictions.
+
+402
+00:24:56,951 --> 00:25:01,412
+And for the accuracy, we compare the
+predictions with the answers, and take the
+
+403
+00:25:01,412 --> 00:25:03,501
+mean. You saw this trick in Lesson 2.
+
+404
+00:25:04,651 --> 00:25:07,211
+Here is the complete program, and a real
+run.
+
+405
+00:25:07,661 --> 00:25:12,599
+The four probabilities. The first student,
+who studied eight hours, gets ninety-one
+
+406
+00:25:12,599 --> 00:25:16,109
+percent. The last, who studied one hour,
+gets nine percent.
+
+407
+00:25:16,559 --> 00:25:18,884
+The predictions are one, zero, one, zero.
+
+408
+00:25:19,334 --> 00:25:24,011
+They match the true answers exactly, so
+the accuracy is one point zero: one
+
+409
+00:25:24,011 --> 00:25:25,009
+hundred percent.
+
+410
+00:25:25,459 --> 00:25:30,198
+Thirteen lines, and not a single loop.
+Standardise, dot product, sigmoid,
+
+411
+00:25:30,198 --> 00:25:35,457
+threshold. That is a real model, and every
+neural network is built from this same
+
+412
+00:25:35,457 --> 00:25:35,976
+pattern.
+
+413
+00:25:37,126 --> 00:25:38,939
+Compare this with real A I code.
+
+414
+00:25:39,389 --> 00:25:44,332
+A layer of a neural network computes
+exactly this: inputs at weights, plus
+
+415
+00:25:44,332 --> 00:25:48,072
+bias, followed by a function such as
+sigmoid or rel you.
+
+416
+00:25:48,522 --> 00:25:51,615
+The inputs are standardised first, just as
+ours were.
+
+417
+00:25:52,065 --> 00:25:56,671
+The only real difference is where the
+weights come from. We were given ours.
+
+418
+00:25:56,671 --> 00:26:00,428
+Training is the process of finding good
+weights automatically.
+
+419
+00:26:00,878 --> 00:26:06,338
+And libraries such as pie torch use arrays
+that look and behave almost exactly like
+
+420
+00:26:06,338 --> 00:26:11,536
+Num pie arrays. They call them tensors.
+What you learned today carries straight
+
+421
+00:26:11,536 --> 00:26:11,865
+over.
+
+422
+00:26:13,015 --> 00:26:14,871
+Here are the key terms from this unit.
+
+423
+00:26:15,321 --> 00:26:17,710
+An array is a grid of values of one type.
+
+424
+00:26:18,160 --> 00:26:21,147
+The shape is the size of the array along
+each dimension.
+
+425
+00:26:21,597 --> 00:26:24,903
+Vectorised code does math on a whole
+array, without a loop.
+
+426
+00:26:25,353 --> 00:26:28,916
+A mask is an array of true and false, used
+to select values.
+
+427
+00:26:29,366 --> 00:26:32,950
+The axis is the direction along which a
+calculation runs.
+
+428
+00:26:33,400 --> 00:26:37,091
+And the dot product multiplies value by
+value, and adds up.
+
+429
+00:26:38,241 --> 00:26:40,097
+Here is Unit 6 in four lines.
+
+430
+00:26:40,547 --> 00:26:43,512
+An array holds numbers of one type, and it
+has a shape.
+
+431
+00:26:43,962 --> 00:26:46,821
+Math and comparisons apply to every value
+at once.
+
+432
+00:26:47,271 --> 00:26:51,964
+Slices and masks select values, and the
+axis chooses rows or columns.
+
+433
+00:26:52,414 --> 00:26:56,702
+And the dot product of inputs and weights,
+plus a bias, is one neuron.
+
+434
+00:26:57,852 --> 00:26:59,388
+One last question for you.
+
+435
+00:26:59,838 --> 00:27:04,824
+Suppose both weights were zero, and the
+bias too. What accuracy would the program
+
+436
+00:27:04,824 --> 00:27:05,747
+print, and why?
+
+437
+00:27:06,197 --> 00:27:07,136
+Pause and think.
+
+438
+00:27:07,586 --> 00:27:09,250
+It would print zero point five.
+
+439
+00:27:09,700 --> 00:27:14,466
+With weights of zero, every score is zero,
+and the sigmoid of zero is exactly one
+
+440
+00:27:14,466 --> 00:27:19,174
+half. One half is not greater than one
+half, so every prediction is zero. Two of
+
+441
+00:27:19,174 --> 00:27:23,941
+the four students did fail, so half of the
+predictions are right. A model with no
+
+442
+00:27:23,941 --> 00:27:25,529
+information can only guess.
+
+443
+00:27:26,679 --> 00:27:30,991
+That's Unit 6. You can now think in
+arrays, and you have built a neuron with
+
+444
+00:27:30,991 --> 00:27:31,842
+your own hands.
+
+445
+00:27:32,292 --> 00:27:35,172
+If this helped, subscribe to Sigma AI
+Academy.
+
+446
+00:27:35,622 --> 00:27:38,886
+Next up is Unit 7: pandas, exploring data.
+

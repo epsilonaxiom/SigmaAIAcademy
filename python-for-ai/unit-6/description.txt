@@ -1,0 +1,90 @@
+Meet NumPy, the library underneath almost every AI tool in Python. See how to create arrays, how to do math on a whole array without a loop, how to pick out values with slices and boolean masks, how 2-D arrays hold tables and images, how the axis argument works, and how the dot product turns inputs and weights into the output of a neuron. Every lesson is followed by a step-by-step worked example with a trace table, tips and a practice question, and the video ends with one complete program that standardises a small dataset and makes predictions with a single artificial neuron. Every program shown has been run, and its real output is on screen.
+
+Course: Python Programming for AI · Unit 6: NumPy: Fast Math with Arrays
+Previous: Python Programming for AI, Unit 5: Working with Text and Files
+Next: Python Programming for AI, Unit 7: Pandas: Exploring Data
+
+0:00 Introduction
+0:46 Lesson 1: Creating arrays
+0:57 Lists and arrays
+1:24 np.array
+1:56 dtype
+2:19 zeros, ones, arange, linspace
+2:49 Everything is an array
+3:16 Worked example: inspect a row of pixels
+3:28 The program
+3:48 Step by step
+4:03 Result and tips
+4:24 Common mistakes
+4:48 Your turn
+5:07 Lesson 2: Math on whole arrays
+5:46 Array with array
+6:12 np.sqrt, np.exp, np.round
+6:40 Comparisons
+7:08 Why vectorise
+7:34 Worked example: scale a row of pixels
+7:50 The program
+8:07 Step by step
+8:25 Result and tips
+8:43 Common mistakes
+9:04 Your turn
+9:26 Lesson 3: Indexing, slicing and masks
+9:40 Indexes and slices
+10:06 Boolean masks
+10:36 Masks that change values
+11:07 Copies
+11:35 Worked example: remove broken sensor readings
+11:47 The program
+12:10 Step by step
+12:28 Result and tips
+12:43 Common mistakes
+13:04 Your turn
+13:23 Lesson 4: Two-dimensional arrays
+13:36 Rows and columns
+13:58 What shapes mean
+14:28 Indexing in 2-D
+14:51 axis
+15:24 reshape
+15:53 Worked example: a table of marks
+16:07 The program
+16:31 Step by step
+16:58 Result and tips
+17:21 Common mistakes
+17:44 Your turn
+18:07 Lesson 5: Statistics, dot product, random
+18:20 mean, std, argmax
+18:47 argmax in a classifier
+19:09 The dot product
+19:39 The @ operator
+20:05 Random numbers
+20:34 Worked example: standardise a feature
+20:54 The program
+21:23 Step by step
+21:48 Result and tips
+22:10 Common mistakes
+22:29 Your turn
+22:47 Putting Unit 6 together: one artificial neuron
+22:59 The problem
+23:33 Step 1: the data
+23:53 Step 2: standardise
+24:17 Step 3: the neuron
+24:46 Step 4: predict and check
+25:04 The complete program
+25:37 The same pattern in real AI code
+26:13 Key terms from Unit 6
+26:38 Unit 6 in four lines
+26:57 Your turn
+
+Python Programming for AI, the complete course (8 units):
+• Unit 1: Getting Started with Python
+• Unit 2: Decisions and Loops
+• Unit 3: Lists and Dictionaries
+• Unit 4: Functions and Modules
+• Unit 5: Working with Text and Files
+▶ Unit 6: NumPy: Fast Math with Arrays  (you are here)
+• Unit 7: Pandas: Exploring Data
+• Unit 8: Your First Machine Learning Model
+Follow the whole course in order in the "Python Programming for AI (Full Course)" playlist.
+
+Sigma AI Academy teaches artificial intelligence from the ground up: what AI is, how machine learning and neural networks work, large language models, and how to build with AI.
+#Python #NumPy #AI
