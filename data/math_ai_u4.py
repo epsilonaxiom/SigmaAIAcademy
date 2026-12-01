@@ -6,7 +6,7 @@ META = dict(
  prev="Math for AI, Unit 3: Matrices", next="Math for AI, Unit 5: Gradients and Gradient Descent",
  tags="math for AI, derivatives for machine learning, calculus for AI, slope of a curve, rate of change, derivative explained, power rule, chain rule, backpropagation, minimize loss, learning rate, numerical derivative, tangent line, math for machine learning, Sigma AI Academy",
  hashtags="#MathForAI #Calculus #AI",
- thumb=("MATH FOR AI  ·  UNIT 4", "DERIVATIVES", "AND SLOPES", "rate of change, chain rule, loss"),
+ thumb=("MATH FOR AI  ·  UNIT 4", "DERIVATIVES", "AND SLOPES", "rate of change, chain rule"),
 )
 S = []
 add, section, worked, tips, mistakes, practice, code = helpers(S)
