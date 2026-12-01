@@ -259,7 +259,7 @@ class Deck(Scene):
             else:
                 grp = VGroup(left, right).arrange(RIGHT, buff=0.5, aligned_edge=UP)
             ol.next_to(po, UP, buff=0.12).align_to(po, LEFT); grp.add(ol)
-        self.place(grp, 12.6, 4.6, y=s.get("y", -0.3), cap=s.get("cap", 1.25))
+        self.place(grp, 12.6, s.get("maxh", 4.6), y=s.get("y", -0.3), cap=s.get("cap", 1.25))
         self.play(FadeIn(pc), FadeIn(code), run_time=0.6)
         if has_out: self.play(FadeIn(po), FadeIn(ol), run_time=0.4)
         band = None; note = None; shown = 0
@@ -298,13 +298,26 @@ class Deck(Scene):
     def k_practice(self, s):
         tr = txt("Your turn", 0.85, ACC, weight=BOLD).to_corner(UL, buff=0.55)
         q = para(s["q"], 0.6, INK, 54); fitw(q, 12.4); q.move_to([0, 1.0, 0])
+        lowq = bool(s.get("qcode"))
+        if lowq:
+            MONO = "DejaVu Sans Mono"; sc = s.get("csc", 0.5); lh = 0.80 * sc
+            cw = Text("M" * 20, font=MONO).scale(sc).width / 20; rows = VGroup()
+            for i, l in enumerate(s["qcode"]):
+                m = Text("(|gj " + l, font=MONO, color=INK).scale(sc)
+                for g in m[:4]: g.set_opacity(0)
+                m.move_to([0, -i * lh, 0]); m.align_to([0, 0, 0], LEFT); rows.add(m)
+            pc = RoundedRectangle(corner_radius=0.15, width=max(len(l) for l in s["qcode"]) * cw + 0.9, height=len(s["qcode"]) * lh + 0.6, stroke_color=ACC, stroke_width=2.5, fill_color="#0a1020", fill_opacity=1)
+            rows.move_to(pc).align_to(pc, LEFT).shift(RIGHT * (0.35 - 5 * cw)); rows.align_to(pc, UP).shift(DOWN * 0.3)
+            q = VGroup(q, VGroup(pc, rows)).arrange(DOWN, buff=0.3)
+            if q.height > 3.5: q.scale_to_fit_height(3.5)
+            q.move_to([0, 2.55 - q.height / 2, 0])
         self.play(FadeIn(tr), FadeIn(q), run_time=0.8)
         ai = s.get("a_at", len(self.cue) - 2 if len(self.cue) > 2 else len(self.cue) - 1)
         ta = self.cue[ai]
-        pause = txt("⏸  Pause and try it", 0.55, MUTED).move_to([0, -0.9, 0])
+        pause = txt("⏸  Pause and try it", 0.55, MUTED).move_to([0, -1.6 if lowq else -0.9, 0])
         self.until(max(1.0, ta - 2.2)); self.play(FadeIn(pause), run_time=0.4)
         self.until(ta - 0.3)
-        a = para(s["a"], 0.6, HL, 54); fitw(a, 12.4); a.move_to([0, -1.6, 0])
+        a = para(s["a"], 0.6, HL, 54); fitw(a, 12.4); a.move_to([0, -2.35 if lowq else -1.6, 0])
         self.play(FadeOut(pause), FadeIn(a, shift=UP * 0.2), run_time=0.6)
     def k_outro(self, s):
         top = txt("Thanks for watching!", 0.75, ON, weight=BOLD).move_to(UP * 2.75)

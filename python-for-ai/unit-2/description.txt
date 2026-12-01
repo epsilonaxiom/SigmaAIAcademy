@@ -1,0 +1,86 @@
+Teach your Python programs to decide and to repeat, the two ideas behind every AI training loop. Learn comparisons and the logic words and, or and not, how if, elif and else choose a path, how while loops repeat until a condition changes, how for loops and range count, and how break and continue control a loop. Every lesson is followed by a step-by-step worked example with a trace table, tips and a practice question, and the video ends with one complete program: a training loop with early stopping. Every program shown has been run, and its real output is on screen.
+
+Course: Python Programming for AI · Unit 2: Decisions and Loops
+Previous: Python Programming for AI, Unit 1: Getting Started with Python
+Next: Python Programming for AI, Unit 3: Lists and Dictionaries
+
+0:00 Introduction
+0:39 Lesson 1: Comparisons and logic
+0:53 Six comparison operators
+1:18 Comparisons in action
+1:49 and, or, not
+2:08 Combining conditions
+2:47 Comparing text
+3:13 Worked example: is the model ready?
+3:35 Step by step
+4:00 Result and tips
+4:16 Common mistakes
+4:32 Your turn
+4:51 Lesson 2: if, elif and else
+5:33 if and else
+6:02 elif
+6:32 Indentation errors
+6:53 Checking input
+7:19 Worked example: a spam filter decides
+7:36 The program
+7:48 Step by step
+8:10 Result and tips
+8:29 Common mistakes
+8:47 Your turn
+9:04 Lesson 3: while loops
+9:15 Repeating with while
+9:46 How a while loop runs
+10:05 Loop until a target
+10:35 Infinite loops
+11:02 Asking until valid
+11:23 Worked example: how many epochs?
+11:36 The program
+11:51 Step by step
+12:23 Result and tips
+12:39 Common mistakes
+13:00 Your turn
+13:18 Lesson 4: for loops and range
+13:29 The for loop
+13:56 Three forms of range
+14:23 The accumulator pattern
+14:54 Looping over a string
+15:25 for or while?
+15:49 Worked example: the average of three scores
+16:26 Step by step
+16:53 Result and tips
+17:13 Common mistakes
+17:28 Your turn
+17:44 Lesson 5: break, continue and loop patterns
+18:23 continue
+18:51 Nested loops
+19:12 Best so far
+19:45 Worked example: early stopping
+20:01 The program
+20:19 Step by step
+20:43 Result and tips
+21:01 Common mistakes
+21:19 Your turn
+21:36 Putting Unit 2 together: a training loop
+21:47 The problem
+22:18 Steps 1 and 2: settings and the loop
+22:47 Step 3: label and print
+23:07 Step 4: stop early
+23:27 The complete program
+23:59 The same pattern in real AI code
+24:27 Key terms from Unit 2
+24:49 Unit 2 in four lines
+25:13 Your turn
+
+Python Programming for AI, the complete course (8 units):
+• Unit 1: Getting Started with Python
+▶ Unit 2: Decisions and Loops  (you are here)
+• Unit 3: Lists and Dictionaries
+• Unit 4: Functions and Modules
+• Unit 5: Working with Text and Files
+• Unit 6: NumPy: Fast Math with Arrays
+• Unit 7: Pandas: Exploring Data
+• Unit 8: Your First Machine Learning Model
+Follow the whole course in order in the "Python Programming for AI (Full Course)" playlist.
+
+Sigma AI Academy teaches artificial intelligence from the ground up: what AI is, how machine learning and neural networks work, large language models, and how to build with AI.
+#Python #AI #LearnPython
