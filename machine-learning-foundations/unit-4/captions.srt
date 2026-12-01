@@ -680,11 +680,11 @@ if either of the two is low. A precision
 146
 00:09:22,501 --> 00:09:27,819
 of one with a recall of zero gives an
-F1 of zero, not one half. To get a high F
+F1 of zero, not one half. To get a high
 
 147
 00:09:27,819 --> 00:09:30,154
-one, the model must do well on both.
+F1, the model must do well on both.
 
 148
 00:09:31,304 --> 00:09:36,483
@@ -918,11 +918,11 @@ Your turn.
 197
 00:12:48,262 --> 00:12:53,481
 A model has a precision of zero point
-five, and a recall of one. What is its F
+five, and a recall of one. What is its
 
 198
 00:12:53,481 --> 00:12:54,150
-one score?
+F1 score?
 
 199
 00:12:54,600 --> 00:12:55,539
