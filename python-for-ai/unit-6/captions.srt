@@ -335,8 +335,7 @@ Three mistakes to avoid.
 
 73
 00:04:25,961 --> 00:04:31,125
-First, forgetting the square brackets. np
-dot array takes one list, not separate
+First, forgetting the square brackets. np.array takes one list, not separate
 
 74
 00:04:31,125 --> 00:04:31,635
@@ -478,7 +477,7 @@ functions take one number at a time.
 104
 00:06:18,196 --> 00:06:23,806
 NumPy has its own versions, which take a
-whole array. np.square root returns
+whole array. np.sqrt returns
 
 105
 00:06:23,806 --> 00:06:25,428
