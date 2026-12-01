@@ -1,0 +1,89 @@
+Meet pandas, the library every data scientist opens first. See how a DataFrame holds a table with named columns, how to load a CSV file and take a first look at it, how to select columns and filter rows, how to find and fill missing values, how to build new columns, and how groupby summarises a table in one line. Every lesson is followed by a step-by-step worked example with a trace table, tips and a practice question, and the video ends with one complete program that turns a raw customer file into clean arrays that are ready for a machine learning model. Every program shown has been run, and its real output is on screen.
+
+Course: Python Programming for AI · Unit 7: Pandas: Exploring Data
+Previous: Python Programming for AI, Unit 6: NumPy: Fast Math with Arrays
+Next: Python Programming for AI, Unit 8: Your First Machine Learning Model
+
+0:00 Introduction
+0:45 Lesson 1: Series and DataFrames
+0:56 Arrays and DataFrames
+1:26 Series
+2:01 DataFrame
+2:28 columns and dtypes
+2:55 Why pandas
+3:23 Worked example: a table of three songs
+3:38 The program
+4:01 Step by step
+4:16 Result and tips
+4:36 Common mistakes
+4:54 Your turn
+5:13 Lesson 2: Loading and inspecting data
+5:25 The data file
+5:57 read_csv and head
+6:27 describe
+7:03 value_counts
+7:34 Worked example: a first look at new data
+7:50 The program
+8:19 Step by step
+8:37 Result and tips
+8:59 Common mistakes
+9:17 Your turn
+9:36 Lesson 3: Selecting and filtering
+9:47 Selecting columns
+10:11 loc and iloc
+10:42 Filtering
+11:12 Two conditions; sort_values
+11:39 Worked example: the well-rested students who failed
+11:52 The program
+12:13 Step by step
+12:41 Result and tips
+12:57 Common mistakes
+13:15 Your turn
+13:33 Lesson 4: Cleaning data and new columns
+13:44 isna
+14:09 dropna and fillna
+14:40 New columns
+15:09 astype, map, drop
+15:41 Why cleaning matters
+16:09 Worked example: fill the gap and add a feature
+16:24 The program
+16:41 Step by step
+17:05 Result and tips
+17:27 Common mistakes
+17:47 Your turn
+18:08 Lesson 5: Grouping and arrays
+18:19 groupby
+18:50 Group by the answer
+19:17 corr
+19:50 to_numpy
+20:20 Worked example: does the city matter?
+20:34 The program
+21:01 Step by step
+21:20 Result and tips
+21:44 Common mistakes
+22:00 Your turn
+22:18 Putting Unit 7 together: a dataset ready for a model
+22:31 The problem
+23:08 The data file
+23:24 Step 1: load and inspect
+23:47 Step 3: summarise
+23:59 Step 4: hand over
+24:09 The complete program
+24:52 The same steps in real AI work
+25:29 Key terms from Unit 7
+25:49 Unit 7 in four lines
+26:11 Your turn
+
+Python Programming for AI, the complete course (8 units):
+• Unit 1: Getting Started with Python
+• Unit 2: Decisions and Loops
+• Unit 3: Lists and Dictionaries
+• Unit 4: Functions and Modules
+• Unit 5: Working with Text and Files
+• Unit 6: NumPy: Fast Math with Arrays
+▶ Unit 7: Pandas: Exploring Data  (you are here)
+• Unit 8: Your First Machine Learning Model
+Follow the whole course in order in the "Python Programming for AI (Full Course)" playlist.
+
+Sigma AI Academy teaches artificial intelligence from the ground up: what AI is, how machine learning and neural networks work, large language models, and how to build with AI.
+#Python #Pandas #AI
