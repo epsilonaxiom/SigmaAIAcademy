@@ -1,0 +1,2032 @@
+1
+00:00:00,000 --> 00:00:02,048
+Welcome to Sigma AI Academy.
+
+2
+00:00:02,498 --> 00:00:07,661
+This is Deep Learning and Neural Networks,
+Unit 6: convolutional neural networks.
+
+3
+00:00:08,111 --> 00:00:12,673
+So far, every network you've built has
+treated an image as a plain list of
+
+4
+00:00:12,673 --> 00:00:17,667
+sixty-four numbers. In this unit, you'll
+build a network that knows an image is a
+
+5
+00:00:17,667 --> 00:00:21,551
+grid, and looks at it the way we do: one
+small patch at a time.
+
+6
+00:00:22,001 --> 00:00:25,798
+First, images as grids, and what a fully
+connected layer misses.
+
+7
+00:00:26,248 --> 00:00:28,936
+Then the convolution itself, computed by
+hand.
+
+8
+00:00:29,386 --> 00:00:33,247
+The layer that learns its own kernels: nn.Conv2d
+.
+
+9
+00:00:33,697 --> 00:00:34,913
+Pooling and flattening.
+
+10
+00:00:35,363 --> 00:00:37,923
+And finally, training a convolutional
+network.
+
+11
+00:00:38,373 --> 00:00:42,320
+After each lesson, we work through an
+example together, step by step.
+
+12
+00:00:43,470 --> 00:00:45,347
+Lesson 1. Images as grids.
+
+13
+00:00:45,797 --> 00:00:49,488
+Before we build anything new, let's see
+what is wrong with what we have.
+
+14
+00:00:50,638 --> 00:00:55,718
+Our digit images are eight pixels high and
+eight wide. To feed them to a linear
+
+15
+00:00:55,718 --> 00:00:59,641
+layer, we unrolled each one into a row of
+sixty-four numbers.
+
+16
+00:01:00,091 --> 00:01:05,662
+That throws away the layout. To a linear
+layer, pixel ten and pixel eleven are no
+
+17
+00:01:05,662 --> 00:01:08,688
+more related than pixel ten and pixel
+sixty.
+
+18
+00:01:09,138 --> 00:01:14,016
+In fact, you could shuffle the sixty-four
+pixels into any fixed order, and a fully
+
+19
+00:01:14,016 --> 00:01:18,655
+connected network would learn exactly as
+well. It never knew which pixels were
+
+20
+00:01:18,655 --> 00:01:19,250
+neighbors.
+
+21
+00:01:19,700 --> 00:01:24,552
+It also has to learn everything separately
+for every position. A stroke in the top
+
+22
+00:01:24,552 --> 00:01:29,168
+left corner, and the same stroke in the
+bottom right, use completely different
+
+23
+00:01:29,168 --> 00:01:29,641
+weights.
+
+24
+00:01:30,091 --> 00:01:34,690
+And it doesn't scale. A small color photo
+has one hundred and fifty thousand
+
+25
+00:01:34,690 --> 00:01:39,470
+numbers. A first layer of one thousand
+neurons would need one hundred and fifty
+
+26
+00:01:39,470 --> 00:01:40,438
+million weights.
+
+27
+00:01:41,588 --> 00:01:45,023
+A convolutional network is built on two
+ideas instead.
+
+28
+00:01:45,473 --> 00:01:50,424
+First, look locally. A small detector
+looks at one little patch of the image at
+
+29
+00:01:50,424 --> 00:01:52,555
+a time, say three pixels by three.
+
+30
+00:01:53,005 --> 00:01:58,069
+Second, share. The same detector is used
+at every position of the image. What it
+
+31
+00:01:58,069 --> 00:02:00,728
+learns in one corner, it knows everywhere.
+
+32
+00:02:01,178 --> 00:02:05,575
+The result is a network with far fewer
+parameters, that doesn't care exactly
+
+33
+00:02:05,575 --> 00:02:07,599
+where in the image a shape appears.
+
+34
+00:02:08,049 --> 00:02:12,103
+A convolutional neural network is called a
+CNN for short.
+
+35
+00:02:13,253 --> 00:02:17,970
+To keep the layout, PyTorch stores a batch
+of images as a tensor with four
+
+36
+00:02:17,970 --> 00:02:18,671
+dimensions.
+
+37
+00:02:19,121 --> 00:02:21,276
+The first is the batch: how many images.
+
+38
+00:02:21,726 --> 00:02:27,110
+The second is the channels. A gray image
+has one channel. A color image has three:
+
+39
+00:02:27,110 --> 00:02:28,489
+red, green, and blue.
+
+40
+00:02:28,939 --> 00:02:31,200
+The third and fourth are the height, and
+the width.
+
+41
+00:02:31,650 --> 00:02:36,224
+The order is always the same: batch,
+channels, height, width. For our digits,
+
+42
+00:02:36,224 --> 00:02:40,738
+that will be one thousand seven hundred
+and ninety-seven, one, eight, eight.
+
+43
+00:02:41,888 --> 00:02:46,808
+Let's work through an example. We'll turn
+the digits from rows of sixty-four numbers
+
+44
+00:02:46,808 --> 00:02:48,800
+back into grids of eight by eight.
+
+45
+00:02:49,250 --> 00:02:54,086
+Then we'll look at one image as a grid,
+and cut a small patch out of it, exactly
+
+46
+00:02:54,086 --> 00:02:55,415
+as a convolution will.
+
+47
+00:02:56,565 --> 00:02:58,549
+Load the digits, as in every unit.
+
+48
+00:02:58,999 --> 00:03:03,586
+The shape is one thousand seven hundred
+and ninety-seven rows of sixty-four.
+
+49
+00:03:04,036 --> 00:03:09,110
+View reshapes the tensor without copying
+it. Minus one means: work this dimension
+
+50
+00:03:09,110 --> 00:03:12,868
+out for me. Then one channel, eight rows,
+and eight columns.
+
+51
+00:03:13,318 --> 00:03:16,753
+Now the shape has four dimensions: batch,
+channels, height, width.
+
+52
+00:03:17,903 --> 00:03:23,727
+Take image zero, channel zero. We multiply
+by sixteen to get back the original whole
+
+53
+00:03:23,727 --> 00:03:24,281
+numbers.
+
+54
+00:03:24,731 --> 00:03:25,905
+Print it row by row.
+
+55
+00:03:26,355 --> 00:03:31,585
+Zero is a dark pixel, and sixteen is the
+brightest. Look at the shape the large
+
+56
+00:03:31,585 --> 00:03:34,696
+numbers make: a ring, with zeros in the
+middle.
+
+57
+00:03:35,146 --> 00:03:37,727
+And the label confirms it. This is a zero.
+
+58
+00:03:38,877 --> 00:03:42,632
+Now cut out a patch: rows two to four, and
+columns one to three.
+
+59
+00:03:43,082 --> 00:03:44,490
+Three rows of three numbers.
+
+60
+00:03:44,940 --> 00:03:49,703
+Read down the middle column: fifteen,
+twelve, eight. That is a piece of the left
+
+61
+00:03:49,703 --> 00:03:54,526
+side of the zero. Bright in the middle,
+dark on the right. A convolution looks at
+
+62
+00:03:54,526 --> 00:03:56,908
+the image through windows like this one.
+
+63
+00:03:58,058 --> 00:03:59,039
+Step by step.
+
+64
+00:03:59,489 --> 00:04:02,625
+Before, each image was a row of sixty-four
+numbers.
+
+65
+00:04:03,075 --> 00:04:08,334
+View gave it back its layout: one channel,
+eight rows, eight columns. Not one number
+
+66
+00:04:08,334 --> 00:04:08,835
+changed.
+
+67
+00:04:09,285 --> 00:04:12,827
+And a patch is simply a slice of rows, and
+a slice of columns.
+
+68
+00:04:13,977 --> 00:04:19,192
+The result: a tensor of one thousand seven
+hundred and ninety-seven images, each with
+
+69
+00:04:19,192 --> 00:04:20,910
+one channel, eight by eight.
+
+70
+00:04:21,360 --> 00:04:24,581
+A tip. The order is always batch,
+channels, height, width.
+
+71
+00:04:25,031 --> 00:04:29,298
+Another tip. Minus one lets view work out
+one dimension by itself.
+
+72
+00:04:30,448 --> 00:04:31,771
+Three mistakes to avoid.
+
+73
+00:04:32,221 --> 00:04:37,373
+First, leaving out the channel dimension.
+Even a gray image needs it, with a size of
+
+74
+00:04:37,373 --> 00:04:37,618
+one.
+
+75
+00:04:38,068 --> 00:04:43,257
+Second, putting the channels last. Many
+image libraries do, and PyTorch wants them
+
+76
+00:04:43,257 --> 00:04:43,700
+second.
+
+77
+00:04:44,150 --> 00:04:49,108
+Third, passing a single image without a
+batch dimension. Slice with zero colon
+
+78
+00:04:49,108 --> 00:04:50,443
+one, and you keep it.
+
+79
+00:04:51,593 --> 00:04:52,383
+Your turn.
+
+80
+00:04:52,833 --> 00:04:57,377
+A batch holds thirty-two color photos,
+each sixty-four pixels high, and
+
+81
+00:04:57,377 --> 00:05:00,577
+forty-eight wide. What is the shape of the
+tensor?
+
+82
+00:05:01,027 --> 00:05:01,965
+Pause and think.
+
+83
+00:05:02,415 --> 00:05:04,762
+Thirty-two, three, sixty-four,
+forty-eight.
+
+84
+00:05:05,212 --> 00:05:08,775
+Batch first, then three color channels,
+then the height, then the width.
+
+85
+00:05:09,925 --> 00:05:11,589
+Lesson 2. The convolution.
+
+86
+00:05:12,039 --> 00:05:17,200
+The operation at the heart of this unit is
+simple enough to do by hand. So let's do
+
+87
+00:05:17,200 --> 00:05:17,884
+it by hand.
+
+88
+00:05:19,034 --> 00:05:23,818
+A convolution needs two things: an image,
+and a small grid of weights, called a
+
+89
+00:05:23,818 --> 00:05:25,029
+kernel, or a filter.
+
+90
+00:05:25,479 --> 00:05:29,916
+Place the kernel on the top left corner of
+the image. It covers one patch.
+
+91
+00:05:30,366 --> 00:05:35,387
+Multiply each pixel of the patch by the
+weight that lies on top of it, and add
+
+92
+00:05:35,387 --> 00:05:37,769
+everything up. That gives one number.
+
+93
+00:05:38,219 --> 00:05:42,817
+Slide the kernel one step to the right,
+and do it again. At the end of the row,
+
+94
+00:05:42,817 --> 00:05:44,213
+move down, and carry on.
+
+95
+00:05:44,663 --> 00:05:49,304
+All those numbers, laid out in the same
+order, form a new grid. It is called a
+
+96
+00:05:49,304 --> 00:05:50,018
+feature map.
+
+97
+00:05:51,168 --> 00:05:52,597
+How big is the feature map?
+
+98
+00:05:53,047 --> 00:05:57,720
+A three by three kernel fits in three
+positions across an image five pixels
+
+99
+00:05:57,720 --> 00:06:00,898
+wide: on the left, in the middle, and on
+the right.
+
+100
+00:06:01,348 --> 00:06:06,575
+In general, the output size is the input
+size, minus the kernel size, plus one.
+
+101
+00:06:07,025 --> 00:06:11,539
+So an eight by eight digit, with a three
+by three kernel, gives a six by six
+
+102
+00:06:11,539 --> 00:06:12,251
+feature map.
+
+103
+00:06:12,701 --> 00:06:17,548
+Every convolution without padding shrinks
+the image a little. We'll come back to
+
+104
+00:06:17,548 --> 00:06:18,760
+padding in lesson 3.
+
+105
+00:06:19,910 --> 00:06:25,145
+Here is a tiny image, five by five. Every
+row is the same: two dark pixels, then
+
+106
+00:06:25,145 --> 00:06:28,614
+three bright ones. So there is a vertical
+edge in it.
+
+107
+00:06:29,064 --> 00:06:34,677
+And a kernel, three by three. Every row is
+minus one, zero, one. It subtracts the
+
+108
+00:06:34,677 --> 00:06:38,003
+pixels on its left from the pixels on its
+right.
+
+109
+00:06:38,453 --> 00:06:43,408
+Take the top left patch, multiply it by
+the kernel, and add up. The right column
+
+110
+00:06:43,408 --> 00:06:48,115
+of the patch holds three nines, so the
+answer is twenty-seven. The kernel is
+
+111
+00:06:48,115 --> 00:06:49,354
+sitting on the edge.
+
+112
+00:06:49,804 --> 00:06:54,890
+Now the top right patch. It is all nines.
+Minus twenty-seven on the left, plus
+
+113
+00:06:54,890 --> 00:06:57,889
+twenty-seven on the right: zero. No edge
+here.
+
+114
+00:06:59,039 --> 00:07:03,242
+PyTorch does all the sliding for us, with
+the function Conv2d.
+
+115
+00:07:03,692 --> 00:07:08,876
+It wants four dimensions for the image:
+one image, one channel, five by five. And
+
+116
+00:07:08,876 --> 00:07:12,780
+four for the kernel: one kernel, one
+channel, three by three.
+
+117
+00:07:13,230 --> 00:07:18,009
+The result is one feature map, three by
+three. Five, minus three, plus one.
+
+118
+00:07:18,459 --> 00:07:23,345
+And here it is. Twenty-seven wherever the
+kernel sat on the edge. Zero where the
+
+119
+00:07:23,345 --> 00:07:24,261
+image was flat.
+
+120
+00:07:24,711 --> 00:07:29,973
+So this kernel is an edge detector. Its
+feature map answers one question, at every
+
+121
+00:07:29,973 --> 00:07:32,925
+position: is there a dark to bright edge
+here?
+
+122
+00:07:34,075 --> 00:07:39,067
+Let's work through an example. We'll slide
+the same kernel over the handwritten zero
+
+123
+00:07:39,067 --> 00:07:39,899
+from lesson 1.
+
+124
+00:07:40,349 --> 00:07:44,103
+Then we'll read the feature map, and see
+what the kernel found in the image.
+
+125
+00:07:45,253 --> 00:07:49,691
+X zero colon one is the first image, with
+its batch dimension kept.
+
+126
+00:07:50,141 --> 00:07:53,383
+The feature map is six by six, as the rule
+predicted.
+
+127
+00:07:53,833 --> 00:07:56,201
+We scale it back to whole numbers, and
+print it.
+
+128
+00:07:56,651 --> 00:08:01,438
+Look at the third row. It starts with
+thirty-five: a strong dark to bright edge.
+
+129
+00:08:01,438 --> 00:08:04,310
+That is the left side of the zero's left
+stroke.
+
+130
+00:08:04,760 --> 00:08:09,862
+Then minus thirty-five. A negative value
+means bright to dark: the right side of
+
+131
+00:08:09,862 --> 00:08:10,947
+that same stroke.
+
+132
+00:08:11,397 --> 00:08:16,255
+Then twenty-six, and minus twenty-eight:
+the two sides of the right stroke. One
+
+133
+00:08:16,255 --> 00:08:19,269
+small kernel has traced the outline of the
+digit.
+
+134
+00:08:20,419 --> 00:08:23,299
+Step by step, along the third row of the
+feature map.
+
+135
+00:08:23,749 --> 00:08:28,045
+At the first position, the kernel sits
+where the background meets the left
+
+136
+00:08:28,045 --> 00:08:30,426
+stroke. Dark to bright: plus thirty-five.
+
+137
+00:08:30,876 --> 00:08:35,607
+Two steps further, it sits where the
+stroke meets the hollow middle. Bright to
+
+138
+00:08:35,607 --> 00:08:37,063
+dark: minus thirty-five.
+
+139
+00:08:37,513 --> 00:08:40,521
+Then the hollow meets the right stroke:
+plus twenty-six.
+
+140
+00:08:40,971 --> 00:08:44,128
+And the right stroke meets the background:
+minus twenty-eight.
+
+141
+00:08:45,278 --> 00:08:50,037
+The result: a six by six feature map, that
+marks the left to right edges of the
+
+142
+00:08:50,037 --> 00:08:50,398
+digit.
+
+143
+00:08:50,848 --> 00:08:55,791
+A tip. Read a feature map like this: a
+large value means, the kernel's pattern is
+
+144
+00:08:55,791 --> 00:08:56,096
+here.
+
+145
+00:08:56,546 --> 00:09:01,815
+Another tip. The output size is the input
+size, minus the kernel size, plus one.
+
+146
+00:09:02,965 --> 00:09:04,288
+Three mistakes to avoid.
+
+147
+00:09:04,738 --> 00:09:09,382
+First, expecting the output to keep the
+size of the input. Without padding, it
+
+148
+00:09:09,382 --> 00:09:09,858
+shrinks.
+
+149
+00:09:10,308 --> 00:09:15,855
+Second, passing a two dimensional image to
+Conv2d. It needs all four dimensions.
+
+150
+00:09:16,305 --> 00:09:21,058
+Third, thinking that a kernel sees the
+whole image. It only ever sees one patch
+
+151
+00:09:21,058 --> 00:09:21,659
+at a time.
+
+152
+00:09:22,809 --> 00:09:23,599
+Your turn.
+
+153
+00:09:24,049 --> 00:09:29,346
+A twenty-eight by twenty-eight image goes
+through a convolution with a five by five
+
+154
+00:09:29,346 --> 00:09:31,579
+kernel. How big is the feature map?
+
+155
+00:09:32,029 --> 00:09:32,968
+Pause and think.
+
+156
+00:09:33,418 --> 00:09:34,975
+Twenty-four by twenty-four.
+
+157
+00:09:35,425 --> 00:09:38,284
+Twenty-eight, minus five, plus one, is
+twenty-four.
+
+158
+00:09:39,434 --> 00:09:42,463
+Lesson 3. The layer nn.Conv2d.
+
+159
+00:09:42,913 --> 00:09:47,987
+We chose that edge detector by hand. A
+convolutional network doesn't. It learns
+
+160
+00:09:47,987 --> 00:09:49,015
+its own kernels.
+
+161
+00:09:50,165 --> 00:09:54,218
+Here is the key idea. The nine numbers in
+a kernel are just weights.
+
+162
+00:09:54,668 --> 00:09:59,647
+So we can start them at random, and let
+gradient descent adjust them, exactly as
+
+163
+00:09:59,647 --> 00:10:02,199
+it adjusts the weights of a linear layer.
+
+164
+00:10:02,649 --> 00:10:07,563
+One kernel can only look for one pattern.
+So a convolution layer holds several
+
+165
+00:10:07,563 --> 00:10:10,777
+kernels, and each one produces its own
+feature map.
+
+166
+00:10:11,227 --> 00:10:15,916
+Those feature maps are stacked, as the
+channels of the output. Eight kernels in,
+
+167
+00:10:15,916 --> 00:10:17,029
+eight channels out.
+
+168
+00:10:17,479 --> 00:10:22,276
+During training, the kernels turn into
+whatever detectors help with the task:
+
+169
+00:10:22,276 --> 00:10:23,709
+edges, corners, curves.
+
+170
+00:10:24,859 --> 00:10:29,725
+Conv2d takes the number of input
+channels, the number of output channels,
+
+171
+00:10:29,725 --> 00:10:34,851
+and the kernel size. One channel in, for
+our gray images. Eight out. Kernels of
+
+172
+00:10:34,851 --> 00:10:35,824
+three by three.
+
+173
+00:10:36,274 --> 00:10:40,784
+Its weight has the shape eight, one,
+three, three: eight kernels, each with one
+
+174
+00:10:40,784 --> 00:10:42,439
+channel, each three by three.
+
+175
+00:10:42,889 --> 00:10:44,681
+And it has one bias per kernel.
+
+176
+00:10:45,131 --> 00:10:46,475
+Pass in five images.
+
+177
+00:10:46,925 --> 00:10:52,190
+Out come five images, with eight channels
+each, six by six. Each channel is the
+
+178
+00:10:52,190 --> 00:10:53,923
+feature map of one kernel.
+
+179
+00:10:55,073 --> 00:10:57,099
+Now count the parameters of that layer.
+
+180
+00:10:57,549 --> 00:11:02,050
+Eight kernels of nine weights are
+seventy-two weights. Plus eight biases:
+
+181
+00:11:02,050 --> 00:11:03,160
+eighty parameters.
+
+182
+00:11:03,610 --> 00:11:08,388
+And notice what does not appear in that
+sum: the size of the image. The same
+
+183
+00:11:08,388 --> 00:11:13,481
+eighty parameters would process an image
+of eight by eight, or of one thousand by
+
+184
+00:11:13,481 --> 00:11:14,298
+one thousand.
+
+185
+00:11:14,748 --> 00:11:18,439
+That is weight sharing. One kernel is
+reused at every position.
+
+186
+00:11:18,889 --> 00:11:24,983
+A convolution layer is followed by ReLU,
+like any other layer. Negative responses
+
+187
+00:11:24,983 --> 00:11:25,886
+become zero.
+
+188
+00:11:27,036 --> 00:11:31,719
+Without padding, every convolution shrinks
+the image, and the pixels at the border
+
+189
+00:11:31,719 --> 00:11:34,289
+are seen less often than those in the
+middle.
+
+190
+00:11:34,739 --> 00:11:39,599
+padding=1 surrounds the image
+with one ring of zeros before the kernel
+
+191
+00:11:39,599 --> 00:11:40,030
+slides.
+
+192
+00:11:40,480 --> 00:11:45,082
+Now a three by three kernel gives an
+output as large as the input: eight by
+
+193
+00:11:45,082 --> 00:11:45,451
+eight.
+
+194
+00:11:45,901 --> 00:11:51,044
+For small images like ours, we can afford
+to shrink, and we'll leave padding out. In
+
+195
+00:11:51,044 --> 00:11:55,942
+deep networks for real photos, padding of
+one with three by three kernels is the
+
+196
+00:11:55,942 --> 00:11:56,738
+usual choice.
+
+197
+00:11:57,888 --> 00:12:02,659
+Let's work through an example. We'll stack
+two convolution layers: one from one
+
+198
+00:12:02,659 --> 00:12:06,101
+channel to eight, and one from eight
+channels to sixteen.
+
+199
+00:12:06,551 --> 00:12:11,102
+We'll count the parameters of each, find
+the shape that comes out, and compare with
+
+200
+00:12:11,102 --> 00:12:12,418
+a fully connected layer.
+
+201
+00:12:13,568 --> 00:12:18,645
+A small helper, count, adds up the number
+of values in every parameter of a module.
+
+202
+00:12:19,095 --> 00:12:21,335
+The first layer: one channel in, eight
+out.
+
+203
+00:12:21,785 --> 00:12:26,670
+The second layer: eight channels in,
+sixteen out. The input channels of a layer
+
+204
+00:12:26,670 --> 00:12:29,700
+must match the output channels of the one
+before.
+
+205
+00:12:30,150 --> 00:12:34,651
+Eighty parameters in the first layer, and
+one thousand one hundred and sixty-eight
+
+206
+00:12:34,651 --> 00:12:35,419
+in the second.
+
+207
+00:12:35,869 --> 00:12:41,070
+Pass five images through both. Eight by
+eight becomes six by six, and then four by
+
+208
+00:12:41,070 --> 00:12:42,845
+four, with sixteen channels.
+
+209
+00:12:43,295 --> 00:12:48,485
+For comparison, a linear layer that turned
+sixty-four pixels into as many values as
+
+210
+00:12:48,485 --> 00:12:53,361
+the first layer produces would need
+eighteen thousand seven hundred and twenty
+
+211
+00:12:53,361 --> 00:12:55,925
+parameters. The convolution needs eighty.
+
+212
+00:12:57,075 --> 00:13:01,709
+Step by step. Where do one thousand one
+hundred and sixty-eight parameters come
+
+213
+00:13:01,709 --> 00:13:02,003
+from?
+
+214
+00:13:02,453 --> 00:13:07,773
+In the second layer, each kernel looks at
+all eight input channels at once. So one
+
+215
+00:13:07,773 --> 00:13:11,861
+kernel is eight, times three, times three:
+seventy-two weights.
+
+216
+00:13:12,311 --> 00:13:16,385
+There are sixteen kernels: one thousand
+one hundred and fifty-two weights.
+
+217
+00:13:16,835 --> 00:13:19,523
+Plus one bias for each kernel: sixteen.
+
+218
+00:13:19,973 --> 00:13:22,747
+In total, one thousand one hundred and
+sixty-eight.
+
+219
+00:13:23,897 --> 00:13:28,972
+The result: eighty, and one thousand one
+hundred and sixty-eight parameters, and an
+
+220
+00:13:28,972 --> 00:13:32,579
+output of five images, with sixteen
+channels, four by four.
+
+221
+00:13:33,029 --> 00:13:38,271
+A tip. The parameters of a convolution
+layer are: output channels, times input
+
+222
+00:13:38,271 --> 00:13:43,781
+channels times kernel height times kernel
+width, plus one bias per output channel.
+
+223
+00:13:44,231 --> 00:13:47,389
+Another tip. Each kernel spans all the
+input channels.
+
+224
+00:13:48,539 --> 00:13:49,861
+Three mistakes to avoid.
+
+225
+00:13:50,311 --> 00:13:54,932
+First, mismatched channels. If one layer
+puts out eight channels, the next must
+
+226
+00:13:54,932 --> 00:13:55,751
+take in eight.
+
+227
+00:13:56,201 --> 00:14:01,376
+Second, confusing the channels with the
+image size. Conv2d never asks for the
+
+228
+00:14:01,376 --> 00:14:02,687
+height or the width.
+
+229
+00:14:03,137 --> 00:14:08,109
+Third, forgetting ReLU between two
+convolutions. Without it, the two layers
+
+230
+00:14:08,109 --> 00:14:09,302
+collapse into one.
+
+231
+00:14:10,452 --> 00:14:11,241
+Your turn.
+
+232
+00:14:11,691 --> 00:14:16,725
+How many parameters does a Conv2d layer
+have, with three input channels, ten
+
+233
+00:14:16,725 --> 00:14:19,499
+output channels, and a kernel size of
+five?
+
+234
+00:14:19,949 --> 00:14:20,888
+Pause and think.
+
+235
+00:14:21,338 --> 00:14:22,853
+Seven hundred and sixty.
+
+236
+00:14:23,303 --> 00:14:28,711
+Each kernel has three times five times
+five, seventy-five weights. Ten kernels
+
+237
+00:14:28,711 --> 00:14:31,900
+make seven hundred and fifty. Plus ten
+biases.
+
+238
+00:14:33,050 --> 00:14:35,034
+Lesson 4. Pooling and flattening.
+
+239
+00:14:35,484 --> 00:14:40,843
+Convolution layers produce feature maps.
+To classify, we still need ten scores. Two
+
+240
+00:14:40,843 --> 00:14:42,780
+small layers build the bridge.
+
+241
+00:14:43,930 --> 00:14:45,423
+The first is max pooling.
+
+242
+00:14:45,873 --> 00:14:50,848
+It cuts each feature map into blocks of
+two by two, and keeps only the largest
+
+243
+00:14:50,848 --> 00:14:52,124
+value in each block.
+
+244
+00:14:52,574 --> 00:14:57,118
+So the height and the width are halved. A
+four by four map becomes two by two.
+
+245
+00:14:57,568 --> 00:15:01,899
+A max pooling layer has no parameters at
+all. There is nothing to learn.
+
+246
+00:15:02,349 --> 00:15:07,366
+And it adds a little tolerance. If a
+pattern moves by one pixel, the largest
+
+247
+00:15:07,366 --> 00:15:10,007
+value in its block often stays the same.
+
+248
+00:15:11,157 --> 00:15:12,672
+Here is a four by four grid.
+
+249
+00:15:13,122 --> 00:15:15,298
+MaxPool2d, with a size of two.
+
+250
+00:15:15,748 --> 00:15:18,479
+It needs four dimensions, like every image
+layer.
+
+251
+00:15:18,929 --> 00:15:23,558
+The top left block holds one, three, four,
+and two. The largest is four.
+
+252
+00:15:24,008 --> 00:15:29,243
+The bottom right block holds five, six,
+seven, and three. The largest is seven.
+
+253
+00:15:29,243 --> 00:15:34,013
+Sixteen numbers have become four: the
+strongest response in each region.
+
+254
+00:15:35,163 --> 00:15:38,193
+Now we can lay out a complete
+convolutional network.
+
+255
+00:15:38,643 --> 00:15:43,528
+Convolution and ReLU, once or several
+times. These layers find patterns.
+
+256
+00:15:43,978 --> 00:15:45,962
+Max pooling shrinks the feature maps.
+
+257
+00:15:46,412 --> 00:15:50,273
+Flatten unrolls what is left into one row
+of numbers per image.
+
+258
+00:15:50,723 --> 00:15:56,073
+And a linear layer turns that row into ten
+scores, one for each digit. The front of
+
+259
+00:15:56,073 --> 00:15:59,811
+the network finds features. The end of it
+classifies them.
+
+260
+00:16:00,961 --> 00:16:05,835
+Let's work through an example. We'll build
+a convolutional network for the digits:
+
+261
+00:16:05,835 --> 00:16:09,580
+two convolutions, a pooling layer,
+flatten, and a linear layer.
+
+262
+00:16:10,030 --> 00:16:13,913
+Then we'll follow the shape of a batch
+through every layer, one at a time.
+
+263
+00:16:15,063 --> 00:16:17,089
+Here is the network, as a Sequential.
+
+264
+00:16:17,539 --> 00:16:20,803
+A convolution from one channel to eight,
+and ReLU.
+
+265
+00:16:21,253 --> 00:16:24,880
+A convolution from eight channels to
+sixteen, and ReLU.
+
+266
+00:16:25,330 --> 00:16:26,269
+Max pooling.
+
+267
+00:16:26,719 --> 00:16:27,401
+Flatten.
+
+268
+00:16:27,851 --> 00:16:32,903
+And a linear layer, from sixty-four values
+to ten scores. Where does sixty-four come
+
+269
+00:16:32,903 --> 00:16:34,166
+from? Let's trace it.
+
+270
+00:16:35,316 --> 00:16:37,449
+Build the model, and take five images.
+
+271
+00:16:37,899 --> 00:16:42,733
+A Sequential can be looped over, layer by
+layer. We pass the batch through one layer
+
+272
+00:16:42,733 --> 00:16:46,646
+at a time, and print the layer's name, and
+the shape that comes out.
+
+273
+00:16:47,096 --> 00:16:52,365
+The first convolution: eight channels, six
+by six. ReLU doesn't change a shape.
+
+274
+00:16:52,815 --> 00:16:56,207
+The second convolution: sixteen channels,
+four by four.
+
+275
+00:16:56,657 --> 00:16:58,791
+Max pooling halves that: two by two.
+
+276
+00:16:59,241 --> 00:17:04,444
+Flatten: sixteen channels, times two,
+times two, is sixty-four values per image.
+
+277
+00:17:04,444 --> 00:17:07,241
+That is the sixty-four in the linear
+layer.
+
+278
+00:17:07,691 --> 00:17:10,272
+And the linear layer gives ten scores per
+image.
+
+279
+00:17:11,422 --> 00:17:14,089
+Step by step, with the parameters of each
+layer.
+
+280
+00:17:14,539 --> 00:17:16,907
+The first convolution: eighty parameters.
+
+281
+00:17:17,357 --> 00:17:20,130
+The second: one thousand one hundred and
+sixty-eight.
+
+282
+00:17:20,580 --> 00:17:22,095
+Pooling and flatten have none.
+
+283
+00:17:22,545 --> 00:17:27,420
+The linear layer: sixty-four times ten
+weights, plus ten biases, six hundred and
+
+284
+00:17:27,420 --> 00:17:32,051
+fifty. In total, one thousand eight
+hundred and ninety-eight parameters. The
+
+285
+00:17:32,051 --> 00:17:36,561
+fully connected network of Unit 4 had four
+thousand eight hundred and ten.
+
+286
+00:17:37,711 --> 00:17:42,375
+The result: a network of one thousand
+eight hundred and ninety-eight parameters,
+
+287
+00:17:42,375 --> 00:17:44,473
+that turns an image into ten scores.
+
+288
+00:17:44,923 --> 00:17:48,529
+A tip. When you design a network, print
+the shape after every layer.
+
+289
+00:17:48,979 --> 00:17:53,543
+Another tip. The size after flatten is the
+channels, times the height, times the
+
+290
+00:17:53,543 --> 00:17:53,885
+width.
+
+291
+00:17:55,035 --> 00:17:56,358
+Three mistakes to avoid.
+
+292
+00:17:56,808 --> 00:18:01,036
+First, guessing the input size of the
+linear layer. Trace the shapes, and you'll
+
+293
+00:18:01,036 --> 00:18:01,459
+know it.
+
+294
+00:18:01,909 --> 00:18:04,511
+Second, forgetting flatten before the
+linear layer.
+
+295
+00:18:04,961 --> 00:18:09,716
+Third, pooling too often. Each pooling
+halves the image, and an eight by eight
+
+296
+00:18:09,716 --> 00:18:11,361
+image doesn't survive many.
+
+297
+00:18:12,511 --> 00:18:13,301
+Your turn.
+
+298
+00:18:13,751 --> 00:18:18,978
+A feature map has thirty-two channels, and
+is twenty-eight by twenty-eight. After max
+
+299
+00:18:18,978 --> 00:18:23,713
+pooling with a size of two, and flatten,
+how many values are there per image?
+
+300
+00:18:24,163 --> 00:18:25,102
+Pause and think.
+
+301
+00:18:25,552 --> 00:18:27,920
+Six thousand two hundred and seventy-two.
+
+302
+00:18:28,370 --> 00:18:33,584
+Pooling halves the height and the width,
+to fourteen by fourteen. Thirty-two, times
+
+303
+00:18:33,584 --> 00:18:35,154
+fourteen, times fourteen.
+
+304
+00:18:36,304 --> 00:18:39,035
+Lesson 5. Training a convolutional
+network.
+
+305
+00:18:39,485 --> 00:18:42,322
+Here is the good news. You already know
+how to do this.
+
+306
+00:18:43,472 --> 00:18:48,088
+Compare training this network with
+training the fully connected one from Unit
+
+307
+00:18:48,088 --> 00:18:48,208
+4.
+
+308
+00:18:48,658 --> 00:18:51,751
+The data has a different shape: grids
+instead of rows.
+
+309
+00:18:52,201 --> 00:18:53,460
+The model is different.
+
+310
+00:18:53,910 --> 00:18:59,144
+And everything else is identical. The same
+loss, the same optimizer, the same DataLoader
+
+311
+00:18:59,144 --> 00:19:01,697
+, the same five lines in the loop.
+
+312
+00:19:02,147 --> 00:19:06,891
+That is the payoff for learning the
+training loop properly. From now on, a new
+
+313
+00:19:06,891 --> 00:19:09,080
+kind of network is only a new model.
+
+314
+00:19:10,230 --> 00:19:11,937
+Here are the tools, all familiar.
+
+315
+00:19:12,387 --> 00:19:15,075
+Split off twenty percent of the grids as a
+test set.
+
+316
+00:19:15,525 --> 00:19:18,703
+The loss, and a shuffled loader, with
+batches of thirty-two.
+
+317
+00:19:19,153 --> 00:19:21,265
+The accuracy function, from Unit 3.
+
+318
+00:19:22,415 --> 00:19:27,206
+The function train is the mini-batch loop
+from Unit 4, with Adam, for fifteen
+
+319
+00:19:27,206 --> 00:19:27,642
+epochs.
+
+320
+00:19:28,092 --> 00:19:33,707
+The five lines, unchanged. Each xb is now
+a batch of grids, thirty-two, one, eight,
+
+321
+00:19:33,707 --> 00:19:34,108
+eight.
+
+322
+00:19:34,558 --> 00:19:36,969
+Fix the seed, build the network, and train
+it.
+
+323
+00:19:37,419 --> 00:19:41,408
+On the training set, it reads ninety-nine
+point nine percent correctly.
+
+324
+00:19:41,858 --> 00:19:44,567
+And on the test set, ninety-seven and a
+half percent.
+
+325
+00:19:45,717 --> 00:19:50,643
+Let's work through an example. We'll train
+a fully connected network in exactly the
+
+326
+00:19:50,643 --> 00:19:54,976
+same way, and compare the two: their
+parameters, and their test accuracy.
+
+327
+00:19:55,426 --> 00:20:00,345
+Then we'll run an experiment. We'll shift
+every test image one pixel to the right,
+
+328
+00:20:00,345 --> 00:20:02,445
+and see which network copes better.
+
+329
+00:20:03,595 --> 00:20:08,689
+Here is the fully connected network of
+Unit 4: sixty-four inputs, sixty-four
+
+330
+00:20:08,689 --> 00:20:14,051
+hidden neurons, ten outputs. It begins
+with flatten, so that it accepts the same
+
+331
+00:20:14,051 --> 00:20:14,453
+grids.
+
+332
+00:20:14,903 --> 00:20:16,887
+The same seed, and the same training.
+
+333
+00:20:17,337 --> 00:20:21,909
+Four thousand eight hundred and ten
+parameters, and a test accuracy of zero
+
+334
+00:20:21,909 --> 00:20:23,311
+point nine seven eight.
+
+335
+00:20:23,761 --> 00:20:28,699
+The convolutional network: one thousand
+eight hundred and ninety-eight parameters,
+
+336
+00:20:28,699 --> 00:20:30,566
+and zero point nine seven five.
+
+337
+00:20:31,016 --> 00:20:35,878
+That is a difference of one test image,
+out of three hundred and sixty. A tie,
+
+338
+00:20:35,878 --> 00:20:38,184
+with forty percent of the parameters.
+
+339
+00:20:39,334 --> 00:20:44,866
+Now the experiment. torch.roll shifts
+every test image one pixel to the right.
+
+340
+00:20:44,866 --> 00:20:46,822
+Dimension three is the width.
+
+341
+00:20:47,272 --> 00:20:52,791
+To us, a digit moved by one pixel is the
+same digit. The fully connected network
+
+342
+00:20:52,791 --> 00:20:55,827
+now reads only forty-nine percent
+correctly.
+
+343
+00:20:56,277 --> 00:20:59,221
+The convolutional network reads
+sixty-three percent.
+
+344
+00:20:59,671 --> 00:21:04,710
+Neither was trained on shifted digits, and
+both suffer. But the network with shared
+
+345
+00:21:04,710 --> 00:21:09,325
+kernels and pooling holds up clearly
+better. Its detectors work wherever the
+
+346
+00:21:09,325 --> 00:21:09,932
+stroke is.
+
+347
+00:21:11,082 --> 00:21:12,063
+Step by step.
+
+348
+00:21:12,513 --> 00:21:16,545
+Parameters: four thousand eight hundred
+and ten, against one thousand eight
+
+349
+00:21:16,545 --> 00:21:17,889
+hundred and ninety-eight.
+
+350
+00:21:18,339 --> 00:21:20,451
+Test accuracy: practically the same.
+
+351
+00:21:20,901 --> 00:21:25,616
+Test accuracy on shifted images:
+forty-nine percent, against sixty-three.
+
+352
+00:21:26,066 --> 00:21:31,076
+Let's be honest about what this shows. On
+tiny, centered, eight by eight digits, a
+
+353
+00:21:31,076 --> 00:21:36,086
+fully connected network is hard to beat.
+The convolutional network matches it with
+
+354
+00:21:36,086 --> 00:21:41,035
+far fewer parameters, and is less thrown
+by a shift. On larger, real images, that
+
+355
+00:21:41,035 --> 00:21:42,685
+advantage becomes decisive.
+
+356
+00:21:43,835 --> 00:21:47,696
+The result: the same accuracy, with forty
+percent of the parameters.
+
+357
+00:21:48,146 --> 00:21:52,720
+A tip. To switch to a convolutional
+network, only the shape of the data and
+
+358
+00:21:52,720 --> 00:21:53,757
+the model change.
+
+359
+00:21:54,207 --> 00:21:59,344
+Another tip. Test your image models on
+slightly shifted images too. It tells you
+
+360
+00:21:59,344 --> 00:22:00,692
+how fragile they are.
+
+361
+00:22:01,842 --> 00:22:03,165
+Three mistakes to avoid.
+
+362
+00:22:03,615 --> 00:22:07,967
+First, feeding flat rows to a convolution
+layer. Reshape the data first.
+
+363
+00:22:08,417 --> 00:22:13,663
+Second, judging a model by its accuracy
+alone. Its size, and how it copes with
+
+364
+00:22:13,663 --> 00:22:15,009
+changes, matter too.
+
+365
+00:22:15,459 --> 00:22:20,740
+Third, expecting a convolutional network
+to ignore any shift at all. It is more
+
+366
+00:22:20,740 --> 00:22:24,952
+tolerant, not immune. Training on shifted
+images helps further.
+
+367
+00:22:26,102 --> 00:22:26,891
+Your turn.
+
+368
+00:22:27,341 --> 00:22:32,128
+You move from eight by eight digits, to
+photos of two hundred and twenty-four by
+
+369
+00:22:32,128 --> 00:22:36,915
+two hundred and twenty-four. Does the
+layer Conv2d, from one channel to eight,
+
+370
+00:22:36,915 --> 00:22:39,907
+with a kernel size of three, need more
+parameters?
+
+371
+00:22:40,357 --> 00:22:41,295
+Pause and think.
+
+372
+00:22:41,745 --> 00:22:43,068
+No. It still has eighty.
+
+373
+00:22:43,518 --> 00:22:48,215
+The kernels don't depend on the size of
+the image. Only the linear layer at the
+
+374
+00:22:48,215 --> 00:22:49,107
+end would grow.
+
+375
+00:22:50,257 --> 00:22:52,092
+Now let's put Unit 6 together.
+
+376
+00:22:52,542 --> 00:22:57,601
+We'll write the digit reader once more, as
+a convolutional network, in one complete
+
+377
+00:22:57,601 --> 00:22:58,089
+program.
+
+378
+00:22:59,239 --> 00:23:00,263
+Here is the plan.
+
+379
+00:23:00,713 --> 00:23:04,361
+Load the digits, reshape them into grids,
+and split off a test set.
+
+380
+00:23:04,811 --> 00:23:09,419
+Define the network as a class, with two
+convolutions, pooling, and a linear layer.
+
+381
+00:23:09,869 --> 00:23:13,026
+Train it with mini-batches and Adam, for
+fifteen epochs.
+
+382
+00:23:13,476 --> 00:23:15,780
+Then test it once, and count its
+parameters.
+
+383
+00:23:16,930 --> 00:23:18,103
+Part one: the data.
+
+384
+00:23:18,553 --> 00:23:20,281
+The digits, as scaled tensors.
+
+385
+00:23:20,731 --> 00:23:22,950
+Reshape them into grids, with one channel.
+
+386
+00:23:23,400 --> 00:23:24,680
+Split off the test set.
+
+387
+00:23:25,130 --> 00:23:28,927
+And the loss function, and a shuffled
+loader of batches of thirty-two.
+
+388
+00:23:30,077 --> 00:23:33,299
+Part two: the model, written as a class,
+as in Unit 2.
+
+389
+00:23:33,749 --> 00:23:38,481
+In the constructor, the layers that have
+parameters: two convolutions and a linear
+
+390
+00:23:38,481 --> 00:23:40,213
+layer, plus the pooling layer.
+
+391
+00:23:40,663 --> 00:23:44,929
+In forward, the path of the data.
+Convolution and ReLU, twice.
+
+392
+00:23:45,379 --> 00:23:46,105
+Pooling.
+
+393
+00:23:46,555 --> 00:23:48,987
+Flatten everything except the batch
+dimension.
+
+394
+00:23:49,437 --> 00:23:53,874
+And the ten scores. No softmax: the cross-entropy
+ loss takes care of it.
+
+395
+00:23:55,024 --> 00:23:56,283
+Part three: training.
+
+396
+00:23:56,733 --> 00:24:02,096
+Fix the seed, build the model, and create
+Adam, with a learning rate of zero point
+
+397
+00:24:02,096 --> 00:24:02,685
+zero one.
+
+398
+00:24:03,135 --> 00:24:07,465
+Fifteen epochs. model.train, then the
+five lines on every batch.
+
+399
+00:24:07,915 --> 00:24:10,753
+Every second epoch, print the average
+training loss.
+
+400
+00:24:11,203 --> 00:24:14,445
+After the first epoch, the loss is one
+point two five.
+
+401
+00:24:14,895 --> 00:24:20,634
+It falls quickly: zero point one six, zero
+point one one, zero point zero four.
+
+402
+00:24:21,084 --> 00:24:23,644
+And it ends at zero point zero one five.
+
+403
+00:24:24,794 --> 00:24:26,010
+Part four: the test.
+
+404
+00:24:26,460 --> 00:24:30,193
+The model has one thousand eight hundred
+and ninety-eight parameters.
+
+405
+00:24:30,643 --> 00:24:33,779
+Its training accuracy is zero point nine
+nine nine.
+
+406
+00:24:34,229 --> 00:24:37,728
+And now, once, the test set: zero point
+nine seven five.
+
+407
+00:24:38,178 --> 00:24:42,146
+Count the mistakes: nine test images, out
+of three hundred and sixty.
+
+408
+00:24:43,296 --> 00:24:46,432
+Let's put the digit readers of this course
+side by side.
+
+409
+00:24:46,882 --> 00:24:51,810
+In Unit 4, DigitNet, a fully connected
+network with four thousand eight hundred
+
+410
+00:24:51,810 --> 00:24:56,183
+and ten parameters, reached about
+ninety-seven percent on the test set.
+
+411
+00:24:56,633 --> 00:25:01,008
+This convolutional network reaches
+ninety-seven and a half percent, with one
+
+412
+00:25:01,008 --> 00:25:03,311
+thousand eight hundred and ninety-eight.
+
+413
+00:25:03,761 --> 00:25:08,589
+So it reads the digits just as well, with
+fewer than half the parameters. And it
+
+414
+00:25:08,589 --> 00:25:13,297
+does so because of its design: small
+detectors, shared across the whole image.
+
+415
+00:25:13,747 --> 00:25:18,638
+On images this small, that is a saving. On
+photographs, it is the difference between
+
+416
+00:25:18,638 --> 00:25:23,064
+a network that can be trained, and one
+that can't. Nearly every network that
+
+417
+00:25:23,064 --> 00:25:26,675
+works with images is built from the layers
+you have just used.
+
+418
+00:25:27,825 --> 00:25:29,681
+Here is Unit 6 in four lines.
+
+419
+00:25:30,131 --> 00:25:33,139
+Keep images as grids: batch, channels,
+height, width.
+
+420
+00:25:33,589 --> 00:25:38,213
+A convolution slides a small kernel over
+the image, and the network learns the
+
+421
+00:25:38,213 --> 00:25:38,687
+kernels.
+
+422
+00:25:39,137 --> 00:25:42,913
+Pooling shrinks the feature maps, and
+flatten leads to a linear layer.
+
+423
+00:25:43,363 --> 00:25:45,518
+And the training loop doesn't change at
+all.
+
+424
+00:25:46,668 --> 00:25:47,820
+One last question.
+
+425
+00:25:48,270 --> 00:25:53,544
+You add padding=1 to both
+convolutions of DigitCNN, and you get a
+
+426
+00:25:53,544 --> 00:25:56,078
+shape error in the linear layer. Why?
+
+427
+00:25:56,528 --> 00:25:57,467
+Pause and think.
+
+428
+00:25:57,917 --> 00:26:02,845
+The linear layer now receives two hundred
+and fifty-six values, not sixty-four.
+
+429
+00:26:03,295 --> 00:26:08,456
+With padding, the feature maps stay eight
+by eight. Pooling makes them four by four.
+
+430
+00:26:08,456 --> 00:26:13,248
+Sixteen channels, times four, times four,
+is two hundred and fifty-six. So the
+
+431
+00:26:13,248 --> 00:26:15,583
+linear layer must be changed to match.
+
+432
+00:26:16,733 --> 00:26:21,398
+That's Unit 6. You can keep images as
+grids, compute a convolution by hand,
+
+433
+00:26:21,398 --> 00:26:26,498
+build a network from convolution, pooling
+and linear layers, trace its shapes, and
+
+434
+00:26:26,498 --> 00:26:27,058
+train it.
+
+435
+00:26:27,508 --> 00:26:30,388
+If this helped, subscribe to Sigma AI
+Academy.
+
+436
+00:26:30,838 --> 00:26:35,973
+Next, Unit 7: sequences, embeddings and
+attention. You'll teach a network to work
+
+437
+00:26:35,973 --> 00:26:41,109
+with text, where the order of the words
+matters, and meet the idea behind today's
+
+438
+00:26:41,109 --> 00:26:42,123
+language models.
+

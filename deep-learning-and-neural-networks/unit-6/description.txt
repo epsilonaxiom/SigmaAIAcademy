@@ -1,0 +1,82 @@
+Build your first convolutional neural network in PyTorch. See why a fully connected network throws away the layout of an image, compute a convolution by hand with a small kernel, then let nn.Conv2d learn its own kernels. Learn how channels, kernel size and padding set the shape of a feature map, how weight sharing keeps the parameter count tiny, and how nn.MaxPool2d and nn.Flatten connect convolution layers to a classifier. Every lesson is followed by a step-by-step worked example with a trace table, tips and a practice question, and the video ends with one complete program: a CNN that reads handwritten digits as well as the fully connected network with fewer than half the parameters. Every program shown has been run, and its real output is on screen.
+
+Course: Deep Learning and Neural Networks · Unit 6: Convolutional Neural Networks
+Previous: Deep Learning and Neural Networks, Unit 5: Regularizing Deep Networks
+Next: Deep Learning and Neural Networks, Unit 7: Sequences, Embeddings and Attention
+
+0:00 Introduction
+0:43 Lesson 1: Images as grids
+1:41 Two ideas
+2:13 Four dimensions
+2:41 Worked example: from rows to grids
+2:56 Reshape to N, C, H, W
+3:17 One image as a grid
+3:38 One patch
+3:58 Step by step
+4:13 Result and tips
+4:30 Common mistakes
+4:51 Your turn
+5:09 Lesson 2: The convolution
+5:51 Output size
+6:19 By hand
+6:59 F.conv2d
+7:34 Worked example: an edge detector on a digit
+7:45 The kernel on a real digit
+8:20 Step by step
+8:45 Result and tips
+9:02 Common mistakes
+9:22 Your turn
+9:39 Lesson 3: nn.Conv2d
+9:50 Learned kernels
+10:24 A convolution layer
+10:55 Weight sharing
+11:27 Padding
+11:57 Worked example: two layers, counted
+12:13 Two layers, counted
+12:57 Step by step
+13:23 Result and tips
+13:48 Common mistakes
+14:10 Your turn
+14:33 Lesson 4: Pooling and flattening
+14:43 Max pooling
+15:11 Max pooling on a small grid
+15:35 The layout
+16:00 Worked example: tracing the shapes
+16:15 The network
+16:35 Tracing the shapes
+17:11 Step by step
+17:37 Result and tips
+17:55 Common mistakes
+18:12 Your turn
+18:36 Lesson 5: Training a CNN
+19:10 The tools
+19:22 Train it
+19:45 Worked example: CNN against fully connected
+20:03 The fully connected network
+20:39 Shift every image one pixel
+21:11 Step by step
+21:43 Result and tips
+22:01 Common mistakes
+22:26 Your turn
+22:50 Putting it all together: a CNN digit reader
+23:16 Part 1: data
+23:30 Part 2: the model
+23:55 Part 3: training
+24:24 Part 4: the test
+24:43 Reading the result
+25:27 Unit 6 in four lines
+25:46 Your turn
+
+Deep Learning and Neural Networks, the complete course (8 units):
+• Unit 1: Tensors and Automatic Differentiation
+• Unit 2: Building Neural Networks
+• Unit 3: Training a Network
+• Unit 4: Batches, Optimizers and Learning Rates
+• Unit 5: Regularizing Deep Networks
+▶ Unit 6: Convolutional Neural Networks  (you are here)
+• Unit 7: Sequences, Embeddings and Attention
+• Unit 8: A Complete Deep Learning Project
+Follow the whole course in order in the "Deep Learning and Neural Networks (Full Course)" playlist.
+
+Sigma AI Academy teaches artificial intelligence from the ground up: what AI is, how machine learning and neural networks work, large language models, and how to build with AI.
+#DeepLearning #PyTorch #CNN
