@@ -1,0 +1,2023 @@
+1
+00:00:00,000 --> 00:00:02,048
+Welcome to Sigma AI Academy.
+
+2
+00:00:02,498 --> 00:00:06,679
+This is Math for AI, Unit 5: gradients
+and gradient descent.
+
+3
+00:00:07,129 --> 00:00:11,375
+In Unit 4, a model with a single weight
+followed the slope of its loss, and found
+
+4
+00:00:11,375 --> 00:00:15,515
+the right answer. But a real model has
+millions of weights, and a slope is just
+
+5
+00:00:15,515 --> 00:00:19,813
+one number. We need a slope with one entry
+for every weight. That object is called
+
+6
+00:00:19,813 --> 00:00:24,267
+the gradient, and following it downhill is
+how almost every AI model in the world is
+
+7
+00:00:24,267 --> 00:00:24,687
+trained.
+
+8
+00:00:25,137 --> 00:00:28,635
+First, you'll take derivatives of
+functions with several inputs.
+
+9
+00:00:29,085 --> 00:00:32,520
+Then you'll collect those derivatives into
+a vector: the gradient.
+
+10
+00:00:32,970 --> 00:00:37,675
+You'll turn it into an algorithm, gradient
+descent, and see what the learning rate
+
+11
+00:00:37,675 --> 00:00:37,962
+does.
+
+12
+00:00:38,412 --> 00:00:42,487
+You'll compute the gradient of a loss, for
+a model with a weight and a bias.
+
+13
+00:00:42,937 --> 00:00:46,457
+And you'll see why real training uses
+small batches of data.
+
+14
+00:00:46,907 --> 00:00:50,853
+After each lesson, we work through an
+example together, step by step.
+
+15
+00:00:52,003 --> 00:00:53,966
+Lesson 1. Partial derivatives.
+
+16
+00:00:54,416 --> 00:00:59,711
+A loss depends on many weights at once. So
+we need derivatives of functions with more
+
+17
+00:00:59,711 --> 00:01:00,645
+than one input.
+
+18
+00:01:01,795 --> 00:01:07,683
+Here is a function with two inputs: f of x
+and y equals x squared, plus three x y.
+
+19
+00:01:08,133 --> 00:01:13,833
+Its value depends on both inputs. At x
+equals one and y equals two, it is one,
+
+20
+00:01:13,833 --> 00:01:15,003
+plus six: seven.
+
+21
+00:01:15,453 --> 00:01:20,973
+Now there are two questions to ask. If x
+changes a little, while y stays fixed, how
+
+22
+00:01:20,973 --> 00:01:22,237
+much does f change?
+
+23
+00:01:22,687 --> 00:01:27,103
+And if y changes a little, while x stays
+fixed, how much does f change?
+
+24
+00:01:27,553 --> 00:01:31,819
+Each answer is called a partial
+derivative. There is one for each input.
+
+25
+00:01:32,969 --> 00:01:37,626
+The rule is simple: treat every other
+input as if it were a plain number, and
+
+26
+00:01:37,626 --> 00:01:39,199
+use the rules from Unit 4.
+
+27
+00:01:39,649 --> 00:01:45,553
+For the partial derivative with respect to
+x, y is a constant. x squared gives two x.
+
+28
+00:01:45,553 --> 00:01:50,763
+And three x y gives three y, just as three
+x times five would give fifteen.
+
+29
+00:01:51,213 --> 00:01:57,218
+For the partial derivative with respect to
+y, x is a constant. x squared has no y in
+
+30
+00:01:57,218 --> 00:02:00,792
+it, so it gives zero. And three x y gives
+three x.
+
+31
+00:02:01,242 --> 00:02:05,615
+At the point one, two, the first is two
+plus six: eight. The second is three.
+
+32
+00:02:06,065 --> 00:02:11,464
+The curly d is the symbol for a partial
+derivative. Read it as: the partial of f
+
+33
+00:02:11,464 --> 00:02:12,679
+with respect to x.
+
+34
+00:02:13,829 --> 00:02:17,455
+We can check both with tiny steps, exactly
+as in Unit 4.
+
+35
+00:02:17,905 --> 00:02:19,057
+Here is the function.
+
+36
+00:02:19,507 --> 00:02:24,696
+For the partial with respect to x, nudge
+only x, and leave y at two. The result is
+
+37
+00:02:24,696 --> 00:02:25,075
+eight.
+
+38
+00:02:25,525 --> 00:02:30,912
+For the partial with respect to y, nudge
+only y, and leave x at one. The result is
+
+39
+00:02:30,912 --> 00:02:31,307
+three.
+
+40
+00:02:31,757 --> 00:02:37,114
+Both match the rules. A partial derivative
+is an ordinary derivative, with the other
+
+41
+00:02:37,114 --> 00:02:38,007
+inputs frozen.
+
+42
+00:02:39,157 --> 00:02:40,203
+Why does AI care?
+
+43
+00:02:40,653 --> 00:02:46,027
+The loss of a model is a function of all
+its weights. A small network has thousands
+
+44
+00:02:46,027 --> 00:02:49,847
+of inputs to its loss. A large language
+model has billions.
+
+45
+00:02:50,297 --> 00:02:54,671
+Each weight has its own partial
+derivative: how the loss changes when that
+
+46
+00:02:54,671 --> 00:02:57,508
+one weight moves, and all the others stay
+still.
+
+47
+00:02:57,958 --> 00:03:02,923
+A positive partial says: lower this
+weight. A negative one says: raise it. A
+
+48
+00:03:02,923 --> 00:03:06,321
+large one says: this weight matters a lot
+right now.
+
+49
+00:03:06,771 --> 00:03:10,995
+So the partial derivatives are a set of
+instructions, one for each weight.
+
+50
+00:03:12,145 --> 00:03:16,006
+Let's work through an example. The
+function is x squared, times y.
+
+51
+00:03:16,456 --> 00:03:20,979
+We'll find both partial derivatives, and
+evaluate them at the point three, two.
+
+52
+00:03:22,129 --> 00:03:23,750
+Take the inputs one at a time.
+
+53
+00:03:24,200 --> 00:03:29,700
+With respect to x, y is a constant
+multiplier. x squared gives two x, so the
+
+54
+00:03:29,700 --> 00:03:33,245
+result is two x y. At three, two, that is
+twelve.
+
+55
+00:03:33,695 --> 00:03:38,953
+With respect to y, x squared is the
+constant multiplier. The derivative of y
+
+56
+00:03:38,953 --> 00:03:43,381
+is one, so the result is x squared. At
+three, two, that is nine.
+
+57
+00:03:43,831 --> 00:03:49,376
+So near this point, a small change in x
+moves f twelve times as much. A small
+
+58
+00:03:49,376 --> 00:03:52,257
+change in y moves it nine times as much.
+
+59
+00:03:53,407 --> 00:03:54,815
+Here is a check in Python.
+
+60
+00:03:55,265 --> 00:03:57,953
+The function, and its value at three, two:
+eighteen.
+
+61
+00:03:58,403 --> 00:04:01,539
+A tiny step in x, for the first partial
+derivative.
+
+62
+00:04:01,989 --> 00:04:06,021
+And a tiny step in y, for the second.
+Twelve, and nine. Both match.
+
+63
+00:04:07,171 --> 00:04:12,788
+The result: the partial with respect to x
+is two x y, which is twelve. The partial
+
+64
+00:04:12,788 --> 00:04:15,939
+with respect to y is x squared, which is
+nine.
+
+65
+00:04:16,389 --> 00:04:20,869
+A tip. Imagine covering the other letters
+with your hand. They are just numbers.
+
+66
+00:04:21,319 --> 00:04:25,031
+Another tip. A term that does not contain
+the variable gives zero.
+
+67
+00:04:26,181 --> 00:04:27,504
+Three mistakes to avoid.
+
+68
+00:04:27,954 --> 00:04:32,946
+First, differentiating every letter at
+once. Only one input moves at a time.
+
+69
+00:04:33,396 --> 00:04:38,605
+Second, dropping a constant multiplier. In
+x squared y, the y stays when you
+
+70
+00:04:38,605 --> 00:04:40,799
+differentiate with respect to x.
+
+71
+00:04:41,249 --> 00:04:46,497
+Third, giving a single answer. A function
+of two inputs has two partial derivatives.
+
+72
+00:04:47,647 --> 00:04:48,436
+Your turn.
+
+73
+00:04:48,886 --> 00:04:54,378
+f of x and y is five x, plus y squared.
+What are the two partial derivatives, at
+
+74
+00:04:54,378 --> 00:04:55,819
+the point one, three?
+
+75
+00:04:56,269 --> 00:04:57,208
+Pause and think.
+
+76
+00:04:57,658 --> 00:04:58,661
+Five, and six.
+
+77
+00:04:59,111 --> 00:05:05,124
+With respect to x, five x gives five, and
+y squared gives zero. With respect to y, y
+
+78
+00:05:05,124 --> 00:05:07,559
+squared gives two y, which is six.
+
+79
+00:05:08,709 --> 00:05:10,138
+Lesson 2. The gradient.
+
+80
+00:05:10,588 --> 00:05:15,601
+Put the partial derivatives side by side,
+and something useful appears: a direction.
+
+81
+00:05:16,751 --> 00:05:21,146
+The gradient of a function is the vector
+of all its partial derivatives.
+
+82
+00:05:21,596 --> 00:05:26,529
+It is written with an upside-down
+triangle, called nabla. For a function of
+
+83
+00:05:26,529 --> 00:05:31,792
+x and y, it has two entries: the partial
+with respect to x, and the partial with
+
+84
+00:05:31,792 --> 00:05:32,647
+respect to y.
+
+85
+00:05:33,097 --> 00:05:37,834
+For a loss with a million weights, the
+gradient has a million entries. It always
+
+86
+00:05:37,834 --> 00:05:40,499
+has the same shape as the weights
+themselves.
+
+87
+00:05:41,649 --> 00:05:46,449
+Take the function x squared plus y
+squared. It is a bowl, with its lowest
+
+88
+00:05:46,449 --> 00:05:51,775
+point at the origin. Its gradient is two
+x, two y. We'll draw each gradient as an
+
+89
+00:05:51,775 --> 00:05:53,681
+arrow, at half of its length.
+
+90
+00:05:54,131 --> 00:05:58,902
+At the point two, one, the gradient is
+four, two. The arrow points right and up:
+
+91
+00:05:58,902 --> 00:06:01,406
+directly away from the bottom of the bowl.
+
+92
+00:06:01,856 --> 00:06:06,272
+At minus one, two, it points left and up.
+Again, away from the bottom.
+
+93
+00:06:06,722 --> 00:06:11,778
+At minus two, minus two, it points down
+and to the left. And at one, minus one,
+
+94
+00:06:11,778 --> 00:06:16,450
+the arrow is shorter, because the bowl is
+less steep close to the bottom.
+
+95
+00:06:16,900 --> 00:06:21,409
+Everywhere, the gradient points in the
+direction of steepest climb. So the
+
+96
+00:06:21,409 --> 00:06:24,089
+opposite direction is the steepest way
+down.
+
+97
+00:06:25,239 --> 00:06:27,586
+In NumPy, a gradient is just an array.
+
+98
+00:06:28,036 --> 00:06:29,401
+The point is three, four.
+
+99
+00:06:29,851 --> 00:06:34,587
+For x squared plus y squared, the gradient
+is two times the point: six, eight.
+
+100
+00:06:35,037 --> 00:06:39,812
+Its length, from Unit 2, is ten. The
+length of the gradient tells you how steep
+
+101
+00:06:39,812 --> 00:06:41,565
+the surface is at that point.
+
+102
+00:06:42,015 --> 00:06:46,922
+At the bottom of the bowl, the gradient is
+zero, zero. Flat in every direction.
+
+103
+00:06:48,072 --> 00:06:50,184
+Here is what the gradient gives a model.
+
+104
+00:06:50,634 --> 00:06:55,498
+A direction. Minus the gradient is the
+direction in which the loss falls fastest.
+
+105
+00:06:55,948 --> 00:07:01,015
+A size. A long gradient means a steep
+slope, and a lot to gain. A short one
+
+106
+00:07:01,015 --> 00:07:03,244
+means the surface is nearly flat.
+
+107
+00:07:03,694 --> 00:07:08,451
+And a stopping signal. When the gradient
+is close to zero, there is nowhere better
+
+108
+00:07:08,451 --> 00:07:08,857
+nearby.
+
+109
+00:07:09,307 --> 00:07:14,157
+The model never sees the whole landscape.
+With millions of weights, nobody could
+
+110
+00:07:14,157 --> 00:07:17,733
+draw it. The gradient is a local compass,
+and it is enough.
+
+111
+00:07:18,883 --> 00:07:23,243
+Let's work through an example. The
+function is x squared, plus four y
+
+112
+00:07:23,243 --> 00:07:27,161
+squared. It is a bowl that is much steeper
+in the y direction.
+
+113
+00:07:27,611 --> 00:07:32,279
+We'll find the gradient at the point two,
+one, take one step against it with a
+
+114
+00:07:32,279 --> 00:07:36,528
+learning rate of zero point one, and check
+that the function went down.
+
+115
+00:07:37,678 --> 00:07:38,659
+Step by step.
+
+116
+00:07:39,109 --> 00:07:44,314
+The partial with respect to x is two x:
+four. The partial with respect to y is
+
+117
+00:07:44,314 --> 00:07:47,451
+eight y: eight. So the gradient is four,
+eight.
+
+118
+00:07:47,901 --> 00:07:52,082
+Multiply by the learning rate: zero point
+four, zero point eight.
+
+119
+00:07:52,532 --> 00:07:58,114
+Subtract that from the point. Two minus
+zero point four is one point six. One
+
+120
+00:07:58,114 --> 00:08:01,087
+minus zero point eight is zero point two.
+
+121
+00:08:01,537 --> 00:08:07,024
+At the old point, f was four plus four:
+eight. At the new point, it is two point
+
+122
+00:08:07,024 --> 00:08:12,580
+five six, plus zero point one six: two
+point seven two. One step cut the value by
+
+123
+00:08:12,580 --> 00:08:13,334
+two thirds.
+
+124
+00:08:14,484 --> 00:08:16,361
+Here is the same step in NumPy.
+
+125
+00:08:16,811 --> 00:08:21,249
+f takes a point, as an array. grad returns
+the two partial derivatives.
+
+126
+00:08:21,699 --> 00:08:25,112
+At two, one, the value is eight, and the
+gradient is four, eight.
+
+127
+00:08:25,562 --> 00:08:31,059
+One line takes the step: the point, minus
+the rate, times the gradient. Both entries
+
+128
+00:08:31,059 --> 00:08:32,367
+are updated at once.
+
+129
+00:08:32,817 --> 00:08:38,032
+The new point is one point six, zero point
+two, and the value there is two point
+
+130
+00:08:38,032 --> 00:08:38,684
+seven two.
+
+131
+00:08:39,834 --> 00:08:44,974
+The result: the gradient is four, eight.
+The step lands on one point six, zero
+
+132
+00:08:44,974 --> 00:08:48,730
+point two. And f falls from eight to two
+point seven two.
+
+133
+00:08:49,180 --> 00:08:53,921
+A tip. The update is plain vector
+arithmetic from Unit 2: scale a vector,
+
+134
+00:08:53,921 --> 00:08:55,025
+then subtract it.
+
+135
+00:08:55,475 --> 00:09:00,325
+Another tip. Always check that the value
+went down. If it went up, the step was too
+
+136
+00:09:00,325 --> 00:09:00,617
+long.
+
+137
+00:09:01,767 --> 00:09:03,089
+Three mistakes to avoid.
+
+138
+00:09:03,539 --> 00:09:07,486
+First, moving along the gradient instead
+of against it. That climbs.
+
+139
+00:09:07,936 --> 00:09:13,188
+Second, updating one entry and forgetting
+the others. Every input moves in the same
+
+140
+00:09:13,188 --> 00:09:13,504
+step.
+
+141
+00:09:13,954 --> 00:09:18,879
+Third, confusing the gradient with the
+value of the function. The gradient is a
+
+142
+00:09:18,879 --> 00:09:21,186
+vector. The value is a single number.
+
+143
+00:09:22,336 --> 00:09:23,125
+Your turn.
+
+144
+00:09:23,575 --> 00:09:29,002
+f is x squared plus y squared. What is the
+gradient at the point one, minus three?
+
+145
+00:09:29,002 --> 00:09:30,722
+And which way is downhill?
+
+146
+00:09:31,172 --> 00:09:32,111
+Pause and think.
+
+147
+00:09:32,561 --> 00:09:36,486
+The gradient is two, minus six. Downhill
+is minus two, six.
+
+148
+00:09:36,936 --> 00:09:42,323
+The gradient is two x, two y. Downhill is
+its opposite: a little to the left, and a
+
+149
+00:09:42,323 --> 00:09:44,595
+lot upward, back toward the origin.
+
+150
+00:09:45,745 --> 00:09:47,515
+Lesson 3. Gradient descent.
+
+151
+00:09:47,965 --> 00:09:51,869
+One step downhill is useful. A thousand
+steps train a model.
+
+152
+00:09:53,019 --> 00:09:55,409
+Gradient descent is a loop with three
+parts.
+
+153
+00:09:55,859 --> 00:09:58,333
+Start somewhere. Usually, with random
+weights.
+
+154
+00:09:58,783 --> 00:10:01,514
+Compute the gradient of the loss at the
+current weights.
+
+155
+00:10:01,964 --> 00:10:03,543
+Take a small step against it.
+
+156
+00:10:03,993 --> 00:10:08,486
+Then go back and do it again, until the
+loss stops falling. That is the whole
+
+157
+00:10:08,486 --> 00:10:09,070
+algorithm.
+
+158
+00:10:10,220 --> 00:10:13,164
+Here it is in NumPy, on the bowl from
+Lesson 2.
+
+159
+00:10:13,614 --> 00:10:17,582
+f and grad are the same as before. We
+start at the point two, one.
+
+160
+00:10:18,032 --> 00:10:23,086
+Inside the loop, there is one line of real
+work: the point, minus the rate, times the
+
+161
+00:10:23,086 --> 00:10:23,621
+gradient.
+
+162
+00:10:24,071 --> 00:10:27,741
+Each line of output shows the step, the
+point, and the value of f.
+
+163
+00:10:28,191 --> 00:10:33,733
+The value falls at every step: two point
+seven, one point six, one point zero, and
+
+164
+00:10:33,733 --> 00:10:39,073
+on toward zero. Notice that y collapses
+almost at once, while x shrinks slowly.
+
+165
+00:10:39,073 --> 00:10:41,439
+The steep direction is fixed first.
+
+166
+00:10:42,589 --> 00:10:46,429
+Here is that path, seen from above. The
+minimum is at the origin.
+
+167
+00:10:46,879 --> 00:10:48,159
+We start at two, one.
+
+168
+00:10:48,609 --> 00:10:53,360
+The first step is long, and mostly
+downward, because the gradient is large in
+
+169
+00:10:53,360 --> 00:10:54,347
+the y direction.
+
+170
+00:10:54,797 --> 00:10:57,144
+The second step finishes the job in y.
+
+171
+00:10:57,594 --> 00:11:02,441
+After that, the path creeps along the x
+axis toward the minimum, with shorter and
+
+172
+00:11:02,441 --> 00:11:04,655
+shorter steps, as the gradient fades.
+
+173
+00:11:05,805 --> 00:11:07,939
+Three things to know about gradient
+descent.
+
+174
+00:11:08,389 --> 00:11:12,649
+It is greedy. It only ever looks at the
+slope where it stands, and takes the
+
+175
+00:11:12,649 --> 00:11:13,658
+locally best step.
+
+176
+00:11:14,108 --> 00:11:18,909
+It finds a minimum, but not always the
+lowest one. On a bumpy surface, it can
+
+177
+00:11:18,909 --> 00:11:23,834
+settle in a nearby dip. In practice, for
+large networks, those dips are usually
+
+178
+00:11:23,834 --> 00:11:24,583
+good enough.
+
+179
+00:11:25,033 --> 00:11:29,701
+And everything depends on the learning
+rate. That one number decides whether
+
+180
+00:11:29,701 --> 00:11:32,158
+training crawls, converges, or explodes.
+
+181
+00:11:32,608 --> 00:11:34,101
+Let's see that with an example.
+
+182
+00:11:35,251 --> 00:11:39,825
+Let's work through an example. We run
+gradient descent on the same bowl, from
+
+183
+00:11:39,825 --> 00:11:42,142
+the same starting point, for ten steps.
+
+184
+00:11:42,592 --> 00:11:47,876
+We do it three times, with three learning
+rates: zero point zero one, zero point
+
+185
+00:11:47,876 --> 00:11:52,235
+one, and zero point three. Then we compare
+where each one ends up.
+
+186
+00:11:53,385 --> 00:11:54,579
+Here is the program.
+
+187
+00:11:55,029 --> 00:11:57,013
+The outer loop tries each learning rate.
+
+188
+00:11:57,463 --> 00:12:00,599
+For each one, we go back to the start, and
+take ten steps.
+
+189
+00:12:01,049 --> 00:12:03,801
+Then we print the rate, and the final
+value of f.
+
+190
+00:12:04,251 --> 00:12:09,983
+With zero point zero one, f only fell from
+eight to three point four. With zero point
+
+191
+00:12:09,983 --> 00:12:15,444
+one, it reached zero point zero five. And
+with zero point three, it is over three
+
+192
+00:12:15,444 --> 00:12:17,265
+thousand. Training blew up.
+
+193
+00:12:18,415 --> 00:12:22,553
+Why did the largest rate explode? Follow y
+for the first few steps.
+
+194
+00:12:23,003 --> 00:12:29,173
+The y part of the gradient is eight y. So
+each step replaces y by y, minus the rate
+
+195
+00:12:29,173 --> 00:12:30,214
+times eight y.
+
+196
+00:12:30,664 --> 00:12:36,420
+With a rate of zero point one, that
+multiplies y by zero point two. One, then
+
+197
+00:12:36,420 --> 00:12:40,456
+zero point two, then zero point zero four.
+It shrinks.
+
+198
+00:12:40,906 --> 00:12:46,243
+With a rate of zero point three, it
+multiplies y by minus one point four. One,
+
+199
+00:12:46,243 --> 00:12:51,580
+then minus one point four, then one point
+nine six. Each step jumps across the
+
+200
+00:12:51,580 --> 00:12:54,111
+valley, and lands higher than before.
+
+201
+00:12:54,561 --> 00:12:59,834
+And with zero point zero one, y is
+multiplied by zero point nine two. It
+
+202
+00:12:59,834 --> 00:13:01,665
+shrinks, but very slowly.
+
+203
+00:13:02,815 --> 00:13:08,521
+The result: zero point zero one is too
+slow, zero point one works, and zero point
+
+204
+00:13:08,521 --> 00:13:09,578
+three explodes.
+
+205
+00:13:10,028 --> 00:13:12,652
+A tip. Print the loss as you train. It
+must fall.
+
+206
+00:13:13,102 --> 00:13:18,121
+Another tip. If the loss grows, or turns
+into NaN, which means not a number,
+
+207
+00:13:18,121 --> 00:13:21,081
+divide the learning rate by ten and try
+again.
+
+208
+00:13:22,231 --> 00:13:23,553
+Three mistakes to avoid.
+
+209
+00:13:24,003 --> 00:13:29,317
+First, picking the largest rate you can,
+to go faster. Past a certain point, it
+
+210
+00:13:29,317 --> 00:13:31,470
+does not go faster. It diverges.
+
+211
+00:13:31,920 --> 00:13:36,610
+Second, stopping after a few steps with a
+tiny rate, and concluding that the model
+
+212
+00:13:36,610 --> 00:13:37,296
+can't learn.
+
+213
+00:13:37,746 --> 00:13:42,245
+Third, blaming the model, or the data,
+when the learning rate is the problem.
+
+214
+00:13:42,245 --> 00:13:43,122
+Check it first.
+
+215
+00:13:44,272 --> 00:13:45,061
+Your turn.
+
+216
+00:13:45,511 --> 00:13:50,413
+You train a model, and print the loss at
+each step: two point one, two point six,
+
+217
+00:13:50,413 --> 00:13:55,133
+four point nine, seventeen point three.
+What is wrong, and what do you change?
+
+218
+00:13:55,583 --> 00:13:56,521
+Pause and think.
+
+219
+00:13:56,971 --> 00:13:59,574
+The learning rate is too large. Make it
+smaller.
+
+220
+00:14:00,024 --> 00:14:05,704
+A loss that rises faster and faster means
+each step overshoots the valley. A rate
+
+221
+00:14:05,704 --> 00:14:08,579
+ten times smaller is the usual first try.
+
+222
+00:14:09,729 --> 00:14:11,777
+Lesson 4. The gradient of a loss.
+
+223
+00:14:12,227 --> 00:14:17,399
+So far, the gradient came from a simple
+formula. Now we compute it for a real
+
+224
+00:14:17,399 --> 00:14:18,541
+model, from data.
+
+225
+00:14:19,691 --> 00:14:25,342
+Our model is a line: the prediction is w
+times x, plus b. It has two parameters, a
+
+226
+00:14:25,342 --> 00:14:26,582
+weight and a bias.
+
+227
+00:14:27,032 --> 00:14:30,723
+For each example, the error is the
+prediction minus the target.
+
+228
+00:14:31,173 --> 00:14:35,226
+The loss is the mean squared error: square
+each error, and take the average.
+
+229
+00:14:35,676 --> 00:14:41,459
+The loss is a function of w and b. So its
+gradient has two entries: the partial with
+
+230
+00:14:41,459 --> 00:14:44,764
+respect to w, and the partial with respect
+to b.
+
+231
+00:14:45,214 --> 00:14:48,073
+To find them, we use the chain rule from
+Unit 4.
+
+232
+00:14:49,223 --> 00:14:51,121
+Here is the chain, for one example.
+
+233
+00:14:51,571 --> 00:14:55,988
+The loss is the error squared. Its
+derivative with respect to the error is
+
+234
+00:14:55,988 --> 00:14:57,182
+two times the error.
+
+235
+00:14:57,632 --> 00:15:04,014
+The error is w x plus b, minus y. If w
+moves, the error changes x times as much.
+
+236
+00:15:04,014 --> 00:15:09,280
+So the partial with respect to w is two,
+times the error, times x.
+
+237
+00:15:09,730 --> 00:15:14,803
+If b moves, the error changes by exactly
+the same amount. So the partial with
+
+238
+00:15:14,803 --> 00:15:17,175
+respect to b is two times the error.
+
+239
+00:15:17,625 --> 00:15:22,542
+For the whole dataset, take the mean over
+all the examples. Those two formulas are
+
+240
+00:15:22,542 --> 00:15:23,321
+the gradient.
+
+241
+00:15:24,471 --> 00:15:26,754
+Read those two formulas in plain words.
+
+242
+00:15:27,204 --> 00:15:32,164
+The gradient for the weight is the average
+of error times input. If the errors are
+
+243
+00:15:32,164 --> 00:15:37,184
+large exactly where the inputs are large,
+the weight is to blame, and it gets a big
+
+244
+00:15:37,184 --> 00:15:37,849
+correction.
+
+245
+00:15:38,299 --> 00:15:43,041
+The gradient for the bias is the average
+error. If the predictions are too low
+
+246
+00:15:43,041 --> 00:15:45,169
+across the board, the bias goes up.
+
+247
+00:15:45,619 --> 00:15:49,779
+Both are averages over the data. So the
+data decides the gradient.
+
+248
+00:15:50,229 --> 00:15:55,015
+Every layer of every neural network
+follows the same pattern: the error coming
+
+249
+00:15:55,015 --> 00:15:57,162
+back, times the input that went in.
+
+250
+00:15:58,312 --> 00:16:03,418
+Let's work through an example. We have
+three data points. When x is one, two,
+
+251
+00:16:03,418 --> 00:16:08,988
+three, y is three, five, seven. The model
+starts with a weight of zero and a bias of
+
+252
+00:16:08,988 --> 00:16:09,320
+zero.
+
+253
+00:16:09,770 --> 00:16:14,604
+We'll compute the gradient of the loss
+from the data, and take one step with a
+
+254
+00:16:14,604 --> 00:16:16,959
+learning rate of zero point zero five.
+
+255
+00:16:18,109 --> 00:16:22,696
+Start with the errors. With w and b at
+zero, every prediction is zero.
+
+256
+00:16:23,146 --> 00:16:26,645
+So the errors are minus three, minus five,
+and minus seven.
+
+257
+00:16:27,095 --> 00:16:32,326
+For the weight, we need two times the
+error, times x: minus six, minus twenty,
+
+258
+00:16:32,326 --> 00:16:36,887
+and minus forty-two. Their mean is minus
+twenty-two point six seven.
+
+259
+00:16:37,337 --> 00:16:42,829
+For the bias, we need two times the error:
+minus six, minus ten, and minus fourteen.
+
+260
+00:16:42,829 --> 00:16:44,398
+Their mean is minus ten.
+
+261
+00:16:44,848 --> 00:16:48,944
+Both partial derivatives are negative. So
+both parameters should go up.
+
+262
+00:16:50,094 --> 00:16:51,289
+Here is the program.
+
+263
+00:16:51,739 --> 00:16:53,808
+The data, and the starting parameters.
+
+264
+00:16:54,258 --> 00:16:57,031
+The errors: minus three, minus five, minus
+seven.
+
+265
+00:16:57,481 --> 00:17:02,764
+The two partial derivatives, each in one
+line of NumPy: minus twenty-two point
+
+266
+00:17:02,764 --> 00:17:04,415
+six seven, and minus ten.
+
+267
+00:17:04,865 --> 00:17:09,751
+And the update. The weight rises to one
+point one three, and the bias to zero
+
+268
+00:17:09,751 --> 00:17:14,638
+point five. The loss falls from about
+twenty-eight to five and a half, in one
+
+269
+00:17:14,638 --> 00:17:14,955
+step.
+
+270
+00:17:16,105 --> 00:17:21,360
+The result: the gradient is minus
+twenty-two point six seven, minus ten.
+
+271
+00:17:21,360 --> 00:17:26,687
+After one step, w is one point one three
+three, and b is zero point five.
+
+272
+00:17:27,137 --> 00:17:31,574
+A tip. Compute the errors once, and reuse
+them for both partial derivatives.
+
+273
+00:17:32,024 --> 00:17:37,389
+Another tip. A negative partial derivative
+means the parameter goes up. A positive
+
+274
+00:17:37,389 --> 00:17:38,893
+one means it goes down.
+
+275
+00:17:40,043 --> 00:17:41,366
+Three mistakes to avoid.
+
+276
+00:17:41,816 --> 00:17:46,966
+First, forgetting to multiply by x in the
+weight's gradient. Without it, you have
+
+277
+00:17:46,966 --> 00:17:48,237
+the bias's gradient.
+
+278
+00:17:48,687 --> 00:17:54,389
+Second, defining the error as target minus
+prediction. That flips every sign, and the
+
+279
+00:17:54,389 --> 00:17:55,663
+model walks uphill.
+
+280
+00:17:56,113 --> 00:18:01,572
+Third, updating w first, and then using
+the new w to compute the gradient for b.
+
+281
+00:18:01,572 --> 00:18:06,076
+Compute the whole gradient first, then
+update everything together.
+
+282
+00:18:07,226 --> 00:18:08,015
+Your turn.
+
+283
+00:18:08,465 --> 00:18:14,043
+There is one example: x is two, and y is
+ten. The model has w equal to one, and b
+
+284
+00:18:14,043 --> 00:18:18,449
+equal to zero. What are the two partial
+derivatives of the loss?
+
+285
+00:18:18,899 --> 00:18:19,838
+Pause and think.
+
+286
+00:18:20,288 --> 00:18:22,400
+Minus thirty-two, and minus sixteen.
+
+287
+00:18:22,850 --> 00:18:28,053
+The prediction is two, so the error is
+minus eight. Two times the error is minus
+
+288
+00:18:28,053 --> 00:18:30,850
+sixteen. Times x, that is minus
+thirty-two.
+
+289
+00:18:32,000 --> 00:18:34,069
+Lesson 5. Batches and epochs.
+
+290
+00:18:34,519 --> 00:18:38,509
+There is one practical problem left. Real
+datasets are huge.
+
+291
+00:18:39,659 --> 00:18:44,635
+The gradient is an average over the data.
+With a million examples, one exact
+
+292
+00:18:44,635 --> 00:18:49,088
+gradient means running the model a million
+times, for a single step.
+
+293
+00:18:49,538 --> 00:18:53,972
+The fix is to estimate. Take a small
+random sample of the data, called a
+
+294
+00:18:53,972 --> 00:18:56,066
+mini-batch, and average over that.
+
+295
+00:18:56,516 --> 00:19:01,134
+The estimate is a little noisy, but it
+points in roughly the right direction, and
+
+296
+00:19:01,134 --> 00:19:02,959
+it is hundreds of times cheaper.
+
+297
+00:19:03,409 --> 00:19:08,553
+So in the time of one exact step, the
+model takes hundreds of slightly noisy
+
+298
+00:19:08,553 --> 00:19:10,854
+ones. That wins, by a wide margin.
+
+299
+00:19:11,304 --> 00:19:16,405
+This is called stochastic gradient
+descent, or S G D. Stochastic means
+
+300
+00:19:16,405 --> 00:19:16,915
+random.
+
+301
+00:19:18,065 --> 00:19:20,731
+Three words describe how training is
+organised.
+
+302
+00:19:21,181 --> 00:19:26,332
+The batch size is the number of examples
+used for one step. Common values are
+
+303
+00:19:26,332 --> 00:19:29,075
+thirty-two, sixty-four, or a few hundred.
+
+304
+00:19:29,525 --> 00:19:33,663
+A step, or iteration, is one update of the
+weights, from one mini-batch.
+
+305
+00:19:34,113 --> 00:19:39,287
+An epoch is one full pass through the
+dataset. With a thousand examples and a
+
+306
+00:19:39,287 --> 00:19:42,647
+batch size of one hundred, one epoch is
+ten steps.
+
+307
+00:19:43,097 --> 00:19:47,614
+Before each epoch, the data is shuffled,
+so that the batches are different every
+
+308
+00:19:47,614 --> 00:19:47,897
+time.
+
+309
+00:19:49,047 --> 00:19:52,823
+Here is the full training loop that every
+deep learning library runs.
+
+310
+00:19:53,273 --> 00:19:55,875
+Shuffle the data, and cut it into
+mini-batches.
+
+311
+00:19:56,325 --> 00:19:59,419
+For each batch, run the model forward, and
+measure the loss.
+
+312
+00:19:59,869 --> 00:20:02,215
+Compute the gradient, by backpropagation.
+
+313
+00:20:02,665 --> 00:20:07,362
+Update the weights. Then take the next
+batch. When the batches run out, an epoch
+
+314
+00:20:07,362 --> 00:20:09,769
+is over, and you shuffle and start again.
+
+315
+00:20:10,919 --> 00:20:16,771
+Let's work through an example. There are
+six examples: x goes from one to six, and
+
+316
+00:20:16,771 --> 00:20:21,053
+y is always two x. The model is w times x,
+starting at zero.
+
+317
+00:20:21,503 --> 00:20:25,987
+We'll compute the gradient on three
+mini-batches of two examples, and compare
+
+318
+00:20:25,987 --> 00:20:28,841
+each one with the gradient from the full
+dataset.
+
+319
+00:20:29,991 --> 00:20:31,186
+Here is the program.
+
+320
+00:20:31,636 --> 00:20:35,812
+The data. To keep the trace easy to
+follow, we take the batches in order,
+
+321
+00:20:35,812 --> 00:20:36,841
+without shuffling.
+
+322
+00:20:37,291 --> 00:20:41,722
+The loop steps through the data, two
+examples at a time. The slice picks out
+
+323
+00:20:41,722 --> 00:20:42,305
+one batch.
+
+324
+00:20:42,755 --> 00:20:47,317
+For each batch, it prints the inputs, and
+the gradient computed from those two
+
+325
+00:20:47,317 --> 00:20:48,195
+examples alone.
+
+326
+00:20:48,645 --> 00:20:52,079
+The last line prints the gradient from all
+six examples.
+
+327
+00:20:52,529 --> 00:20:57,651
+Minus ten, minus fifty, minus one hundred
+and twenty-two, against a true value of
+
+328
+00:20:57,651 --> 00:21:02,899
+about minus sixty-one. The three estimates
+disagree on the size. But they all agree
+
+329
+00:21:02,899 --> 00:21:04,796
+on the sign: raise the weight.
+
+330
+00:21:05,946 --> 00:21:07,333
+Let's trace the first batch.
+
+331
+00:21:07,783 --> 00:21:12,893
+The inputs are one and two, and the
+targets are two and four. With w at zero,
+
+332
+00:21:12,893 --> 00:21:15,548
+the errors are minus two and minus four.
+
+333
+00:21:15,998 --> 00:21:20,137
+Two times the error, times x, gives minus
+four, and minus sixteen.
+
+334
+00:21:20,587 --> 00:21:22,101
+Their mean is minus ten.
+
+335
+00:21:22,551 --> 00:21:27,551
+The other batches hold larger inputs, so
+their gradients are larger. That is why
+
+336
+00:21:27,551 --> 00:21:32,613
+shuffling matters: a random batch looks
+more like the whole dataset than a sorted
+
+337
+00:21:32,613 --> 00:21:33,175
+one does.
+
+338
+00:21:34,325 --> 00:21:39,663
+The result: the batch gradients are minus
+ten, minus fifty, and minus one hundred
+
+339
+00:21:39,663 --> 00:21:43,947
+and twenty-two. The full gradient is minus
+sixty point six seven.
+
+340
+00:21:44,397 --> 00:21:49,219
+A tip. Bigger batches give steadier
+gradients, but each step costs more. Batch
+
+341
+00:21:49,219 --> 00:21:50,455
+size is a trade-off.
+
+342
+00:21:50,905 --> 00:21:55,849
+Another tip. Shuffle the data before every
+epoch. Sorted data gives misleading
+
+343
+00:21:55,849 --> 00:21:57,433
+batches, as you just saw.
+
+344
+00:21:58,583 --> 00:21:59,906
+Three mistakes to avoid.
+
+345
+00:22:00,356 --> 00:22:04,857
+First, confusing a step with an epoch. One
+epoch contains many steps.
+
+346
+00:22:05,307 --> 00:22:07,035
+Second, never shuffling the data.
+
+347
+00:22:07,485 --> 00:22:12,118
+Third, expecting the loss to fall
+smoothly. With mini-batches, it wobbles
+
+348
+00:22:12,118 --> 00:22:14,973
+from step to step. What matters is the
+trend.
+
+349
+00:22:16,123 --> 00:22:16,913
+Your turn.
+
+350
+00:22:17,363 --> 00:22:22,636
+A dataset has fifty thousand examples, and
+the batch size is one hundred. How many
+
+351
+00:22:22,636 --> 00:22:26,109
+steps are in one epoch? And how many in
+twenty epochs?
+
+352
+00:22:26,559 --> 00:22:27,498
+Pause and think.
+
+353
+00:22:27,948 --> 00:22:32,172
+Five hundred steps per epoch, and ten
+thousand steps in twenty epochs.
+
+354
+00:22:32,622 --> 00:22:37,994
+Fifty thousand divided by one hundred is
+five hundred. Times twenty epochs, that is
+
+355
+00:22:37,994 --> 00:22:40,323
+ten thousand updates of the weights.
+
+356
+00:22:41,473 --> 00:22:44,908
+Now let's put Unit 5 together with one
+complete program.
+
+357
+00:22:45,358 --> 00:22:50,415
+It fits a line to real-looking data, with
+gradient descent, from scratch. This is
+
+358
+00:22:50,415 --> 00:22:53,849
+linear regression, the first model of
+machine learning.
+
+359
+00:22:54,999 --> 00:23:00,268
+Here is the problem. Five students studied
+for one, two, three, four, and five hours.
+
+360
+00:23:00,268 --> 00:23:04,607
+Their test scores were fifty-five,
+sixty-one, sixty-four, seventy, and
+
+361
+00:23:04,607 --> 00:23:08,823
+seventy-five. We want a line that predicts
+the score from the hours.
+
+362
+00:23:09,273 --> 00:23:14,563
+The model is w times hours, plus b. We
+must find the best w and b.
+
+363
+00:23:15,013 --> 00:23:19,771
+The plan has four steps. Store the data,
+and start with w and b at zero.
+
+364
+00:23:20,221 --> 00:23:22,077
+Compute the errors, and the gradient.
+
+365
+00:23:22,527 --> 00:23:24,276
+Update w and b together.
+
+366
+00:23:24,726 --> 00:23:28,118
+And repeat, two thousand times, checking
+the loss along the way.
+
+367
+00:23:29,268 --> 00:23:31,636
+Step one. The data, and the starting
+point.
+
+368
+00:23:32,086 --> 00:23:34,753
+X holds the hours, and Y holds the scores.
+
+369
+00:23:35,203 --> 00:23:40,067
+The weight and the bias both start at
+zero. The model predicts a score of zero
+
+370
+00:23:40,067 --> 00:23:40,877
+for everyone.
+
+371
+00:23:42,027 --> 00:23:43,393
+Step two. The gradient.
+
+372
+00:23:43,843 --> 00:23:46,104
+The errors, for all five students at once.
+
+373
+00:23:46,554 --> 00:23:50,991
+The partial derivative for the weight: the
+mean of two times the error, times x.
+
+374
+00:23:51,441 --> 00:23:55,993
+And for the bias: the mean of two times
+the error. These are the formulas from
+
+375
+00:23:55,993 --> 00:23:56,519
+Lesson 4.
+
+376
+00:23:57,669 --> 00:23:59,034
+Step three. The update.
+
+377
+00:23:59,484 --> 00:24:04,640
+Each parameter moves against its own
+partial derivative, with a learning rate
+
+378
+00:24:04,640 --> 00:24:06,247
+of zero point zero five.
+
+379
+00:24:06,697 --> 00:24:11,497
+Both gradients were computed before either
+parameter changed. That order matters.
+
+380
+00:24:12,647 --> 00:24:18,157
+Here is the complete program, and a real
+run. Each line shows the step, w, b, and
+
+381
+00:24:18,157 --> 00:24:18,769
+the loss.
+
+382
+00:24:19,219 --> 00:24:23,602
+At the start, the loss was over four
+thousand. After one step, it is four
+
+383
+00:24:23,602 --> 00:24:25,043
+hundred and ninety-four.
+
+384
+00:24:25,493 --> 00:24:29,963
+After ten steps, two hundred and
+sixty-eight. After a hundred, about
+
+385
+00:24:29,963 --> 00:24:35,025
+thirteen. The weight and the bias are
+still trading places: w is coming down,
+
+386
+00:24:35,025 --> 00:24:36,011
+while b climbs.
+
+387
+00:24:36,461 --> 00:24:42,118
+After two thousand steps, w is four point
+nine, b is fifty point three, and the loss
+
+388
+00:24:42,118 --> 00:24:47,707
+has settled at zero point three eight. It
+is not zero, because real data never sits
+
+389
+00:24:47,707 --> 00:24:48,919
+exactly on a line.
+
+390
+00:24:49,369 --> 00:24:54,444
+The last two lines are a check. NumPy's
+own line-fitting function gives exactly
+
+391
+00:24:54,444 --> 00:24:59,331
+the same answer: four point nine, and
+fifty point three. And for a student who
+
+392
+00:24:59,331 --> 00:25:03,279
+studies six hours, the model predicts
+seventy-nine point seven.
+
+393
+00:25:04,429 --> 00:25:07,458
+Here are the five students, and the line
+the model learned.
+
+394
+00:25:07,908 --> 00:25:12,613
+The points are the data: hours on the
+horizontal axis, scores on the vertical
+
+395
+00:25:12,613 --> 00:25:12,857
+one.
+
+396
+00:25:13,307 --> 00:25:17,425
+After a hundred steps, the line was still
+too steep, and started too low.
+
+397
+00:25:17,875 --> 00:25:22,788
+After two thousand steps, it runs right
+through the points: four point nine times
+
+398
+00:25:22,788 --> 00:25:24,851
+the hours, plus fifty point three.
+
+399
+00:25:25,301 --> 00:25:30,272
+In words: a student who doesn't study
+scores about fifty, and each hour of study
+
+400
+00:25:30,272 --> 00:25:35,306
+adds about five points. Gradient descent
+found that, from nothing but the errors.
+
+401
+00:25:36,456 --> 00:25:38,227
+This is how the idea scales up.
+
+402
+00:25:38,677 --> 00:25:43,886
+Replace the line with a neural network,
+and the two parameters with billions. The
+
+403
+00:25:43,886 --> 00:25:47,423
+loop is the same: forward pass, loss,
+gradient, update.
+
+404
+00:25:47,873 --> 00:25:52,652
+The gradient comes from backpropagation,
+which is the chain rule from Unit 4.
+
+405
+00:25:53,102 --> 00:25:55,918
+The data arrives in mini-batches, for many
+epochs.
+
+406
+00:25:56,368 --> 00:26:00,872
+And in practice, people use improved
+versions of the update, with names like
+
+407
+00:26:00,872 --> 00:26:05,494
+momentum and Adam. They smooth the steps,
+and adapt the learning rate for each
+
+408
+00:26:05,494 --> 00:26:08,635
+weight. But underneath, it is still
+gradient descent.
+
+409
+00:26:09,785 --> 00:26:11,641
+Here are the key terms from this unit.
+
+410
+00:26:12,091 --> 00:26:17,268
+A partial derivative is a derivative with
+respect to one input, with the others held
+
+411
+00:26:17,268 --> 00:26:17,637
+fixed.
+
+412
+00:26:18,087 --> 00:26:22,653
+The gradient is the vector of all the
+partial derivatives. It points uphill.
+
+413
+00:26:23,103 --> 00:26:26,580
+Gradient descent repeats a small step
+against the gradient.
+
+414
+00:26:27,030 --> 00:26:29,291
+The learning rate sets the size of that
+step.
+
+415
+00:26:29,741 --> 00:26:33,475
+A mini-batch is a small sample of the
+data, used for one step.
+
+416
+00:26:33,925 --> 00:26:36,506
+And an epoch is one full pass over the
+data.
+
+417
+00:26:37,656 --> 00:26:39,512
+Here is Unit 5 in four lines.
+
+418
+00:26:39,962 --> 00:26:43,461
+A partial derivative moves one input, and
+freezes the rest.
+
+419
+00:26:43,911 --> 00:26:47,004
+The gradient collects them into a vector
+that points uphill.
+
+420
+00:26:47,454 --> 00:26:51,389
+Gradient descent steps against the
+gradient, again and again, with a
+
+421
+00:26:51,389 --> 00:26:52,894
+well-chosen learning rate.
+
+422
+00:26:53,344 --> 00:26:56,544
+And real training does it on mini-batches,
+for many epochs.
+
+423
+00:26:57,694 --> 00:26:59,230
+One last question for you.
+
+424
+00:26:59,680 --> 00:27:04,584
+A model has the weights one, and minus
+two. The gradient of its loss is zero
+
+425
+00:27:04,584 --> 00:27:09,745
+point five, and minus one. The learning
+rate is zero point two. What are the new
+
+426
+00:27:09,745 --> 00:27:10,261
+weights?
+
+427
+00:27:10,711 --> 00:27:11,650
+Pause and think.
+
+428
+00:27:12,100 --> 00:27:14,660
+Zero point nine, and minus one point
+eight.
+
+429
+00:27:15,110 --> 00:27:20,762
+The step is zero point one, and minus zero
+point two. Subtract it from the weights.
+
+430
+00:27:20,762 --> 00:27:26,346
+Careful with the second entry: minus two,
+minus minus zero point two, is minus one
+
+431
+00:27:26,346 --> 00:27:27,163
+point eight.
+
+432
+00:27:28,313 --> 00:27:33,377
+That's Unit 5 of Math for AI. You've seen
+the algorithm that trains almost every
+
+433
+00:27:33,377 --> 00:27:35,503
+model, and you've run it yourself.
+
+434
+00:27:35,953 --> 00:27:38,833
+If this helped, subscribe to Sigma AI
+Academy.
+
+435
+00:27:39,283 --> 00:27:43,101
+Next, in Unit 6, we turn to uncertainty,
+with probability.
+

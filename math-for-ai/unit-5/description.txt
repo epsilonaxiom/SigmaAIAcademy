@@ -1,0 +1,79 @@
+Gradient descent is the algorithm that trains almost every AI model. Learn what a partial derivative is, how the partial derivatives of a function form its gradient, why the gradient points uphill and its opposite points downhill, how gradient descent turns that into a training loop, how the learning rate makes it crawl, converge or blow up, how to compute the gradient of a loss for a model with a weight and a bias, and why real training uses mini-batches and epochs. Every lesson is followed by a step-by-step worked example with a trace table, tips and a practice question, and the video ends with one complete Python program that fits a line to data by gradient descent. Every program shown has been run, and its real output is on screen.
+
+Course: Math for AI · Unit 5: Gradients and Gradient Descent
+Previous: Math for AI, Unit 4: Derivatives and Slopes
+Next: Math for AI, Unit 6: Probability
+
+0:00 Introduction
+0:52 Lesson 1: Partial derivatives
+1:32 Hold the others fixed
+2:13 In Python
+2:39 Why AI cares
+3:12 Worked example: two partial derivatives
+3:53 The program
+4:07 Result and tips
+4:26 Common mistakes
+4:47 Your turn
+5:08 Lesson 2: The gradient
+5:41 The gradient points uphill
+6:25 In NumPy
+6:48 What the gradient tells a model
+7:18 Worked example: one step downhill
+7:37 Step by step
+8:14 The program
+8:39 Result and tips
+9:01 Common mistakes
+9:22 Your turn
+9:45 Lesson 3: Gradient descent
+10:10 In NumPy
+10:42 The path downhill
+11:05 Three things to know
+11:35 Worked example: three learning rates
+11:53 The program
+12:18 Step by step
+13:02 Result and tips
+13:22 Common mistakes
+13:44 Your turn
+14:09 Lesson 4: The gradient of a loss
+14:49 The two partial derivatives
+15:24 In plain words
+15:58 Worked example: the gradient from data
+16:18 Step by step
+16:50 The program
+17:16 Result and tips
+17:40 Common mistakes
+18:07 Your turn
+18:32 Lesson 5: Batches and epochs
+19:18 Three words
+19:49 The training loop
+20:10 Worked example: gradients from mini-batches
+20:29 The program
+21:05 Step by step
+21:34 Result and tips
+21:58 Common mistakes
+22:16 Your turn
+22:41 Putting Unit 5 together: fit a line by gradient descent
+22:54 The problem
+23:29 Step 1: the data
+23:42 Step 2: the gradient
+23:57 Step 3: the update
+24:12 The complete program
+25:04 The fitted line
+25:36 Gradient descent in modern AI
+26:09 Key terms from Unit 5
+26:37 Unit 5 in four lines
+26:57 Your turn
+
+Math for AI, the complete course (8 units):
+• Unit 1: Numbers, Functions and Graphs
+• Unit 2: Vectors
+• Unit 3: Matrices
+• Unit 4: Derivatives and Slopes
+▶ Unit 5: Gradients and Gradient Descent  (you are here)
+• Unit 6: Probability
+• Unit 7: Statistics and Distributions
+• Unit 8: The Math Inside a Neural Network
+Follow the whole course in order in the "Math for AI (Full Course)" playlist.
+
+Sigma AI Academy teaches artificial intelligence from the ground up: what AI is, how machine learning and neural networks work, large language models, and how to build with AI.
+#MathForAI #GradientDescent #AI
