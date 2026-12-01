@@ -1,0 +1,84 @@
+Train your first neural network with PyTorch. Learn how cross-entropy loss measures how wrong a classifier is and why nn.CrossEntropyLoss takes logits, how an optimizer such as torch.optim.SGD updates every parameter with zero_grad, backward and step, how the five-line training loop turns a random network into one that reads handwritten digits, why you must measure accuracy on a test set the network never trained on, and how to save and reload a trained model with its state_dict. Every lesson is followed by a step-by-step worked example with a trace table, tips and a practice question, and the video ends with one complete program that trains a three-layer network to 96.9% test accuracy. Every program shown has been run, and its real output is on screen.
+
+Course: Deep Learning and Neural Networks · Unit 3: Training a Network
+Previous: Deep Learning and Neural Networks, Unit 2: Building Neural Networks
+Next: Deep Learning and Neural Networks, Unit 4: Batches, Optimizers and Learning Rates
+
+0:00 Introduction
+0:43 Lesson 1: A loss for classifiers
+0:54 What the loss must do
+1:36 Cross-entropy: minus the log
+2:14 nn.CrossEntropyLoss
+2:52 Worked example: cross-entropy on three logits
+3:07 The loss in PyTorch
+3:46 A batch, and a blank network
+4:18 Step by step
+4:58 Result and tips
+5:21 Common mistakes
+5:44 Your turn
+6:11 Lesson 2: The optimizer
+6:25 What an optimizer does
+6:56 Two methods
+7:22 Why zero_grad?
+7:54 Worked example: one optimizer step
+8:12 Before the step
+8:39 One step
+9:17 Step by step
+9:51 Result and tips
+10:07 Common mistakes
+10:27 Your turn
+10:52 Lesson 3: The training loop
+11:02 The five parts
+11:28 Epochs
+11:58 Worked example: training on the digits
+12:18 The training loop
+12:52 The loss curve
+13:21 Did it learn?
+13:58 Step by step
+14:33 Result and tips
+14:51 Common mistakes
+15:18 Your turn
+15:44 Lesson 4: Train and test
+15:54 Why a test set
+16:25 The workflow
+16:49 How to evaluate
+17:21 Worked example: an honest accuracy
+17:35 The split, and an accuracy function
+18:03 Train on one part, test on the other
+18:39 Step by step
+19:14 Result and tips
+19:33 Common mistakes
+20:00 Your turn
+20:28 Lesson 5: Saving a model
+20:40 What to save
+21:12 Three calls
+21:52 Worked example: save, then load
+22:07 Inside the state_dict
+22:32 Save, and load
+23:05 Step by step
+23:33 Result and tips
+23:51 Common mistakes
+24:19 Your turn
+24:48 Putting it all together: training DigitNet
+24:58 The plan
+25:17 Part 1: data and tools
+25:28 Part 2: model, loss, optimizer
+25:52 Part 3: training
+26:29 Part 4: evaluate and save
+27:00 Reading the result
+27:44 Unit 3 in four lines
+28:04 Your turn
+
+Deep Learning and Neural Networks, the complete course (8 units):
+• Unit 1: Tensors and Automatic Differentiation
+• Unit 2: Building Neural Networks
+▶ Unit 3: Training a Network  (you are here)
+• Unit 4: Batches, Optimizers and Learning Rates
+• Unit 5: Regularizing Deep Networks
+• Unit 6: Convolutional Neural Networks
+• Unit 7: Sequences, Embeddings and Attention
+• Unit 8: A Complete Deep Learning Project
+Follow the whole course in order in the "Deep Learning and Neural Networks (Full Course)" playlist.
+
+Sigma AI Academy teaches artificial intelligence from the ground up: what AI is, how machine learning and neural networks work, large language models, and how to build with AI.
+#DeepLearning #PyTorch #NeuralNetworks

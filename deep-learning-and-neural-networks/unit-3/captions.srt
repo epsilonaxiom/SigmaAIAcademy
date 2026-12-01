@@ -1,0 +1,2105 @@
+1
+00:00:00,000 --> 00:00:02,048
+Welcome to Sigma AI Academy.
+
+2
+00:00:02,498 --> 00:00:06,765
+This is Deep Learning and Neural Networks,
+Unit 3: training a network.
+
+3
+00:00:07,215 --> 00:00:11,997
+At the end of Unit 2, you had a complete
+network for handwritten digits. It had two
+
+4
+00:00:11,997 --> 00:00:16,779
+thousand seven hundred and seventy-eight
+parameters, all of them random, and it was
+
+5
+00:00:16,779 --> 00:00:20,121
+right one time in ten. In this unit,
+you'll make it learn.
+
+6
+00:00:20,571 --> 00:00:23,558
+First, a loss that measures how wrong a
+classifier is.
+
+7
+00:00:24,008 --> 00:00:27,400
+Then the optimizer, the object that
+updates the parameters.
+
+8
+00:00:27,850 --> 00:00:31,839
+You'll write the training loop, the five
+lines at the heart of deep learning.
+
+9
+00:00:32,289 --> 00:00:34,721
+You'll measure the result honestly, on a
+test set.
+
+10
+00:00:35,171 --> 00:00:37,689
+And you'll save a trained model, and load
+it again.
+
+11
+00:00:38,139 --> 00:00:42,085
+After each lesson, we work through an
+example together, step by step.
+
+12
+00:00:43,235 --> 00:00:45,497
+Lesson 1. A loss for classifiers.
+
+13
+00:00:45,947 --> 00:00:50,745
+Training means reducing a loss. So before
+anything can be trained, we need one
+
+14
+00:00:50,745 --> 00:00:53,328
+number that says how wrong the network is.
+
+15
+00:00:54,478 --> 00:00:59,740
+In Unit 1, the loss was the mean squared
+error. That suits a model that predicts a
+
+16
+00:00:59,740 --> 00:01:02,435
+number. A classifier needs something else.
+
+17
+00:01:02,885 --> 00:01:07,853
+A classifier gives a probability to every
+class. What matters is the probability
+
+18
+00:01:07,853 --> 00:01:09,840
+that it gave to the correct one.
+
+19
+00:01:10,290 --> 00:01:15,271
+If that probability is close to one, the
+network was right, and confident. The loss
+
+20
+00:01:15,271 --> 00:01:16,711
+should be close to zero.
+
+21
+00:01:17,161 --> 00:01:22,132
+If that probability is close to zero, the
+network was confidently wrong. The loss
+
+22
+00:01:22,132 --> 00:01:23,113
+should be large.
+
+23
+00:01:23,563 --> 00:01:28,972
+The loss that does exactly this is called
+cross-entropy. It is the same idea as the
+
+24
+00:01:28,972 --> 00:01:34,446
+log loss you met with logistic regression,
+in Machine Learning Foundations, extended
+
+25
+00:01:34,446 --> 00:01:35,489
+to many classes.
+
+26
+00:01:36,639 --> 00:01:41,814
+The formula is short. The loss for one
+example is minus the natural logarithm of
+
+27
+00:01:41,814 --> 00:01:44,596
+the probability given to the correct
+class.
+
+28
+00:01:45,046 --> 00:01:49,921
+Here is that curve. On the right, a
+probability of one gives a loss of zero.
+
+29
+00:01:49,921 --> 00:01:54,219
+Moving left, the loss rises slowly at
+first, and then very steeply.
+
+30
+00:01:54,669 --> 00:01:59,789
+A probability of zero point six six gives
+a loss of zero point four two.
+
+31
+00:02:00,239 --> 00:02:05,013
+A probability of zero point one gives a
+loss of two point three two. Being
+
+32
+00:02:05,013 --> 00:02:10,433
+confidently wrong is punished much harder
+than being unsure. That steep rise is what
+
+33
+00:02:10,433 --> 00:02:13,594
+pushes a network to fix its worst mistakes
+first.
+
+34
+00:02:14,744 --> 00:02:19,181
+In PyTorch, this loss is an object: nn.CrossEntropyLoss
+.
+
+35
+00:02:19,631 --> 00:02:24,741
+Its first input is the logits, the raw
+scores of the model, with one row per
+
+36
+00:02:24,741 --> 00:02:28,506
+example and one column per class. Not the
+probabilities.
+
+37
+00:02:28,956 --> 00:02:33,927
+Its second input is the correct classes,
+as whole numbers: one number per example.
+
+38
+00:02:34,377 --> 00:02:39,173
+Inside, it applies softmax, takes the
+logarithm, picks the correct class, and
+
+39
+00:02:39,173 --> 00:02:40,649
+averages over the batch.
+
+40
+00:02:41,099 --> 00:02:46,829
+That is why, in Unit 2, the model returned
+logits. The loss does the softmax itself,
+
+41
+00:02:46,829 --> 00:02:51,211
+in a way that stays accurate even when the
+scores are very large.
+
+42
+00:02:52,361 --> 00:02:57,842
+Let's work through an example. A network
+gives the logits two, one, and zero point
+
+43
+00:02:57,842 --> 00:03:00,382
+one. These are the logits from Unit 2.
+
+44
+00:03:00,832 --> 00:03:05,463
+What is the loss if the correct class is
+zero? And if it is class two? We'll check
+
+45
+00:03:05,463 --> 00:03:06,592
+one of them by hand.
+
+46
+00:03:07,742 --> 00:03:08,937
+Here is the program.
+
+47
+00:03:09,387 --> 00:03:14,222
+Create the loss object once. By
+convention, it is called loss_fn, for
+
+48
+00:03:14,222 --> 00:03:15,189
+loss function.
+
+49
+00:03:15,639 --> 00:03:19,394
+The logits, with double brackets, because
+the loss expects a batch.
+
+50
+00:03:19,844 --> 00:03:24,948
+If the correct class is zero, the one with
+the highest score, the loss is zero point
+
+51
+00:03:24,948 --> 00:03:25,860
+four one seven.
+
+52
+00:03:26,310 --> 00:03:31,192
+If the correct class is two, the one with
+the lowest score, the loss is two point
+
+53
+00:03:31,192 --> 00:03:33,905
+three one seven. More than five times
+larger.
+
+54
+00:03:34,355 --> 00:03:40,550
+Now by hand. softmax gives class zero a
+probability of zero point six five nine.
+
+55
+00:03:40,550 --> 00:03:45,597
+Minus its logarithm is zero point four one
+seven. The same number.
+
+56
+00:03:46,747 --> 00:03:47,963
+Two more experiments.
+
+57
+00:03:48,413 --> 00:03:51,400
+A batch of three examples, with three rows
+of logits.
+
+58
+00:03:51,850 --> 00:03:54,218
+The correct classes are zero, one, and
+two.
+
+59
+00:03:54,668 --> 00:03:59,895
+The loss is zero point five seven one: the
+average of the three individual losses.
+
+60
+00:04:00,345 --> 00:04:04,355
+Now a network that knows nothing: ten
+logits that are all zero.
+
+61
+00:04:04,805 --> 00:04:10,063
+Whatever the correct class is, the loss is
+two point three zero three. That is the
+
+62
+00:04:10,063 --> 00:04:14,935
+natural logarithm of ten. Remember this
+number. An untrained network for ten
+
+63
+00:04:14,935 --> 00:04:16,859
+classes always starts near it.
+
+64
+00:04:18,009 --> 00:04:21,209
+Step by step. Here is the batch, one
+example at a time.
+
+65
+00:04:21,659 --> 00:04:27,111
+Example one: the correct class has a
+probability of zero point six six. Its
+
+66
+00:04:27,111 --> 00:04:29,147
+loss is zero point four two.
+
+67
+00:04:29,597 --> 00:04:34,976
+Example two: the correct class has the
+highest score by far, a probability of
+
+68
+00:04:34,976 --> 00:04:38,749
+zero point eight two. Its loss is only
+zero point two.
+
+69
+00:04:39,199 --> 00:04:44,593
+Example three: the three scores are equal,
+so the correct class gets one third. Its
+
+70
+00:04:44,593 --> 00:04:47,583
+loss is one point one, the logarithm of
+three.
+
+71
+00:04:48,033 --> 00:04:53,338
+The mean of the three is zero point five
+seven. The undecided example contributes
+
+72
+00:04:53,338 --> 00:04:57,398
+the most, so it is the one that training
+will work on hardest.
+
+73
+00:04:58,548 --> 00:05:03,979
+The result: a loss of zero point four one
+seven if class zero is correct, and two
+
+74
+00:05:03,979 --> 00:05:06,527
+point three one seven if class two is.
+
+75
+00:05:06,977 --> 00:05:11,777
+A tip. With ten classes, an untrained
+network starts with a loss of about two
+
+76
+00:05:11,777 --> 00:05:15,766
+point three. If yours starts far above
+that, something is wrong.
+
+77
+00:05:16,216 --> 00:05:19,885
+Another tip. Pass the logits, and the
+class numbers. Nothing else.
+
+78
+00:05:21,035 --> 00:05:22,358
+Three mistakes to avoid.
+
+79
+00:05:22,808 --> 00:05:27,778
+First, applying softmax before the loss.
+It would then be applied twice, and the
+
+80
+00:05:27,778 --> 00:05:30,723
+network learns badly, without any error
+message.
+
+81
+00:05:31,173 --> 00:05:36,207
+Second, passing one-hot rows as targets.
+The loss expects plain class numbers.
+
+82
+00:05:36,657 --> 00:05:41,714
+Third, targets stored as floats. They must
+be whole numbers, the type that torch dot
+
+83
+00:05:41,714 --> 00:05:43,761
+from NumPy gives for our labels.
+
+84
+00:05:44,911 --> 00:05:45,701
+Your turn.
+
+85
+00:05:46,151 --> 00:05:52,041
+A network for two classes gives the logits
+zero and zero. What is the cross-entropy
+
+86
+00:05:52,041 --> 00:05:56,583
+loss? The natural logarithm of two is zero
+point six nine three.
+
+87
+00:05:57,033 --> 00:05:57,971
+Pause and think.
+
+88
+00:05:58,421 --> 00:06:00,128
+Zero point six nine three.
+
+89
+00:06:00,578 --> 00:06:06,009
+Equal scores give each class a probability
+of one half. Minus the logarithm of one
+
+90
+00:06:06,009 --> 00:06:10,711
+half is the logarithm of two. It doesn't
+matter which class is correct.
+
+91
+00:06:11,861 --> 00:06:13,504
+Lesson 2. The optimizer.
+
+92
+00:06:13,954 --> 00:06:19,492
+In Unit 1, you updated two parameters by
+hand, inside a no_grad block. A network
+
+93
+00:06:19,492 --> 00:06:24,130
+has thousands. PyTorch gives you an
+object that updates them all.
+
+94
+00:06:25,280 --> 00:06:29,696
+That object is called an optimizer, and it
+lives in torch.optim.
+
+95
+00:06:30,146 --> 00:06:34,146
+You create it once, and hand it the
+parameters of the model, and a learning
+
+96
+00:06:34,146 --> 00:06:34,413
+rate.
+
+97
+00:06:34,863 --> 00:06:37,849
+After backward has filled in the
+gradients, you call step.
+
+98
+00:06:38,299 --> 00:06:42,967
+Step moves every parameter a little,
+against its gradient. For the simplest
+
+99
+00:06:42,967 --> 00:06:47,884
+optimizer, SGD, the rule is the one you
+know: the new value is the old value,
+
+100
+00:06:47,884 --> 00:06:52,304
+minus the learning rate times the
+gradient. SGD stands for stochastic
+
+101
+00:06:52,304 --> 00:06:55,665
+gradient descent. Unit 4 explains the word
+stochastic.
+
+102
+00:06:56,815 --> 00:07:01,273
+An optimizer has two methods that you'll
+call in every single training step.
+
+103
+00:07:01,723 --> 00:07:04,667
+zero_grad sets all the gradients back to
+zero.
+
+104
+00:07:05,117 --> 00:07:07,848
+Step applies the update rule to every
+parameter.
+
+105
+00:07:08,298 --> 00:07:13,335
+Compare this with Unit 1. There, you wrote
+the update for each parameter, wrapped it
+
+106
+00:07:13,335 --> 00:07:18,013
+in no_grad, and then called zero on each
+gradient. The optimizer does the same
+
+107
+00:07:18,013 --> 00:07:21,311
+work, for any number of parameters, in two
+short calls.
+
+108
+00:07:22,461 --> 00:07:24,445
+Why does zero_grad exist at all?
+
+109
+00:07:24,895 --> 00:07:29,521
+Because backward doesn't replace the
+gradients. It adds to them. You saw that
+
+110
+00:07:29,521 --> 00:07:30,122
+in Unit 1.
+
+111
+00:07:30,572 --> 00:07:35,197
+Without clearing, the gradient of step two
+would be added to the gradient of step
+
+112
+00:07:35,197 --> 00:07:38,337
+one, and every update would point in a
+stale direction.
+
+113
+00:07:38,787 --> 00:07:44,009
+So the order inside a training step is
+always the same: zero_grad, then backward,
+
+114
+00:07:44,009 --> 00:07:44,654
+then step.
+
+115
+00:07:45,104 --> 00:07:50,123
+And the learning rate has the meaning it
+had in Unit 1. Too small, and training
+
+116
+00:07:50,123 --> 00:07:53,808
+crawls. Too large, and the loss jumps
+around, or explodes.
+
+117
+00:07:54,958 --> 00:08:00,036
+Let's work through an example. We'll take
+the small layer from Unit 2, three inputs
+
+118
+00:08:00,036 --> 00:08:03,769
+and two outputs, and one example whose
+correct class is zero.
+
+119
+00:08:04,219 --> 00:08:09,569
+We'll take a single SGD step, with a
+learning rate of zero point zero one, and
+
+120
+00:08:09,569 --> 00:08:11,643
+see whether the loss goes down.
+
+121
+00:08:12,793 --> 00:08:13,774
+Here is the setup.
+
+122
+00:08:14,224 --> 00:08:18,384
+Fix the seed, and build the layer. A
+single layer is already a model.
+
+123
+00:08:18,834 --> 00:08:19,901
+The loss function.
+
+124
+00:08:20,351 --> 00:08:25,718
+The optimizer: SGD, with the model's
+parameters, and a learning rate of zero
+
+125
+00:08:25,718 --> 00:08:26,751
+point zero one.
+
+126
+00:08:27,201 --> 00:08:29,590
+One example, and its correct class, zero.
+
+127
+00:08:30,040 --> 00:08:34,853
+The forward pass and the loss, in one
+line. The loss is one point four four
+
+128
+00:08:34,853 --> 00:08:37,869
+nine. The random layer favours the wrong
+class.
+
+129
+00:08:39,019 --> 00:08:40,278
+Now the step itself.
+
+130
+00:08:40,728 --> 00:08:46,184
+Print the two biases before the update:
+minus zero point zero one one, and zero
+
+131
+00:08:46,184 --> 00:08:47,704
+point four five eight.
+
+132
+00:08:48,154 --> 00:08:49,690
+zero_grad, then backward.
+
+133
+00:08:50,140 --> 00:08:55,733
+The gradients of the biases are minus zero
+point seven seven, and plus zero point
+
+134
+00:08:55,733 --> 00:08:56,561
+seven seven.
+
+135
+00:08:57,011 --> 00:08:57,587
+Step.
+
+136
+00:08:58,037 --> 00:09:03,509
+The first bias rose to minus zero point
+zero zero four, and the second fell to
+
+137
+00:09:03,509 --> 00:09:08,981
+zero point four five. Each moved against
+its gradient, by one hundredth of it.
+
+138
+00:09:09,431 --> 00:09:14,854
+And the loss, computed again, is one point
+zero two eight. One step, and the layer is
+
+139
+00:09:14,854 --> 00:09:16,066
+already less wrong.
+
+140
+00:09:17,216 --> 00:09:19,883
+Step by step. Check the first bias by
+hand.
+
+141
+00:09:20,333 --> 00:09:24,109
+Its old value is minus zero point zero one
+one four.
+
+142
+00:09:24,559 --> 00:09:30,494
+Its gradient is minus zero point seven six
+five three. A negative gradient means:
+
+143
+00:09:30,494 --> 00:09:32,985
+raising this bias lowers the loss.
+
+144
+00:09:33,435 --> 00:09:38,875
+The learning rate times the gradient is
+minus zero point zero zero seven seven.
+
+145
+00:09:39,325 --> 00:09:44,937
+Old value minus that is minus zero point
+zero zero three eight. Exactly what the
+
+146
+00:09:44,937 --> 00:09:50,199
+optimizer produced. And it did the same
+for the other bias, and for all six
+
+147
+00:09:50,199 --> 00:09:50,760
+weights.
+
+148
+00:09:51,910 --> 00:09:56,830
+The result: one step took the loss from
+one point four four nine, to one point
+
+149
+00:09:56,830 --> 00:09:57,777
+zero two eight.
+
+150
+00:09:58,227 --> 00:10:02,173
+A tip. Create the optimizer once, before
+the loop. Not inside it.
+
+151
+00:10:02,623 --> 00:10:06,506
+Another tip. Always the same order: zero_grad
+, backward, step.
+
+152
+00:10:07,656 --> 00:10:08,979
+Three mistakes to avoid.
+
+153
+00:10:09,429 --> 00:10:14,299
+First, forgetting zero_grad. The gradients
+pile up, and the training goes wrong,
+
+154
+00:10:14,299 --> 00:10:14,847
+silently.
+
+155
+00:10:15,297 --> 00:10:19,805
+Second, calling step before backward.
+There are no gradients yet, so nothing
+
+156
+00:10:19,805 --> 00:10:20,161
+moves.
+
+157
+00:10:20,611 --> 00:10:25,372
+Third, giving the optimizer the model
+itself. It needs model.parameters,
+
+158
+00:10:25,372 --> 00:10:26,499
+with the brackets.
+
+159
+00:10:27,649 --> 00:10:28,439
+Your turn.
+
+160
+00:10:28,889 --> 00:10:33,986
+A weight is zero point five, and its
+gradient is two. SGD, with a learning
+
+161
+00:10:33,986 --> 00:10:38,211
+rate of zero point one, takes one step.
+What is the new weight?
+
+162
+00:10:38,661 --> 00:10:39,600
+Pause and think.
+
+163
+00:10:40,050 --> 00:10:41,181
+Zero point three.
+
+164
+00:10:41,631 --> 00:10:47,125
+The learning rate times the gradient is
+zero point two. The gradient is positive,
+
+165
+00:10:47,125 --> 00:10:51,465
+so the weight moves down: zero point five,
+minus zero point two.
+
+166
+00:10:52,615 --> 00:10:54,279
+Lesson 3. The training loop.
+
+167
+00:10:54,729 --> 00:10:59,597
+One step made the loss a little smaller.
+Training is nothing more than taking that
+
+168
+00:10:59,597 --> 00:11:01,556
+step again, and again, and again.
+
+169
+00:11:02,706 --> 00:11:06,269
+Every training loop in deep learning has
+the same five parts.
+
+170
+00:11:06,719 --> 00:11:10,559
+The forward pass: send the inputs through
+the model, to get the logits.
+
+171
+00:11:11,009 --> 00:11:13,931
+The loss: compare the logits with the
+correct answers.
+
+172
+00:11:14,381 --> 00:11:16,451
+zero_grad: clear the old gradients.
+
+173
+00:11:16,901 --> 00:11:18,479
+Backward: compute the new ones.
+
+174
+00:11:18,929 --> 00:11:23,569
+And step: update the parameters. Then go
+back to the start. Whether the model has
+
+175
+00:11:23,569 --> 00:11:27,292
+two thousand parameters or two billion,
+the loop looks like this.
+
+176
+00:11:28,442 --> 00:11:30,490
+Two words describe how long you train.
+
+177
+00:11:30,940 --> 00:11:34,055
+One pass over the whole training set is
+called an epoch.
+
+178
+00:11:34,505 --> 00:11:39,790
+In this unit, we give the model all the
+images at once, so one epoch is exactly
+
+179
+00:11:39,790 --> 00:11:44,473
+one step. Unit 4 cuts the data into
+smaller batches, and then an epoch
+
+180
+00:11:44,473 --> 00:11:45,811
+contains many steps.
+
+181
+00:11:46,261 --> 00:11:50,632
+You choose the number of epochs. Too few,
+and the loss is still falling when you
+
+182
+00:11:50,632 --> 00:11:52,981
+stop. More than enough, and you waste
+time.
+
+183
+00:11:53,431 --> 00:11:57,655
+So always print the loss as you go. The
+numbers tell you which case you're in.
+
+184
+00:11:58,805 --> 00:12:04,018
+Let's work through an example. We'll train
+the network sixty-four, thirty-two, ten,
+
+185
+00:12:04,018 --> 00:12:08,853
+from Unit 2, on all one thousand seven
+hundred and ninety-seven digit images.
+
+186
+00:12:09,303 --> 00:12:14,664
+Two hundred and one epochs of SGD, with
+a learning rate of zero point five,
+
+187
+00:12:14,664 --> 00:12:17,239
+printing the loss every fifty epochs.
+
+188
+00:12:18,389 --> 00:12:22,933
+Here is the loop. The data and the class
+TwoLayer are loaded as in Unit 2.
+
+189
+00:12:23,383 --> 00:12:26,967
+Three objects: the model, the loss
+function, and the optimizer.
+
+190
+00:12:27,417 --> 00:12:29,849
+Then the loop, over two hundred and one
+epochs.
+
+191
+00:12:30,299 --> 00:12:31,814
+The forward pass and the loss.
+
+192
+00:12:32,264 --> 00:12:33,843
+zero_grad, backward, step.
+
+193
+00:12:34,293 --> 00:12:39,353
+Every fifty epochs, print the loss. It
+starts at two point three three, close to
+
+194
+00:12:39,353 --> 00:12:41,567
+the logarithm of ten, as predicted.
+
+195
+00:12:42,017 --> 00:12:47,930
+After fifty epochs, zero point three nine.
+Then zero point two, zero point one four,
+
+196
+00:12:47,930 --> 00:12:51,660
+and zero point one one five. The network
+is learning.
+
+197
+00:12:52,810 --> 00:12:55,626
+Here is the loss of that run, drawn
+against the epoch.
+
+198
+00:12:56,076 --> 00:13:00,556
+It starts at two point three three, and
+for the first few epochs, hardly moves.
+
+199
+00:13:01,006 --> 00:13:05,443
+Then it drops steeply. By epoch fifty, it
+is at zero point three nine.
+
+200
+00:13:05,893 --> 00:13:10,670
+After that, it flattens. Each further
+epoch helps a little less. By epoch two
+
+201
+00:13:10,670 --> 00:13:15,757
+hundred, it is at zero point one one, and
+still creeping down. This shape, a steep
+
+202
+00:13:15,757 --> 00:13:20,037
+fall and a long flat tail, is what a
+healthy training run looks like.
+
+203
+00:13:21,187 --> 00:13:25,326
+A falling loss is a good sign. But can the
+network read digits now?
+
+204
+00:13:25,776 --> 00:13:30,738
+Send all the images through the trained
+model, without gradients, and take the argmax
+
+205
+00:13:30,738 --> 00:13:31,707
+ of each row.
+
+206
+00:13:32,157 --> 00:13:37,030
+For the first eight images, it answers
+zero, one, two, three, four, nine, six,
+
+207
+00:13:37,030 --> 00:13:37,405
+seven.
+
+208
+00:13:37,855 --> 00:13:43,282
+The true digits are zero to seven. So
+seven of the eight are right, and one five
+
+209
+00:13:43,282 --> 00:13:48,031
+was read as a nine. In Unit 2, the answer
+was nine, almost every time.
+
+210
+00:13:48,481 --> 00:13:53,577
+And the accuracy over all the images is
+zero point nine seven three. From ten
+
+211
+00:13:53,577 --> 00:13:57,547
+percent, to ninety-seven percent, with
+five lines in a loop.
+
+212
+00:13:58,697 --> 00:14:02,580
+Step by step. Here is what one trip around
+the loop does to the shapes.
+
+213
+00:14:03,030 --> 00:14:07,812
+The forward pass turns one thousand seven
+hundred and ninety-seven rows of
+
+214
+00:14:07,812 --> 00:14:11,819
+sixty-four pixels, into the same number of
+rows of ten logits.
+
+215
+00:14:12,269 --> 00:14:16,152
+The loss turns those logits, and the
+labels, into a single number.
+
+216
+00:14:16,602 --> 00:14:20,925
+Backward gives every one of the two
+thousand four hundred and ten parameters a
+
+217
+00:14:20,925 --> 00:14:21,423
+gradient.
+
+218
+00:14:21,873 --> 00:14:26,574
+And step changes all two thousand four
+hundred and ten of them, slightly. Two
+
+219
+00:14:26,574 --> 00:14:31,579
+hundred and one trips, and they have moved
+from random values, to values that read
+
+220
+00:14:31,579 --> 00:14:32,007
+digits.
+
+221
+00:14:33,157 --> 00:14:38,508
+The result: the loss fell from two point
+three two six to zero point one one five,
+
+222
+00:14:38,508 --> 00:14:41,967
+and the accuracy reached zero point nine
+seven three.
+
+223
+00:14:42,417 --> 00:14:46,663
+A tip. The first loss should be near the
+logarithm of the number of classes.
+
+224
+00:14:47,113 --> 00:14:50,569
+Another tip. Print the loss while you
+train. Never train blind.
+
+225
+00:14:51,719 --> 00:14:53,041
+Three mistakes to avoid.
+
+226
+00:14:53,491 --> 00:14:58,641
+First, building the model or the optimizer
+inside the loop. Every epoch would start
+
+227
+00:14:58,641 --> 00:15:00,254
+again from random weights.
+
+228
+00:15:00,704 --> 00:15:05,846
+Second, printing the loss tensor instead
+of loss.item. It works, but it drags
+
+229
+00:15:05,846 --> 00:15:08,512
+the whole computation graph along with it.
+
+230
+00:15:08,962 --> 00:15:14,374
+Third, trusting that ninety-seven percent.
+It was measured on the very images the
+
+231
+00:15:14,374 --> 00:15:17,047
+network trained on. Lesson 4 fixes this.
+
+232
+00:15:18,197 --> 00:15:18,987
+Your turn.
+
+233
+00:15:19,437 --> 00:15:24,371
+During training, the loss prints as two
+point three, two point three, two point
+
+234
+00:15:24,371 --> 00:15:27,245
+three, two point three. Name one likely
+cause.
+
+235
+00:15:27,695 --> 00:15:28,633
+Pause and think.
+
+236
+00:15:29,083 --> 00:15:30,982
+The parameters aren't being updated.
+
+237
+00:15:31,432 --> 00:15:36,642
+The most common reasons are a missing call
+to step, or a learning rate that is far
+
+238
+00:15:36,642 --> 00:15:41,470
+too small. A loss that never moves from
+its starting value always means: the
+
+239
+00:15:41,470 --> 00:15:42,995
+updates aren't arriving.
+
+240
+00:15:44,145 --> 00:15:45,915
+Lesson 4. Train and test.
+
+241
+00:15:46,365 --> 00:15:51,499
+Ninety-seven percent sounds excellent. But
+the network had seen every one of those
+
+242
+00:15:51,499 --> 00:15:53,064
+images two hundred times.
+
+243
+00:15:54,214 --> 00:15:57,179
+You know this problem from Machine
+Learning Foundations.
+
+244
+00:15:57,629 --> 00:16:02,672
+A model can score well on its training
+data by memorizing it. That score says
+
+245
+00:16:02,672 --> 00:16:04,179
+nothing about new data.
+
+246
+00:16:04,629 --> 00:16:08,985
+A neural network is especially good at
+memorizing, because it has so many
+
+247
+00:16:08,985 --> 00:16:09,642
+parameters.
+
+248
+00:16:10,092 --> 00:16:15,153
+So the rule is the same as before. Set
+aside a test set before training, never
+
+249
+00:16:15,153 --> 00:16:17,943
+train on it, and report the accuracy on
+it.
+
+250
+00:16:18,393 --> 00:16:23,086
+The gap between the training accuracy and
+the test accuracy tells you how much the
+
+251
+00:16:23,086 --> 00:16:24,345
+network has memorized.
+
+252
+00:16:25,495 --> 00:16:27,991
+With tensors, the workflow has three
+stages.
+
+253
+00:16:28,441 --> 00:16:33,845
+Split the data once, into a training part
+and a test part. scikit-learn's train_test_split
+
+254
+00:16:33,845 --> 00:16:36,611
+ accepts tensors, and returns
+tensors.
+
+255
+00:16:37,061 --> 00:16:39,621
+Run the training loop on the training part
+only.
+
+256
+00:16:40,071 --> 00:16:45,593
+Then evaluate on the test part: a forward
+pass, an argmax, and a comparison with
+
+257
+00:16:45,593 --> 00:16:48,797
+the true labels. No loss, no backward, no
+step.
+
+258
+00:16:49,947 --> 00:16:52,635
+Evaluation has its own small set of
+habits.
+
+259
+00:16:53,085 --> 00:16:58,002
+Wrap it in no_grad. You aren't going to
+call backward, so there is no reason to
+
+260
+00:16:58,002 --> 00:17:01,426
+record the graph. It runs faster, and uses
+less memory.
+
+261
+00:17:01,876 --> 00:17:07,042
+Take the argmax of the logits along
+dimension one, to get one predicted class
+
+262
+00:17:07,042 --> 00:17:07,572
+per row.
+
+263
+00:17:08,022 --> 00:17:13,090
+Compare with the labels, convert true and
+false to one and zero, and take the mean.
+
+264
+00:17:13,090 --> 00:17:14,678
+That mean is the accuracy.
+
+265
+00:17:15,128 --> 00:17:19,855
+You'll do this so often that it deserves a
+function of its own. We'll write one in
+
+266
+00:17:19,855 --> 00:17:20,547
+the example.
+
+267
+00:17:21,697 --> 00:17:26,201
+Let's work through an example. We'll split
+the digits, eighty percent for training,
+
+268
+00:17:26,201 --> 00:17:27,883
+and twenty percent for testing.
+
+269
+00:17:28,333 --> 00:17:32,531
+We'll train the same network on the
+training part, for three hundred epochs,
+
+270
+00:17:32,531 --> 00:17:34,243
+and compare the two accuracies.
+
+271
+00:17:35,393 --> 00:17:36,950
+First, the split, and a helper.
+
+272
+00:17:37,400 --> 00:17:41,795
+Import train_test_split. The brackets only
+let us break the long line.
+
+273
+00:17:42,245 --> 00:17:46,981
+Split X and y, with twenty percent for the
+test set, and a fixed random state.
+
+274
+00:17:47,431 --> 00:17:52,413
+One thousand four hundred and thirty-seven
+images for training, and three hundred and
+
+275
+00:17:52,413 --> 00:17:53,468
+sixty for testing.
+
+276
+00:17:53,918 --> 00:17:57,246
+The function accuracy takes a model,
+inputs, and labels.
+
+277
+00:17:57,696 --> 00:18:02,581
+Inside, the four habits from the table: no_grad
+, argmax, compare, and mean.
+
+278
+00:18:03,731 --> 00:18:04,755
+Now the training.
+
+279
+00:18:05,205 --> 00:18:07,147
+A fresh model, and its optimizer.
+
+280
+00:18:07,597 --> 00:18:13,469
+Before training, the accuracies are zero
+point zero four, and zero point zero five.
+
+281
+00:18:13,469 --> 00:18:14,530
+Random weights.
+
+282
+00:18:14,980 --> 00:18:21,189
+The loop is the one from lesson 3. The
+only change: it uses Xtr and ytr, the
+
+283
+00:18:21,189 --> 00:18:22,276
+training part.
+
+284
+00:18:22,726 --> 00:18:27,419
+After three hundred epochs, the training
+accuracy is zero point nine eight six.
+
+285
+00:18:27,869 --> 00:18:32,895
+And the test accuracy is zero point nine
+five three. That is the honest number:
+
+286
+00:18:32,895 --> 00:18:38,047
+ninety-five percent, on three hundred and
+sixty images that the network had never
+
+287
+00:18:38,047 --> 00:18:38,365
+seen.
+
+288
+00:18:39,515 --> 00:18:41,713
+Step by step. Let's read the two numbers.
+
+289
+00:18:42,163 --> 00:18:46,685
+Before training, both are near one in ten,
+or below. The network guesses.
+
+290
+00:18:47,135 --> 00:18:51,317
+After training, the training accuracy is
+ninety-eight point six percent.
+
+291
+00:18:51,767 --> 00:18:57,090
+The test accuracy is ninety-five point
+three percent. Of three hundred and sixty
+
+292
+00:18:57,090 --> 00:19:00,151
+test images, about seventeen are read
+wrongly.
+
+293
+00:19:00,601 --> 00:19:05,697
+The gap is about three points. The network
+has memorized a little, but most of what
+
+294
+00:19:05,697 --> 00:19:10,670
+it learned carries over to new images. A
+gap of twenty points would be a warning.
+
+295
+00:19:10,670 --> 00:19:13,187
+Closing the gap is the subject of Unit 5.
+
+296
+00:19:14,337 --> 00:19:19,396
+The result: zero point nine eight six on
+the training set, and zero point nine five
+
+297
+00:19:19,396 --> 00:19:20,737
+three on the test set.
+
+298
+00:19:21,187 --> 00:19:24,345
+A tip. Report the test accuracy, not the
+training one.
+
+299
+00:19:24,795 --> 00:19:29,944
+Another tip. Split before you train, and
+only once. The same images must stay in
+
+300
+00:19:29,944 --> 00:19:32,197
+the test set for the whole project.
+
+301
+00:19:33,347 --> 00:19:34,670
+Three mistakes to avoid.
+
+302
+00:19:35,120 --> 00:19:40,389
+First, training on the test set, even for
+one epoch. Its accuracy is then worthless.
+
+303
+00:19:40,839 --> 00:19:46,186
+Second, evaluating without no_grad. The
+answer is the same, but PyTorch builds a
+
+304
+00:19:46,186 --> 00:19:47,751
+graph that nobody needs.
+
+305
+00:19:48,201 --> 00:19:53,381
+Third, tuning your choices on the test
+set, again and again. For that, use a
+
+306
+00:19:53,381 --> 00:19:58,902
+validation set, as in Machine Learning
+Foundations. We'll do exactly that in Unit
+
+307
+00:19:58,902 --> 00:19:59,039
+5.
+
+308
+00:20:00,189 --> 00:20:00,978
+Your turn.
+
+309
+00:20:01,428 --> 00:20:06,648
+Model A has a training accuracy of zero
+point nine nine, and a test accuracy of
+
+310
+00:20:06,648 --> 00:20:11,802
+zero point eight. Model B has zero point
+nine five, and zero point nine three.
+
+311
+00:20:11,802 --> 00:20:14,313
+Which one would you use on new images?
+
+312
+00:20:14,763 --> 00:20:15,702
+Pause and think.
+
+313
+00:20:16,152 --> 00:20:17,027
+Model B.
+
+314
+00:20:17,477 --> 00:20:23,110
+Only the test accuracy tells you about new
+images, and B's is much higher. Model A's
+
+315
+00:20:23,110 --> 00:20:27,269
+large gap shows that it has mostly
+memorized its training set.
+
+316
+00:20:28,419 --> 00:20:30,275
+Lesson 5. Saving a model.
+
+317
+00:20:30,725 --> 00:20:35,726
+Training took a second here. For a large
+model, it takes days. Either way, when the
+
+318
+00:20:35,726 --> 00:20:39,642
+program ends, the trained weights are
+gone, unless you save them.
+
+319
+00:20:40,792 --> 00:20:42,371
+What exactly is there to save?
+
+320
+00:20:42,821 --> 00:20:47,255
+The code of the class describes the
+architecture. That is already saved, in
+
+321
+00:20:47,255 --> 00:20:48,261
+your Python file.
+
+322
+00:20:48,711 --> 00:20:52,636
+What training produced is the values of
+the parameters. Nothing else.
+
+323
+00:20:53,086 --> 00:20:57,907
+PyTorch collects them in a dictionary,
+called the state_dict. Each key is the
+
+324
+00:20:57,907 --> 00:21:00,958
+name of a parameter, and each value is its
+tensor.
+
+325
+00:21:01,408 --> 00:21:06,634
+So saving a model means saving its state_dict
+ to a file. And loading a model means
+
+326
+00:21:06,634 --> 00:21:11,413
+building the same architecture again, and
+pouring the saved values into it.
+
+327
+00:21:12,563 --> 00:21:14,185
+Three calls do the whole job.
+
+328
+00:21:14,635 --> 00:21:20,416
+torch.save writes the state_dict to a
+file. The usual file ending is .pt.
+
+329
+00:21:20,866 --> 00:21:24,386
+torch.load reads the file, and returns
+the dictionary.
+
+330
+00:21:24,836 --> 00:21:29,255
+And load_state_dict, a method of the
+model, copies the values into the
+
+331
+00:21:29,255 --> 00:21:34,494
+parameters. The model must have the same
+layers, with the same names and shapes, or
+
+332
+00:21:34,494 --> 00:21:35,631
+PyTorch refuses.
+
+333
+00:21:36,081 --> 00:21:40,955
+One more call belongs here: model.eval
+. It switches the model to evaluation
+
+334
+00:21:40,955 --> 00:21:46,200
+mode. For our network, it changes nothing.
+But some layers that you'll meet in Unit 5
+
+335
+00:21:46,200 --> 00:21:51,198
+behave differently during training, so it
+is a good habit before you use a loaded
+
+336
+00:21:51,198 --> 00:21:51,569
+model.
+
+337
+00:21:52,719 --> 00:21:57,440
+Let's work through an example. We'll save
+the trained network from lesson 4, and
+
+338
+00:21:57,440 --> 00:21:59,033
+build a new, untrained one.
+
+339
+00:21:59,483 --> 00:22:04,588
+Then we'll load the saved values into it,
+and check that its test accuracy is zero
+
+340
+00:22:04,588 --> 00:22:06,331
+point nine five three again.
+
+341
+00:22:07,481 --> 00:22:10,831
+First, let's look inside the state_dict of
+the trained model.
+
+342
+00:22:11,281 --> 00:22:15,078
+Loop over its items, and print each name
+with the shape of its tensor.
+
+343
+00:22:15,528 --> 00:22:20,155
+Four entries: the weight and the bias of
+the hidden layer, and the weight and the
+
+344
+00:22:20,155 --> 00:22:24,211
+bias of the output layer. The names are
+the ones we chose in the class.
+
+345
+00:22:24,661 --> 00:22:28,948
+Those four tensors hold two thousand four
+hundred and ten numbers. That is
+
+346
+00:22:28,948 --> 00:22:30,975
+everything the network has learned.
+
+347
+00:22:32,125 --> 00:22:33,363
+Now save, and load.
+
+348
+00:22:33,813 --> 00:22:38,101
+torch.save writes the state_dict to
+the file digits.pt.
+
+349
+00:22:38,551 --> 00:22:42,604
+Build a new model, with the same three
+sizes. Its weights are random.
+
+350
+00:22:43,054 --> 00:22:47,257
+Its test accuracy is zero point one one
+seven. It knows nothing.
+
+351
+00:22:47,707 --> 00:22:49,840
+Read the file back with torch.load.
+
+352
+00:22:50,290 --> 00:22:55,069
+load_state_dict copies the values in. The
+message says that all keys matched.
+
+353
+00:22:55,519 --> 00:23:00,545
+And the test accuracy of the new model is
+zero point nine five three. The same
+
+354
+00:23:00,545 --> 00:23:04,799
+network, restored from a file, without a
+single epoch of training.
+
+355
+00:23:05,949 --> 00:23:07,911
+Step by step. Follow the values.
+
+356
+00:23:08,361 --> 00:23:11,007
+After training, they live in the model, in
+memory.
+
+357
+00:23:11,457 --> 00:23:16,531
+torch.save copies them into a file of
+about twelve kilobytes. Four bytes for
+
+358
+00:23:16,531 --> 00:23:20,971
+each of the two thousand four hundred and
+ten numbers, plus the names.
+
+359
+00:23:21,421 --> 00:23:24,408
+The new model starts with random values of
+its own.
+
+360
+00:23:24,858 --> 00:23:29,966
+load_state_dict overwrites them with the
+saved ones. From then on, the two models
+
+361
+00:23:29,966 --> 00:23:32,047
+compute exactly the same outputs.
+
+362
+00:23:33,197 --> 00:23:37,400
+The result: the loaded model scores zero
+point nine five three again.
+
+363
+00:23:37,850 --> 00:23:43,158
+A tip. Save the state_dict, not the whole
+model object. It is the form that survives
+
+364
+00:23:43,158 --> 00:23:44,485
+changes to your code.
+
+365
+00:23:44,935 --> 00:23:49,324
+Another tip. Keep the code of the class
+together with the file. Without the class,
+
+366
+00:23:49,324 --> 00:23:50,716
+the numbers can't be used.
+
+367
+00:23:51,866 --> 00:23:53,189
+Three mistakes to avoid.
+
+368
+00:23:53,639 --> 00:23:58,772
+First, loading into a model with different
+layer sizes. The shapes don't match, and
+
+369
+00:23:58,772 --> 00:23:59,761
+PyTorch stops.
+
+370
+00:24:00,211 --> 00:24:05,160
+Second, renaming the layers in the class
+after saving. The keys in the file no
+
+371
+00:24:05,160 --> 00:24:07,443
+longer match the names in the model.
+
+372
+00:24:07,893 --> 00:24:12,888
+Third, loading model files from sources
+you don't trust. A model file can carry
+
+373
+00:24:12,888 --> 00:24:17,946
+more than numbers. Only load files that
+you made, or that come from a source you
+
+374
+00:24:17,946 --> 00:24:18,325
+trust.
+
+375
+00:24:19,475 --> 00:24:20,265
+Your turn.
+
+376
+00:24:20,715 --> 00:24:26,194
+You saved a TwoLayer model with sizes
+sixty-four, thirty-two, ten. You try to
+
+377
+00:24:26,194 --> 00:24:31,673
+load the file into a TwoLayer model with
+sizes sixty-four, sixteen, ten. What
+
+378
+00:24:31,673 --> 00:24:32,235
+happens?
+
+379
+00:24:32,685 --> 00:24:33,623
+Pause and think.
+
+380
+00:24:34,073 --> 00:24:35,759
+An error: the shapes don't match.
+
+381
+00:24:36,209 --> 00:24:41,055
+The file holds a hidden weight of
+thirty-two by sixty-four. The new model
+
+382
+00:24:41,055 --> 00:24:46,233
+expects sixteen by sixty-four. A state_dict
+ only fits the architecture that it
+
+383
+00:24:46,233 --> 00:24:46,897
+came from.
+
+384
+00:24:48,047 --> 00:24:49,775
+Now let's put Unit 3 together.
+
+385
+00:24:50,225 --> 00:24:55,096
+We'll take DigitNet, the three layer
+network that ended Unit 2 at ten percent
+
+386
+00:24:55,096 --> 00:24:57,094
+accuracy, and train it properly.
+
+387
+00:24:58,244 --> 00:24:59,268
+Here is the plan.
+
+388
+00:24:59,718 --> 00:25:03,259
+Load the digits, and split them into a
+training set and a test set.
+
+389
+00:25:03,709 --> 00:25:06,824
+Build DigitNet, with a loss function and
+an optimizer.
+
+390
+00:25:07,274 --> 00:25:11,889
+Train for five hundred epochs, and print
+the loss and the test accuracy along the
+
+391
+00:25:11,889 --> 00:25:12,117
+way.
+
+392
+00:25:12,567 --> 00:25:15,873
+Then evaluate, look at some predictions,
+and save the model.
+
+393
+00:25:17,023 --> 00:25:18,815
+Part one: the data, and the tools.
+
+394
+00:25:19,265 --> 00:25:20,993
+The digits, as scaled tensors.
+
+395
+00:25:21,443 --> 00:25:24,537
+The split: eighty percent for training,
+twenty for testing.
+
+396
+00:25:24,987 --> 00:25:27,312
+And the accuracy function from lesson 4.
+
+397
+00:25:28,462 --> 00:25:31,854
+Part two: the three objects that every
+training run needs.
+
+398
+00:25:32,304 --> 00:25:38,216
+The class DigitNet, exactly as in Unit 2:
+sixty-four, thirty-two, sixteen, ten, with
+
+399
+00:25:38,216 --> 00:25:40,581
+a ReLU after each hidden layer.
+
+400
+00:25:41,031 --> 00:25:42,269
+It returns logits.
+
+401
+00:25:42,719 --> 00:25:44,553
+Fix the seed, and build the model.
+
+402
+00:25:45,003 --> 00:25:46,369
+The loss: cross-entropy.
+
+403
+00:25:46,819 --> 00:25:51,384
+And the optimizer: SGD, with a learning
+rate of zero point five.
+
+404
+00:25:52,534 --> 00:25:54,027
+Part three: the training loop.
+
+405
+00:25:54,477 --> 00:25:57,720
+Five hundred epochs. Forward and loss, on
+the training set.
+
+406
+00:25:58,170 --> 00:25:59,749
+zero_grad, backward, step.
+
+407
+00:26:00,199 --> 00:26:04,636
+Every hundred epochs, print the epoch, the
+training loss, and the test accuracy.
+
+408
+00:26:05,086 --> 00:26:10,449
+At the start: a loss of two point three
+one, and a test accuracy of zero point one
+
+409
+00:26:10,449 --> 00:26:13,065
+two. The network from the end of Unit 2.
+
+410
+00:26:13,515 --> 00:26:18,272
+After a hundred epochs: zero point two
+four, and ninety-two and a half percent.
+
+411
+00:26:18,722 --> 00:26:24,527
+Then the loss keeps falling, to zero point
+zero one four. The test accuracy climbs
+
+412
+00:26:24,527 --> 00:26:28,066
+more slowly, and ends at zero point nine
+six nine.
+
+413
+00:26:29,216 --> 00:26:31,072
+Part four: evaluate, and save.
+
+414
+00:26:31,522 --> 00:26:36,775
+The training accuracy is one point zero.
+Every single training image is now read
+
+415
+00:26:36,775 --> 00:26:37,431
+correctly.
+
+416
+00:26:37,881 --> 00:26:40,847
+The logits for the test set, and the
+predicted digits.
+
+417
+00:26:41,297 --> 00:26:45,848
+The first ten predictions: two, eight,
+two, six, six, seven, one, nine, eight,
+
+418
+00:26:45,848 --> 00:26:46,139
+five.
+
+419
+00:26:46,589 --> 00:26:48,637
+The true digits are exactly the same.
+
+420
+00:26:49,087 --> 00:26:53,866
+Over the whole test set, eleven images out
+of three hundred and sixty are wrong.
+
+421
+00:26:54,316 --> 00:26:58,924
+Finally, save the state_dict, so that this
+network never has to be trained again.
+
+422
+00:27:00,074 --> 00:27:04,042
+Let's read this result carefully, because
+it sets up the rest of the course.
+
+423
+00:27:04,492 --> 00:27:09,673
+The test accuracy is ninety-six point nine
+percent. The same architecture that
+
+424
+00:27:09,673 --> 00:27:15,119
+guessed in Unit 2 now reads handwritten
+digits. The only thing that changed is the
+
+425
+00:27:15,119 --> 00:27:16,780
+values of its parameters.
+
+426
+00:27:17,230 --> 00:27:21,822
+The training accuracy is one hundred
+percent, and the training loss is still
+
+427
+00:27:21,822 --> 00:27:26,415
+falling, while the test accuracy has
+almost stopped improving. That widening
+
+428
+00:27:26,415 --> 00:27:29,134
+gap is overfitting, and Unit 5 deals with
+it.
+
+429
+00:27:29,584 --> 00:27:34,955
+We also gave the network all the training
+images at once, five hundred times. That
+
+430
+00:27:34,955 --> 00:27:37,051
+doesn't scale to large datasets.
+
+431
+00:27:37,501 --> 00:27:42,325
+Unit 4 fixes that, with mini batches,
+better optimizers, and a closer look at
+
+432
+00:27:42,325 --> 00:27:43,453
+the learning rate.
+
+433
+00:27:44,603 --> 00:27:46,416
+Here is Unit 3 in four lines.
+
+434
+00:27:46,866 --> 00:27:51,090
+cross-entropy measures how wrong a
+classifier is, and takes logits.
+
+435
+00:27:51,540 --> 00:27:55,849
+An optimizer updates every parameter: zero_grad
+, backward, step.
+
+436
+00:27:56,299 --> 00:28:00,502
+The training loop repeats forward, loss,
+and update, epoch after epoch.
+
+437
+00:28:00,952 --> 00:28:03,768
+And you measure on a test set, and save
+the state_dict.
+
+438
+00:28:04,918 --> 00:28:06,070
+One last question.
+
+439
+00:28:06,520 --> 00:28:11,928
+Put these five lines of a training step in
+the right order: loss.backward, opt.step
+
+440
+00:28:11,928 --> 00:28:15,885
+, opt.zero_grad, the forward
+pass, and the loss.
+
+441
+00:28:16,335 --> 00:28:17,274
+Pause and think.
+
+442
+00:28:17,724 --> 00:28:20,135
+Forward, loss, zero_grad, backward, step.
+
+443
+00:28:20,585 --> 00:28:25,620
+The forward pass comes first, because the
+loss needs the logits. The gradients are
+
+444
+00:28:25,620 --> 00:28:30,595
+cleared before backward fills them in. And
+step comes last, because it uses those
+
+445
+00:28:30,595 --> 00:28:31,209
+gradients.
+
+446
+00:28:32,359 --> 00:28:37,236
+That's Unit 3. You can choose a loss for a
+classifier, set up an optimizer, write the
+
+447
+00:28:37,236 --> 00:28:40,679
+training loop, measure a network on a test
+set, and save it.
+
+448
+00:28:41,129 --> 00:28:44,009
+If this helped, subscribe to Sigma AI
+Academy.
+
+449
+00:28:44,459 --> 00:28:49,361
+Next, Unit 4: batches, optimizers, and
+learning rates. You'll train on small
+
+450
+00:28:49,361 --> 00:28:54,393
+batches with a DataLoader, meet the Adam
+optimizer, and learn how to choose a
+
+451
+00:28:54,393 --> 00:28:55,296
+learning rate.
+
