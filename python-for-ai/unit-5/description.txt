@@ -1,0 +1,95 @@
+Learn to handle the raw material of AI in Python: text and files. See how to clean text with string methods, how to split a sentence into words and count them, how to read and write files safely with the with statement, how to load a table from a CSV file, how to save settings as JSON, and how to survive bad data with try and except. Every lesson is followed by a step-by-step worked example with a trace table, tips and a practice question, and the video ends with one complete program that turns a file of product reviews into a vocabulary. Every program shown has been run, and its real output is on screen.
+
+Course: Python Programming for AI · Unit 5: Working with Text and Files
+Previous: Python Programming for AI, Unit 4: Functions and Modules
+Next: Python Programming for AI, Unit 6: NumPy: Fast Math with Arrays
+
+0:00 Introduction
+0:44 Lesson 1: Cleaning text with string methods
+0:57 strip, lower, upper
+1:25 Strings never change
+1:50 replace, count, in
+2:14 Why AI needs clean text
+2:40 isdigit and endswith
+3:04 Worked example: tidy a list of labels
+3:15 The program
+3:30 Step by step
+3:52 Result and tips
+4:09 Common mistakes
+4:29 Your turn
+4:46 Lesson 2: Splitting and joining
+4:59 split
+5:21 join
+5:44 From text to tokens
+6:12 Removing punctuation
+6:36 Counting words
+7:02 Worked example: the most common word
+7:14 The program
+7:37 Step by step
+7:57 Result and tips
+8:15 Common mistakes
+8:34 Your turn
+8:52 Lesson 3: Reading and writing files
+9:06 Writing a file
+9:39 Reading a whole file
+10:04 Reading line by line
+10:32 File modes
+10:55 Appending
+11:10 FileNotFoundError
+11:30 Worked example: a training log
+11:43 The program
+12:05 Step by step
+12:29 Result and tips
+12:47 Common mistakes
+13:08 Your turn
+13:27 Lesson 4: CSV files
+13:43 What a CSV looks like
+14:10 Creating the file
+14:27 Reading a CSV by hand
+14:52 The csv module
+15:18 Why use the csv module
+15:47 Writing a CSV file
+16:12 Worked example: who passed, and for how long?
+16:25 The program
+16:42 Step by step
+16:57 Result and tips
+17:15 Common mistakes
+17:36 Your turn
+17:57 Lesson 5: JSON and handling errors
+18:15 JSON
+18:46 JSON files
+19:09 CSV or JSON
+19:35 try and except
+20:05 Handling a missing file
+20:29 Using try well
+20:57 Worked example: a loader that survives bad lines
+21:09 The program
+21:33 Step by step
+21:54 Result and tips
+22:13 Common mistakes
+22:33 Your turn
+22:54 Putting Unit 5 together: a vocabulary from reviews
+23:07 The problem
+23:41 Step 1: the data file
+23:58 Step 2: clean
+24:14 Step 3: read and count
+24:34 Step 4: save the summary
+24:54 The complete program
+25:26 The same pattern in real AI work
+25:56 Key terms from Unit 5
+26:18 Unit 5 in four lines
+26:40 Your turn
+
+Python Programming for AI, the complete course (8 units):
+• Unit 1: Getting Started with Python
+• Unit 2: Decisions and Loops
+• Unit 3: Lists and Dictionaries
+• Unit 4: Functions and Modules
+▶ Unit 5: Working with Text and Files  (you are here)
+• Unit 6: NumPy: Fast Math with Arrays
+• Unit 7: Pandas: Exploring Data
+• Unit 8: Your First Machine Learning Model
+Follow the whole course in order in the "Python Programming for AI (Full Course)" playlist.
+
+Sigma AI Academy teaches artificial intelligence from the ground up: what AI is, how machine learning and neural networks work, large language models, and how to build with AI.
+#Python #AI #LearnPython

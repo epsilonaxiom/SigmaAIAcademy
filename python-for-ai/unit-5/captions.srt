@@ -1,0 +1,2089 @@
+1
+00:00:00,000 --> 00:00:02,048
+Welcome to Sigma AI Academy.
+
+2
+00:00:02,498 --> 00:00:07,447
+This is Python Programming for AI, Unit 5:
+Working with Text and Files.
+
+3
+00:00:07,897 --> 00:00:12,963
+So far, you have typed your data straight
+into the program. Real A I projects don't
+
+4
+00:00:12,963 --> 00:00:17,601
+work like that. The data arrives as text,
+inside files: reviews, tables, and
+
+5
+00:00:17,601 --> 00:00:22,300
+settings. In this unit, you'll learn to
+get it in, clean it up, and save your
+
+6
+00:00:22,300 --> 00:00:22,788
+results.
+
+7
+00:00:23,238 --> 00:00:25,499
+First, you'll clean text with string
+methods.
+
+8
+00:00:25,949 --> 00:00:29,235
+Then you'll split text into words, and
+join it back together.
+
+9
+00:00:29,685 --> 00:00:31,071
+You'll read and write files.
+
+10
+00:00:31,521 --> 00:00:33,825
+You'll load a table from a C S V file.
+
+11
+00:00:34,275 --> 00:00:38,606
+And you'll save settings as Jay-son, and
+handle bad data without crashing.
+
+12
+00:00:39,056 --> 00:00:43,003
+After each lesson, we work through an
+example together, step by step.
+
+13
+00:00:44,153 --> 00:00:46,819
+Lesson 1. Cleaning text with string
+methods.
+
+14
+00:00:47,269 --> 00:00:52,549
+Text written by people is messy: extra
+spaces, mixed capitals, stray punctuation.
+
+15
+00:00:52,549 --> 00:00:56,720
+Before a model can learn from it, we have
+to make it consistent.
+
+16
+00:00:57,870 --> 00:01:02,677
+A string has many built-in methods. You
+call them with a dot, just like the list
+
+17
+00:01:02,677 --> 00:01:03,758
+methods in Unit 3.
+
+18
+00:01:04,208 --> 00:01:08,325
+Here is a messy string, with spaces at
+both ends, and mixed capitals.
+
+19
+00:01:08,775 --> 00:01:11,143
+Strip removes the spaces from both ends.
+
+20
+00:01:11,593 --> 00:01:16,606
+Lower turns every letter into lower case.
+Notice that the spaces are still there,
+
+21
+00:01:16,606 --> 00:01:19,081
+because we called lower on the original.
+
+22
+00:01:19,531 --> 00:01:24,134
+And we can chain the two: strip first,
+then lower. Methods are applied from left
+
+23
+00:01:24,134 --> 00:01:24,651
+to right.
+
+24
+00:01:25,801 --> 00:01:28,361
+Here is something that surprises many
+beginners.
+
+25
+00:01:28,811 --> 00:01:31,307
+We call upper on the name, and then print
+the name.
+
+26
+00:01:31,757 --> 00:01:36,791
+It is still in lower case. A string method
+never changes the string. It builds a new
+
+27
+00:01:36,791 --> 00:01:38,349
+string, and hands it back.
+
+28
+00:01:38,799 --> 00:01:43,450
+So if you want to keep the result, you
+must store it: name equals name dot upper.
+
+29
+00:01:43,900 --> 00:01:48,711
+Now the variable holds the new string.
+Lists can be changed in place. Strings
+
+30
+00:01:48,711 --> 00:01:49,148
+cannot.
+
+31
+00:01:50,298 --> 00:01:52,581
+Three more tools for looking inside text.
+
+32
+00:01:53,031 --> 00:01:56,508
+Replace swaps every copy of one piece of
+text for another.
+
+33
+00:01:56,958 --> 00:01:59,923
+Count tells you how many times a piece of
+text appears.
+
+34
+00:02:00,373 --> 00:02:05,761
+The word in asks a yes or no question: is
+this piece of text somewhere inside? Here
+
+35
+00:02:05,761 --> 00:02:06,475
+it is true.
+
+36
+00:02:06,925 --> 00:02:11,486
+And starts with checks the beginning of
+the string. There is an ends with, too,
+
+37
+00:02:11,486 --> 00:02:13,218
+which is handy for file names.
+
+38
+00:02:14,368 --> 00:02:16,480
+Why does cleaning matter so much in A I?
+
+39
+00:02:16,930 --> 00:02:21,054
+To a person, these three are the same
+word. To a computer, they are three
+
+40
+00:02:21,054 --> 00:02:22,071
+different strings.
+
+41
+00:02:22,521 --> 00:02:26,681
+A model that counts words would count them
+separately, and learn less from each.
+
+42
+00:02:27,131 --> 00:02:31,569
+Cleaning makes equal things look equal, so
+the model sees the real pattern.
+
+43
+00:02:32,019 --> 00:02:36,616
+There is a saying in machine learning:
+garbage in, garbage out. Much of an
+
+44
+00:02:36,616 --> 00:02:39,101
+engineer's time goes into cleaning data.
+
+45
+00:02:40,251 --> 00:02:43,046
+Some methods answer a question about the
+whole string.
+
+46
+00:02:43,496 --> 00:02:48,147
+Is digit is true when every character is a
+digit. So forty-two passes.
+
+47
+00:02:48,597 --> 00:02:53,677
+But four point two does not, because the
+dot is not a digit. This check is useful
+
+48
+00:02:53,677 --> 00:02:55,935
+before you convert text to a number.
+
+49
+00:02:56,385 --> 00:02:58,817
+Ends with tells us that this file is a
+picture.
+
+50
+00:02:59,267 --> 00:03:03,086
+And len still works: it counts every
+character, including spaces.
+
+51
+00:03:04,236 --> 00:03:09,239
+Let's work through an example. Four people
+typed the labels for four photos, and each
+
+52
+00:03:09,239 --> 00:03:10,593
+used a different style.
+
+53
+00:03:11,043 --> 00:03:14,542
+We'll clean the labels, and then count how
+many photos show a cat.
+
+54
+00:03:15,692 --> 00:03:16,887
+Here is the program.
+
+55
+00:03:17,337 --> 00:03:20,494
+The messy labels: extra spaces, and mixed
+capitals.
+
+56
+00:03:20,944 --> 00:03:24,549
+A list comprehension cleans every label:
+strip, then lower.
+
+57
+00:03:24,999 --> 00:03:26,258
+We print the clean list.
+
+58
+00:03:26,708 --> 00:03:29,823
+And we count the cats. The list method
+count finds two.
+
+59
+00:03:30,973 --> 00:03:33,981
+Let's trace the comprehension, one label
+at a time.
+
+60
+00:03:34,431 --> 00:03:38,889
+The first label loses its leading space,
+and becomes lower case: cat.
+
+61
+00:03:39,339 --> 00:03:43,222
+The second loses its trailing space, and
+all of its capitals: dog.
+
+62
+00:03:43,672 --> 00:03:46,787
+The third was already clean. The methods
+do no harm.
+
+63
+00:03:47,237 --> 00:03:51,226
+And the fourth becomes dog. Two different
+words remain, instead of four.
+
+64
+00:03:52,376 --> 00:03:54,360
+The result: two cats, and two dogs.
+
+65
+00:03:54,810 --> 00:04:00,256
+A tip. Clean your text the same way every
+time. The best place for that is one small
+
+66
+00:04:00,256 --> 00:04:03,109
+function, like the ones you wrote in Unit
+4.
+
+67
+00:04:03,559 --> 00:04:08,487
+Another tip. When you compare two pieces
+of text, turn both into lower case first.
+
+68
+00:04:09,637 --> 00:04:10,959
+Three mistakes to avoid.
+
+69
+00:04:11,409 --> 00:04:16,055
+First, calling a method and not storing
+the result. The string itself never
+
+70
+00:04:16,055 --> 00:04:16,551
+changes.
+
+71
+00:04:17,001 --> 00:04:22,165
+Second, comparing text without cleaning
+it. Capital C cat does not equal lower
+
+72
+00:04:22,165 --> 00:04:22,761
+case cat.
+
+73
+00:04:23,211 --> 00:04:28,395
+Third, expecting strip to remove spaces in
+the middle. It only trims the two ends.
+
+74
+00:04:29,545 --> 00:04:30,334
+Your turn.
+
+75
+00:04:30,784 --> 00:04:34,517
+Three methods are chained on one string.
+What does the program print?
+
+76
+00:04:34,967 --> 00:04:35,906
+Pause and think.
+
+77
+00:04:36,356 --> 00:04:38,276
+It prints deep, underscore, learning.
+
+78
+00:04:38,726 --> 00:04:43,376
+Strip trims the ends, lower removes the
+capitals, and replace swaps the space in
+
+79
+00:04:43,376 --> 00:04:45,062
+the middle for an underscore.
+
+80
+00:04:46,212 --> 00:04:48,068
+Lesson 2. Splitting and joining.
+
+81
+00:04:48,518 --> 00:04:53,801
+A model cannot read a sentence in one
+piece. The first step is always to break
+
+82
+00:04:53,801 --> 00:04:58,203
+the text into smaller parts. In Python,
+that is the job of split.
+
+83
+00:04:59,353 --> 00:05:02,084
+Split cuts a string into a list of smaller
+strings.
+
+84
+00:05:02,534 --> 00:05:04,945
+With empty brackets, it cuts at every
+space.
+
+85
+00:05:05,395 --> 00:05:07,912
+So this sentence becomes a list of six
+words.
+
+86
+00:05:08,362 --> 00:05:13,418
+Because it is a list, everything from Unit
+3 works on it: len, indexing, loops.
+
+87
+00:05:13,868 --> 00:05:18,968
+You can also choose where to cut. Here we
+split at every comma. You'll need that for
+
+88
+00:05:18,968 --> 00:05:20,183
+tables, in Lesson 4.
+
+89
+00:05:21,333 --> 00:05:25,343
+Join does the opposite: it glues a list of
+strings into one string.
+
+90
+00:05:25,793 --> 00:05:29,953
+It looks a little backwards. The glue
+comes first, then dot join, then the list.
+
+91
+00:05:30,403 --> 00:05:32,643
+With a space as the glue, we get a
+sentence.
+
+92
+00:05:33,093 --> 00:05:35,419
+With a dash, we get dashes between the
+words.
+
+93
+00:05:35,869 --> 00:05:40,802
+And with a comma, we get one line of a
+table. So split and join are a pair: one
+
+94
+00:05:40,802 --> 00:05:43,613
+takes text apart, the other puts it
+together.
+
+95
+00:05:44,763 --> 00:05:48,155
+Here is the path that text follows before
+it reaches a model.
+
+96
+00:05:48,605 --> 00:05:51,847
+We start with raw text, exactly as a
+person wrote it.
+
+97
+00:05:52,297 --> 00:05:53,535
+We make it lower case.
+
+98
+00:05:53,985 --> 00:05:55,521
+We remove the punctuation.
+
+99
+00:05:55,971 --> 00:06:00,884
+And we split it into pieces. Those pieces
+are called tokens. When you hear that a
+
+100
+00:06:00,884 --> 00:06:05,858
+language model reads a certain number of
+tokens, this is the idea: small pieces of
+
+101
+00:06:05,858 --> 00:06:10,771
+text. Real tokenisers are cleverer than
+split, but the first step looks just like
+
+102
+00:06:10,771 --> 00:06:11,075
+this.
+
+103
+00:06:12,225 --> 00:06:13,398
+Let's build that path.
+
+104
+00:06:13,848 --> 00:06:17,966
+Here is a short review, with an
+exclamation mark, a comma, and a full
+
+105
+00:06:17,966 --> 00:06:18,264
+stop.
+
+106
+00:06:18,714 --> 00:06:23,527
+A string can be looped over, one character
+at a time. So we loop over the three
+
+107
+00:06:23,527 --> 00:06:24,623
+punctuation marks.
+
+108
+00:06:25,073 --> 00:06:29,787
+For each one, we replace it with nothing:
+an empty string. And we store the result
+
+109
+00:06:29,787 --> 00:06:30,535
+back in text.
+
+110
+00:06:30,985 --> 00:06:32,393
+The punctuation is gone.
+
+111
+00:06:32,843 --> 00:06:35,659
+Now lower and split give us four clean
+tokens.
+
+112
+00:06:36,809 --> 00:06:41,737
+Once we have tokens, we can count them.
+This is the counting pattern from Unit 3.
+
+113
+00:06:42,187 --> 00:06:44,043
+We start with an empty dictionary.
+
+114
+00:06:44,493 --> 00:06:49,657
+For each word, get looks up its count so
+far, or zero if the word is new. Then we
+
+115
+00:06:49,657 --> 00:06:50,167
+add one.
+
+116
+00:06:50,617 --> 00:06:53,881
+The result maps every word to the number
+of times it appeared.
+
+117
+00:06:54,331 --> 00:06:59,965
+A table like this is the simplest way to
+turn text into numbers. Early spam filters
+
+118
+00:06:59,965 --> 00:07:01,798
+were built on exactly this.
+
+119
+00:07:02,948 --> 00:07:07,592
+Let's work through an example. We want to
+find the word that appears most often in a
+
+120
+00:07:07,592 --> 00:07:08,089
+sentence.
+
+121
+00:07:08,539 --> 00:07:13,023
+We'll split the sentence, count the words,
+and then ask for the word with the largest
+
+122
+00:07:13,023 --> 00:07:13,339
+count.
+
+123
+00:07:14,489 --> 00:07:15,684
+Here is the program.
+
+124
+00:07:16,134 --> 00:07:17,883
+We split the sentence into words.
+
+125
+00:07:18,333 --> 00:07:20,467
+We count them, with the dictionary
+pattern.
+
+126
+00:07:20,917 --> 00:07:26,412
+Now a new trick. Max normally returns the
+largest item. With key equals counts dot
+
+127
+00:07:26,412 --> 00:07:32,041
+get, it compares the words by their counts
+instead, and returns the word whose count
+
+128
+00:07:32,041 --> 00:07:32,778
+is largest.
+
+129
+00:07:33,228 --> 00:07:36,257
+The most common word is the, and it
+appears three times.
+
+130
+00:07:37,407 --> 00:07:38,730
+Let's trace the counting.
+
+131
+00:07:39,180 --> 00:07:42,657
+The first word is the. It is new, so its
+count becomes one.
+
+132
+00:07:43,107 --> 00:07:44,515
+Cat and and are new as well.
+
+133
+00:07:44,965 --> 00:07:47,632
+Then the appears again, and its count
+rises to two.
+
+134
+00:07:48,082 --> 00:07:52,657
+By the end of the sentence, the has three,
+and has two, and the three animals have
+
+135
+00:07:52,657 --> 00:07:53,159
+one each.
+
+136
+00:07:53,609 --> 00:07:55,956
+So max, comparing by count, returns the.
+
+137
+00:07:57,106 --> 00:07:58,642
+The result: the, three times.
+
+138
+00:07:59,092 --> 00:08:03,988
+A tip. Split with empty brackets is
+forgiving. It treats two or three spaces
+
+139
+00:08:03,988 --> 00:08:05,599
+in a row as a single gap.
+
+140
+00:08:06,049 --> 00:08:10,928
+Another tip. The most common words, such
+as the and and, say little about the
+
+141
+00:08:10,928 --> 00:08:14,539
+meaning. Text projects often remove them
+before counting.
+
+142
+00:08:15,689 --> 00:08:17,012
+Three mistakes to avoid.
+
+143
+00:08:17,462 --> 00:08:20,854
+First, writing join the wrong way round.
+The glue comes first.
+
+144
+00:08:21,304 --> 00:08:25,955
+Second, joining a list that contains
+numbers. Join only accepts strings.
+
+145
+00:08:26,405 --> 00:08:30,942
+Third, counting before cleaning. Then
+great with a capital, and great with an
+
+146
+00:08:30,942 --> 00:08:33,829
+exclamation mark, are counted as different
+words.
+
+147
+00:08:34,979 --> 00:08:35,768
+Your turn.
+
+148
+00:08:36,218 --> 00:08:40,763
+A sentence is split, and then two of its
+words are joined with a dash. What does
+
+149
+00:08:40,763 --> 00:08:41,786
+the program print?
+
+150
+00:08:42,236 --> 00:08:43,175
+Pause and think.
+
+151
+00:08:43,625 --> 00:08:45,715
+It prints six, and then to, dash, be.
+
+152
+00:08:46,165 --> 00:08:51,020
+The sentence has six words. The slice
+takes the first two, and join puts a dash
+
+153
+00:08:51,020 --> 00:08:51,819
+between them.
+
+154
+00:08:52,969 --> 00:08:55,187
+Lesson 3. Reading and writing files.
+
+155
+00:08:55,637 --> 00:09:01,446
+A variable lives only while the program
+runs. A file stays on the disk. Datasets,
+
+156
+00:09:01,446 --> 00:09:04,960
+trained models and results are all kept in
+files.
+
+157
+00:09:06,110 --> 00:09:07,625
+Let's write a small text file.
+
+158
+00:09:08,075 --> 00:09:13,568
+The function open takes the file name, and
+a mode. The letter w means write. Open
+
+159
+00:09:13,568 --> 00:09:16,416
+hands back a file object, which we name f.
+
+160
+00:09:16,866 --> 00:09:21,958
+The word with starts a block. Inside it,
+the file is open. When the block ends,
+
+161
+00:09:21,958 --> 00:09:25,890
+Python closes the file for you, even if
+something goes wrong.
+
+162
+00:09:26,340 --> 00:09:31,160
+Write puts a string into the file. Unlike
+print, it does not add a new line, so we
+
+163
+00:09:31,160 --> 00:09:34,511
+end each string with backslash n, the new
+line character.
+
+164
+00:09:34,961 --> 00:09:38,182
+After the block, the file is closed and
+safely on the disk.
+
+165
+00:09:39,332 --> 00:09:40,505
+Now let's read it back.
+
+166
+00:09:40,955 --> 00:09:45,634
+This time we give open only the name.
+Without a mode, a file is opened for
+
+167
+00:09:45,634 --> 00:09:46,139
+reading.
+
+168
+00:09:46,589 --> 00:09:49,085
+Read returns the entire file as one
+string.
+
+169
+00:09:49,535 --> 00:09:53,994
+Its length is twenty-three. Each new line
+character counts as one character.
+
+170
+00:09:54,444 --> 00:09:59,178
+If we split the text at the new lines, we
+get our two lines back, plus an empty
+
+171
+00:09:59,178 --> 00:10:03,553
+string after the last new line. You'll see
+how to avoid that in a moment.
+
+172
+00:10:04,703 --> 00:10:08,074
+The most common way to read a file is one
+line at a time.
+
+173
+00:10:08,524 --> 00:10:13,343
+A file object can be used in a for loop.
+Each turn of the loop gives us the next
+
+174
+00:10:13,343 --> 00:10:13,644
+line.
+
+175
+00:10:14,094 --> 00:10:17,977
+Every line still ends with its new line
+character, so we strip it off.
+
+176
+00:10:18,427 --> 00:10:21,861
+Then we can work with the clean line. Here
+we print it in capitals.
+
+177
+00:10:22,311 --> 00:10:27,417
+This way of reading uses very little
+memory, because only one line is held at a
+
+178
+00:10:27,417 --> 00:10:31,037
+time. That matters when a dataset has
+millions of lines.
+
+179
+00:10:32,187 --> 00:10:34,576
+The mode decides what you may do with the
+file.
+
+180
+00:10:35,026 --> 00:10:39,037
+R means read. It is the default, and the
+file must already exist.
+
+181
+00:10:39,487 --> 00:10:45,013
+W means write. Be careful: it creates the
+file, and if the file already exists, it
+
+182
+00:10:45,013 --> 00:10:47,103
+erases everything inside first.
+
+183
+00:10:47,553 --> 00:10:52,828
+A means append. It keeps the old contents,
+and adds new text at the end. That is the
+
+184
+00:10:52,828 --> 00:10:54,273
+right choice for a log.
+
+185
+00:10:55,423 --> 00:10:56,489
+Let's try append.
+
+186
+00:10:56,939 --> 00:11:00,225
+We open our notes with the mode a, and
+write a third line.
+
+187
+00:11:00,675 --> 00:11:05,950
+Then we open the file again, for reading.
+Read lines returns a list with one string
+
+188
+00:11:05,950 --> 00:11:06,840
+for each line.
+
+189
+00:11:07,290 --> 00:11:09,338
+There are three now. The first two were
+kept.
+
+190
+00:11:10,488 --> 00:11:12,131
+What if the file does not exist?
+
+191
+00:11:12,581 --> 00:11:15,269
+We try to open a file that was never
+created.
+
+192
+00:11:15,719 --> 00:11:20,726
+Python stops with a file not found error,
+and tells us the name it looked for. The
+
+193
+00:11:20,726 --> 00:11:25,733
+usual causes are a spelling mistake, or a
+file that sits in a different folder. In
+
+194
+00:11:25,733 --> 00:11:29,031
+Lesson 5, you'll learn to handle this
+without a crash.
+
+195
+00:11:30,181 --> 00:11:35,274
+Let's work through an example. While a
+model trains, programs usually save the
+
+196
+00:11:35,274 --> 00:11:37,690
+loss to a log file after every epoch.
+
+197
+00:11:38,140 --> 00:11:42,577
+We'll write three losses to a file, then
+read the file back, and find the lowest.
+
+198
+00:11:43,727 --> 00:11:44,922
+Here is the program.
+
+199
+00:11:45,372 --> 00:11:50,323
+The first block opens the log for writing.
+For each loss, it writes one line, with
+
+200
+00:11:50,323 --> 00:11:52,135
+the epoch number and the loss.
+
+201
+00:11:52,585 --> 00:11:55,294
+The second block reads the file, line by
+line.
+
+202
+00:11:55,744 --> 00:12:00,566
+Each line is split into words. The loss is
+the last word, so we convert it to a
+
+203
+00:12:00,566 --> 00:12:01,909
+float, and collect it.
+
+204
+00:12:02,359 --> 00:12:04,343
+The lowest loss is zero point three.
+
+205
+00:12:05,493 --> 00:12:06,880
+Let's trace the reading loop.
+
+206
+00:12:07,330 --> 00:12:12,279
+The first line is epoch one, loss zero
+point nine. Split gives four words.
+
+207
+00:12:12,729 --> 00:12:18,084
+The word at index three is the text zero
+point nine. Float turns it into a number.
+
+208
+00:12:18,534 --> 00:12:20,966
+The second and third lines work the same
+way.
+
+209
+00:12:21,416 --> 00:12:26,221
+Everything that comes out of a text file
+is a string. Numbers must be converted
+
+210
+00:12:26,221 --> 00:12:28,349
+before you can calculate with them.
+
+211
+00:12:29,499 --> 00:12:32,315
+The result: the lowest loss is zero point
+three.
+
+212
+00:12:32,765 --> 00:12:37,474
+A tip. Always open files with the with
+statement. Then you can never forget to
+
+213
+00:12:37,474 --> 00:12:38,077
+close one.
+
+214
+00:12:38,527 --> 00:12:43,429
+Another tip. In Google Colab, click the
+folder icon on the left. The files your
+
+215
+00:12:43,429 --> 00:12:46,655
+program creates appear there, and you can
+open them.
+
+216
+00:12:47,805 --> 00:12:49,128
+Three mistakes to avoid.
+
+217
+00:12:49,578 --> 00:12:55,103
+First, opening an important file with the
+mode w. Its contents are erased at once.
+
+218
+00:12:55,553 --> 00:13:00,567
+Second, forgetting the new line character
+when writing. Everything lands on one long
+
+219
+00:13:00,567 --> 00:13:00,865
+line.
+
+220
+00:13:01,315 --> 00:13:05,812
+Third, forgetting to convert. Adding two
+pieces of text glues them together,
+
+221
+00:13:05,812 --> 00:13:07,587
+instead of adding the numbers.
+
+222
+00:13:08,737 --> 00:13:09,527
+Your turn.
+
+223
+00:13:09,977 --> 00:13:14,649
+A file is opened for writing twice, and
+then read. What does the program print?
+
+224
+00:13:15,099 --> 00:13:16,037
+Pause and think.
+
+225
+00:13:16,487 --> 00:13:17,511
+It prints two.
+
+226
+00:13:17,961 --> 00:13:23,251
+The second open, with the mode w, erased
+the file before writing. To keep both
+
+227
+00:13:23,251 --> 00:13:26,303
+lines, the second open would need the mode
+a.
+
+228
+00:13:27,453 --> 00:13:30,397
+Lesson 4. C S V files: tables as text.
+
+229
+00:13:30,847 --> 00:13:36,058
+Most datasets are tables: rows of
+examples, and columns of features. The
+
+230
+00:13:36,058 --> 00:13:41,414
+simplest way to store a table is a C S V
+file. The letters stand for comma
+
+231
+00:13:41,414 --> 00:13:42,644
+separated values.
+
+232
+00:13:43,794 --> 00:13:48,957
+Here is a small C S V file. It is plain
+text. You could type it in any editor.
+
+233
+00:13:49,407 --> 00:13:54,365
+The first line is the header. It names the
+columns: name, hours studied, and whether
+
+234
+00:13:54,365 --> 00:13:55,487
+the student passed.
+
+235
+00:13:55,937 --> 00:13:59,243
+Every other line is one row of the table:
+one student.
+
+236
+00:13:59,693 --> 00:14:05,121
+Inside a line, commas separate the values.
+So this file is a table with three columns
+
+237
+00:14:05,121 --> 00:14:09,208
+and three rows. A spreadsheet can save any
+sheet in this format.
+
+238
+00:14:10,358 --> 00:14:14,006
+So that you can follow along, let's create
+that file from Python.
+
+239
+00:14:14,456 --> 00:14:16,077
+We put the four lines in a list.
+
+240
+00:14:16,527 --> 00:14:21,582
+We join them with the new line character,
+and write the result. This is join from
+
+241
+00:14:21,582 --> 00:14:23,205
+Lesson 2, doing real work.
+
+242
+00:14:23,655 --> 00:14:26,471
+The file students dot C S V now exists.
+
+243
+00:14:27,621 --> 00:14:30,138
+You already know enough to read this file
+yourself.
+
+244
+00:14:30,588 --> 00:14:33,127
+We read the whole file, and split it into
+lines.
+
+245
+00:14:33,577 --> 00:14:38,035
+The first line is the header. Splitting it
+at the commas gives the column names.
+
+246
+00:14:38,485 --> 00:14:42,980
+For every other line, we split at the
+commas again, and unpack the three values
+
+247
+00:14:42,980 --> 00:14:43,947
+into three names.
+
+248
+00:14:44,397 --> 00:14:48,109
+Hours arrives as text, so we convert it
+with int before adding.
+
+249
+00:14:48,559 --> 00:14:51,183
+The three students studied twenty hours in
+total.
+
+250
+00:14:52,333 --> 00:14:55,981
+Python's standard library has a module
+that does this for you.
+
+251
+00:14:56,431 --> 00:14:59,545
+We import C S V, and open the file as
+usual.
+
+252
+00:14:59,995 --> 00:15:05,119
+Dict reader reads the header for us. Then,
+for every row, it gives us a dictionary:
+
+253
+00:15:05,119 --> 00:15:06,971
+the column names are the keys.
+
+254
+00:15:07,421 --> 00:15:12,360
+So we can ask for a value by the name of
+its column, instead of by its position.
+
+255
+00:15:12,360 --> 00:15:17,299
+That is much easier to read, and it still
+works if someone reorders the columns.
+
+256
+00:15:18,449 --> 00:15:20,433
+Why use the module, when split works?
+
+257
+00:15:20,883 --> 00:15:26,306
+Real data is untidy. A value can contain a
+comma of its own, such as a review that
+
+258
+00:15:26,306 --> 00:15:31,332
+says: great, but slow. Such values are
+wrapped in quotes, and a simple split
+
+259
+00:15:31,332 --> 00:15:32,787
+would cut them in two.
+
+260
+00:15:33,237 --> 00:15:35,690
+The C S V module understands quotes.
+
+261
+00:15:36,140 --> 00:15:37,463
+It reads the header for you.
+
+262
+00:15:37,913 --> 00:15:43,593
+And in Unit 7, you'll meet pandas, which
+loads a whole C S V file in a single line.
+
+263
+00:15:43,593 --> 00:15:46,467
+Under the hood, it follows the same rules.
+
+264
+00:15:47,617 --> 00:15:49,324
+The module writes tables, too.
+
+265
+00:15:49,774 --> 00:15:55,089
+We open a file for writing. The extra
+argument, new line equals an empty string,
+
+266
+00:15:55,089 --> 00:15:58,478
+is recommended whenever you write with
+this module.
+
+267
+00:15:58,928 --> 00:16:02,533
+A writer object turns each list into one
+line of the file.
+
+268
+00:16:02,983 --> 00:16:06,567
+Write row takes a list. Numbers are
+converted to text for us.
+
+269
+00:16:07,017 --> 00:16:10,943
+When we read the file back, there is our
+table: a header, and two rows.
+
+270
+00:16:12,093 --> 00:16:16,288
+Let's work through an example. From our
+students file, we want to count the
+
+271
+00:16:16,288 --> 00:16:19,197
+students who passed, and find their mean
+study time.
+
+272
+00:16:19,647 --> 00:16:24,255
+This is a typical first look at a dataset:
+filter the rows, then summarise.
+
+273
+00:16:25,405 --> 00:16:26,599
+Here is the program.
+
+274
+00:16:27,049 --> 00:16:28,948
+Two running totals start at zero.
+
+275
+00:16:29,398 --> 00:16:31,467
+We loop over the rows, as dictionaries.
+
+276
+00:16:31,917 --> 00:16:36,696
+If the passed column says yes, we add the
+hours, converted to a number, and we count
+
+277
+00:16:36,696 --> 00:16:37,379
+the student.
+
+278
+00:16:37,829 --> 00:16:41,157
+Two students passed, and their mean study
+time is eight hours.
+
+279
+00:16:42,307 --> 00:16:44,099
+Let's trace the loop, row by row.
+
+280
+00:16:44,549 --> 00:16:47,770
+Ada passed. Total becomes nine, and count
+becomes one.
+
+281
+00:16:48,220 --> 00:16:50,460
+Bo did not pass, so nothing changes.
+
+282
+00:16:50,910 --> 00:16:54,195
+Cy passed. Total becomes sixteen, and
+count becomes two.
+
+283
+00:16:54,645 --> 00:16:56,587
+Sixteen divided by two is eight.
+
+284
+00:16:57,737 --> 00:17:00,809
+The result: two students passed, with a
+mean of eight hours.
+
+285
+00:17:01,259 --> 00:17:05,977
+A tip. Before you write any code, look at
+the first few lines of the file. Check the
+
+286
+00:17:05,977 --> 00:17:08,448
+header, and check what the values look
+like.
+
+287
+00:17:08,898 --> 00:17:13,801
+Another tip. Use dict reader, and refer to
+the columns by name. Your code will
+
+288
+00:17:13,801 --> 00:17:14,743
+explain itself.
+
+289
+00:17:15,893 --> 00:17:17,216
+Three mistakes to avoid.
+
+290
+00:17:17,666 --> 00:17:19,991
+First, treating the header as a row of
+data.
+
+291
+00:17:20,441 --> 00:17:25,930
+Second, doing math on text. Every value
+that comes from a C S V file is a string,
+
+292
+00:17:25,930 --> 00:17:27,353
+until you convert it.
+
+293
+00:17:27,803 --> 00:17:33,039
+Third, comparing with the wrong text. Yes
+with a capital is not the same as yes.
+
+294
+00:17:33,039 --> 00:17:35,526
+Clean the value first, as in Lesson 1.
+
+295
+00:17:36,676 --> 00:17:37,465
+Your turn.
+
+296
+00:17:37,915 --> 00:17:43,338
+One line of a C S V file is split at the
+commas. Then one part is added to itself.
+
+297
+00:17:43,338 --> 00:17:45,190
+What does the program print?
+
+298
+00:17:45,640 --> 00:17:46,579
+Pause and think.
+
+299
+00:17:47,029 --> 00:17:48,287
+It prints sixty-six.
+
+300
+00:17:48,737 --> 00:17:53,827
+The part is the text six, not the number.
+Adding two strings glues them together. To
+
+301
+00:17:53,827 --> 00:17:55,948
+get twelve, convert with int first.
+
+302
+00:17:57,098 --> 00:17:59,594
+Lesson 5. Jay-son, and handling errors.
+
+303
+00:18:00,044 --> 00:18:05,340
+A C S V file is perfect for a table. But
+some data is not a table: the settings of
+
+304
+00:18:05,340 --> 00:18:10,377
+a model, for example. For that, there is
+Jay-son. And because real data always
+
+305
+00:18:10,377 --> 00:18:14,252
+contains surprises, we'll finish with a
+way to survive them.
+
+306
+00:18:15,402 --> 00:18:20,309
+Jay-son is a text format that looks almost
+exactly like a Python dictionary.
+
+307
+00:18:20,759 --> 00:18:23,319
+Here are the settings of a model, in a
+dictionary.
+
+308
+00:18:23,769 --> 00:18:28,809
+The module is called Jay-son. Its function
+dumps, with an s for string, turns the
+
+309
+00:18:28,809 --> 00:18:30,489
+dictionary into one string.
+
+310
+00:18:30,939 --> 00:18:35,333
+The text looks like the dictionary.
+Jay-son always uses double quotes.
+
+311
+00:18:35,783 --> 00:18:40,910
+Loads goes the other way: from a string
+back to a dictionary. And the numbers are
+
+312
+00:18:40,910 --> 00:18:45,277
+real numbers again, so depth plus one is
+four. No converting by hand.
+
+313
+00:18:46,427 --> 00:18:48,880
+Usually we send Jay-son straight to a
+file.
+
+314
+00:18:49,330 --> 00:18:52,786
+Dump, without the s, writes the dictionary
+into an open file.
+
+315
+00:18:53,236 --> 00:18:55,881
+Load reads a file, and rebuilds the
+dictionary.
+
+316
+00:18:56,331 --> 00:19:00,470
+What comes back is equal to what we saved:
+strings, numbers and all.
+
+317
+00:19:00,920 --> 00:19:05,854
+This is how experiments are recorded. You
+save the settings next to the results, so
+
+318
+00:19:05,854 --> 00:19:07,875
+that you can repeat the run later.
+
+319
+00:19:09,025 --> 00:19:10,646
+So when do you use which format?
+
+320
+00:19:11,096 --> 00:19:12,717
+Use C S V for a table.
+
+321
+00:19:13,167 --> 00:19:15,045
+Every row has the same columns.
+
+322
+00:19:15,495 --> 00:19:17,543
+Datasets are usually shared this way.
+
+323
+00:19:17,993 --> 00:19:22,515
+Use Jay-son for data with structure:
+dictionaries, with lists inside them.
+
+324
+00:19:22,965 --> 00:19:25,035
+Settings and results are saved this way.
+
+325
+00:19:25,485 --> 00:19:30,019
+And when your program talks to an A I
+service over the internet, such as a
+
+326
+00:19:30,019 --> 00:19:34,125
+language model, the question and the
+answer both travel as Jay-son.
+
+327
+00:19:35,275 --> 00:19:40,309
+Now, bad data. Suppose a file of scores
+contains a value that is not a number.
+
+328
+00:19:40,759 --> 00:19:45,980
+Float cannot convert the text n slash a.
+Normally, that is a value error, and the
+
+329
+00:19:45,980 --> 00:19:46,882
+program stops.
+
+330
+00:19:47,332 --> 00:19:49,956
+So we put the risky line inside a try
+block.
+
+331
+00:19:50,406 --> 00:19:52,347
+If it works, the except block is skipped.
+
+332
+00:19:52,797 --> 00:19:57,511
+If it fails with a value error, Python
+jumps to the except block, instead of
+
+333
+00:19:57,511 --> 00:20:01,480
+crashing. Here we report the bad value,
+and the loop carries on.
+
+334
+00:20:01,930 --> 00:20:04,170
+One value was skipped. The other two were
+kept.
+
+335
+00:20:05,320 --> 00:20:07,539
+The same idea handles a missing file.
+
+336
+00:20:07,989 --> 00:20:10,015
+We try to load the settings from a file.
+
+337
+00:20:10,465 --> 00:20:14,497
+The file does not exist, so open raises a
+file not found error.
+
+338
+00:20:14,947 --> 00:20:19,278
+The except block catches it. We fall back
+on default settings, and say so.
+
+339
+00:20:19,728 --> 00:20:24,810
+The program continues, with the defaults.
+The first time a program runs, there is
+
+340
+00:20:24,810 --> 00:20:28,261
+often nothing saved yet. This pattern
+covers that case.
+
+341
+00:20:29,411 --> 00:20:31,310
+A few rules for using try well.
+
+342
+00:20:31,760 --> 00:20:37,059
+Use it around things you do not control:
+files, input typed by a user, and data
+
+343
+00:20:37,059 --> 00:20:38,267
+from the internet.
+
+344
+00:20:38,717 --> 00:20:43,893
+Always name the error you expect, such as
+value error. A bare except hides every
+
+345
+00:20:43,893 --> 00:20:46,610
+mistake, including your own typing errors.
+
+346
+00:20:47,060 --> 00:20:50,025
+Keep the try block small, around the one
+risky line.
+
+347
+00:20:50,475 --> 00:20:55,432
+And never fail silently. Print or count
+what went wrong, so that you know how much
+
+348
+00:20:55,432 --> 00:20:56,278
+data you lost.
+
+349
+00:20:57,428 --> 00:21:02,268
+Let's work through an example. A file of
+scores contains one line that is not a
+
+350
+00:21:02,268 --> 00:21:02,697
+number.
+
+351
+00:21:03,147 --> 00:21:08,030
+We'll write a function that loads the good
+values, and also reports how many lines
+
+352
+00:21:08,030 --> 00:21:08,566
+were bad.
+
+353
+00:21:09,716 --> 00:21:10,911
+Here is the program.
+
+354
+00:21:11,361 --> 00:21:15,435
+First, we create the test file: three
+lines, and the middle one says oops.
+
+355
+00:21:15,885 --> 00:21:19,747
+The function starts with an empty list,
+and a counter for bad lines.
+
+356
+00:21:20,197 --> 00:21:23,695
+It reads the file line by line. Each
+conversion is tried.
+
+357
+00:21:24,145 --> 00:21:28,028
+If a line is not a number, the counter
+goes up, and the loop moves on.
+
+358
+00:21:28,478 --> 00:21:32,830
+The function returns both results. Two
+good values, and one bad line.
+
+359
+00:21:33,980 --> 00:21:35,409
+Let's trace the three lines.
+
+360
+00:21:35,859 --> 00:21:40,752
+The first line is zero point eight,
+followed by a new line. Float ignores the
+
+361
+00:21:40,752 --> 00:21:44,691
+spaces and new lines around a number, so
+the conversion works.
+
+362
+00:21:45,141 --> 00:21:50,347
+The second line is oops. Float fails, the
+except block runs, and bad becomes one.
+
+363
+00:21:50,797 --> 00:21:53,165
+The third line converts, and joins the
+list.
+
+364
+00:21:54,315 --> 00:21:56,960
+The result: two good values, and one bad
+line.
+
+365
+00:21:57,410 --> 00:22:02,363
+A tip. A loader should always report how
+much it skipped. One bad line in a
+
+366
+00:22:02,363 --> 00:22:03,618
+thousand is normal.
+
+367
+00:22:04,068 --> 00:22:09,183
+Another tip. If many lines are bad, don't
+hide it. Stop, open the file, and look.
+
+368
+00:22:09,183 --> 00:22:11,961
+The format is probably not what you
+assumed.
+
+369
+00:22:13,111 --> 00:22:14,434
+Three mistakes to avoid.
+
+370
+00:22:14,884 --> 00:22:20,202
+First, a bare except, with no error name.
+It hides every error, even your own typing
+
+371
+00:22:20,202 --> 00:22:20,772
+mistakes.
+
+372
+00:22:21,222 --> 00:22:26,033
+Second, wrapping the whole program in one
+try block. You'll never know which line
+
+373
+00:22:26,033 --> 00:22:26,449
+failed.
+
+374
+00:22:26,899 --> 00:22:31,803
+Third, skipping bad data silently. Your
+model ends up trained on less data than
+
+375
+00:22:31,803 --> 00:22:32,424
+you think.
+
+376
+00:22:33,574 --> 00:22:34,363
+Your turn.
+
+377
+00:22:34,813 --> 00:22:39,281
+Int is asked to convert a piece of text
+that ends with a letter. What does the
+
+378
+00:22:39,281 --> 00:22:40,083
+program print?
+
+379
+00:22:40,533 --> 00:22:41,471
+Pause and think.
+
+380
+00:22:41,921 --> 00:22:43,479
+It prints bad, and then done.
+
+381
+00:22:43,929 --> 00:22:49,113
+Int fails, so Python jumps straight to the
+except block, and the line that prints
+
+382
+00:22:49,113 --> 00:22:53,849
+okay is skipped. After the except block,
+the program carries on as normal.
+
+383
+00:22:54,999 --> 00:22:58,433
+Now let's put Unit 5 together with one
+complete program.
+
+384
+00:22:58,883 --> 00:23:04,479
+It uses everything from this unit: string
+methods, split, a C S V file, a dictionary
+
+385
+00:23:04,479 --> 00:23:06,478
+of counts, and a Jay-son file.
+
+386
+00:23:07,628 --> 00:23:13,435
+Here is the problem. A shop has collected
+product reviews in a C S V file. Each row
+
+387
+00:23:13,435 --> 00:23:17,633
+has the text of a review, and a label:
+positive or negative.
+
+388
+00:23:18,083 --> 00:23:23,103
+Before any model can learn from these
+reviews, we need a vocabulary: the list of
+
+389
+00:23:23,103 --> 00:23:28,185
+different words, and how often each one
+appears. Almost every text project starts
+
+390
+00:23:28,185 --> 00:23:28,750
+this way.
+
+391
+00:23:29,200 --> 00:23:31,611
+We'll plan it in four steps. Create the
+file.
+
+392
+00:23:32,061 --> 00:23:35,773
+Write a function that cleans one review,
+and splits it into words.
+
+393
+00:23:36,223 --> 00:23:38,185
+Read the file, and count every word.
+
+394
+00:23:38,635 --> 00:23:40,406
+And save a summary as Jay-son.
+
+395
+00:23:41,556 --> 00:23:45,780
+Step one. So that the program is complete,
+we create the file ourselves.
+
+396
+00:23:46,230 --> 00:23:51,011
+A header, and four reviews. Look at how
+messy they are: capitals, exclamation
+
+397
+00:23:51,011 --> 00:23:53,185
+marks, full stops, a question mark.
+
+398
+00:23:53,635 --> 00:23:57,112
+We join the lines, and write them to
+reviews dot C S V.
+
+399
+00:23:58,262 --> 00:24:02,059
+Step two. A function called clean, built
+from Lessons 1 and 2.
+
+400
+00:24:02,509 --> 00:24:04,387
+It turns the text into lower case.
+
+401
+00:24:04,837 --> 00:24:07,717
+It removes four punctuation marks, one at
+a time.
+
+402
+00:24:08,167 --> 00:24:13,372
+And it returns the words, as a list. One
+job, in one place, used for every review.
+
+403
+00:24:14,522 --> 00:24:16,037
+Step three. Read and count.
+
+404
+00:24:16,487 --> 00:24:20,647
+We open the file, and let dict reader give
+us each row as a dictionary.
+
+405
+00:24:21,097 --> 00:24:24,574
+We clean the text column of the row, which
+gives a list of words.
+
+406
+00:24:25,024 --> 00:24:29,534
+And each word is counted, with the
+dictionary pattern. Two loops, one inside
+
+407
+00:24:29,534 --> 00:24:32,917
+the other: over the rows, and over the
+words of each row.
+
+408
+00:24:34,067 --> 00:24:36,009
+Step four. Summarise, and save.
+
+409
+00:24:36,459 --> 00:24:41,437
+Sorted, with key equals counts dot get,
+orders the words by their counts. With
+
+410
+00:24:41,437 --> 00:24:44,501
+reverse equals true, the most common come
+first.
+
+411
+00:24:44,951 --> 00:24:48,898
+The summary is a dictionary: the number of
+different words, and the top two.
+
+412
+00:24:49,348 --> 00:24:53,807
+And Jay-son dump writes it to a file,
+ready for the next program to load.
+
+413
+00:24:54,957 --> 00:24:59,714
+Here is the complete program, and a real
+run. It reads the file from step one.
+
+414
+00:25:00,164 --> 00:25:04,834
+The four reviews contain six different
+words. Thanks to the cleaning, great was
+
+415
+00:25:04,834 --> 00:25:08,676
+counted three times, whether it was
+written with capitals or not.
+
+416
+00:25:09,126 --> 00:25:14,169
+The top two are great, and bad. Even this
+tiny table says something: great belongs
+
+417
+00:25:14,169 --> 00:25:19,212
+to the positive reviews, and bad to the
+negative ones. That is the kind of pattern
+
+418
+00:25:19,212 --> 00:25:20,134
+a model learns.
+
+419
+00:25:20,584 --> 00:25:25,277
+Sixteen lines. A raw file went in, and a
+clean, saved result came out.
+
+420
+00:25:26,427 --> 00:25:28,177
+Compare this with real A I work.
+
+421
+00:25:28,627 --> 00:25:34,254
+A language model begins the same way. A
+tokeniser cuts the text into tokens, and a
+
+422
+00:25:34,254 --> 00:25:36,861
+vocabulary gives every token a number.
+
+423
+00:25:37,311 --> 00:25:42,623
+Datasets arrive as C S V and Jay-son
+files, often with millions of rows.
+
+424
+00:25:43,073 --> 00:25:47,169
+Cleaning functions, like ours, are run on
+every row before training.
+
+425
+00:25:47,619 --> 00:25:52,634
+And the settings of every experiment are
+saved to a file. The scale is larger, but
+
+426
+00:25:52,634 --> 00:25:54,958
+the steps are the ones you just wrote.
+
+427
+00:25:56,108 --> 00:25:57,964
+Here are the key terms from this unit.
+
+428
+00:25:58,414 --> 00:26:01,123
+A string method builds a new string from
+an old one.
+
+429
+00:26:01,573 --> 00:26:03,749
+A token is one small piece of text.
+
+430
+00:26:04,199 --> 00:26:07,335
+The with statement opens a file, and
+closes it for you.
+
+431
+00:26:07,785 --> 00:26:11,177
+A C S V file stores a table, one row per
+line.
+
+432
+00:26:11,627 --> 00:26:14,443
+Jay-son stores dictionaries and lists as
+text.
+
+433
+00:26:14,893 --> 00:26:17,688
+And try and except let a program survive
+an error.
+
+434
+00:26:18,838 --> 00:26:20,694
+Here is Unit 5 in four lines.
+
+435
+00:26:21,144 --> 00:26:24,771
+String methods clean text, and they always
+return a new string.
+
+436
+00:26:25,221 --> 00:26:29,210
+Split turns text into a list, and join
+turns a list into text.
+
+437
+00:26:29,660 --> 00:26:35,399
+With open reads and writes files. C S V
+holds tables, and Jay-son holds settings.
+
+438
+00:26:35,849 --> 00:26:39,497
+And try and except keep your program alive
+when the data is bad.
+
+439
+00:26:40,647 --> 00:26:42,183
+One last question for you.
+
+440
+00:26:42,633 --> 00:26:47,894
+A fifth review is added to the file. It is
+the single word great, in capitals, with
+
+441
+00:26:47,894 --> 00:26:51,507
+three exclamation marks. What does the
+program print now?
+
+442
+00:26:51,957 --> 00:26:52,896
+Pause and think.
+
+443
+00:26:53,346 --> 00:26:55,095
+It prints exactly the same line.
+
+444
+00:26:55,545 --> 00:26:59,993
+Clean turns the new review into the word
+great, which we already had. Its count
+
+445
+00:26:59,993 --> 00:27:04,779
+rises to four, but the number of different
+words is still six, and the top two do not
+
+446
+00:27:04,779 --> 00:27:08,495
+change. Without the cleaning, we would
+have gained a seventh word.
+
+447
+00:27:09,645 --> 00:27:14,876
+That's Unit 5. You can now bring real data
+into Python, clean it, and save what you
+
+448
+00:27:14,876 --> 00:27:15,191
+find.
+
+449
+00:27:15,641 --> 00:27:18,521
+If this helped, subscribe to Sigma AI
+Academy.
+
+450
+00:27:18,971 --> 00:27:22,577
+Next up is Unit 6: Num pie, fast math with
+arrays.
+
