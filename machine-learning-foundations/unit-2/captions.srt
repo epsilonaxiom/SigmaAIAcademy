@@ -380,7 +380,7 @@ one number that says how well a line fits.
 83
 00:05:07,977 --> 00:05:13,128
 Here are the six houses again, with a new
-line. This one is too flat, so its misses
+line. This1 is too flat, so its misses
 
 84
 00:05:13,128 --> 00:05:14,121
@@ -435,7 +435,7 @@ than small ones.
 95
 00:05:51,911 --> 00:05:57,208
 Take the mean of the squares. That is the
-mean squared error, or M S E. This is the
+mean squared error, or MSE. This is the
 
 96
 00:05:57,208 --> 00:05:59,633
@@ -448,7 +448,7 @@ take the square root. That is the root
 
 98
 00:06:05,145 --> 00:06:09,363
-mean squared error, R M S E. Roughly: the
+mean squared error, RMSE. Roughly: the
 size of a typical miss.
 
 99
@@ -458,7 +458,7 @@ regression.
 
 100
 00:06:13,523 --> 00:06:18,619
-The M S E is the mean of the squared
+The MSE is the mean of the squared
 residuals. It is what the model minimises,
 
 101
@@ -468,12 +468,12 @@ to read.
 
 102
 00:06:22,229 --> 00:06:27,456
-The R M S E is its square root. It is in
+The RMSE is its square root. It is in
 the units of the label. Here, thousands.
 
 103
 00:06:27,906 --> 00:06:33,289
-The M A E, the mean absolute error, is the
+The MAE, the mean absolute error, is the
 mean of the residuals with their signs
 
 104
@@ -526,7 +526,7 @@ and fifty.
 
 114
 00:07:15,251 --> 00:07:21,133
-Divided by six, the M S E of line A is
+Divided by six, the MSE of line A is
 ninety-one point seven. Its square root is
 
 115
@@ -541,7 +541,7 @@ on the largest houses. Squared, each one
 
 117
 00:07:32,285 --> 00:07:36,735
-is nine hundred. Its M S E is three
+is nine hundred. Its MSE is three
 hundred and thirty-three.
 
 118
@@ -575,11 +575,11 @@ point three.
 124
 00:07:57,499 --> 00:08:02,683
 And the square root for line A is nine
-point six: the R M S E, in thousands.
+point six: the RMSE, in thousands.
 
 125
 00:08:03,833 --> 00:08:09,129
-The result: an M S E of ninety-one point
+The result: an MSE of ninety-one point
 seven for line A, and three hundred and
 
 126
@@ -588,13 +588,13 @@ thirty-three point three for line B.
 
 127
 00:08:11,963 --> 00:08:16,549
-A tip. Report the R M S E to people. It is
+A tip. Report the RMSE to people. It is
 in the units of the label.
 
 128
 00:08:16,999 --> 00:08:22,408
 Another tip. Because of the squaring, one
-big miss can dominate the M S E. Look at
+big miss can dominate the MSE. Look at
 
 129
 00:08:22,408 --> 00:08:25,639
@@ -612,8 +612,8 @@ squaring them. They cancel.
 
 132
 00:08:32,511 --> 00:08:37,865
-Second, comparing an M S E with an R M S
-E. One is the square of the other.
+Second, comparing an MSE with an
+RMSE. One is the square of the other.
 
 133
 00:08:38,315 --> 00:08:43,587
@@ -636,7 +636,7 @@ residuals are two, minus four, and four.
 
 137
 00:08:55,211 --> 00:08:57,771
-What are the M S E and the R M S E?
+What are the MSE and the RMSE?
 
 138
 00:08:58,221 --> 00:08:59,160
@@ -644,7 +644,7 @@ Pause and think.
 
 139
 00:08:59,610 --> 00:09:04,175
-The M S E is twelve, and the R M S E is
+The MSE is twelve, and the RMSE is
 about three point five.
 
 140
@@ -677,7 +677,7 @@ error.
 
 146
 00:09:27,919 --> 00:09:33,445
-Here is the M S E on the six houses, as we
+Here is the MSE on the six houses, as we
 change the weight. The bias is held fixed.
 
 147
@@ -789,7 +789,7 @@ enough to do by hand. There are four
 
 170
 00:11:04,764 --> 00:11:08,964
-points. x is one, two, three, four. y is
+points. x is1, two, three, four. y is
 three, five, six, ten.
 
 171
@@ -805,12 +805,12 @@ five, and the mean of y is six.
 173
 00:11:18,459 --> 00:11:24,589
 Subtract the means. For x, the distances
-are minus one point five, minus zero point
+are minus1 point five, minus zero point
 
 174
 00:11:24,589 --> 00:11:30,719
 five, zero point five, and one point five.
-For y: minus three, minus one, zero, and
+For y: minus three, minus1, zero, and
 
 175
 00:11:30,719 --> 00:11:31,089
@@ -985,7 +985,7 @@ four. And three, six. What are the best
 
 212
 00:13:48,851 --> 00:13:51,915
-weight and bias? And what is the M S E of
+weight and bias? And what is the MSE of
 that line?
 
 213
@@ -995,7 +995,7 @@ Pause and think.
 214
 00:13:53,753 --> 00:13:57,572
 The weight is two, and the bias is zero.
-The M S E is zero.
+The MSE is zero.
 
 215
 00:13:58,022 --> 00:14:03,505
@@ -1131,7 +1131,7 @@ weights.
 
 243
 00:15:47,641 --> 00:15:50,947
-Each row of X is one house: its size, and
+Each row of X is1 house: its size, and
 its age.
 
 244
@@ -1145,7 +1145,7 @@ Fit, exactly as before.
 246
 00:15:55,263 --> 00:16:00,683
 There are two coefficients. Two point five
-five for the size, and minus one point
+five for the size, and minus1 point
 
 247
 00:16:00,683 --> 00:16:04,564
@@ -1173,7 +1173,7 @@ of the same age.
 
 252
 00:16:22,211 --> 00:16:27,620
-The coefficient for the age is minus one
+The coefficient for the age is minus1
 point five six. Each extra year takes off
 
 253
@@ -1192,7 +1192,7 @@ and fifty-five.
 
 256
 00:16:38,599 --> 00:16:42,908
-Minus one point five six times ten is
+Minus1 point five six times ten is
 minus fifteen point six.
 
 257
@@ -1212,7 +1212,7 @@ more decimals.
 260
 00:16:54,407 --> 00:16:59,979
 The result: the price is two point five
-five times the size, minus one point five
+five times the size, minus1 point five
 
 261
 00:16:59,979 --> 00:17:03,281
@@ -1291,7 +1291,7 @@ effect of a degree.
 
 277
 00:18:00,085 --> 00:18:04,785
-Twenty, plus five, plus thirty, is
+Twenty, plus5, plus thirty, is
 fifty-five. The coefficient five says
 
 278
@@ -1305,7 +1305,7 @@ Lesson 5. How good is the model?
 
 280
 00:18:13,525 --> 00:18:18,548
-An R M S E of nine point six. Is that
+An RMSE of nine point six. Is that
 good? Unit 1 taught you the right
 
 281
@@ -1333,7 +1333,7 @@ model's error with the baseline's error.
 
 286
 00:18:38,211 --> 00:18:42,973
-It is one, minus the model's sum of
+It is1, minus the model's sum of
 squared errors, divided by the baseline's
 
 287
@@ -1425,7 +1425,7 @@ twenty-five, every time. Its residuals are
 
 306
 00:19:54,046 --> 00:19:59,065
-minus fifteen, minus five, five, and
+minus fifteen, minus5, five, and
 fifteen. Their squares add up to five
 
 307
@@ -1479,7 +1479,7 @@ four eight.
 
 318
 00:20:34,306 --> 00:20:39,721
-A tip. Report R squared and the R M S E
+A tip. Report R squared and the RMSE
 together. One says how much better than
 
 319
@@ -1531,12 +1531,12 @@ Your turn.
 329
 00:21:14,568 --> 00:21:19,624
 On a test set, the baseline's squared
-error is one thousand. Model A's squared
+error is1 thousand. Model A's squared
 
 330
 00:21:19,624 --> 00:21:24,810
 error is two hundred and fifty. Model B's
-is one thousand two hundred. What is R
+is1 thousand two hundred. What is R
 
 331
 00:21:24,810 --> 00:21:26,301
@@ -1616,7 +1616,7 @@ with all ten features. Lessons 3 and 4.
 347
 00:22:26,813 --> 00:22:32,495
 Step three. Compare their errors on the
-test set, with the R M S E and R squared.
+test set, with the RMSE and R squared.
 
 348
 00:22:32,495 --> 00:22:33,618
@@ -1674,7 +1674,7 @@ Part two: fit, and score.
 
 360
 00:23:13,455 --> 00:23:17,978
-This small function computes the R M S E
+This small function computes the RMSE
 of any model on the test set.
 
 361
@@ -1741,7 +1741,7 @@ and they are off by forty, forty, and
 
 374
 00:24:11,480 --> 00:24:15,140
-fifteen. That is what an R M S E of
+fifteen. That is what an RMSE of
 fifty-five looks like.
 
 375
@@ -1756,17 +1756,17 @@ we may compare them.
 
 377
 00:24:24,509 --> 00:24:28,874
-They are s five and s one, two of the
-blood measurements, and b m i, the body
+They are s5 and s1, two of the
+blood measurements, and BMI, the body
 
 378
 00:24:28,874 --> 00:24:33,635
 mass index. A higher body mass index goes
-with faster progression. Notice that s one
+with faster progression. Notice that s1
 
 379
 00:24:33,635 --> 00:24:38,339
-is negative and s five is positive. Those
+is negative and s5 is positive. Those
 two blood measurements are correlated, so
 
 380
@@ -1836,8 +1836,8 @@ prediction.
 
 394
 00:25:30,439 --> 00:25:35,668
-The M S E is the mean of the squared
-residuals, and the R M S E is its square
+The MSE is the mean of the squared
+residuals, and the RMSE is its square
 
 395
 00:25:35,668 --> 00:25:36,007
@@ -1879,7 +1879,7 @@ or from gradient descent.
 403
 00:26:01,363 --> 00:26:06,099
 And the model is judged on a test set,
-with the R M S E and R squared.
+with the RMSE and R squared.
 
 404
 00:26:07,249 --> 00:26:08,785
@@ -1888,12 +1888,12 @@ One last question for you.
 405
 00:26:09,235 --> 00:26:15,321
 A model predicts exam scores. On the test
-set, its R M S E is eight points, and its
+set, its RMSE is eight points, and its
 
 406
 00:26:15,321 --> 00:26:20,600
 R squared is zero point six. The
-baseline's R M S E is twelve point six.
+baseline's RMSE is twelve point six.
 
 407
 00:26:20,600 --> 00:26:23,166
