@@ -201,6 +201,86 @@ class Deck(Scene):
             l.next_to(y, UP * up, buff=0.2)
             items.append(VGroup(d, y, l))
         self.reveal(s, items)
+    def k_code(self, s):
+        """code panel (+ optional output panel). steps[i] at sentence i: {hl:[line idx], out:n output lines shown, note:str}"""
+        import re
+        self.head(s)
+        MONO = "DejaVu Sans Mono"; sc = s.get("csc", 0.5); STR = "#9be9a8"; KW = "#c4a7ff"; NUM = "#ffb86b"
+        cw = Text("M" * 20, font=MONO).scale(sc).width / 20; lh = 0.80 * sc; ST = "(|gj "
+        kw = re.compile(r"\b(def|for|in|if|elif|else|while|return|import|from|as|and|or|not|True|False|None|break|continue|with|class|try|except)\b")
+        def line(l, col=INK, color=True):
+            if not l.strip(): return VGroup()
+            t2c = {}; n0 = len(ST)
+            if color:
+                spans = []; i = 0; q = None; cstart = None
+                while i < len(l):
+                    c = l[i]
+                    if q:
+                        if c == q: spans.append((qs, i + 1, STR)); q = None
+                    elif c in "\"'": q = c; qs = i
+                    elif c == "#": cstart = i; break
+                    i += 1
+                code_end = cstart if cstart is not None else len(l)
+                def free(a, b): return all(not (x < b and a < y) for x, y, _ in spans)
+                for m in kw.finditer(l[:code_end]):
+                    if free(m.start(), m.end()): spans.append((m.start(), m.end(), KW))
+                for m in re.finditer(r"(?<![\w.])\d+(\.\d+)?", l[:code_end]):
+                    if free(m.start(), m.end()): spans.append((m.start(), m.end(), NUM))
+                if cstart is not None: spans.append((cstart, len(l), MUTED))
+                t2c = {f"[{a + n0}:{b + n0}]": c2 for a, b, c2 in spans}
+            m = Text(ST + l, font=MONO, color=col, t2c=t2c).scale(sc)
+            for g in m[:4]: g.set_opacity(0)
+            return m
+        def block(lines, col=INK, color=True):
+            g = VGroup(); rows = []
+            for i, l in enumerate(lines):
+                m = line(l, col, color)
+                if len(m): m.move_to([0, -i * lh, 0]); m.align_to([0, 0, 0], LEFT)
+                rows.append(m); g.add(m)
+            return g, rows
+        code, crow = block(s["code"])
+        outl = s.get("out") or []
+        has_out = bool(outl)
+        cwid = max(len(l) for l in s["code"]) * cw + 0.9
+        pc = RoundedRectangle(corner_radius=0.15, width=max(cwid, s.get("minw", 5.5)), height=len(s["code"]) * lh + 0.6, stroke_color=ACC, stroke_width=2.5, fill_color="#0a1020", fill_opacity=1)
+        code.move_to(pc).align_to(pc, LEFT).shift(RIGHT * (0.35 - 5 * cw))
+        code.align_to(pc, UP).shift(DOWN * 0.3)
+        left = VGroup(pc, code)
+        grp = VGroup(left)
+        if has_out:
+            out, orow = block(outl, HL, False)
+            owid = max(max(len(l) for l in outl) * cw + 0.9, 3.2)
+            po = RoundedRectangle(corner_radius=0.15, width=owid, height=max(len(outl) * lh + 0.6, 1.2), stroke_color=HL, stroke_width=2.5, fill_color="#0a1020", fill_opacity=1)
+            out.move_to(po).align_to(po, LEFT).shift(RIGHT * (0.35 - 5 * cw)); out.align_to(po, UP).shift(DOWN * 0.3)
+            ol = txt("Output", 0.45, HL, weight=BOLD)
+            right = VGroup(po, out)
+            if s.get("stack") or (pc.width + po.width > 12.2 and not s.get("side")):
+                grp = VGroup(left, right).arrange(DOWN, buff=0.55, aligned_edge=LEFT)
+            else:
+                grp = VGroup(left, right).arrange(RIGHT, buff=0.5, aligned_edge=UP)
+            ol.next_to(po, UP, buff=0.12).align_to(po, LEFT); grp.add(ol)
+        self.place(grp, 12.6, 4.6, y=s.get("y", -0.3), cap=s.get("cap", 1.25))
+        self.play(FadeIn(pc), FadeIn(code), run_time=0.6)
+        if has_out: self.play(FadeIn(po), FadeIn(ol), run_time=0.4)
+        band = None; note = None; shown = 0
+        for i, st in enumerate(s.get("steps", [])):
+            if st is None or i >= len(self.cue): continue
+            self.until(max(0.0, self.cue[i] - 0.1)); an = []
+            if "hl" in st:
+                rs = [crow[j] for j in st["hl"] if len(crow[j])]
+                if band is not None: an.append(FadeOut(band)); band = None
+                if rs:
+                    top = max(r.get_top()[1] for r in rs); bot = min(r.get_bottom()[1] for r in rs)
+                    nb = Rectangle(width=pc.width - 0.12, height=top - bot + 0.02, stroke_width=0, fill_color=ON, fill_opacity=0.16).move_to([pc.get_x(), (top + bot) / 2, 0])
+                    band = nb; an.append(FadeIn(nb))
+            if has_out and st.get("out", shown) > shown:
+                an += [FadeIn(orow[j], shift=RIGHT * 0.1) for j in range(shown, min(st["out"], len(orow))) if len(orow[j])]; shown = st["out"]
+            if "note" in st:
+                if note is not None: an.append(FadeOut(note))
+                note = fitw(txt(st["note"], 0.5, ON), 12.4).move_to([0, -3.35, 0]); an.append(FadeIn(note))
+            if an: self.play(*an, run_time=0.45)
+        if has_out and not s.get("steps"):
+            self.until(self.cue[min(1, len(self.cue) - 1)]); self.play(*[FadeIn(r) for r in orow if len(r)], run_time=0.5)
     def k_big(self, s):
         if s.get("head"): self.head(s)
         t = para(s["text"], s.get("sc", 0.9), ON, s.get("wrap", 46), weight=BOLD)

@@ -16,6 +16,7 @@ for k, (a, name) in enumerate(ch):
 def ts(x): x = int(x); return f"{x // 60}:{x % 60:02d}"
 lines = [M["summary"], "", f"Course: {M['course']} · Unit {M['unit_no']}: {M['unit']}", f"Previous: {M['prev']}", f"Next: {M['next']}", ""]
 lines += [f"{ts(a)} {n}" for a, n in out]
+UNITS = M.get("units", UNITS)
 lines += ["", f"{M['course']}, the complete course ({len(UNITS)} units):"]
 lines += [("▶ " if i + 1 == M["unit_no"] else "• ") + f"Unit {i + 1}: {u}" + ("  (you are here)" if i + 1 == M["unit_no"] else "") for i, u in enumerate(UNITS)]
 lines += [f'Follow the whole course in order in the "{M["course"]} (Full Course)" playlist.', "",

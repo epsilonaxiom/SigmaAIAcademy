@@ -1,0 +1,86 @@
+Start programming in Python, the language of artificial intelligence. Learn why Python is used for AI and how to run your first program, how variables and data types work, how to do arithmetic, how to build and format text with f-strings, and how to read input and convert between types. Every lesson is followed by a step-by-step worked example with a trace table, tips and a practice question, and the video ends with one complete program that scores an AI model. Every program shown has been run, and its real output is on screen. No experience needed.
+
+Course: Python Programming for AI · Unit 1: Getting Started with Python
+Previous: This is the first unit of the course
+Next: Python Programming for AI, Unit 2: Decisions and Loops
+
+0:00 Introduction
+0:41 Lesson 1: Your first program
+1:22 Where to run Python
+1:52 How Python runs your code
+2:32 print()
+2:52 Comments and several prints
+3:16 Error messages
+3:43 Worked example: predict the output
+4:14 Result and tips
+4:33 Common mistakes
+4:48 Your turn
+5:01 Lesson 2: Variables and data types
+5:33 Four basic types
+6:04 type()
+6:25 Updating a variable
+6:57 Naming variables
+7:31 Worked example: trace the variables
+7:42 The program to trace
+8:14 Result and tips
+8:32 Common mistakes
+8:50 Your turn
+9:07 Lesson 3: Arithmetic
+9:17 Seven operators
+9:45 Operators in action
+10:07 Order of operations
+10:40 += and round()
+11:18 Large and small numbers
+12:01 Worked example: the accuracy of a model
+12:13 The program
+12:29 Step by step
+13:00 Result and tips
+13:18 Common mistakes
+13:34 Your turn
+13:57 Lesson 4: Strings and f-strings
+14:08 Creating and joining strings
+14:31 Indexing and slicing
+15:00 String methods
+15:28 Special characters
+16:02 f-strings
+16:35 Worked example: clean a review
+16:50 The program
+17:01 Step by step
+17:25 Result and tips
+17:40 Common mistakes
+17:58 Your turn
+18:14 Lesson 5: Input and type conversion
+18:38 Input gives a string
+19:01 Conversion functions
+19:22 Converting input
+19:39 When conversion fails
+20:03 Worked example: split a dataset
+20:15 The program
+20:40 Step by step
+21:06 Result and tips
+21:20 Common mistakes
+21:36 Your turn
+21:54 Putting Unit 1 together: a model report card
+22:05 The problem
+22:29 Step 1: read the inputs
+22:47 Step 2: calculate
+23:06 Steps 3 and 4: format and print
+23:27 The complete program
+23:50 The same pattern in real AI code
+24:20 Key terms from Unit 1
+24:44 Unit 1 in four lines
+25:03 Your turn
+
+Python Programming for AI, the complete course (8 units):
+▶ Unit 1: Getting Started with Python  (you are here)
+• Unit 2: Decisions and Loops
+• Unit 3: Lists and Dictionaries
+• Unit 4: Functions and Modules
+• Unit 5: Working with Text and Files
+• Unit 6: NumPy: Fast Math with Arrays
+• Unit 7: Pandas: Exploring Data
+• Unit 8: Your First Machine Learning Model
+Follow the whole course in order in the "Python Programming for AI (Full Course)" playlist.
+
+Sigma AI Academy teaches artificial intelligence from the ground up: what AI is, how machine learning and neural networks work, large language models, and how to build with AI.
+#Python #AI #LearnPython
