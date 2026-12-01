@@ -1,0 +1,81 @@
+Before a model can learn from data, someone has to understand that data. Learn how the mean, median and mode describe the centre of a dataset, how variance and standard deviation measure its spread, what the normal distribution is and how z-scores put every feature on the same scale, why a sample is never exactly the truth and how its error shrinks as it grows, and how correlation measures the link between two variables. Every lesson is followed by a step-by-step worked example with a trace table, tips and a practice question, and the video ends with one complete Python program that cleans, summarises and standardises a small dataset, ready for a model. Every program shown has been run, and its real output is on screen.
+
+Course: Math for AI · Unit 7: Statistics and Distributions
+Previous: Math for AI, Unit 6: Probability
+Next: Math for AI, Unit 8: The Math Inside a Neural Network
+
+0:00 Introduction
+0:48 Lesson 1: The centre of the data
+1:26 In NumPy
+1:57 Why AI cares
+2:29 Worked example: response times
+2:41 Step by step
+3:17 The program
+3:35 Result and tips
+3:58 Common mistakes
+4:14 Your turn
+4:43 Lesson 2: The spread of the data
+5:20 The recipe
+5:50 The recipe on real numbers
+6:19 Three things to know
+6:59 Worked example: how stable is a model?
+7:15 Step by step
+7:49 The program
+8:06 Result and tips
+8:26 Common mistakes
+8:44 Your turn
+9:12 Lesson 3: The normal distribution
+9:25 The bell curve
+10:01 Checking the rule
+10:33 The z-score
+10:59 Why AI cares
+11:43 Worked example: standardise a feature
+11:56 Step by step
+12:25 The program
+12:47 Result and tips
+13:09 Common mistakes
+13:32 Your turn
+13:59 Lesson 4: Samples and their error
+14:10 Population and sample
+14:38 In NumPy
+15:21 The standard error
+15:51 Samples in AI
+16:26 Worked example: can you trust a test score?
+16:40 Step by step
+17:31 The program
+18:02 Result and tips
+18:24 Common mistakes
+18:43 Your turn
+19:07 Lesson 5: Correlation
+19:45 Reading r
+20:09 The recipe
+20:33 Use it, but carefully
+21:13 Worked example: compute a correlation
+21:24 Step by step
+22:09 The program
+22:28 Result and tips
+22:48 Common mistakes
+23:06 Your turn
+23:34 Putting Unit 7 together: get a dataset ready for a model
+23:48 The problem
+24:25 Step 1: mean and median
+24:42 Step 2: find the outlier
+25:06 The complete program
+26:00 What the statistics told us
+26:31 Key terms from Unit 7
+27:03 Unit 7 in four lines
+27:24 Your turn
+
+Math for AI, the complete course (8 units):
+• Unit 1: Numbers, Functions and Graphs
+• Unit 2: Vectors
+• Unit 3: Matrices
+• Unit 4: Derivatives and Slopes
+• Unit 5: Gradients and Gradient Descent
+• Unit 6: Probability
+▶ Unit 7: Statistics and Distributions  (you are here)
+• Unit 8: The Math Inside a Neural Network
+Follow the whole course in order in the "Math for AI (Full Course)" playlist.
+
+Sigma AI Academy teaches artificial intelligence from the ground up: what AI is, how machine learning and neural networks work, large language models, and how to build with AI.
+#MathForAI #Statistics #AI

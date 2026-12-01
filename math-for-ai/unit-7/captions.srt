@@ -1,0 +1,2028 @@
+1
+00:00:00,000 --> 00:00:02,048
+Welcome to Sigma AI Academy.
+
+2
+00:00:02,498 --> 00:00:06,637
+This is Math for AI, Unit 7: statistics
+and distributions.
+
+3
+00:00:07,087 --> 00:00:11,408
+A model learns everything it knows from
+data. So before any training starts,
+
+4
+00:00:11,408 --> 00:00:16,185
+someone has to look at that data and ask:
+what is typical? How much does it vary? Is
+
+5
+00:00:16,185 --> 00:00:20,449
+anything strange in here? Statistics is
+the set of tools that answers those
+
+6
+00:00:20,449 --> 00:00:22,553
+questions, with a handful of numbers.
+
+7
+00:00:23,003 --> 00:00:27,099
+First, you'll find the centre of a
+dataset: mean, median, and mode.
+
+8
+00:00:27,549 --> 00:00:30,387
+Then you'll measure its spread, with the
+standard deviation.
+
+9
+00:00:30,837 --> 00:00:35,637
+You'll meet the normal distribution, and
+put data on a common scale with z-scores.
+
+10
+00:00:36,087 --> 00:00:38,945
+You'll see why a sample is never exactly
+the truth.
+
+11
+00:00:39,395 --> 00:00:43,001
+And you'll measure how two variables move
+together, with correlation.
+
+12
+00:00:43,451 --> 00:00:47,397
+After each lesson, we work through an
+example together, step by step.
+
+13
+00:00:48,547 --> 00:00:50,638
+Lesson 1. The centre of the data.
+
+14
+00:00:51,088 --> 00:00:55,525
+The first question about any column of
+numbers is: what is a typical value?
+
+15
+00:00:56,675 --> 00:00:58,147
+There are three common answers.
+
+16
+00:00:58,597 --> 00:01:03,205
+The mean is the average. Add up all the
+values, and divide by how many there are.
+
+17
+00:01:03,655 --> 00:01:08,555
+The median is the middle value, once the
+data is sorted. Half of the values are
+
+18
+00:01:08,555 --> 00:01:10,354
+below it, and half are above.
+
+19
+00:01:10,804 --> 00:01:15,892
+The mode is the value that appears most
+often. It is the only one that works for
+
+20
+00:01:15,892 --> 00:01:17,673
+labels, such as cat and dog.
+
+21
+00:01:18,123 --> 00:01:22,948
+For well-behaved data, the mean and the
+median are close. When they disagree,
+
+22
+00:01:22,948 --> 00:01:25,078
+something interesting is going on.
+
+23
+00:01:26,228 --> 00:01:28,361
+Here are seven salaries, in thousands.
+
+24
+00:01:28,811 --> 00:01:33,871
+The mean is thirty-seven point four, and
+the median is thirty-eight. They agree: a
+
+25
+00:01:33,871 --> 00:01:36,278
+typical salary is in the high thirties.
+
+26
+00:01:36,728 --> 00:01:40,995
+Now a chief executive joins the list, with
+a salary of four hundred.
+
+27
+00:01:41,445 --> 00:01:46,700
+The mean jumps to eighty-two point eight.
+Nobody in the company earns anything close
+
+28
+00:01:46,700 --> 00:01:49,829
+to that. But the median barely moves:
+thirty-nine.
+
+29
+00:01:50,279 --> 00:01:54,982
+A value far from the rest is called an
+outlier. The mean is pulled toward
+
+30
+00:01:54,982 --> 00:01:56,785
+outliers. The median is not.
+
+31
+00:01:57,935 --> 00:01:58,981
+Why does AI care?
+
+32
+00:01:59,431 --> 00:02:04,071
+The mean is everywhere in training. The
+loss you minimise is a mean, over the
+
+33
+00:02:04,071 --> 00:02:05,276
+examples in a batch.
+
+34
+00:02:05,726 --> 00:02:11,007
+The mean is also the best single guess. If
+you must predict one number for everyone,
+
+35
+00:02:11,007 --> 00:02:16,036
+the mean gives the lowest squared error.
+That is the baseline every model has to
+
+36
+00:02:16,036 --> 00:02:16,350
+beat.
+
+37
+00:02:16,800 --> 00:02:21,712
+Outliers matter, because a model trained
+with squared error is pulled toward them,
+
+38
+00:02:21,712 --> 00:02:23,029
+exactly like the mean.
+
+39
+00:02:23,479 --> 00:02:28,302
+And the mode gives the baseline for a
+classifier: always predict the most common
+
+40
+00:02:28,302 --> 00:02:28,663
+class.
+
+41
+00:02:29,813 --> 00:02:34,244
+Let's work through an example. Here are
+eight response times for a chatbot, in
+
+42
+00:02:34,244 --> 00:02:34,699
+seconds.
+
+43
+00:02:35,149 --> 00:02:39,765
+We'll find the mean and the median, and
+decide which one describes a typical
+
+44
+00:02:39,765 --> 00:02:40,311
+response.
+
+45
+00:02:41,461 --> 00:02:42,443
+Step by step.
+
+46
+00:02:42,893 --> 00:02:47,726
+The mean first. The eight values add up to
+one hundred and eighty-eight. Divided by
+
+47
+00:02:47,726 --> 00:02:49,997
+eight, that is twenty-three point five.
+
+48
+00:02:50,447 --> 00:02:55,363
+For the median, sort the values. With
+eight values, there are two in the middle:
+
+49
+00:02:55,363 --> 00:03:00,217
+thirteen and fourteen. The median is
+halfway between them: thirteen point five.
+
+50
+00:03:00,667 --> 00:03:05,950
+Seven of the eight responses took sixteen
+seconds or less. So twenty-three point
+
+51
+00:03:05,950 --> 00:03:11,232
+five describes none of them. One slow
+response, ninety-five seconds, dragged the
+
+52
+00:03:11,232 --> 00:03:11,761
+mean up.
+
+53
+00:03:12,211 --> 00:03:16,755
+Without that outlier, the mean is thirteen
+point three, right next to the median.
+
+54
+00:03:17,905 --> 00:03:19,099
+Here is the program.
+
+55
+00:03:19,549 --> 00:03:23,688
+The eight times, and the sorted list. The
+outlier stands out at the end.
+
+56
+00:03:24,138 --> 00:03:28,469
+The mean is twenty-three point five, and
+the median is thirteen point five.
+
+57
+00:03:28,919 --> 00:03:33,563
+This line keeps only the times below
+fifty, and takes their mean: thirteen
+
+58
+00:03:33,563 --> 00:03:34,316
+point three.
+
+59
+00:03:35,466 --> 00:03:40,623
+The result: the mean is twenty-three point
+five, and the median is thirteen point
+
+60
+00:03:40,623 --> 00:03:43,551
+five. The median describes a typical
+response.
+
+61
+00:03:44,001 --> 00:03:48,865
+A tip. Report both. A big gap between them
+means outliers, or a long tail.
+
+62
+00:03:49,315 --> 00:03:54,652
+Another tip. Look at an outlier before you
+delete it. It may be an error. It may also
+
+63
+00:03:54,652 --> 00:03:57,038
+be the most important row in the data.
+
+64
+00:03:58,188 --> 00:03:59,511
+Three mistakes to avoid.
+
+65
+00:03:59,961 --> 00:04:02,798
+First, taking the middle value without
+sorting first.
+
+66
+00:04:03,248 --> 00:04:07,259
+Second, with an even count, forgetting to
+average the two middle values.
+
+67
+00:04:07,709 --> 00:04:12,755
+Third, using the mean alone on data with
+outliers, such as incomes, prices, or
+
+68
+00:04:12,755 --> 00:04:13,661
+waiting times.
+
+69
+00:04:14,811 --> 00:04:15,600
+Your turn.
+
+70
+00:04:16,050 --> 00:04:21,216
+Here are five house prices, in thousands:
+two hundred, two ten, two twenty, two
+
+71
+00:04:21,216 --> 00:04:25,074
+thirty, and one thousand. What are the
+mean and the median?
+
+72
+00:04:25,524 --> 00:04:26,463
+Pause and think.
+
+73
+00:04:26,913 --> 00:04:31,777
+The mean is three hundred and seventy-two.
+The median is two hundred and twenty.
+
+74
+00:04:32,227 --> 00:04:37,573
+The values add up to eighteen sixty. The
+middle value of the sorted list is two
+
+75
+00:04:37,573 --> 00:04:42,040
+twenty. One mansion pulls the mean far
+above every ordinary house.
+
+76
+00:04:43,190 --> 00:04:45,131
+Lesson 2. The spread of the data.
+
+77
+00:04:45,581 --> 00:04:50,202
+The centre is only half of the story. Two
+datasets can share a mean, and look
+
+78
+00:04:50,202 --> 00:04:51,043
+nothing alike.
+
+79
+00:04:52,193 --> 00:04:54,646
+Here are the test scores of two small
+classes.
+
+80
+00:04:55,096 --> 00:05:00,340
+In class A, the scores are sixty-eight,
+seventy, and seventy-two. In class B:
+
+81
+00:05:00,340 --> 00:05:02,520
+forty, seventy, and one hundred.
+
+82
+00:05:02,970 --> 00:05:04,954
+Both classes have a mean of seventy.
+
+83
+00:05:05,404 --> 00:05:10,775
+But in class A, everyone is near the mean.
+In class B, the scores are far apart. We
+
+84
+00:05:10,775 --> 00:05:15,823
+need a number for that. It is called the
+standard deviation: one point six for
+
+85
+00:05:15,823 --> 00:05:18,929
+class A, and twenty-four point five for
+class B.
+
+86
+00:05:20,079 --> 00:05:22,362
+The standard deviation takes four steps.
+
+87
+00:05:22,812 --> 00:05:23,729
+Find the mean.
+
+88
+00:05:24,179 --> 00:05:28,936
+Subtract it from every value. These
+differences are called deviations. Some
+
+89
+00:05:28,936 --> 00:05:31,219
+are negative, and some are positive.
+
+90
+00:05:31,669 --> 00:05:36,508
+Square every deviation, so that they are
+all positive, and take their mean. That
+
+91
+00:05:36,508 --> 00:05:37,899
+number is the variance.
+
+92
+00:05:38,349 --> 00:05:43,098
+Finally, take the square root. Squaring
+changed the units, and the square root
+
+93
+00:05:43,098 --> 00:05:47,786
+changes them back. The result is the
+standard deviation: roughly, the typical
+
+94
+00:05:47,786 --> 00:05:49,186
+distance from the mean.
+
+95
+00:05:50,336 --> 00:05:55,805
+Let's follow the recipe on eight values:
+two, four, four, four, five, five, seven,
+
+96
+00:05:55,805 --> 00:05:56,139
+nine.
+
+97
+00:05:56,589 --> 00:06:00,983
+The mean is five. So the deviations run
+from minus three to plus four.
+
+98
+00:06:01,433 --> 00:06:06,233
+Squared, they become nine, one, one, one,
+zero, zero, four, and sixteen.
+
+99
+00:06:06,683 --> 00:06:10,971
+The squares add up to thirty-two. Divided
+by eight, the variance is four.
+
+100
+00:06:11,421 --> 00:06:16,205
+And the square root of four is two. The
+standard deviation is two. Most of the
+
+101
+00:06:16,205 --> 00:06:18,291
+values sit within two of the mean.
+
+102
+00:06:19,441 --> 00:06:21,105
+Three things to know about spread.
+
+103
+00:06:21,555 --> 00:06:26,661
+The symbol for the standard deviation is
+the Greek letter sigma. The variance is
+
+104
+00:06:26,661 --> 00:06:29,661
+sigma squared. The mean is often written
+as mu.
+
+105
+00:06:30,111 --> 00:06:35,767
+A standard deviation of zero means every
+value is identical. The larger it is, the
+
+106
+00:06:35,767 --> 00:06:37,215
+more the data varies.
+
+107
+00:06:37,665 --> 00:06:43,246
+In AI, spread is a measure of risk and of
+noise. Train the same model five times,
+
+108
+00:06:43,246 --> 00:06:48,486
+and the accuracy changes a little each
+time. A result should be reported as a
+
+109
+00:06:48,486 --> 00:06:51,276
+mean, plus or minus a standard deviation.
+
+110
+00:06:51,726 --> 00:06:56,433
+And features with very different spreads
+cause trouble for gradient descent. We'll
+
+111
+00:06:56,433 --> 00:06:58,041
+fix that in the next lesson.
+
+112
+00:06:59,191 --> 00:07:04,305
+Let's work through an example. A model is
+trained five times, with different random
+
+113
+00:07:04,305 --> 00:07:09,358
+starting weights. Its accuracy comes out
+as eighty-two, eighty-five, eighty-eight,
+
+114
+00:07:09,358 --> 00:07:11,329
+ninety, and ninety-five percent.
+
+115
+00:07:11,779 --> 00:07:14,361
+We'll find the mean, and the standard
+deviation.
+
+116
+00:07:15,511 --> 00:07:16,492
+Step by step.
+
+117
+00:07:16,942 --> 00:07:21,469
+The values add up to four hundred and
+forty. Divided by five, the mean is
+
+118
+00:07:21,469 --> 00:07:22,275
+eighty-eight.
+
+119
+00:07:22,725 --> 00:07:26,864
+The deviations are minus six, minus three,
+zero, two, and seven.
+
+120
+00:07:27,314 --> 00:07:32,583
+Their squares are thirty-six, nine, zero,
+four, and forty-nine. They add up to
+
+121
+00:07:32,583 --> 00:07:37,042
+ninety-eight. Divided by five, the
+variance is nineteen point six.
+
+122
+00:07:37,492 --> 00:07:42,992
+The square root is four point four three.
+So this model scores eighty-eight percent,
+
+123
+00:07:42,992 --> 00:07:47,838
+plus or minus about four and a half. A
+rival at eighty-nine percent is not
+
+124
+00:07:47,838 --> 00:07:48,820
+clearly better.
+
+125
+00:07:49,970 --> 00:07:52,999
+Here is the recipe in NumPy, one step
+per line.
+
+126
+00:07:53,449 --> 00:07:54,559
+The mean: eighty-eight.
+
+127
+00:07:55,009 --> 00:07:56,779
+The deviations, and their squares.
+
+128
+00:07:57,229 --> 00:08:01,517
+The variance, nineteen point six, and its
+square root: four point four three.
+
+129
+00:08:01,967 --> 00:08:05,658
+And NumPy's own function gives the same
+answer in one call.
+
+130
+00:08:06,808 --> 00:08:11,523
+The result: the mean is eighty-eight, and
+the standard deviation is four point four
+
+131
+00:08:11,523 --> 00:08:11,864
+three.
+
+132
+00:08:12,314 --> 00:08:17,306
+A tip. The standard deviation has the same
+units as the data. Here, percentage
+
+133
+00:08:17,306 --> 00:08:17,754
+points.
+
+134
+00:08:18,204 --> 00:08:23,796
+Another tip. Some tools divide by n minus
+one, in place of n. For a large dataset,
+
+135
+00:08:23,796 --> 00:08:25,841
+the difference hardly matters.
+
+136
+00:08:26,991 --> 00:08:28,314
+Three mistakes to avoid.
+
+137
+00:08:28,764 --> 00:08:33,687
+First, averaging the deviations without
+squaring them. The negatives cancel the
+
+138
+00:08:33,687 --> 00:08:35,868
+positives, and you always get zero.
+
+139
+00:08:36,318 --> 00:08:39,539
+Second, stopping at the variance, and
+forgetting the square root.
+
+140
+00:08:39,989 --> 00:08:43,083
+Third, comparing two results without
+looking at their spread.
+
+141
+00:08:44,233 --> 00:08:45,022
+Your turn.
+
+142
+00:08:45,472 --> 00:08:49,925
+There are three values: four, six, and
+eight. What are the mean, the variance,
+
+143
+00:08:49,925 --> 00:08:51,467
+and the standard deviation?
+
+144
+00:08:51,917 --> 00:08:52,855
+Pause and think.
+
+145
+00:08:53,305 --> 00:08:58,707
+The mean is six. The variance is two point
+six seven. The standard deviation is one
+
+146
+00:08:58,707 --> 00:08:59,748
+point six three.
+
+147
+00:09:00,198 --> 00:09:05,635
+The deviations are minus two, zero, and
+two. Their squares add up to eight. Eight
+
+148
+00:09:05,635 --> 00:09:10,803
+divided by three is two point six seven,
+and its square root is one point six
+
+149
+00:09:10,803 --> 00:09:11,206
+three.
+
+150
+00:09:12,356 --> 00:09:14,617
+Lesson 3. The normal distribution.
+
+151
+00:09:15,067 --> 00:09:20,151
+In Unit 6, a distribution was a short list
+of outcomes. For measurements, such as
+
+152
+00:09:20,151 --> 00:09:24,795
+heights, it becomes a smooth curve. One
+curve appears more than any other.
+
+153
+00:09:25,945 --> 00:09:31,178
+This is the normal distribution, also
+called the bell curve. The horizontal axis
+
+154
+00:09:31,178 --> 00:09:33,860
+counts standard deviations from the mean.
+
+155
+00:09:34,310 --> 00:09:39,422
+The peak is at the mean. Values near the
+mean are the most common, and the curve is
+
+156
+00:09:39,422 --> 00:09:40,838
+the same on both sides.
+
+157
+00:09:41,288 --> 00:09:46,191
+About sixty-eight percent of the values
+fall within one standard deviation of the
+
+158
+00:09:46,191 --> 00:09:46,493
+mean.
+
+159
+00:09:46,943 --> 00:09:49,247
+About ninety-five percent fall within two.
+
+160
+00:09:49,697 --> 00:09:54,847
+And ninety-nine point seven percent fall
+within three. Anything beyond that is
+
+161
+00:09:54,847 --> 00:10:00,129
+rare. This is called the sixty-eight,
+ninety-five, ninety-nine point seven rule.
+
+162
+00:10:01,279 --> 00:10:05,948
+Let's check the rule. NumPy draws one
+hundred thousand heights from a normal
+
+163
+00:10:05,948 --> 00:10:10,736
+distribution, with a mean of one hundred
+and seventy centimetres, and a standard
+
+164
+00:10:10,736 --> 00:10:11,754
+deviation of ten.
+
+165
+00:10:12,204 --> 00:10:17,332
+The first four heights: one seventy-one,
+one sixty-nine, one seventy-six, and one
+
+166
+00:10:17,332 --> 00:10:18,092
+seventy-one.
+
+167
+00:10:18,542 --> 00:10:22,820
+The loop counts the fraction of heights
+within one, two, and three standard
+
+168
+00:10:22,820 --> 00:10:24,131
+deviations of the mean.
+
+169
+00:10:24,581 --> 00:10:28,819
+Sixty-eight point four percent.
+Ninety-five point five percent.
+
+170
+00:10:28,819 --> 00:10:32,048
+Ninety-nine point seven percent. The rule
+holds.
+
+171
+00:10:33,198 --> 00:10:38,704
+The rule suggests a new way to describe a
+value: by how many standard deviations it
+
+172
+00:10:38,704 --> 00:10:41,689
+is from the mean. That number is its
+z-score.
+
+173
+00:10:42,139 --> 00:10:45,445
+Subtract the mean, and divide by the
+standard deviation.
+
+174
+00:10:45,895 --> 00:10:50,973
+A height of one hundred and ninety, with a
+mean of one seventy and a standard
+
+175
+00:10:50,973 --> 00:10:56,513
+deviation of ten, has a z-score of two. It
+is two standard deviations above average:
+
+176
+00:10:56,513 --> 00:10:58,162
+unusual, but not extreme.
+
+177
+00:10:59,312 --> 00:11:02,000
+Z-scores solve a real problem for models.
+
+178
+00:11:02,450 --> 00:11:07,693
+Suppose a dataset has two features: age,
+from zero to a hundred, and income, from
+
+179
+00:11:07,693 --> 00:11:12,613
+zero to a million. To gradient descent,
+income looks ten thousand times more
+
+180
+00:11:12,613 --> 00:11:15,655
+important, just because its numbers are
+bigger.
+
+181
+00:11:16,105 --> 00:11:21,401
+Replace every value with its z-score, and
+every feature has a mean of zero, and a
+
+182
+00:11:21,401 --> 00:11:25,193
+standard deviation of one. This is called
+standardisation.
+
+183
+00:11:25,643 --> 00:11:31,554
+Now the loss surface is a round bowl, not
+a long narrow valley, and gradient descent
+
+184
+00:11:31,554 --> 00:11:35,777
+converges much faster. Remember the
+lopsided bowl in Unit 5.
+
+185
+00:11:36,227 --> 00:11:40,949
+The normal distribution has one more job.
+The starting weights of a network are
+
+186
+00:11:40,949 --> 00:11:42,264
+usually drawn from it.
+
+187
+00:11:43,414 --> 00:11:48,044
+Let's work through an example. Here are
+seven test scores, from fifty-five to
+
+188
+00:11:48,044 --> 00:11:52,374
+eighty-five. Their mean is seventy, and
+their standard deviation is ten.
+
+189
+00:11:52,824 --> 00:11:54,893
+We'll turn every score into a z-score.
+
+190
+00:11:56,043 --> 00:11:59,435
+Step by step. Subtract seventy, then
+divide by ten.
+
+191
+00:11:59,885 --> 00:12:05,048
+Fifty-five is fifteen below the mean. Its
+z-score is minus one point five.
+
+192
+00:12:05,498 --> 00:12:08,847
+Seventy is exactly the mean. Its z-score
+is zero.
+
+193
+00:12:09,297 --> 00:12:13,564
+Eighty-five is fifteen above. Its z-score
+is plus one point five.
+
+194
+00:12:14,014 --> 00:12:19,428
+The z-scores are spread evenly around
+zero. And they have no units. A z-score of
+
+195
+00:12:19,428 --> 00:12:24,638
+one point five means the same thing for a
+test score, a height, or an income.
+
+196
+00:12:25,788 --> 00:12:26,983
+Here is the program.
+
+197
+00:12:27,433 --> 00:12:31,529
+The scores, with their mean and standard
+deviation: seventy, and ten.
+
+198
+00:12:31,979 --> 00:12:34,219
+One line standardises the whole array.
+
+199
+00:12:34,669 --> 00:12:40,469
+The z-scores run from minus one point five
+to one point five. Their own mean is zero,
+
+200
+00:12:40,469 --> 00:12:45,997
+and their own standard deviation is one.
+That is always true after standardising.
+
+201
+00:12:47,147 --> 00:12:52,458
+The result: the z-scores run from minus
+one point five to one point five, with a
+
+202
+00:12:52,458 --> 00:12:55,445
+mean of zero and a standard deviation of
+one.
+
+203
+00:12:55,895 --> 00:13:00,567
+A tip. A z-score beyond three, in either
+direction, marks a likely outlier.
+
+204
+00:13:01,017 --> 00:13:05,736
+Another tip. Compute the mean and the
+standard deviation on the training data,
+
+205
+00:13:05,736 --> 00:13:08,761
+and reuse those same two numbers for any
+new data.
+
+206
+00:13:09,911 --> 00:13:11,234
+Three mistakes to avoid.
+
+207
+00:13:11,684 --> 00:13:16,164
+First, dividing by the mean, when you
+should divide by the standard deviation.
+
+208
+00:13:16,614 --> 00:13:22,055
+Second, assuming all data is normal.
+Incomes, prices, and waiting times have a
+
+209
+00:13:22,055 --> 00:13:23,590
+long tail on one side.
+
+210
+00:13:24,040 --> 00:13:29,595
+Third, standardising new data with its own
+mean and standard deviation. The model was
+
+211
+00:13:29,595 --> 00:13:31,229
+trained on the old scale.
+
+212
+00:13:32,379 --> 00:13:33,169
+Your turn.
+
+213
+00:13:33,619 --> 00:13:38,979
+Exam scores have a mean of sixty, and a
+standard deviation of eight. What is the
+
+214
+00:13:38,979 --> 00:13:42,664
+z-score of a score of seventy-six? And is
+that unusual?
+
+215
+00:13:43,114 --> 00:13:44,053
+Pause and think.
+
+216
+00:13:44,503 --> 00:13:47,127
+The z-score is two. Yes, it is unusual.
+
+217
+00:13:47,577 --> 00:13:52,213
+Seventy-six is sixteen above the mean,
+which is two standard deviations.
+
+218
+00:13:52,213 --> 00:13:57,492
+Ninety-five percent of scores are within
+two, so only about two and a half percent
+
+219
+00:13:57,492 --> 00:13:58,201
+are higher.
+
+220
+00:13:59,351 --> 00:14:01,505
+Lesson 4. Samples, and their error.
+
+221
+00:14:01,955 --> 00:14:07,427
+Every dataset is a sample: a small part of
+something much larger. So every number you
+
+222
+00:14:07,427 --> 00:14:09,422
+compute from it is an estimate.
+
+223
+00:14:10,572 --> 00:14:12,001
+Two words keep this clear.
+
+224
+00:14:12,451 --> 00:14:17,434
+The population is everything you care
+about. Every email that will ever be sent.
+
+225
+00:14:17,434 --> 00:14:19,427
+Every photo a camera could take.
+
+226
+00:14:19,877 --> 00:14:23,077
+A sample is the part you actually have:
+your dataset.
+
+227
+00:14:23,527 --> 00:14:28,426
+The population has a true mean, which you
+can never see. The sample has a sample
+
+228
+00:14:28,426 --> 00:14:30,141
+mean, which you can compute.
+
+229
+00:14:30,591 --> 00:14:35,111
+The sample mean is close to the true mean,
+but not equal to it. Take a different
+
+230
+00:14:35,111 --> 00:14:37,823
+sample, and you get a slightly different
+answer.
+
+231
+00:14:38,973 --> 00:14:44,144
+How far off can a sample be? Let's measure
+it. This program builds a population of
+
+232
+00:14:44,144 --> 00:14:48,999
+one million numbers, with a mean of fifty
+and a standard deviation of twenty.
+
+233
+00:14:49,449 --> 00:14:50,729
+The true mean is fifty.
+
+234
+00:14:51,179 --> 00:14:55,785
+For a sample size of ten, it draws two
+thousand different samples, and records
+
+235
+00:14:55,785 --> 00:14:57,025
+the mean of each one.
+
+236
+00:14:57,475 --> 00:15:02,464
+Then it prints the standard deviation of
+those two thousand sample means. That is
+
+237
+00:15:02,464 --> 00:15:05,112
+how much a sample mean typically misses
+by.
+
+238
+00:15:05,562 --> 00:15:10,373
+With ten values, a sample mean is
+typically off by six point four. With a
+
+239
+00:15:10,373 --> 00:15:12,218
+hundred values, by only two.
+
+240
+00:15:12,668 --> 00:15:17,583
+A hundred times more data gave ten times
+less error, not a hundred. The error
+
+241
+00:15:17,583 --> 00:15:20,647
+shrinks with the square root of the sample
+size.
+
+242
+00:15:21,797 --> 00:15:26,936
+That pattern has a formula. The typical
+error of a sample mean is the standard
+
+243
+00:15:26,936 --> 00:15:31,482
+deviation of the data, divided by the
+square root of the sample size.
+
+244
+00:15:31,932 --> 00:15:36,694
+It is called the standard error. With a
+standard deviation of twenty, and ten
+
+245
+00:15:36,694 --> 00:15:41,579
+values: twenty divided by three point one
+six, which is six point three. With a
+
+246
+00:15:41,579 --> 00:15:46,588
+hundred values: twenty divided by ten,
+which is two. Just what the program found.
+
+247
+00:15:47,038 --> 00:15:50,451
+To cut the error in half, you need four
+times as much data.
+
+248
+00:15:51,601 --> 00:15:53,948
+This idea runs through all of machine
+learning.
+
+249
+00:15:54,398 --> 00:15:59,729
+A training set is a sample. A model that
+memorises its quirks, and fails on new
+
+250
+00:15:59,729 --> 00:16:01,417
+data, is said to overfit.
+
+251
+00:16:01,867 --> 00:16:06,422
+A test set is a sample too. So a test
+accuracy is an estimate, with its own
+
+252
+00:16:06,422 --> 00:16:08,608
+error. We'll measure it in a moment.
+
+253
+00:16:09,058 --> 00:16:14,350
+A mini-batch is a small sample of the
+training set. That is why its gradient is
+
+254
+00:16:14,350 --> 00:16:16,226
+noisy, as you saw in Unit 5.
+
+255
+00:16:16,676 --> 00:16:21,699
+And a sample must be random. A survey of
+your friends says nothing about the whole
+
+256
+00:16:21,699 --> 00:16:25,743
+country. A model trained on daytime photos
+will struggle at night.
+
+257
+00:16:26,893 --> 00:16:31,878
+Let's work through an example. A model
+scores ninety percent on a test set. How
+
+258
+00:16:31,878 --> 00:16:34,466
+far could that be from its true accuracy?
+
+259
+00:16:34,916 --> 00:16:39,567
+We'll answer for a test set of one hundred
+examples, and for one of ten thousand.
+
+260
+00:16:40,717 --> 00:16:45,997
+Step by step. Each test example is either
+right, which counts as one, or wrong,
+
+261
+00:16:45,997 --> 00:16:50,743
+which counts as zero. The accuracy is the
+mean of those ones and zeros.
+
+262
+00:16:51,193 --> 00:16:57,084
+For ones and zeros, the standard deviation
+is the square root of p times one minus p.
+
+263
+00:16:57,084 --> 00:17:02,767
+Here, the square root of zero point nine
+times zero point one, which is zero point
+
+264
+00:17:02,767 --> 00:17:03,183
+three.
+
+265
+00:17:03,633 --> 00:17:09,160
+With a hundred examples, the standard
+error is zero point three, divided by ten:
+
+266
+00:17:09,160 --> 00:17:12,614
+zero point zero three. So three percentage
+points.
+
+267
+00:17:13,064 --> 00:17:18,173
+With ten thousand examples, it is zero
+point three divided by a hundred: zero
+
+268
+00:17:18,173 --> 00:17:19,699
+point three of a point.
+
+269
+00:17:20,149 --> 00:17:24,968
+So ninety percent on a hundred examples
+really means somewhere from about
+
+270
+00:17:24,968 --> 00:17:29,787
+eighty-four to ninety-six. On ten
+thousand, it means ninety, give or take
+
+271
+00:17:29,787 --> 00:17:30,645
+half a point.
+
+272
+00:17:31,795 --> 00:17:37,039
+Let's test that with a simulation. The
+model is right with probability zero point
+
+273
+00:17:37,039 --> 00:17:37,363
+nine.
+
+274
+00:17:37,813 --> 00:17:42,200
+For each test set size, we build five
+different test sets, and compute the
+
+275
+00:17:42,200 --> 00:17:43,445
+accuracy on each one.
+
+276
+00:17:43,895 --> 00:17:46,839
+The last line prints the standard error
+from the formula.
+
+277
+00:17:47,289 --> 00:17:51,462
+With a hundred examples, the five
+accuracies run from eighty-five to
+
+278
+00:17:51,462 --> 00:17:55,758
+ninety-three percent. The same model, and
+five quite different scores.
+
+279
+00:17:56,208 --> 00:18:01,057
+With ten thousand examples, they all sit
+between eighty-nine point four and ninety
+
+280
+00:18:01,057 --> 00:18:01,648
+point two.
+
+281
+00:18:02,798 --> 00:18:07,296
+The result: the error is about three
+points with a hundred examples, and zero
+
+282
+00:18:07,296 --> 00:18:09,049
+point three with ten thousand.
+
+283
+00:18:09,499 --> 00:18:13,403
+A tip. A small test set cannot separate
+two models that are close.
+
+284
+00:18:13,853 --> 00:18:18,823
+Another tip. The estimate, plus or minus
+two standard errors, covers the truth
+
+285
+00:18:18,823 --> 00:18:23,666
+about ninety-five percent of the time.
+That is the bell curve from Lesson 3.
+
+286
+00:18:24,816 --> 00:18:26,139
+Three mistakes to avoid.
+
+287
+00:18:26,589 --> 00:18:28,722
+First, treating a test score as exact.
+
+288
+00:18:29,172 --> 00:18:34,374
+Second, expecting ten times the data to
+give ten times less error. It gives about
+
+289
+00:18:34,374 --> 00:18:35,465
+three times less.
+
+290
+00:18:35,915 --> 00:18:40,971
+Third, testing on the same examples the
+model was trained on. That sample is no
+
+291
+00:18:40,971 --> 00:18:42,123
+longer a fair one.
+
+292
+00:18:43,273 --> 00:18:44,063
+Your turn.
+
+293
+00:18:44,513 --> 00:18:48,857
+A measurement has a standard deviation of
+twelve. You average thirty-six
+
+294
+00:18:48,857 --> 00:18:52,235
+measurements. What is the standard error
+of the average?
+
+295
+00:18:52,685 --> 00:18:53,624
+Pause and think.
+
+296
+00:18:54,074 --> 00:18:54,671
+Two.
+
+297
+00:18:55,121 --> 00:19:00,054
+The square root of thirty-six is six, and
+twelve divided by six is two. One
+
+298
+00:19:00,054 --> 00:19:05,447
+measurement is typically off by twelve.
+The average of thirty-six is typically off
+
+299
+00:19:05,447 --> 00:19:06,236
+by only two.
+
+300
+00:19:07,386 --> 00:19:09,050
+Lesson 5. Correlation.
+
+301
+00:19:09,500 --> 00:19:14,956
+So far, we looked at one column at a time.
+Models are about relationships between
+
+302
+00:19:14,956 --> 00:19:15,495
+columns.
+
+303
+00:19:16,645 --> 00:19:21,408
+Here is the data from Unit 5: five
+students, their hours of study, and their
+
+304
+00:19:21,408 --> 00:19:26,422
+test scores. Each point is one student.
+This kind of picture is called a scatter
+
+305
+00:19:26,422 --> 00:19:26,735
+plot.
+
+306
+00:19:27,185 --> 00:19:31,863
+The points climb from the lower left to
+the upper right. More hours go with higher
+
+307
+00:19:31,863 --> 00:19:32,263
+scores.
+
+308
+00:19:32,713 --> 00:19:34,675
+And they sit almost on a straight line.
+
+309
+00:19:35,125 --> 00:19:40,704
+Correlation turns that picture into one
+number, written r. For this data, r is
+
+310
+00:19:40,704 --> 00:19:43,851
+zero point nine nine six. Very close to
+one.
+
+311
+00:19:45,001 --> 00:19:48,179
+The correlation is always between minus
+one and one.
+
+312
+00:19:48,629 --> 00:19:52,939
+Near plus one: when one variable goes up,
+the other goes up, along a line.
+
+313
+00:19:53,389 --> 00:19:58,002
+Near minus one: when one goes up, the
+other goes down. Hours of television
+
+314
+00:19:58,002 --> 00:19:59,810
+against test scores, perhaps.
+
+315
+00:20:00,260 --> 00:20:04,804
+Near zero: no straight-line relationship.
+Shoe size against test scores.
+
+316
+00:20:05,254 --> 00:20:08,433
+The sign gives the direction. The size
+gives the strength.
+
+317
+00:20:09,583 --> 00:20:15,199
+The recipe uses z-scores. Standardise both
+variables. Multiply the two z-scores of
+
+318
+00:20:15,199 --> 00:20:18,692
+each example. Then take the mean of those
+products.
+
+319
+00:20:19,142 --> 00:20:23,931
+If both values tend to be above their
+means together, and below together, the
+
+320
+00:20:23,931 --> 00:20:26,481
+products are positive, and r is positive.
+
+321
+00:20:26,931 --> 00:20:31,901
+If one tends to be above when the other is
+below, the products are negative, and so
+
+322
+00:20:31,901 --> 00:20:32,200
+is r.
+
+323
+00:20:33,350 --> 00:20:36,678
+Correlation is useful in AI, and it is
+also a trap.
+
+324
+00:20:37,128 --> 00:20:41,878
+It is useful for choosing features. A
+feature that is strongly correlated with
+
+325
+00:20:41,878 --> 00:20:46,993
+the target will help a model. Two features
+that are almost perfectly correlated with
+
+326
+00:20:46,993 --> 00:20:49,672
+each other carry the same information
+twice.
+
+327
+00:20:50,122 --> 00:20:53,023
+The trap is this: correlation is not
+causation.
+
+328
+00:20:53,473 --> 00:20:58,855
+Ice cream sales and drowning accidents are
+correlated. Ice cream does not cause
+
+329
+00:20:58,855 --> 00:21:01,239
+drowning. Both rise in hot weather.
+
+330
+00:21:01,689 --> 00:21:07,003
+A model only ever learns correlations. It
+will happily use a pattern that holds in
+
+331
+00:21:07,003 --> 00:21:11,993
+the training data for the wrong reason.
+Spotting those is the engineer's job.
+
+332
+00:21:13,143 --> 00:21:18,368
+Let's work through an example. There are
+four data points. x is one, two, three,
+
+333
+00:21:18,368 --> 00:21:20,524
+four. y is two, four, five, nine.
+
+334
+00:21:20,974 --> 00:21:23,043
+We'll compute the correlation by hand.
+
+335
+00:21:24,193 --> 00:21:25,175
+Step by step.
+
+336
+00:21:25,625 --> 00:21:30,830
+x has a mean of two point five, and a
+standard deviation of one point one two.
+
+337
+00:21:30,830 --> 00:21:36,369
+So its z-scores are minus one point three
+four, minus zero point four five, and the
+
+338
+00:21:36,369 --> 00:21:38,105
+same two with a plus sign.
+
+339
+00:21:38,555 --> 00:21:43,802
+y has a mean of five, and a standard
+deviation of two point five five. Its
+
+340
+00:21:43,802 --> 00:21:49,616
+z-scores are minus one point one eight,
+minus zero point three nine, zero, and one
+
+341
+00:21:49,616 --> 00:21:50,821
+point five seven.
+
+342
+00:21:51,271 --> 00:21:57,132
+Multiply each pair. One point five eight,
+zero point one eight, zero, and two point
+
+343
+00:21:57,132 --> 00:22:02,215
+one. Every product is positive or zero:
+the two variables rise together.
+
+344
+00:22:02,665 --> 00:22:07,374
+The mean of the products is zero point
+nine six five. A strong positive
+
+345
+00:22:07,374 --> 00:22:08,169
+correlation.
+
+346
+00:22:09,319 --> 00:22:10,514
+Here is the program.
+
+347
+00:22:10,964 --> 00:22:14,633
+Both variables are standardised, exactly
+as in Lesson 3.
+
+348
+00:22:15,083 --> 00:22:16,619
+The products of the z-scores.
+
+349
+00:22:17,069 --> 00:22:19,480
+Their mean is zero point nine six five.
+
+350
+00:22:19,930 --> 00:22:25,492
+And NumPy's own function, corr coef,
+agrees. It returns a small table, and we
+
+351
+00:22:25,492 --> 00:22:27,674
+read the entry for x against y.
+
+352
+00:22:28,824 --> 00:22:34,029
+The result: r is zero point nine six five.
+A strong positive correlation.
+
+353
+00:22:34,479 --> 00:22:38,703
+A tip. Always draw the scatter plot as
+well. One number can hide a lot.
+
+354
+00:22:39,153 --> 00:22:44,717
+Another tip. r only measures straight-line
+relationships. A perfect curve, such as a
+
+355
+00:22:44,717 --> 00:22:47,367
+U shape, can have a correlation of zero.
+
+356
+00:22:48,517 --> 00:22:49,839
+Three mistakes to avoid.
+
+357
+00:22:50,289 --> 00:22:52,977
+First, reading a correlation as cause and
+effect.
+
+358
+00:22:53,427 --> 00:22:58,383
+Second, trusting r from a handful of
+points. With four points, as here, it is
+
+359
+00:22:58,383 --> 00:23:00,958
+only a rough estimate. That is Lesson 4.
+
+360
+00:23:01,408 --> 00:23:05,611
+Third, letting a single outlier create a
+correlation, or destroy one.
+
+361
+00:23:06,761 --> 00:23:07,550
+Your turn.
+
+362
+00:23:08,000 --> 00:23:13,238
+As the temperature rises, a shop sells
+fewer cups of hot chocolate. Is the
+
+363
+00:23:13,238 --> 00:23:18,901
+correlation positive, negative, or near
+zero? And can r be minus one point five?
+
+364
+00:23:19,351 --> 00:23:20,290
+Pause and think.
+
+365
+00:23:20,740 --> 00:23:21,871
+Negative. And no.
+
+366
+00:23:22,321 --> 00:23:27,913
+One variable goes up while the other goes
+down, so r is negative. And r is always
+
+367
+00:23:27,913 --> 00:23:33,435
+between minus one and one. A value outside
+that range means a calculation error.
+
+368
+00:23:34,585 --> 00:23:38,148
+Now let's put Unit 7 together with one
+complete program.
+
+369
+00:23:38,598 --> 00:23:43,569
+It takes a small, messy dataset, and gets
+it ready for a model. This is the first
+
+370
+00:23:43,569 --> 00:23:47,067
+thing a machine learning engineer does
+with any new data.
+
+371
+00:23:48,217 --> 00:23:53,219
+Here is the problem. We have eight houses.
+For each one, we know its size in square
+
+372
+00:23:53,219 --> 00:23:58,222
+metres, its age in years, and its price in
+thousands. We want to predict the price.
+
+373
+00:23:58,222 --> 00:24:00,271
+But first, we must check the data.
+
+374
+00:24:00,721 --> 00:24:05,690
+The plan has four steps. First, compare
+the mean and the median of the price. That
+
+375
+00:24:05,690 --> 00:24:06,417
+is Lesson 1.
+
+376
+00:24:06,867 --> 00:24:11,411
+Second, compute z-scores, and remove any
+outlier. Lessons 2 and 3.
+
+377
+00:24:11,861 --> 00:24:16,063
+Third, measure how each feature correlates
+with the price. Lesson 5.
+
+378
+00:24:16,513 --> 00:24:20,268
+Fourth, standardise the features, so that
+a model can train on them.
+
+379
+00:24:20,718 --> 00:24:24,814
+And all along, remember Lesson 4: eight
+houses is a tiny sample.
+
+380
+00:24:25,964 --> 00:24:30,231
+Step one. Each row of the array is one
+house: size, age, price.
+
+381
+00:24:30,681 --> 00:24:32,302
+The price is the last column.
+
+382
+00:24:32,752 --> 00:24:37,791
+Its mean is three hundred and twenty-one.
+Its median is two hundred and fifty-six.
+
+383
+00:24:37,791 --> 00:24:40,987
+That is a big gap. Something is pulling
+the mean up.
+
+384
+00:24:42,137 --> 00:24:44,419
+Step two. The z-score of every price.
+
+385
+00:24:44,869 --> 00:24:49,766
+Seven of them are between minus one and
+plus one. But the seventh house has a
+
+386
+00:24:49,766 --> 00:24:54,854
+z-score of two point six. Its price is
+nine hundred, for a house of seventy-five
+
+387
+00:24:54,854 --> 00:24:58,352
+square metres. That is almost certainly a
+typing error.
+
+388
+00:24:58,802 --> 00:25:04,420
+This line keeps only the rows whose
+z-score is below two in size. Seven houses
+
+389
+00:25:04,420 --> 00:25:04,925
+remain.
+
+390
+00:25:06,075 --> 00:25:08,635
+Here is the complete program, and a real
+run.
+
+391
+00:25:09,085 --> 00:25:14,385
+The first two lines of output are the ones
+we just saw: the mean and the median, and
+
+392
+00:25:14,385 --> 00:25:16,594
+the largest z-score, two point six.
+
+393
+00:25:17,044 --> 00:25:21,882
+After the outlier is removed, the loop
+takes each feature in turn. It prints its
+
+394
+00:25:21,882 --> 00:25:24,361
+mean, and its correlation with the price.
+
+395
+00:25:24,811 --> 00:25:30,682
+Size has a correlation of zero point nine
+seven with the price. Bigger houses cost
+
+396
+00:25:30,682 --> 00:25:36,552
+more, almost along a line. Age has minus
+zero point five one: older houses tend to
+
+397
+00:25:36,552 --> 00:25:38,699
+be cheaper, but less reliably.
+
+398
+00:25:39,149 --> 00:25:44,324
+Then the two feature columns are
+standardised, each with its own mean and
+
+399
+00:25:44,324 --> 00:25:48,152
+standard deviation. Axis zero means:
+column by column.
+
+400
+00:25:48,602 --> 00:25:54,030
+The first two rows are now z-scores. And
+both columns have a standard deviation of
+
+401
+00:25:54,030 --> 00:25:59,525
+one. The data is clean, understood, and on
+a common scale. It is ready for a model.
+
+402
+00:26:00,675 --> 00:26:02,723
+Look at what a few statistics told us.
+
+403
+00:26:03,173 --> 00:26:06,799
+The gap between the mean and the median
+said: check for outliers.
+
+404
+00:26:07,249 --> 00:26:12,169
+The z-scores found the bad row. With it,
+the correlation between size and price
+
+405
+00:26:12,169 --> 00:26:14,161
+would have been badly distorted.
+
+406
+00:26:14,611 --> 00:26:17,918
+The correlations said which feature
+matters most: size.
+
+407
+00:26:18,368 --> 00:26:23,748
+And standardising put square metres and
+years on the same scale. In real projects,
+
+408
+00:26:23,748 --> 00:26:28,865
+this stage is called exploratory data
+analysis. Skipping it is the most common
+
+409
+00:26:28,865 --> 00:26:30,571
+reason that a model fails.
+
+410
+00:26:31,721 --> 00:26:33,577
+Here are the key terms from this unit.
+
+411
+00:26:34,027 --> 00:26:37,355
+The mean is the average, and the median is
+the middle value.
+
+412
+00:26:37,805 --> 00:26:41,346
+The standard deviation is the typical
+distance from the mean.
+
+413
+00:26:41,796 --> 00:26:46,999
+The normal distribution is the bell curve:
+sixty-eight percent within one standard
+
+414
+00:26:46,999 --> 00:26:49,156
+deviation, ninety-five within two.
+
+415
+00:26:49,606 --> 00:26:52,571
+A z-score counts standard deviations from
+the mean.
+
+416
+00:26:53,021 --> 00:26:57,160
+The standard error is how far a sample
+mean typically is from the truth.
+
+417
+00:26:57,610 --> 00:27:02,260
+And the correlation measures how two
+variables move together, from minus one to
+
+418
+00:27:02,260 --> 00:27:02,495
+one.
+
+419
+00:27:03,645 --> 00:27:05,629
+Here is Unit 7 in four lines.
+
+420
+00:27:06,079 --> 00:27:10,922
+The mean and the median give the centre.
+The standard deviation gives the spread.
+
+421
+00:27:11,372 --> 00:27:13,975
+Z-scores put every feature on the same
+scale.
+
+422
+00:27:14,425 --> 00:27:18,798
+A dataset is a sample, and its error
+shrinks with the square root of its size.
+
+423
+00:27:19,248 --> 00:27:23,024
+And correlation measures a relationship,
+but never proves a cause.
+
+424
+00:27:24,174 --> 00:27:25,710
+One last question for you.
+
+425
+00:27:26,160 --> 00:27:30,962
+A feature has a mean of fifty, and a
+standard deviation of five. One value is
+
+426
+00:27:30,962 --> 00:27:34,267
+seventy. What is its z-score? And would
+you check it?
+
+427
+00:27:34,717 --> 00:27:35,655
+Pause and think.
+
+428
+00:27:36,105 --> 00:27:38,111
+The z-score is four. Yes, check it.
+
+429
+00:27:38,561 --> 00:27:43,519
+Seventy is twenty above the mean, which is
+four standard deviations. In a normal
+
+430
+00:27:43,519 --> 00:27:48,540
+distribution, that happens less than once
+in ten thousand values. It is either an
+
+431
+00:27:48,540 --> 00:27:51,019
+error, or something worth knowing about.
+
+432
+00:27:52,169 --> 00:27:56,945
+That's Unit 7 of Math for AI. You can now
+look at a dataset, and say what is
+
+433
+00:27:56,945 --> 00:27:59,551
+typical, what varies, and what is strange.
+
+434
+00:28:00,001 --> 00:28:02,881
+If this helped, subscribe to Sigma AI
+Academy.
+
+435
+00:28:03,331 --> 00:28:08,229
+Next, in Unit 8, we bring the whole course
+together, with the math inside a neural
+
+436
+00:28:08,229 --> 00:28:08,707
+network.
+
