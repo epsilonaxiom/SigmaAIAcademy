@@ -1,0 +1,82 @@
+Build your first real neural networks with PyTorch's building blocks. Learn how nn.Linear packages a whole layer of neurons with its weights and biases, why activation functions such as ReLU, sigmoid and tanh are what make a network more than one straight line, how nn.Sequential stacks layers into a network and how to count its parameters, how to write your own model as an nn.Module class with a forward method, and how softmax turns a network's raw scores (logits) into probabilities. Every lesson is followed by a step-by-step worked example with a trace table, tips and a practice question, and the video ends with one complete program that builds a three-layer network for handwritten digits and runs 1,797 images through it. Every program shown has been run, and its real output is on screen.
+
+Course: Deep Learning and Neural Networks · Unit 2: Building Neural Networks
+Previous: Deep Learning and Neural Networks, Unit 1: Tensors and Automatic Differentiation
+Next: Deep Learning and Neural Networks, Unit 3: Training a Network
+
+0:00 Introduction
+0:46 Lesson 1: Layers as objects
+0:59 nn.Linear
+1:35 Why random?
+2:10 Using a layer
+2:33 Worked example: one nn.Linear layer
+2:44 Building the layer
+3:04 Calling the layer
+3:38 Step by step
+4:07 Result and tips
+4:23 Common mistakes
+4:40 Your turn
+5:01 Lesson 2: Activation functions
+5:16 The problem
+5:51 Three activation functions
+6:24 When to use which
+7:00 Worked example: is the network still a line?
+7:20 Three activations
+7:53 With and without ReLU
+8:32 Step by step
+9:07 Result and tips
+9:23 Common mistakes
+9:45 Your turn
+10:03 Lesson 3: Stacking layers
+10:14 nn.Sequential
+10:37 The matching rule
+11:07 Width and depth
+11:48 Worked example: a network for the digits
+12:00 Building and inspecting
+12:31 Counting, and a forward pass
+12:53 Step by step
+13:23 Result and tips
+13:46 Common mistakes
+14:03 Your turn
+14:29 Lesson 4: Your own model class
+14:43 The pattern
+15:16 Two surprises
+15:51 Sequential or class?
+16:16 Worked example: the same network, as a class
+16:29 The class
+17:00 Using the class
+17:29 Step by step
+17:57 Result and tips
+18:14 Common mistakes
+18:34 Your turn
+18:59 Lesson 5: Scores to probabilities
+19:38 Softmax
+20:05 Worked example: softmax by hand and in code
+20:16 Softmax in PyTorch
+20:45 Step by step
+21:17 Where softmax goes
+21:49 Result and tips
+22:07 Common mistakes
+22:28 Your turn
+22:51 Putting it all together: a network for digits
+23:29 The architecture
+24:00 Part 1: data and model
+24:23 Part 2: build and count
+24:47 Part 3: predictions
+25:25 Reading the result
+26:05 Unit 2 in four lines
+26:25 Your turn
+
+Deep Learning and Neural Networks, the complete course (8 units):
+• Unit 1: Tensors and Automatic Differentiation
+▶ Unit 2: Building Neural Networks  (you are here)
+• Unit 3: Training a Network
+• Unit 4: Batches, Optimizers and Learning Rates
+• Unit 5: Regularizing Deep Networks
+• Unit 6: Convolutional Neural Networks
+• Unit 7: Sequences, Embeddings and Attention
+• Unit 8: A Complete Deep Learning Project
+Follow the whole course in order in the "Deep Learning and Neural Networks (Full Course)" playlist.
+
+Sigma AI Academy teaches artificial intelligence from the ground up: what AI is, how machine learning and neural networks work, large language models, and how to build with AI.
+#DeepLearning #PyTorch #NeuralNetworks
