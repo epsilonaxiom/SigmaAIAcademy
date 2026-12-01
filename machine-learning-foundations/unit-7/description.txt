@@ -1,0 +1,78 @@
+Two ideas built on one simple measurement: distance. Learn how k-nearest neighbors classifies a new example by a vote among the closest training examples, why the choice of k and the scaling of the features decide whether it works, how unsupervised learning differs from everything in the course so far, how the k-means algorithm finds groups in data that has no labels by repeating two steps, and how the elbow method helps you choose the number of clusters. Every lesson is followed by a step-by-step worked example with a trace table, tips and a practice question, and the video ends with one complete scikit-learn program that first discovers three groups of wine without any labels, then classifies wines with a tuned nearest-neighbors model. Every program shown has been run, and its real output is on screen.
+
+Course: Machine Learning Foundations · Unit 7: Nearest Neighbors and Clustering
+Previous: Machine Learning Foundations, Unit 6: Decision Trees and Random Forests
+Next: Machine Learning Foundations, Unit 8: A Complete Machine Learning Project
+
+0:00 Introduction
+0:46 Lesson 1: k-nearest neighbors
+0:58 A vote among neighbours
+1:31 Distance
+1:52 A lazy learner
+2:16 Worked example: classify one point
+2:28 Step by step
+3:10 The program
+3:38 With scikit-learn
+3:58 Result and tips
+4:16 Common mistakes
+4:35 Your turn
+5:01 Lesson 2: Choosing k, and scaling
+5:44 Scaling
+6:20 Worked example: the effect of scaling
+6:31 The scales
+6:57 Raw against scaled
+7:36 Step by step
+8:13 Result and tips
+8:33 Common mistakes
+8:54 Your turn
+9:23 Lesson 3: The k-means algorithm
+9:33 Two families
+10:08 Why cluster?
+10:33 The algorithm
+11:00 Worked example: k-means by hand
+11:16 Step by step
+12:05 The program
+12:34 Result and tips
+12:57 Common mistakes
+13:25 Your turn
+13:52 Lesson 4: k-means in scikit-learn
+14:25 Worked example: cluster the iris flowers
+14:40 The program
+15:12 The three clusters
+15:33 Checking against the species
+16:07 Step by step
+16:38 Result and tips
+16:55 Common mistakes
+17:22 Your turn
+17:50 Lesson 5: How many clusters?
+18:01 Inertia
+18:26 The elbow
+18:57 A guide, not a proof
+19:24 Worked example: find the elbow
+19:35 The program
+19:59 Step by step
+20:35 Result and tips
+20:49 Common mistakes
+21:08 Your turn
+21:30 Putting Unit 7 together: wines, twice
+22:12 Part 1: discover
+22:48 Part 2: classify
+23:24 Part 3: one wine
+24:01 Two methods
+24:33 Key terms from Unit 7
+24:59 Unit 7 in four lines
+25:18 Your turn
+
+Machine Learning Foundations, the complete course (8 units):
+• Unit 1: How Machines Learn from Data
+• Unit 2: Linear Regression
+• Unit 3: Classification and Logistic Regression
+• Unit 4: Evaluating Models
+• Unit 5: Overfitting and Regularization
+• Unit 6: Decision Trees and Random Forests
+▶ Unit 7: Nearest Neighbors and Clustering  (you are here)
+• Unit 8: A Complete Machine Learning Project
+Follow the whole course in order in the "Machine Learning Foundations (Full Course)" playlist.
+
+Sigma AI Academy teaches artificial intelligence from the ground up: what AI is, how machine learning and neural networks work, large language models, and how to build with AI.
+#MachineLearning #Clustering #AI
