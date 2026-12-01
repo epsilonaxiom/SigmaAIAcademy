@@ -1621,7 +1621,7 @@ Their mean is zero point nine six five.
 
 350
 00:22:19,930 --> 00:22:25,492
-And NumPy's own function, corr coef,
+And NumPy's own function, corrcoef,
 agrees. It returns a small table, and we
 
 351
