@@ -1,0 +1,91 @@
+Start the math behind artificial intelligence from the very beginning. Learn to read the notation used in every AI paper and course: variables, subscripts and the sigma sign for sums. See what a function is and why every AI model is one, how a straight line y = wx + b is described by a weight and a bias, how squares, exponentials and logarithms behave, and how the two most famous activation functions, ReLU and sigmoid, turn a line into a neuron. Every lesson is followed by a step-by-step worked example with a trace table, tips and a practice question, and the video ends with one complete Python program that measures which of two models fits real data best. Every program shown has been run, and its real output is on screen.
+
+Course: Math for AI · Unit 1: Numbers, Functions and Graphs
+Previous: Python Programming for AI, Unit 8: Your First Machine Learning Model
+Next: Math for AI, Unit 2: Vectors
+
+0:00 Introduction
+0:45 Lesson 1: Numbers and notation
+0:56 Everything becomes numbers
+1:37 Reading the notation
+2:06 The sigma sign
+2:28 Sigma in Python
+2:55 Worked example: a weighted sum
+3:21 The program
+3:46 Step by step
+4:06 Result and tips
+4:24 Common mistakes
+4:48 Your turn
+5:11 Lesson 2: Functions
+5:22 A function is a machine
+5:44 Reading f(x)
+6:14 A function in Python
+6:40 More than one input
+7:07 A model is a function
+7:37 Inputs and parameters
+8:02 Worked example: a taxi fare
+8:17 The program
+8:46 Step by step
+9:06 Result and tips
+9:25 Common mistakes
+9:44 Your turn
+10:03 Lesson 3: Graphs and straight lines
+10:42 Slope and intercept
+11:15 Changing the slope
+11:40 Weight and bias
+12:08 A line in NumPy
+12:29 Worked example: the line through two points
+12:47 The program
+13:18 Step by step
+13:44 Result and tips
+14:04 Common mistakes
+14:23 Your turn
+14:46 Lesson 4: Squares, exponentials, logarithms
+15:00 The square: y = x²
+15:33 The exponential: y = 2ˣ
+16:09 Line, square, exponential
+16:32 The logarithm: y = log(x)
+17:13 Curves in NumPy
+17:37 Worked example: doubling every day
+17:54 The program
+18:27 Step by step
+18:55 Result and tips
+19:14 Common mistakes
+19:39 Your turn
+19:55 Lesson 5: The functions inside AI
+20:08 Why networks need curves
+20:37 ReLU: keep the positive part
+21:04 Sigmoid: squeeze into 0 to 1
+21:38 ReLU and sigmoid in NumPy
+22:05 A neuron: two functions in a row
+22:35 Worked example: one neuron, by hand
+22:54 The program
+23:25 Step by step
+23:51 Result and tips
+24:13 Common mistakes
+24:34 Your turn
+25:01 Putting Unit 1 together: which line fits best?
+25:15 The problem
+25:50 Step 1: the data
+26:10 Step 3: the error
+26:37 Step 4: compare
+26:48 The complete program
+27:18 The two models as a graph
+27:37 The same idea in modern AI
+28:13 Key terms from Unit 1
+28:38 Unit 1 in four lines
+29:04 Your turn
+
+Math for AI, the complete course (8 units):
+▶ Unit 1: Numbers, Functions and Graphs  (you are here)
+• Unit 2: Vectors
+• Unit 3: Matrices
+• Unit 4: Derivatives and Slopes
+• Unit 5: Gradients and Gradient Descent
+• Unit 6: Probability
+• Unit 7: Statistics and Distributions
+• Unit 8: The Math Inside a Neural Network
+Follow the whole course in order in the "Math for AI (Full Course)" playlist.
+
+Sigma AI Academy teaches artificial intelligence from the ground up: what AI is, how machine learning and neural networks work, large language models, and how to build with AI.
+#MathForAI #MachineLearning #AI

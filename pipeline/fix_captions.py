@@ -7,7 +7,8 @@ R = [(r"\b([Xx]|y)\s+(train|test)\b", r"\1_\2"), (r"\b[Tt]rain\s+test\s+split\b"
      (r"\b[Ii]s\s+n\s+a\b", "isna"), (r"\b[Dd]rop\s+n\s+a\b", "dropna"), (r"\b[Ff]ill\s+n\s+a\b", "fillna"), (r"\bn\s+unique\b", "nunique"),
      (r"\bs\s+t\s+r\b", "str"), (r"\bs\s+t\s+d\b", "std"), (r"\bd\s+f\b", "df"), (r"\b[Pp]\s+d\b", "pd"), (r"\b[Nn]an\b", "NaN"),
      (r"\b[Nn]\s+p\b", "np"), (r"\b[Dd]\s+types?\b", "dtype"), (r"\b[Aa]rg\s+max\b", "argmax"), (r"\blin\s+space\b", "linspace"),
-     (r"\b[Gg]roup\s+by\b", "groupby"), (r"\b[Dd]ata\s+frames?\b", "DataFrame"), (r"\b(np|pd)\s+dot\s+(\w+)", r"\1.\2"), (r"\bscikit\s+learn\b", "scikit-learn")]
+     (r"\b[Gg]roup\s+by\b", "groupby"), (r"\b[Dd]ata\s+frames?\b", "DataFrame"), (r"\b(np|pd)\s+dot\s+(\w+)", r"\1.\2"), (r"\bscikit\s+learn\b", "scikit-learn"),
+     (r"\b[Rr]ay[- ]loo\b", "ReLU")]
 p = sys.argv[1]; t = open(p).read(); n0 = t.count("-->")
 for a, b in R:
     t, n = re.subn(a, b, t)

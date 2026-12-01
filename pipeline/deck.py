@@ -186,6 +186,64 @@ class Deck(Scene):
                 nn.move_to([0, s.get("note_y", -3.25), 0])
                 an += ([FadeOut(note)] if note else []) + [FadeIn(nn)]; note = nn
             if an: self.play(*an, run_time=0.5)
+    def k_plot(self, s):
+        """xr/yr [min, max, tick]; curves [{f: "expr in x", label?, col?, dom?: [a, b]}]; points [{p: [x, y], label?, col?, dir?}];
+        segs [{a, b, col?}]; steps[i] at sentence i: {curves: [idx], points: [idx], segs: [idx], note: text}; show0: {curves, points}"""
+        import math
+        self.head(s)
+        xr, yr = s["xr"], s["yr"]
+        ax = Axes(x_range=xr, y_range=yr, x_length=s.get("xl", 8.0), y_length=s.get("yl", 4.8), tips=False,
+                  axis_config=dict(color=MUTED, stroke_width=3, include_numbers=False, tick_size=0.07))
+        ax.move_to([s.get("x", -2.2), s.get("y", -0.65), 0])
+        fmt = lambda v: str(int(round(v))) if abs(v - round(v)) < 1e-9 else f"{v:g}"
+        deco = VGroup(); o = xr[0] <= 0 <= xr[1] and yr[0] <= 0 <= yr[1]
+        xs = s.get("xticks", [round(float(v), 6) for v in np.arange(xr[0], xr[1] + 1e-9, xr[2])]); ys = s.get("yticks", [round(float(v), 6) for v in np.arange(yr[0], yr[1] + 1e-9, yr[2])])
+        ybase = 0 if yr[0] <= 0 <= yr[1] else yr[0]; xbase = 0 if xr[0] <= 0 <= xr[1] else xr[0]
+        for v in xs:
+            if abs(v) < 1e-9 and o: continue
+            deco.add(txt(fmt(v), 0.34, MUTED).next_to(ax.c2p(v, ybase), DOWN, buff=0.14))
+        for v in ys:
+            if abs(v) < 1e-9 and o: continue
+            deco.add(txt(fmt(v), 0.34, MUTED).next_to(ax.c2p(xbase, v), LEFT, buff=0.14))
+        if s.get("grid", True):
+            for v in xs: deco.add(Line(ax.c2p(v, yr[0]), ax.c2p(v, yr[1]), color=MUTED, stroke_width=1, stroke_opacity=0.22))
+            for v in ys: deco.add(Line(ax.c2p(xr[0], v), ax.c2p(xr[1], v), color=MUTED, stroke_width=1, stroke_opacity=0.22))
+        if s.get("xlabel"): deco.add(txt(s["xlabel"], 0.4, INK).next_to(ax.c2p(xr[1], ybase), RIGHT, buff=0.15))
+        if s.get("ylabel"): deco.add(txt(s["ylabel"], 0.4, INK).next_to(ax.c2p(xbase, yr[1]), UP, buff=0.12))
+        env = lambda x: {"x": x, "np": np, "math": math}
+        C = []; leg = VGroup()
+        for k, c in enumerate(s.get("curves", [])):
+            col = PAL[c.get("col", k) % len(PAL)]; d = c.get("dom", [xr[0], xr[1]])
+            g = ax.plot(lambda x, f=c["f"]: float(eval(f, env(x))), x_range=[d[0], d[1], (d[1] - d[0]) / 200], color=col, stroke_width=5)
+            lb = VGroup()
+            if c.get("label"):
+                lb = VGroup(Line(ORIGIN, RIGHT * 0.5, color=col, stroke_width=6), para(c["label"], 0.46, INK, 22)).arrange(RIGHT, buff=0.2); leg.add(lb)
+            C.append((g, lb))
+        leg.arrange(DOWN, aligned_edge=LEFT, buff=0.35)
+        if len(leg): fitw(leg, 4.0); leg.move_to([s.get("lx", 4.3), s.get("ly", 0.3), 0])
+        Pm = []
+        for k, p in enumerate(s.get("points", [])):
+            col = PAL[p.get("col", 1) % len(PAL)]
+            g = VGroup(Dot(ax.c2p(*p["p"]), radius=0.1, color=col).set_z_index(3))
+            if p.get("label"): g.add(txt(p["label"], 0.38, col, weight=BOLD).next_to(g[0], {"U": UP, "D": DOWN, "L": LEFT, "R": RIGHT, "UR": UR, "UL": UL, "DR": DR, "DL": DL}[p.get("dir", "UR")], buff=0.1).set_z_index(3))
+            Pm.append(g)
+        Sg = [DashedLine(ax.c2p(*sg["a"]), ax.c2p(*sg["b"]), color=PAL[sg.get("col", 1) % len(PAL)], stroke_width=4, dash_length=0.1) for sg in s.get("segs", [])]
+        self.play(Create(ax), FadeIn(deco), run_time=0.8)
+        s0 = s.get("show0", {})
+        an0 = [Create(C[k][0]) for k in s0.get("curves", [])] + [FadeIn(C[k][1]) for k in s0.get("curves", [])] + [FadeIn(Pm[k]) for k in s0.get("points", [])]
+        if an0: self.play(*an0, run_time=0.8)
+        note = None
+        for i, st in enumerate(s.get("steps", [])):
+            if not st or i >= len(self.cue): continue
+            self.until(max(0.0, self.cue[i] - 0.1)); an = []
+            for k in st.get("curves", []): an += [Create(C[k][0]), FadeIn(C[k][1])]
+            for k in st.get("points", []): an.append(FadeIn(Pm[k], scale=1.3))
+            for k in st.get("segs", []): an.append(Create(Sg[k]))
+            if st.get("note"):
+                nn = para(st["note"], 0.5, ON, 24)
+                fitw(nn, 4.0); nn.move_to([s.get("lx", 4.3), s.get("ny", -2.2), 0])
+                an += ([FadeOut(note)] if note else []) + [FadeIn(nn)]; note = nn
+            if an: self.play(*an, run_time=0.7)
     def k_timeline(self, s):
         self.head(s)
         pts = s["points"]; n = len(pts)
