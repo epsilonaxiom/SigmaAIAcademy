@@ -1,0 +1,2023 @@
+1
+00:00:00,000 --> 00:00:02,048
+Welcome to Sigma AI Academy.
+
+2
+00:00:02,498 --> 00:00:07,263
+This is Deep Learning and Neural Networks,
+Unit 1: tensors and automatic
+
+3
+00:00:07,263 --> 00:00:08,322
+differentiation.
+
+4
+00:00:08,772 --> 00:00:12,932
+In Math for AI, you built a tiny neural
+network by hand, and worked out every
+
+5
+00:00:12,932 --> 00:00:17,412
+gradient with the chain rule. That teaches
+the idea, but nobody builds real networks
+
+6
+00:00:17,412 --> 00:00:21,785
+that way. A modern network has millions of
+weights. In this course, you'll use
+
+7
+00:00:21,785 --> 00:00:26,212
+PyTorch, one of the tools that researchers
+and engineers use every day, and it starts
+
+8
+00:00:26,212 --> 00:00:27,012
+with two ideas.
+
+9
+00:00:27,462 --> 00:00:31,302
+First, the tensor: the object that holds
+every number in a network.
+
+10
+00:00:31,752 --> 00:00:34,952
+Then the operations that run a whole layer
+in one line.
+
+11
+00:00:35,402 --> 00:00:38,261
+You'll meet autograd, which computes
+gradients for you.
+
+12
+00:00:38,711 --> 00:00:41,996
+You'll write the gradient descent loop
+that trains every model.
+
+13
+00:00:42,446 --> 00:00:44,878
+And you'll turn a real dataset into
+tensors.
+
+14
+00:00:45,328 --> 00:00:49,275
+After each lesson, we work through an
+example together, step by step.
+
+15
+00:00:50,425 --> 00:00:51,811
+Lesson 1. Tensors.
+
+16
+00:00:52,261 --> 00:00:57,284
+Everything in deep learning is a tensor:
+the data going in, the weights inside, and
+
+17
+00:00:57,284 --> 00:00:58,917
+the predictions coming out.
+
+18
+00:01:00,067 --> 00:01:04,743
+A tensor is an array of numbers with a
+number of dimensions. You know the first
+
+19
+00:01:04,743 --> 00:01:05,571
+three already.
+
+20
+00:01:06,021 --> 00:01:11,099
+A single number is a tensor with zero
+dimensions. It is also called a scalar.
+
+21
+00:01:11,549 --> 00:01:14,215
+A row of numbers is a vector: one
+dimension.
+
+22
+00:01:14,665 --> 00:01:17,545
+A table of numbers is a matrix: two
+dimensions.
+
+23
+00:01:17,995 --> 00:01:22,612
+And a tensor can go further. A colour
+image has three dimensions: colour
+
+24
+00:01:22,612 --> 00:01:27,614
+channel, height, and width. A batch of
+images has four. The word tensor simply
+
+25
+00:01:27,614 --> 00:01:29,281
+covers all of these cases.
+
+26
+00:01:30,431 --> 00:01:35,802
+If a tensor is just an array, why not keep
+using NumPy? PyTorch tensors add two
+
+27
+00:01:35,802 --> 00:01:36,255
+things.
+
+28
+00:01:36,705 --> 00:01:41,515
+First, they can record how they were
+computed, so that gradients come for free.
+
+29
+00:01:41,515 --> 00:01:42,550
+That is lesson 3.
+
+30
+00:01:43,000 --> 00:01:47,747
+Second, the same code can run on a
+graphics card, which makes large networks
+
+31
+00:01:47,747 --> 00:01:49,059
+tens of times faster.
+
+32
+00:01:49,509 --> 00:01:54,653
+Apart from that, they feel almost the
+same. Indexing, slicing, and most function
+
+33
+00:01:54,653 --> 00:01:58,447
+names match what you learned in Python
+Programming for AI.
+
+34
+00:01:58,897 --> 00:02:03,989
+In this course, every program runs on an
+ordinary processor, so you can follow
+
+35
+00:02:03,989 --> 00:02:05,425
+along on any computer.
+
+36
+00:02:06,575 --> 00:02:10,266
+Every tensor has three properties that you
+will check again and again.
+
+37
+00:02:10,716 --> 00:02:15,824
+The shape: how many entries along each
+dimension. A table with two rows and three
+
+38
+00:02:15,824 --> 00:02:17,905
+columns has the shape two, three.
+
+39
+00:02:18,355 --> 00:02:23,472
+The data type. Decimal numbers are stored
+as float32 by default. Whole
+
+40
+00:02:23,472 --> 00:02:27,358
+numbers, such as class labels, are stored
+as int64.
+
+41
+00:02:27,808 --> 00:02:32,722
+And whether it requires a gradient. That
+switch is off by default. You'll turn it
+
+42
+00:02:32,722 --> 00:02:33,632
+on in lesson 3.
+
+43
+00:02:34,082 --> 00:02:38,531
+When a deep learning program fails, the
+cause is very often a wrong shape.
+
+44
+00:02:38,531 --> 00:02:41,357
+Printing the shape is the first debugging
+step.
+
+45
+00:02:42,507 --> 00:02:47,072
+Let's work through an example. We'll
+create a vector and a matrix in PyTorch.
+
+46
+00:02:47,522 --> 00:02:51,966
+We'll read the shape and the data type.
+Then we'll pick out one entry, and one
+
+47
+00:02:51,966 --> 00:02:52,365
+column.
+
+48
+00:02:53,515 --> 00:02:54,944
+Here is the first program.
+
+49
+00:02:55,394 --> 00:02:58,530
+Import torch. That is the name of the
+PyTorch package.
+
+50
+00:02:58,980 --> 00:03:04,389
+torch.tensor turns a Python list into
+a tensor. Notice the decimal points. They
+
+51
+00:03:04,389 --> 00:03:06,148
+make it a tensor of floats.
+
+52
+00:03:06,598 --> 00:03:09,457
+Printing shows the values, wrapped in the
+word tensor.
+
+53
+00:03:09,907 --> 00:03:14,809
+The shape is three: one dimension, with
+three entries. And the data type is floatZ.
+
+55
+00:03:16,625 --> 00:03:17,649
+Now a matrix.
+
+56
+00:03:18,099 --> 00:03:22,024
+A list of two lists gives a tensor with
+two rows and three columns.
+
+57
+00:03:22,474 --> 00:03:25,418
+Its shape is two, three. Rows first, then
+columns.
+
+58
+00:03:25,868 --> 00:03:31,561
+Indexing works as in NumPy, and counts
+from zero. Row one, column two is the last
+
+59
+00:03:31,561 --> 00:03:36,705
+entry of the second row: six. But notice
+that the answer is still a tensor.
+
+60
+00:03:37,155 --> 00:03:42,190
+The .item() call converts a tensor with one entry
+into an ordinary Python number.
+
+61
+00:03:42,640 --> 00:03:47,879
+And a colon means everything along that
+dimension. All rows, column zero, gives
+
+62
+00:03:47,879 --> 00:03:48,741
+one and four.
+
+63
+00:03:49,891 --> 00:03:52,067
+Step by step. Here is how to read a shape.
+
+64
+00:03:52,517 --> 00:03:55,803
+Count the numbers in the shape. That is
+the number of dimensions.
+
+65
+00:03:56,253 --> 00:03:59,133
+Multiply them. That is the total number of
+entries.
+
+66
+00:03:59,583 --> 00:04:02,761
+So a shape of three is one dimension, with
+three entries.
+
+67
+00:04:03,211 --> 00:04:06,475
+A shape of two, three is two dimensions,
+with six entries.
+
+68
+00:04:06,925 --> 00:04:11,944
+And a shape of thirty-two, sixty-four,
+which you'll meet in lesson 5, is two
+
+69
+00:04:11,944 --> 00:04:17,490
+dimensions: thirty-two rows of sixty-four
+numbers each. Two thousand and forty-eight
+
+70
+00:04:17,490 --> 00:04:18,019
+entries.
+
+71
+00:04:19,169 --> 00:04:23,115
+The result: a vector of shape three, and a
+matrix of shape two, three.
+
+72
+00:04:23,565 --> 00:04:27,299
+A tip. Print the shape whenever you are
+unsure. It costs one line.
+
+73
+00:04:27,749 --> 00:04:32,686
+Another tip. Write two point zero, not
+two, to get a tensor of floats. Networks
+
+74
+00:04:32,686 --> 00:04:33,935
+compute with floats.
+
+75
+00:04:35,085 --> 00:04:36,408
+Three mistakes to avoid.
+
+76
+00:04:36,858 --> 00:04:40,741
+First, mixing up rows and columns in a
+shape. Rows come first.
+
+77
+00:04:41,191 --> 00:04:46,467
+Second, using a tensor with one entry
+where a Python number is needed. Call dot
+
+78
+00:04:46,467 --> 00:04:46,801
+item.
+
+79
+00:04:47,251 --> 00:04:51,791
+Third, creating whole number tensors for
+weights. Whole numbers can't hold a
+
+80
+00:04:51,791 --> 00:04:52,329
+gradient.
+
+81
+00:04:53,479 --> 00:04:54,268
+Your turn.
+
+82
+00:04:54,718 --> 00:04:59,838
+A tensor is created with torch.zeros,
+four, five. What is its shape? And how
+
+83
+00:04:59,838 --> 00:05:01,502
+many entries does it have?
+
+84
+00:05:01,952 --> 00:05:02,891
+Pause and think.
+
+85
+00:05:03,341 --> 00:05:06,029
+The shape is four, five, and it has twenty
+entries.
+
+86
+00:05:06,479 --> 00:05:11,893
+torch.zeros builds a tensor of the
+given shape, filled with zeros. Four rows
+
+87
+00:05:11,893 --> 00:05:14,329
+of five columns make twenty entries.
+
+88
+00:05:15,479 --> 00:05:17,421
+Lesson 2. Tensor operations.
+
+89
+00:05:17,871 --> 00:05:22,364
+A network is nothing but tensor
+operations, applied one after another.
+
+90
+00:05:22,364 --> 00:05:24,804
+Three kinds do almost all of the work.
+
+91
+00:05:25,954 --> 00:05:27,234
+Here are the three kinds.
+
+92
+00:05:27,684 --> 00:05:32,839
+Elementwise operations act on matching
+entries. Plus, minus, and the star for
+
+93
+00:05:32,839 --> 00:05:37,860
+multiplication all work this way. The two
+tensors must have the same shape.
+
+94
+00:05:38,310 --> 00:05:43,549
+The matrix product, written with the at
+sign, combines rows with columns. It is
+
+95
+00:05:43,549 --> 00:05:47,462
+the dot product from Math for AI, done
+many times at once.
+
+96
+00:05:47,912 --> 00:05:52,072
+And reductions shrink a tensor: the sum,
+the mean, the largest value.
+
+97
+00:05:52,522 --> 00:05:56,511
+A layer of neurons uses the first two. A
+loss uses the third.
+
+98
+00:05:57,661 --> 00:06:01,053
+Remember what one layer does, from Math
+for AI, Unit 8.
+
+99
+00:06:01,503 --> 00:06:03,146
+The inputs arrive as a vector.
+
+100
+00:06:03,596 --> 00:06:08,223
+Each neuron multiplies them by its
+weights, and adds its bias. With the
+
+101
+00:06:08,223 --> 00:06:13,436
+weights of all neurons stacked into one
+matrix, that is a single matrix product,
+
+102
+00:06:13,436 --> 00:06:14,348
+plus a vector.
+
+103
+00:06:14,798 --> 00:06:20,163
+Then an activation function, such as Re
+LU, replaces every negative number with
+
+104
+00:06:20,163 --> 00:06:20,494
+zero.
+
+105
+00:06:20,944 --> 00:06:25,104
+So a whole layer is one line of code,
+however many neurons it has.
+
+106
+00:06:26,254 --> 00:06:30,115
+One more idea makes this practical. It is
+called broadcasting.
+
+107
+00:06:30,565 --> 00:06:34,853
+When two shapes don't match, PyTorch
+tries to stretch the smaller tensor.
+
+108
+00:06:35,303 --> 00:06:39,798
+A single number is stretched to every
+entry. So a tensor times two doubles
+
+109
+00:06:39,798 --> 00:06:40,466
+everything.
+
+110
+00:06:40,916 --> 00:06:46,258
+A vector is stretched along the rows of a
+matrix. So one bias vector can be added to
+
+111
+00:06:46,258 --> 00:06:47,593
+every row of a batch.
+
+112
+00:06:48,043 --> 00:06:53,143
+Broadcasting saves a lot of code. But it
+can also hide a mistake: two wrong shapes
+
+113
+00:06:53,143 --> 00:06:58,367
+may still combine, and give a result of a
+size you didn't expect. Check the shape of
+
+114
+00:06:58,367 --> 00:06:59,051
+the result.
+
+115
+00:07:00,201 --> 00:07:04,361
+Let's work through an example. A layer has
+two neurons, and three inputs.
+
+116
+00:07:04,811 --> 00:07:09,616
+We'll compute its output for one input
+vector. Then for a batch of four inputs,
+
+117
+00:07:09,616 --> 00:07:10,102
+at once.
+
+118
+00:07:11,252 --> 00:07:12,276
+Here is the layer.
+
+119
+00:07:12,726 --> 00:07:17,014
+The weight matrix has one row per neuron:
+two rows, and three columns.
+
+120
+00:07:17,464 --> 00:07:19,469
+The bias has one entry per neuron.
+
+121
+00:07:19,919 --> 00:07:21,989
+The input is a vector of three numbers.
+
+122
+00:07:22,439 --> 00:07:28,406
+W at x, plus the bias. The matrix product
+gives two numbers, one per neuron, and the
+
+123
+00:07:28,406 --> 00:07:29,969
+bias is added to each.
+
+124
+00:07:30,419 --> 00:07:35,625
+The first neuron outputs eight point one,
+and the second, minus zero point seven.
+
+125
+00:07:36,075 --> 00:07:40,896
+ReLU keeps the eight point one, and
+replaces the negative value with zero.
+
+126
+00:07:42,046 --> 00:07:42,899
+Now a batch.
+
+127
+00:07:43,349 --> 00:07:48,085
+Capital X holds four input vectors, one
+per row. Its shape is four, three.
+
+128
+00:07:48,535 --> 00:07:54,373
+For a batch, the product is written X at W
+.T. The .T is the transpose: it swaps
+
+129
+00:07:54,373 --> 00:07:59,997
+the rows and columns of W, so that the
+shapes line up. The bias is broadcast to
+
+130
+00:07:59,997 --> 00:08:00,994
+all four rows.
+
+131
+00:08:01,444 --> 00:08:06,351
+The result has the shape four, two: four
+inputs, and two neuron outputs for each.
+
+132
+00:08:06,801 --> 00:08:12,446
+And the first row is eight point one and
+minus zero point seven, exactly as before.
+
+133
+00:08:12,446 --> 00:08:16,187
+The other three rows came in the same
+single operation.
+
+134
+00:08:17,337 --> 00:08:21,284
+Step by step. Let's check the first neuron
+by hand, and then the shapes.
+
+135
+00:08:21,734 --> 00:08:26,809
+Its weights are zero point five, minus
+one, and two. The inputs are two, three,
+
+136
+00:08:26,809 --> 00:08:27,387
+and five.
+
+137
+00:08:27,837 --> 00:08:31,699
+Multiply in pairs: one, minus three, and
+ten. The sum is eight.
+
+138
+00:08:32,149 --> 00:08:35,775
+Add the bias, zero point one: eight point
+one. That matches.
+
+139
+00:08:36,225 --> 00:08:40,828
+Now the shapes of the batch. Four by
+three, times three by two, gives four by
+
+140
+00:08:40,828 --> 00:08:45,789
+two. The two inner numbers must be equal,
+and they disappear. The two outer numbers
+
+141
+00:08:45,789 --> 00:08:49,793
+remain. That rule tells you the output
+shape of any matrix product.
+
+142
+00:08:50,943 --> 00:08:55,905
+The result: eight point one, and minus
+zero point seven. And the batch output has
+
+143
+00:08:55,905 --> 00:08:57,130
+the shape four, two.
+
+144
+00:08:57,580 --> 00:09:02,224
+A tip. In a matrix product, the inner
+sizes must match, and the outer sizes
+
+145
+00:09:02,224 --> 00:09:02,657
+remain.
+
+146
+00:09:03,107 --> 00:09:08,291
+Another tip. The star is elementwise. The
+at sign is the matrix product. They are
+
+147
+00:09:08,291 --> 00:09:09,571
+not interchangeable.
+
+148
+00:09:10,721 --> 00:09:12,044
+Three mistakes to avoid.
+
+149
+00:09:12,494 --> 00:09:15,182
+First, using the star where the at sign is
+needed.
+
+150
+00:09:15,632 --> 00:09:19,344
+Second, forgetting the transpose when the
+inputs are stacked in rows.
+
+151
+00:09:19,794 --> 00:09:23,421
+Third, trusting a broadcast without
+checking the shape of the result.
+
+152
+00:09:24,571 --> 00:09:25,360
+Your turn.
+
+153
+00:09:25,810 --> 00:09:31,240
+A has the shape thirty-two, sixty-four. B
+has the shape sixty-four, ten. What is the
+
+154
+00:09:31,240 --> 00:09:32,274
+shape of A at B?
+
+155
+00:09:32,724 --> 00:09:33,663
+Pause and think.
+
+156
+00:09:34,113 --> 00:09:35,158
+Thirty-two, ten.
+
+157
+00:09:35,608 --> 00:09:40,195
+The inner sizes are both sixty-four, so
+the product is allowed, and they
+
+158
+00:09:40,195 --> 00:09:45,036
+disappear. The outer sizes remain:
+thirty-two rows, and ten columns. That is
+
+159
+00:09:45,036 --> 00:09:49,368
+a batch of thirty-two inputs passing
+through a layer of ten neurons.
+
+160
+00:09:50,518 --> 00:09:52,033
+Lesson 3. Autograd.
+
+161
+00:09:52,483 --> 00:09:57,517
+To train a network, you need the gradient
+of the loss with respect to every weight.
+
+162
+00:09:57,517 --> 00:10:02,309
+Until now, you found it with the chain
+rule, by hand. PyTorch can do that for
+
+163
+00:10:02,309 --> 00:10:02,552
+you.
+
+164
+00:10:03,702 --> 00:10:06,667
+Autograd is short for automatic
+differentiation.
+
+165
+00:10:07,117 --> 00:10:12,109
+You mark a tensor with requires_grad
+equals true. That tells PyTorch: I will
+
+166
+00:10:12,109 --> 00:10:13,965
+want a gradient for this one.
+
+167
+00:10:14,415 --> 00:10:19,663
+From then on, every operation that uses it
+is recorded, like the steps of a recipe.
+
+168
+00:10:20,113 --> 00:10:24,363
+When you call backward on the final
+result, PyTorch walks through the
+
+169
+00:10:24,363 --> 00:10:28,135
+recorded steps in reverse, applying the
+chain rule at each one.
+
+170
+00:10:28,585 --> 00:10:33,804
+And the gradient appears in the .grad
+attribute of the tensor you marked. This
+
+171
+00:10:33,804 --> 00:10:38,250
+is backpropagation, from Math for AI,
+Unit 8. It is exactly the same
+
+172
+00:10:38,250 --> 00:10:41,214
+mathematics, but you never write it out
+again.
+
+173
+00:10:42,364 --> 00:10:44,647
+Here is the recording for a single neuron.
+
+174
+00:10:45,097 --> 00:10:49,427
+The weight and the bias are marked. The
+input and the target are plain data.
+
+175
+00:10:49,877 --> 00:10:53,099
+The prediction is the weight times the
+input, plus the bias.
+
+176
+00:10:53,549 --> 00:10:57,197
+The loss is the squared difference between
+the prediction and the target.
+
+177
+00:10:57,647 --> 00:11:02,020
+Calling backward on the loss sends the
+gradient back along the same path, from
+
+178
+00:11:02,020 --> 00:11:05,945
+the loss to the prediction, and from there
+to the weight and the bias.
+
+179
+00:11:07,095 --> 00:11:12,582
+Let's work through an example. The
+function is w squared plus two w, at w
+
+180
+00:11:12,582 --> 00:11:13,559
+equals three.
+
+181
+00:11:14,009 --> 00:11:17,849
+We'll find the derivative with autograd.
+Then we'll check it by hand.
+
+182
+00:11:18,999 --> 00:11:20,194
+Here is the program.
+
+183
+00:11:20,644 --> 00:11:23,353
+Create w with the value three, and mark
+it.
+
+184
+00:11:23,803 --> 00:11:28,969
+Compute y. This line does two things: it
+calculates the value, and it records the
+
+185
+00:11:28,969 --> 00:11:29,670
+operations.
+
+186
+00:11:30,120 --> 00:11:35,043
+Y is fifteen. And the tensor remembers
+that it came out of an addition. That
+
+187
+00:11:35,043 --> 00:11:37,181
+note, grad_fn, is the recording.
+
+188
+00:11:37,631 --> 00:11:38,911
+Call backward on y.
+
+189
+00:11:39,361 --> 00:11:41,857
+And read the gradient from w. It is eight.
+
+190
+00:11:43,007 --> 00:11:45,141
+Now the single neuron from the diagram.
+
+191
+00:11:45,591 --> 00:11:48,705
+The weight is two, and the bias is one.
+Both are marked.
+
+192
+00:11:49,155 --> 00:11:51,566
+The input is three, and the target is ten.
+
+193
+00:11:52,016 --> 00:11:57,108
+The prediction is two times three plus
+one: seven. The loss is seven minus ten,
+
+194
+00:11:57,108 --> 00:11:58,011
+squared: nine.
+
+195
+00:11:58,461 --> 00:12:01,149
+One call to backward computes both
+gradients.
+
+196
+00:12:01,599 --> 00:12:06,050
+The gradient for the weight is minus
+eighteen, and for the bias, minus six.
+
+197
+00:12:06,050 --> 00:12:10,621
+Both are negative. So increasing either
+one would lower the loss, which makes
+
+198
+00:12:10,621 --> 00:12:13,055
+sense: the prediction, seven, is too low.
+
+199
+00:12:14,205 --> 00:12:17,447
+Step by step. Let's check all three
+gradients by hand.
+
+200
+00:12:17,897 --> 00:12:24,279
+For the first function, the derivative of
+w squared plus two w is two w plus two. At
+
+201
+00:12:24,279 --> 00:12:26,559
+w equals three, that is eight.
+
+202
+00:12:27,009 --> 00:12:31,650
+For the neuron, use the chain rule. The
+loss is the error squared, so its
+
+203
+00:12:31,650 --> 00:12:36,545
+derivative is two times the error: two
+times minus three, which is minus six.
+
+204
+00:12:36,995 --> 00:12:41,731
+The bias is added directly to the
+prediction, so its gradient is that same
+
+205
+00:12:41,731 --> 00:12:42,371
+minus six.
+
+206
+00:12:42,821 --> 00:12:48,275
+The weight is multiplied by the input,
+three. So its gradient is minus six times
+
+207
+00:12:48,275 --> 00:12:52,911
+three: minus eighteen. Autograd agrees
+with the algebra, every time.
+
+208
+00:12:54,061 --> 00:12:57,837
+The result: eight. And for the neuron,
+minus eighteen and minus six.
+
+209
+00:12:58,287 --> 00:13:02,959
+A tip. Call backward on a single number.
+In training, that number is the loss.
+
+210
+00:13:03,409 --> 00:13:08,060
+Another tip. A negative gradient means:
+increase me, and the loss goes down.
+
+211
+00:13:09,210 --> 00:13:10,533
+Three mistakes to avoid.
+
+212
+00:13:10,983 --> 00:13:15,292
+First, forgetting requires_grad equals
+true. Then nothing is recorded.
+
+213
+00:13:15,742 --> 00:13:19,881
+Second, reading .grad before calling
+backward. It is still empty.
+
+214
+00:13:20,331 --> 00:13:24,687
+Third, marking the data instead of the
+weights. You train the weights. The data
+
+215
+00:13:24,687 --> 00:13:25,515
+stays as it is.
+
+216
+00:13:26,665 --> 00:13:27,454
+Your turn.
+
+217
+00:13:27,904 --> 00:13:34,734
+W is a marked tensor with the value two. Y
+is five times w. After calling backward on
+
+218
+00:13:34,734 --> 00:13:36,501
+y, what is w.grad?
+
+219
+00:13:36,951 --> 00:13:37,890
+Pause and think.
+
+220
+00:13:38,340 --> 00:13:38,959
+Five.
+
+221
+00:13:39,409 --> 00:13:45,296
+Y equals five w is a straight line, and
+its slope is five everywhere. The value of
+
+222
+00:13:45,296 --> 00:13:46,875
+w doesn't matter here.
+
+223
+00:13:48,025 --> 00:13:50,116
+Lesson 4. The gradient descent loop.
+
+224
+00:13:50,566 --> 00:13:55,317
+A gradient tells you which way is
+downhill. Training means taking many small
+
+225
+00:13:55,317 --> 00:13:56,817
+steps in that direction.
+
+226
+00:13:57,967 --> 00:14:03,263
+Every training loop, from this toy example
+to the largest language model, repeats the
+
+227
+00:14:03,263 --> 00:14:04,260
+same four steps.
+
+228
+00:14:04,710 --> 00:14:06,630
+Compute the loss, from the current
+weights.
+
+229
+00:14:07,080 --> 00:14:08,893
+Call backward, to get the gradients.
+
+230
+00:14:09,343 --> 00:14:13,013
+Update each weight: subtract the learning
+rate times its gradient.
+
+231
+00:14:13,463 --> 00:14:16,684
+And reset the gradients to zero, ready for
+the next round.
+
+232
+00:14:17,834 --> 00:14:20,821
+Two of these steps need a special line in
+PyTorch.
+
+233
+00:14:21,271 --> 00:14:26,357
+The update must happen inside a block
+called torch.no_grad. Without it,
+
+234
+00:14:26,357 --> 00:14:31,637
+PyTorch would record the update itself as
+part of the calculation, and that makes no
+
+235
+00:14:31,637 --> 00:14:35,372
+sense. no_grad says: this is bookkeeping,
+don't record it.
+
+236
+00:14:35,822 --> 00:14:40,791
+And the gradients must be reset, with 
+grad.zero_(). This surprises
+
+237
+00:14:40,791 --> 00:14:45,059
+everyone. Backward doesn't replace the old
+gradient. It adds to it.
+
+238
+00:14:45,509 --> 00:14:49,929
+So if you forget to reset, each new
+gradient is piled on top of all the
+
+239
+00:14:49,929 --> 00:14:53,104
+earlier ones, and the steps grow larger
+and larger.
+
+240
+00:14:54,254 --> 00:15:00,153
+Let's work through an example. The loss is
+w minus three, squared, and we start at w
+
+241
+00:15:00,153 --> 00:15:00,995
+equals zero.
+
+242
+00:15:01,445 --> 00:15:06,695
+We'll run five steps of gradient descent,
+with a learning rate of zero point two
+
+243
+00:15:06,695 --> 00:15:10,960
+five. The lowest point is at three, so
+that is where w should go.
+
+244
+00:15:12,110 --> 00:15:13,070
+Here is the loop.
+
+245
+00:15:13,520 --> 00:15:15,675
+W starts at zero, and is marked.
+
+246
+00:15:16,125 --> 00:15:17,746
+Step one: compute the loss.
+
+247
+00:15:18,196 --> 00:15:19,391
+Step two: backward.
+
+248
+00:15:19,841 --> 00:15:25,302
+Step three: the update, inside no_grad.
+The minus equals changes w in place.
+
+249
+00:15:25,752 --> 00:15:27,501
+Step four: reset the gradient.
+
+250
+00:15:27,951 --> 00:15:33,485
+After the first step, w is one point five.
+The loss, measured before that step, was
+
+251
+00:15:33,485 --> 00:15:33,818
+nine.
+
+252
+00:15:34,268 --> 00:15:39,406
+Then two point two five, two point six two
+five, and after five steps, two point
+
+253
+00:15:39,406 --> 00:15:44,288
+nine. Each step covers half of the
+remaining distance to three, and the loss
+
+254
+00:15:44,288 --> 00:15:46,279
+falls from nine to almost zero.
+
+255
+00:15:47,429 --> 00:15:49,562
+Here are those steps on the curve of the
+loss.
+
+256
+00:15:50,012 --> 00:15:54,044
+W starts at zero, high on the left side,
+where the loss is nine.
+
+257
+00:15:54,494 --> 00:15:56,798
+The first step takes it to one point five.
+
+258
+00:15:57,248 --> 00:16:02,038
+The second, to two point two five. The
+curve is flatter there, so the gradient is
+
+259
+00:16:02,038 --> 00:16:03,989
+smaller, and the step is shorter.
+
+260
+00:16:04,439 --> 00:16:09,491
+The steps keep shrinking as w approaches
+the bottom, at three. Nobody told the
+
+261
+00:16:09,491 --> 00:16:13,442
+program where the bottom is. It only ever
+followed the slope.
+
+262
+00:16:14,592 --> 00:16:18,176
+What happens without the reset? Let's look
+at the gradient alone.
+
+263
+00:16:18,626 --> 00:16:23,682
+This loop computes the same loss three
+times, at the same w, and never resets.
+
+264
+00:16:24,132 --> 00:16:27,823
+The true gradient at w equals zero is
+minus six.
+
+265
+00:16:28,273 --> 00:16:33,201
+But the second call adds another minus
+six, and the third another. The stored
+
+266
+00:16:33,201 --> 00:16:38,129
+value becomes minus twelve, then minus
+eighteen. That is wrong, and PyTorch
+
+267
+00:16:38,129 --> 00:16:39,217
+gives no warning.
+
+268
+00:16:40,367 --> 00:16:43,567
+Step by step. Let's trace the first two
+steps by hand.
+
+269
+00:16:44,017 --> 00:16:50,095
+At w equals zero, the loss is nine. The
+gradient is two times zero minus three:
+
+270
+00:16:50,095 --> 00:16:50,865
+minus six.
+
+271
+00:16:51,315 --> 00:16:57,887
+The update subtracts zero point two five
+times minus six. That adds one point five.
+
+272
+00:16:57,887 --> 00:17:00,104
+So w becomes one point five.
+
+273
+00:17:00,554 --> 00:17:05,738
+At one point five, the loss is two point
+two five, and the gradient is minus three.
+
+274
+00:17:06,188 --> 00:17:11,749
+The update adds zero point seven five. W
+becomes two point two five. The gradient
+
+275
+00:17:11,749 --> 00:17:15,937
+halves at every step, and so does the
+distance to the bottom.
+
+276
+00:17:17,087 --> 00:17:21,311
+The result: w moves from zero to two point
+nine in five steps.
+
+277
+00:17:21,761 --> 00:17:25,239
+A tip. Loss, backward, update, zero.
+Always in that order.
+
+278
+00:17:25,689 --> 00:17:30,216
+Another tip. If the loss explodes, check
+the reset first, and the learning rate
+
+279
+00:17:30,216 --> 00:17:30,617
+second.
+
+280
+00:17:31,767 --> 00:17:33,089
+Three mistakes to avoid.
+
+281
+00:17:33,539 --> 00:17:35,694
+First, forgetting to zero the gradients.
+
+282
+00:17:36,144 --> 00:17:40,944
+Second, updating the weights outside of no_
+grad. PyTorch stops with an error.
+
+283
+00:17:41,394 --> 00:17:46,551
+Third, a learning rate that is far too
+large. As in Math for AI, Unit 5, the
+
+284
+00:17:46,551 --> 00:17:50,034
+steps then jump over the bottom, and the
+loss grows.
+
+285
+00:17:51,184 --> 00:17:51,973
+Your turn.
+
+286
+00:17:52,423 --> 00:17:58,519
+W is one, its gradient is four, and the
+learning rate is zero point one. What is w
+
+287
+00:17:58,519 --> 00:17:59,783
+after one update?
+
+288
+00:18:00,233 --> 00:18:01,172
+Pause and think.
+
+289
+00:18:01,622 --> 00:18:02,774
+Zero point six.
+
+290
+00:18:03,224 --> 00:18:08,888
+The update subtracts the learning rate
+times the gradient: one, minus zero point
+
+291
+00:18:08,888 --> 00:18:14,765
+one times four, which is zero point six.
+The gradient is positive, so w moves down.
+
+292
+00:18:15,915 --> 00:18:18,219
+Lesson 5. Real data as tensors.
+
+293
+00:18:18,669 --> 00:18:23,744
+So far, you have typed every number
+yourself. Real data arrives in files and
+
+294
+00:18:23,744 --> 00:18:25,880
+arrays, and has to be converted.
+
+295
+00:18:27,030 --> 00:18:31,809
+Our dataset for the next units is a
+classic: one thousand seven hundred and
+
+296
+00:18:31,809 --> 00:18:36,651
+ninety-seven small images of handwritten
+digits. It comes with scikit-learn.
+
+297
+00:18:37,101 --> 00:18:42,202
+Each image is eight pixels by eight.
+Stretched into one row, that is sixty-four
+
+298
+00:18:42,202 --> 00:18:46,851
+numbers, each between zero, for white, and
+sixteen, for the darkest ink.
+
+299
+00:18:47,301 --> 00:18:51,823
+The label is the digit that was written: a
+whole number from zero to nine.
+
+300
+00:18:52,273 --> 00:18:57,119
+So the features form a table with one
+thousand seven hundred and ninety-seven
+
+301
+00:18:57,119 --> 00:19:01,020
+rows and sixty-four columns. That is a
+two-dimensional tensor.
+
+302
+00:19:01,470 --> 00:19:04,009
+And the labels form a vector of the same
+length.
+
+303
+00:19:05,159 --> 00:19:08,764
+Three conversions prepare almost any
+dataset for a network.
+
+304
+00:19:09,214 --> 00:19:12,371
+torch.from_numpy turns an array into
+a tensor.
+
+305
+00:19:12,821 --> 00:19:17,924
+The .float() call converts the features to floatZ. NumPy prefers floatt, but PyTorch layers expect
+thirty-two.
+
+307
+00:19:21,890 --> 00:19:25,989
+The labels stay whole numbers, intt, because they are class
+
+308
+00:19:25,989 --> 00:19:27,415
+numbers, not quantities.
+
+309
+00:19:27,865 --> 00:19:32,891
+And the features are scaled to a small
+range. Here, dividing by sixteen puts
+
+310
+00:19:32,891 --> 00:19:38,247
+every pixel between zero and one. You know
+why from Machine Learning Foundations:
+
+311
+00:19:38,247 --> 00:19:41,156
+large inputs make gradient descent
+unstable.
+
+312
+00:19:42,306 --> 00:19:43,842
+One last idea: the batch.
+
+313
+00:19:44,292 --> 00:19:49,305
+A network rarely sees the whole dataset at
+once, and rarely one example at a time.
+
+314
+00:19:49,755 --> 00:19:54,385
+It works on a batch: a small group of
+rows, often thirty-two or sixty-four.
+
+315
+00:19:54,835 --> 00:19:59,844
+Slicing gives you one. X, from zero to
+thirty-two, is the first batch, with the
+
+316
+00:19:59,844 --> 00:20:01,683
+shape thirty-two, sixty-four.
+
+317
+00:20:02,133 --> 00:20:07,493
+The first dimension of almost every tensor
+in deep learning is the batch. Unit 4 is
+
+318
+00:20:07,493 --> 00:20:09,301
+all about choosing its size.
+
+319
+00:20:10,451 --> 00:20:14,781
+Let's work through an example. We'll load
+the digits as tensors, and scale them.
+
+320
+00:20:15,231 --> 00:20:20,128
+Then we'll take a batch of thirty-two
+images, and pass it through an untrained
+
+321
+00:20:20,128 --> 00:20:24,021
+layer of ten neurons, one per digit. How
+good are its guesses?
+
+322
+00:20:25,171 --> 00:20:26,280
+Here is the loading.
+
+323
+00:20:26,730 --> 00:20:28,565
+Load the digits from scikit-learn.
+
+324
+00:20:29,015 --> 00:20:32,897
+Convert the features to a float tensor,
+and the labels to a tensor.
+
+325
+00:20:33,347 --> 00:20:38,663
+X has the shape one thousand seven hundred
+and ninety-seven, sixty-four, and the type
+
+326
+00:20:38,663 --> 00:20:39,726
+float32.
+
+327
+00:20:40,176 --> 00:20:45,020
+The labels are int64, and the
+first five are zero, one, two, three,
+
+328
+00:20:45,020 --> 00:20:45,339
+four.
+
+329
+00:20:45,789 --> 00:20:49,543
+Divide by sixteen. Now the largest pixel
+value is one.
+
+330
+00:20:50,693 --> 00:20:51,568
+Now the layer.
+
+331
+00:20:52,018 --> 00:20:54,983
+Fix the random seed, so that you get the
+same numbers.
+
+332
+00:20:55,433 --> 00:21:00,370
+The weights: ten neurons, each with
+sixty-four inputs, filled with small
+
+333
+00:21:00,370 --> 00:21:03,113
+random values. And ten biases, all zero.
+
+334
+00:21:03,563 --> 00:21:09,402
+Take the first thirty-two images, and run
+them through the layer: X at W.T, plus
+
+335
+00:21:09,402 --> 00:21:10,027
+the bias.
+
+336
+00:21:10,477 --> 00:21:14,595
+The output has the shape thirty-two, ten.
+Ten scores for each image.
+
+337
+00:21:15,045 --> 00:21:20,038
+argmax along dimension one picks the
+position of the highest score in each row.
+
+338
+00:21:20,038 --> 00:21:22,597
+That is the layer's guess for each image.
+
+339
+00:21:23,047 --> 00:21:27,963
+Compare the guesses with the true labels,
+and take the mean. The accuracy is zero
+
+340
+00:21:27,963 --> 00:21:32,939
+point one two five: four correct out of
+thirty-two. With ten digits, pure guessing
+
+341
+00:21:32,939 --> 00:21:37,734
+gives about one in ten. The layer knows
+nothing yet, because nobody has trained
+
+342
+00:21:37,734 --> 00:21:37,916
+it.
+
+343
+00:21:39,066 --> 00:21:41,903
+Step by step. Follow the shapes through
+the program.
+
+344
+00:21:42,353 --> 00:21:44,188
+The batch: thirty-two, sixty-four.
+
+345
+00:21:44,638 --> 00:21:48,457
+The transposed weights: sixty-four, ten.
+The inner sizes match.
+
+346
+00:21:48,907 --> 00:21:50,485
+The output: thirty-two, ten.
+
+347
+00:21:50,935 --> 00:21:54,989
+argmax removes the second dimension, and
+leaves thirty-two guesses.
+
+348
+00:21:55,439 --> 00:22:00,342
+And the mean reduces those to a single
+number. Being able to predict every one of
+
+349
+00:22:00,342 --> 00:22:05,124
+these shapes before you run the code is
+the most useful habit in deep learning.
+
+350
+00:22:06,274 --> 00:22:11,763
+The result: an output of shape thirty-two,
+ten, and an accuracy of zero point one two
+
+351
+00:22:11,763 --> 00:22:13,378
+five before any training.
+
+352
+00:22:13,828 --> 00:22:18,223
+A tip. Features are float32.
+Class labels are int64.
+
+353
+00:22:18,673 --> 00:22:23,215
+Another tip. Predict each shape before you
+run the code. When your prediction is
+
+354
+00:22:23,215 --> 00:22:26,054
+wrong, you have found a bug, or learned
+something.
+
+355
+00:22:27,204 --> 00:22:28,527
+Three mistakes to avoid.
+
+356
+00:22:28,977 --> 00:22:33,620
+First, leaving the features as floatt. The first layer will refuse
+
+357
+00:22:33,620 --> 00:22:33,926
+them.
+
+358
+00:22:34,376 --> 00:22:37,000
+Second, feeding unscaled inputs to a
+network.
+
+359
+00:22:37,450 --> 00:22:42,644
+Third, expecting an untrained layer to be
+right. Its weights are random. Training is
+
+360
+00:22:42,644 --> 00:22:44,746
+the subject of the next two units.
+
+361
+00:22:45,896 --> 00:22:46,685
+Your turn.
+
+362
+00:22:47,135 --> 00:22:52,401
+A dataset has one thousand colour images,
+each with three channels and twenty-eight
+
+363
+00:22:52,401 --> 00:22:56,906
+by twenty-eight pixels. What is the shape
+of a batch of sixteen images?
+
+364
+00:22:57,356 --> 00:22:58,295
+Pause and think.
+
+365
+00:22:58,745 --> 00:23:00,878
+Sixteen, three, twenty-eight,
+twenty-eight.
+
+366
+00:23:01,328 --> 00:23:05,968
+The batch comes first. Then the colour
+channels, the height, and the width. The
+
+367
+00:23:05,968 --> 00:23:10,843
+size of the whole dataset doesn't appear.
+You'll use exactly this layout in Unit 6.
+
+368
+00:23:11,993 --> 00:23:13,657
+Now let's put Unit 1 together.
+
+369
+00:23:14,107 --> 00:23:18,629
+We'll fit a line to noisy data, using
+nothing but tensors and autograd.
+
+370
+00:23:19,779 --> 00:23:20,803
+Here is the plan.
+
+371
+00:23:21,253 --> 00:23:26,467
+Create fifty points that follow a line,
+with some noise. The true line has a slope
+
+372
+00:23:26,467 --> 00:23:31,109
+of two, and starts at one. The program
+must rediscover those two numbers.
+
+373
+00:23:31,559 --> 00:23:34,631
+Create a weight and a bias, both zero,
+both marked.
+
+374
+00:23:35,081 --> 00:23:39,532
+Run the four step loop three hundred
+times, with the mean squared error as the
+
+375
+00:23:39,532 --> 00:23:39,817
+loss.
+
+376
+00:23:40,267 --> 00:23:43,190
+Then read the learned line, and use it for
+a prediction.
+
+377
+00:23:44,340 --> 00:23:45,513
+Part one: the data.
+
+378
+00:23:45,963 --> 00:23:46,902
+Fix the seed.
+
+379
+00:23:47,352 --> 00:23:52,963
+linspace gives fifty evenly spaced values
+from zero to four. These are the inputs.
+
+380
+00:23:53,413 --> 00:23:57,381
+The noise: fifty random values, scaled
+down to zero point three.
+
+381
+00:23:57,831 --> 00:24:02,569
+The targets: two x plus one, plus the
+noise. Every operation here is
+
+382
+00:24:02,569 --> 00:24:05,425
+elementwise, on all fifty values at once.
+
+383
+00:24:05,875 --> 00:24:11,123
+Both tensors have the shape fifty. And the
+first target is zero point six six, not
+
+384
+00:24:11,123 --> 00:24:12,787
+one, because of the noise.
+
+385
+00:24:13,937 --> 00:24:15,153
+Part two: training.
+
+386
+00:24:15,603 --> 00:24:18,462
+The weight and the bias start at zero, and
+are marked.
+
+387
+00:24:18,912 --> 00:24:21,707
+The prediction for all fifty points, in
+one line.
+
+388
+00:24:22,157 --> 00:24:26,290
+The loss: the mean of the squared errors.
+That is one number, so we can call
+
+389
+00:24:26,290 --> 00:24:27,106
+backward on it.
+
+390
+00:24:27,556 --> 00:24:29,412
+Backward fills in both gradients.
+
+391
+00:24:29,862 --> 00:24:34,683
+Update both, inside no_grad, with a
+learning rate of zero point zero two.
+
+392
+00:24:35,133 --> 00:24:36,499
+Reset both gradients.
+
+393
+00:24:36,949 --> 00:24:41,764
+Print the loss in a few chosen rounds. It
+starts at thirty-one. After a single
+
+394
+00:24:41,764 --> 00:24:46,702
+update, it is seventeen point seven. After
+five, one point nine. And in the last
+
+395
+00:24:46,702 --> 00:24:51,455
+round, zero point one. It can't reach
+zero, because of the noise in the data.
+
+396
+00:24:52,605 --> 00:24:53,907
+Part three: the result.
+
+397
+00:24:54,357 --> 00:24:56,042
+Print the learned weight and bias.
+
+398
+00:24:56,492 --> 00:25:01,763
+Two point zero five, and zero point nine
+two. The true values were two and one. The
+
+399
+00:25:01,763 --> 00:25:07,162
+program found them, closely, from the data
+alone. The small difference comes from the
+
+400
+00:25:07,162 --> 00:25:07,543
+noise.
+
+401
+00:25:07,993 --> 00:25:12,973
+Now a prediction for x equals five, which
+is outside the data. no_grad again,
+
+402
+00:25:12,973 --> 00:25:16,078
+because we are using the model, not
+training it.
+
+403
+00:25:16,528 --> 00:25:19,237
+Eleven point two. The true line gives
+eleven.
+
+404
+00:25:20,387 --> 00:25:22,094
+Here is the result as a picture.
+
+405
+00:25:22,544 --> 00:25:25,381
+The points are a sample of the fifty noisy
+targets.
+
+406
+00:25:25,831 --> 00:25:30,220
+And this is the learned line. It runs
+through the middle of the cloud, as a good
+
+407
+00:25:30,220 --> 00:25:30,823
+fit should.
+
+408
+00:25:31,273 --> 00:25:35,977
+At the start of training, the line was
+flat, along the horizontal axis. Three
+
+409
+00:25:35,977 --> 00:25:38,420
+hundred small steps turned it into this.
+
+410
+00:25:39,570 --> 00:25:41,703
+Let's compare this with what you did
+before.
+
+411
+00:25:42,153 --> 00:25:46,942
+In Math for AI, you derived the two
+gradient formulas yourself, and typed them
+
+412
+00:25:46,942 --> 00:25:47,124
+in.
+
+413
+00:25:47,574 --> 00:25:51,222
+Here, you only wrote the forward
+calculation, and called backward.
+
+414
+00:25:51,672 --> 00:25:56,790
+For a line, the saving is small. But the
+same four lines will train a network with
+
+415
+00:25:56,790 --> 00:26:00,909
+ten layers, where deriving the gradients
+by hand would take pages.
+
+416
+00:26:01,359 --> 00:26:06,072
+That is why autograd changed the field:
+you describe the model, and the framework
+
+417
+00:26:06,072 --> 00:26:07,119
+does the calculus.
+
+418
+00:26:08,269 --> 00:26:10,019
+Here is Unit 1 in four lines.
+
+419
+00:26:10,469 --> 00:26:13,754
+A tensor is an array with a shape. Check
+the shape, always.
+
+420
+00:26:14,204 --> 00:26:16,785
+A layer is a matrix product, plus a bias.
+
+421
+00:26:17,235 --> 00:26:20,755
+Mark the weights, call backward on the
+loss, and the gradients appear.
+
+422
+00:26:21,205 --> 00:26:23,851
+And the loop is: loss, backward, update,
+zero.
+
+423
+00:26:25,001 --> 00:26:26,153
+One last question.
+
+424
+00:26:26,603 --> 00:26:31,401
+In the program we just wrote, the two
+lines that reset the gradients are deleted
+
+425
+00:26:31,401 --> 00:26:33,920
+by accident. What happens to the training?
+
+426
+00:26:34,370 --> 00:26:35,309
+Pause and think.
+
+427
+00:26:35,759 --> 00:26:38,169
+The gradients pile up, and the loss
+explodes.
+
+428
+00:26:38,619 --> 00:26:43,478
+Each call to backward adds to the stored
+gradients. So the updates use the sum of
+
+429
+00:26:43,478 --> 00:26:48,397
+all the gradients so far, the steps grow
+instead of shrinking, and the line swings
+
+430
+00:26:48,397 --> 00:26:50,737
+further and further away from the data.
+
+431
+00:26:51,887 --> 00:26:56,758
+That's Unit 1. You can create tensors and
+read their shapes, run a layer on a whole
+
+432
+00:26:56,758 --> 00:27:01,160
+batch, and let autograd compute any
+gradient. And you have written the loop
+
+433
+00:27:01,160 --> 00:27:03,449
+that trains every model in this course.
+
+434
+00:27:03,899 --> 00:27:06,779
+If this helped, subscribe to Sigma AI
+Academy.
+
+435
+00:27:07,229 --> 00:27:12,266
+Next, Unit 2: building neural networks.
+You'll stack layers into a real network
+
+436
+00:27:12,266 --> 00:27:17,494
+with PyTorch's building blocks, and see
+why activation functions are what make a
+
+437
+00:27:17,494 --> 00:27:18,323
+network deep.
+

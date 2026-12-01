@@ -1,0 +1,81 @@
+Start the Deep Learning and Neural Networks course here. Learn the two ideas that every deep learning framework is built on: tensors, the arrays that hold all of a network's data and weights, and automatic differentiation, which computes every gradient for you. Create tensors in PyTorch and read their shapes, run a whole layer of neurons on a batch with one matrix product, let autograd find the gradient of a loss with a single call to backward, and write the gradient descent loop that every later unit builds on. Then turn a real dataset of handwritten digits into tensors. Every lesson is followed by a step-by-step worked example with a trace table, tips and a practice question, and the video ends with one complete program that fits a line to noisy data using nothing but tensors and autograd. Every program shown has been run, and its real output is on screen.
+
+Course: Deep Learning and Neural Networks · Unit 1: Tensors and Automatic Differentiation
+Previous: Machine Learning Foundations, Unit 8: A Complete Machine Learning Project
+Next: Deep Learning and Neural Networks, Unit 2: Building Neural Networks
+
+0:00 Introduction
+0:50 Lesson 1: Tensors
+1:30 Why not NumPy?
+2:06 Three properties
+2:42 Worked example: create tensors, read shapes
+2:53 A vector
+3:16 A matrix
+3:49 Step by step
+4:19 Result and tips
+4:35 Common mistakes
+4:53 Your turn
+5:15 Lesson 2: Tensor operations
+5:25 Three kinds
+5:57 A layer
+6:26 Broadcasting
+7:00 Worked example: one layer, then a batch
+7:11 One input
+7:42 A batch of four
+8:17 Step by step
+8:50 Result and tips
+9:10 Common mistakes
+9:24 Your turn
+9:50 Lesson 3: Autograd
+10:03 How autograd works
+10:42 The recording
+11:07 Worked example: a gradient, two ways
+11:18 One call to backward
+11:43 A neuron and its loss
+12:14 Step by step
+12:54 Result and tips
+13:09 Common mistakes
+13:26 Your turn
+13:48 Lesson 4: The gradient descent loop
+14:17 Two special lines
+14:54 Worked example: minimise (w - 3)²
+15:12 Five steps
+15:47 The steps, on the curve
+16:14 Forgetting to reset
+16:40 Step by step
+17:17 Result and tips
+17:31 Common mistakes
+17:51 Your turn
+18:15 Lesson 5: Real data as tensors
+18:27 The digits
+19:05 Three conversions
+19:42 Batches
+20:10 Worked example: digits through a layer
+20:25 Loading and converting
+20:50 A batch through a layer
+21:39 Step by step
+22:06 Result and tips
+22:27 Common mistakes
+22:45 Your turn
+23:11 Putting it all together: fit a line
+23:44 Part 1: the data
+24:13 Part 2: training
+24:52 Part 3: the result
+25:20 The fitted line
+25:39 Before and after
+26:08 Unit 1 in four lines
+26:25 Your turn
+
+Deep Learning and Neural Networks, the complete course (8 units):
+▶ Unit 1: Tensors and Automatic Differentiation  (you are here)
+• Unit 2: Building Neural Networks
+• Unit 3: Training a Network
+• Unit 4: Batches, Optimizers and Learning Rates
+• Unit 5: Regularizing Deep Networks
+• Unit 6: Convolutional Neural Networks
+• Unit 7: Sequences, Embeddings and Attention
+• Unit 8: A Complete Deep Learning Project
+Follow the whole course in order in the "Deep Learning and Neural Networks (Full Course)" playlist.
+
+Sigma AI Academy teaches artificial intelligence from the ground up: what AI is, how machine learning and neural networks work, large language models, and how to build with AI.
+#DeepLearning #PyTorch #AI
