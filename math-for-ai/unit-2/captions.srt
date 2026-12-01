@@ -654,7 +654,7 @@ vectors is the centre of the group. Many
 
 141
 00:08:38,554 --> 00:08:41,809
-algorithms describe a whole groupby this
+algorithms describe a whole group by this
 one vector.
 
 142
