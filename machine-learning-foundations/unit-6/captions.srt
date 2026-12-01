@@ -1,0 +1,1986 @@
+1
+00:00:00,000 --> 00:00:02,048
+Welcome to Sigma AI Academy.
+
+2
+00:00:02,498 --> 00:00:07,661
+This is Machine Learning Foundations, Unit
+6: decision trees and random forests.
+
+3
+00:00:08,111 --> 00:00:12,770
+Every model so far has been built from a
+weighted sum: a line, or a curve made from
+
+4
+00:00:12,770 --> 00:00:17,430
+one. In this unit, we leave that behind. A
+decision tree predicts by asking a short
+
+5
+00:00:17,430 --> 00:00:22,146
+chain of yes-or-no questions. And when you
+combine many trees into a forest, you get
+
+6
+00:00:22,146 --> 00:00:25,177
+one of the most dependable models in
+machine learning.
+
+7
+00:00:25,627 --> 00:00:27,569
+First, how a decision tree decides.
+
+8
+00:00:28,019 --> 00:00:29,811
+Then how it chooses its questions.
+
+9
+00:00:30,261 --> 00:00:32,991
+You'll see why trees overfit, and how to
+stop them.
+
+10
+00:00:33,441 --> 00:00:36,151
+You'll combine many trees into a random
+forest.
+
+11
+00:00:36,601 --> 00:00:38,798
+And you'll ask a forest which features
+matter.
+
+12
+00:00:39,248 --> 00:00:43,195
+After each lesson, we work through an
+example together, step by step.
+
+13
+00:00:44,345 --> 00:00:46,158
+Lesson 1. How a tree decides.
+
+14
+00:00:46,608 --> 00:00:51,456
+A decision tree works the way a careful
+person does: one simple question at a
+
+15
+00:00:51,456 --> 00:00:51,771
+time.
+
+16
+00:00:52,921 --> 00:00:58,346
+Here is a real decision tree. It tells
+three species of iris flower apart, using
+
+17
+00:00:58,346 --> 00:01:02,009
+one measurement: the width of a petal, in
+centimetres.
+
+18
+00:01:02,459 --> 00:01:07,401
+Start at the top. Is the petal width at
+most zero point eight? If yes, go left,
+
+19
+00:01:07,401 --> 00:01:08,965
+and the answer is setosa.
+
+20
+00:01:09,415 --> 00:01:14,901
+If no, go right, to a second question. Is
+the petal width at most one point seven
+
+21
+00:01:14,901 --> 00:01:15,239
+five?
+
+22
+00:01:15,689 --> 00:01:19,295
+If yes, the answer is versicolor. If no,
+it is virginica.
+
+23
+00:01:19,745 --> 00:01:24,514
+That is the whole model. Two questions,
+three answers. To predict, you just follow
+
+24
+00:01:24,514 --> 00:01:25,270
+the branches.
+
+25
+00:01:26,420 --> 00:01:28,425
+Trees come with their own vocabulary.
+
+26
+00:01:28,875 --> 00:01:31,051
+The first question, at the top, is the
+root.
+
+27
+00:01:31,501 --> 00:01:36,643
+Every question is a node, or a split. It
+tests one feature against one threshold.
+
+28
+00:01:37,093 --> 00:01:39,653
+A leaf is an end point. It holds the
+answer.
+
+29
+00:01:40,103 --> 00:01:44,982
+And the depth is the number of questions
+on the longest path. This tree has a depth
+
+30
+00:01:44,982 --> 00:01:45,393
+of two.
+
+31
+00:01:46,543 --> 00:01:48,079
+Why are trees so popular?
+
+32
+00:01:48,529 --> 00:01:51,815
+You can read them. Every prediction comes
+with its reasons.
+
+33
+00:01:52,265 --> 00:01:56,903
+They need no scaling. A question like, is
+the width at most zero point eight,
+
+34
+00:01:56,903 --> 00:01:58,409
+doesn't care about units.
+
+35
+00:01:58,859 --> 00:02:03,362
+They capture patterns that a straight line
+can't, such as, this matters only when
+
+36
+00:02:03,362 --> 00:02:04,085
+that is high.
+
+37
+00:02:04,535 --> 00:02:09,632
+And the same idea works for regression: a
+leaf then holds a number, the average of
+
+38
+00:02:09,632 --> 00:02:10,999
+its training examples.
+
+39
+00:02:12,149 --> 00:02:16,823
+Let's work through an example. We'll take
+the iris data: a hundred and fifty
+
+40
+00:02:16,823 --> 00:02:18,421
+flowers, of three species.
+
+41
+00:02:18,871 --> 00:02:23,491
+We'll train a tree of depth two, print its
+rules, and use them to classify one
+
+42
+00:02:23,491 --> 00:02:23,906
+flower.
+
+43
+00:02:25,056 --> 00:02:26,251
+Here is the program.
+
+44
+00:02:26,701 --> 00:02:32,029
+Load the data, and hold out a quarter for
+testing. Stratify keeps the three species
+
+45
+00:02:32,029 --> 00:02:33,506
+balanced in both parts.
+
+46
+00:02:33,956 --> 00:02:38,244
+Create a decision tree classifier, limited
+to a depth of two, and fit it.
+
+47
+00:02:38,694 --> 00:02:42,811
+There are a hundred and twelve training
+flowers, and thirty-eight test flowers.
+
+48
+00:02:43,261 --> 00:02:48,728
+The accuracy is zero point nine six four
+on the training set, and zero point nine
+
+49
+00:02:48,728 --> 00:02:53,587
+four seven on the test set. Two questions
+get almost every flower right.
+
+50
+00:02:54,737 --> 00:02:55,995
+Now let's look inside.
+
+51
+00:02:56,445 --> 00:02:59,005
+export_text turns the tree into written
+rules.
+
+52
+00:02:59,455 --> 00:03:04,736
+Read it from the left. Petal width at most
+zero point eight: class zero, which is
+
+53
+00:03:04,736 --> 00:03:09,952
+setosa. Otherwise, a second test at one
+point seven five: class one, versicolor,
+
+54
+00:03:09,952 --> 00:03:14,581
+or class two, virginica. This is the tree
+from the start of the lesson.
+
+55
+00:03:15,031 --> 00:03:18,209
+Now a new flower, with a petal width of
+one point five.
+
+56
+00:03:18,659 --> 00:03:20,089
+The tree says versicolor.
+
+57
+00:03:21,239 --> 00:03:23,905
+Step by step. Let's trace that flower by
+hand.
+
+58
+00:03:24,355 --> 00:03:29,890
+Its petal width is one point five. The
+first question: is one point five at most
+
+59
+00:03:29,890 --> 00:03:32,035
+zero point eight? No. Go right.
+
+60
+00:03:32,485 --> 00:03:37,968
+The second question: is one point five at
+most one point seven five? Yes. Go left.
+
+61
+00:03:38,418 --> 00:03:42,515
+We have reached a leaf, and it says
+versicolor. The same answer as the
+
+62
+00:03:42,515 --> 00:03:42,983
+program.
+
+63
+00:03:43,433 --> 00:03:48,023
+Notice that the other three measurements
+were never used. This tree found that one
+
+64
+00:03:48,023 --> 00:03:49,087
+feature was enough.
+
+65
+00:03:50,237 --> 00:03:54,994
+The result: versicolor, and a test
+accuracy of zero point nine four seven.
+
+66
+00:03:55,444 --> 00:03:59,753
+A tip. Print the rules. It is the fastest
+way to see what a tree has learned.
+
+67
+00:04:00,203 --> 00:04:04,555
+Another tip. Set random_state, so that you
+get the same tree on every run.
+
+68
+00:04:05,705 --> 00:04:07,028
+Three mistakes to avoid.
+
+69
+00:04:07,478 --> 00:04:12,107
+First, scaling the features for a tree. It
+does no harm, but it is not needed.
+
+70
+00:04:12,557 --> 00:04:17,502
+Second, reading an unused feature as a
+useless one. Another feature may simply
+
+71
+00:04:17,502 --> 00:04:19,213
+carry the same information.
+
+72
+00:04:19,663 --> 00:04:24,165
+Third, trusting a deep tree without a test
+set. We'll see why in lesson 3.
+
+73
+00:04:25,315 --> 00:04:26,104
+Your turn.
+
+74
+00:04:26,554 --> 00:04:31,685
+Use the tree's rules. Flower A has a petal
+width of zero point three centimetres.
+
+75
+00:04:31,685 --> 00:04:36,815
+Flower B has a petal width of two point
+one. What does the tree predict for each?
+
+76
+00:04:37,265 --> 00:04:38,204
+Pause and think.
+
+77
+00:04:38,654 --> 00:04:40,105
+Setosa, and virginica.
+
+78
+00:04:40,555 --> 00:04:45,907
+Zero point three is at most zero point
+eight, so flower A stops at the first
+
+79
+00:04:45,907 --> 00:04:51,541
+leaf: setosa. Two point one fails both
+tests, so flower B ends at the last leaf:
+
+80
+00:04:51,541 --> 00:04:52,245
+virginica.
+
+81
+00:04:53,395 --> 00:04:55,038
+Lesson 2. Choosing a split.
+
+82
+00:04:55,488 --> 00:05:00,150
+The tree picked petal width, and a
+threshold of zero point eight. Nobody told
+
+83
+00:05:00,150 --> 00:05:01,845
+it to. So how did it choose?
+
+84
+00:05:02,995 --> 00:05:04,851
+The goal of every split is purity.
+
+85
+00:05:05,301 --> 00:05:10,529
+A group is pure when all its examples
+belong to one class. A pure group needs no
+
+86
+00:05:10,529 --> 00:05:11,509
+more questions.
+
+87
+00:05:11,959 --> 00:05:14,199
+A group is impure when the classes are
+mixed.
+
+88
+00:05:14,649 --> 00:05:19,257
+A good question takes a mixed group, and
+produces two groups that are each purer.
+
+89
+00:05:19,707 --> 00:05:24,855
+So the tree needs a number that measures
+how mixed a group is. The usual one is the
+
+90
+00:05:24,855 --> 00:05:25,723
+Gini impurity.
+
+91
+00:05:26,873 --> 00:05:28,025
+Here is the formula.
+
+92
+00:05:28,475 --> 00:05:32,834
+Take the fraction of each class in the
+group. Square each fraction, add the
+
+93
+00:05:32,834 --> 00:05:35,217
+squares, and subtract the total from one.
+
+94
+00:05:35,667 --> 00:05:41,127
+If the group is pure, one fraction is one,
+and the Gini is zero. If two classes are
+
+95
+00:05:41,127 --> 00:05:46,324
+split half and half, it is zero point
+five, the worst case for two classes. The
+
+96
+00:05:46,324 --> 00:05:47,443
+lower, the purer.
+
+97
+00:05:48,593 --> 00:05:51,025
+Three quick examples, each with ten items.
+
+98
+00:05:51,475 --> 00:05:56,905
+Ten of one class, none of the other. The
+fractions are one and zero. One minus one
+
+99
+00:05:56,905 --> 00:05:57,832
+is zero. Pure.
+
+100
+00:05:58,282 --> 00:06:03,493
+Eight and two. The fractions are zero
+point eight and zero point two. Their
+
+101
+00:06:03,493 --> 00:06:09,190
+squares are zero point six four and zero
+point zero four. One minus zero point six
+
+102
+00:06:09,190 --> 00:06:11,274
+eight is zero point three two.
+
+103
+00:06:11,724 --> 00:06:17,746
+Five and five. The squares are zero point
+two five each. One minus zero point five
+
+104
+00:06:17,746 --> 00:06:20,684
+is zero point five. As mixed as it gets.
+
+105
+00:06:21,834 --> 00:06:23,242
+Here is how a tree is built.
+
+106
+00:06:23,692 --> 00:06:28,409
+Take every feature, and every possible
+threshold. Each pair is a candidate
+
+107
+00:06:28,409 --> 00:06:28,983
+question.
+
+108
+00:06:29,433 --> 00:06:34,343
+For each candidate, compute the Gini of
+the two groups it makes, weighted by their
+
+109
+00:06:34,343 --> 00:06:34,702
+sizes.
+
+110
+00:06:35,152 --> 00:06:37,221
+Keep the question with the lowest result.
+
+111
+00:06:37,671 --> 00:06:42,333
+Then repeat the whole search inside each
+of the two groups, until the groups are
+
+112
+00:06:42,333 --> 00:06:43,965
+pure, or a limit is reached.
+
+113
+00:06:45,115 --> 00:06:50,209
+Let's work through an example. A shop has
+ten customers. Six buy, and four do not.
+
+114
+00:06:50,209 --> 00:06:52,197
+We have two candidate questions.
+
+115
+00:06:52,647 --> 00:06:57,462
+Question A, visited before, gives a group
+of four buyers, and a group with two
+
+116
+00:06:57,462 --> 00:07:02,276
+buyers and four others. Question B, over
+thirty, gives two identical groups of
+
+117
+00:07:02,276 --> 00:07:05,362
+three and two. Which question should the
+tree ask?
+
+118
+00:07:06,512 --> 00:07:12,330
+Step by step. First, the group before any
+split. Six and four. One, minus zero point
+
+119
+00:07:12,330 --> 00:07:16,624
+three six, minus zero point one six, is
+zero point four eight.
+
+120
+00:07:17,074 --> 00:07:21,277
+Question A, the yes group: four and zero.
+It is pure. Gini zero.
+
+121
+00:07:21,727 --> 00:07:27,122
+Question A, the no group: two and four,
+out of six. The fractions are a third and
+
+122
+00:07:27,122 --> 00:07:30,452
+two thirds. The Gini is zero point four
+four four.
+
+123
+00:07:30,902 --> 00:07:36,652
+Now weight them by size. Four customers
+out of ten are in the first group, and six
+
+124
+00:07:36,652 --> 00:07:42,542
+out of ten in the second. Zero point four
+times zero, plus zero point six times zero
+
+125
+00:07:42,542 --> 00:07:46,049
+point four four four, is zero point two
+six seven.
+
+126
+00:07:46,499 --> 00:07:51,770
+Question B: both groups are three and two,
+which gives zero point four eight each.
+
+127
+00:07:51,770 --> 00:07:56,333
+The weighted result is zero point four
+eight. Exactly where we started.
+
+128
+00:07:56,783 --> 00:08:02,518
+Question A lowers the impurity from zero
+point four eight to zero point two six
+
+129
+00:08:02,518 --> 00:08:06,874
+seven. Question B changes nothing. The
+tree asks question A.
+
+130
+00:08:08,024 --> 00:08:10,627
+Here is the same calculation as a program.
+
+131
+00:08:11,077 --> 00:08:13,935
+A function for the Gini of a group with
+two classes.
+
+132
+00:08:14,385 --> 00:08:16,540
+Before the split: zero point four eight.
+
+133
+00:08:16,990 --> 00:08:18,846
+The weighted Gini of each question.
+
+134
+00:08:19,296 --> 00:08:24,934
+Zero point two six seven for A, and zero
+point four eight for B. The same as by
+
+135
+00:08:24,934 --> 00:08:25,291
+hand.
+
+136
+00:08:26,441 --> 00:08:29,662
+The iris tree from lesson 1 stores these
+same numbers.
+
+137
+00:08:30,112 --> 00:08:35,095
+The first line prints how many training
+flowers reach each node. The second prints
+
+138
+00:08:35,095 --> 00:08:36,128
+each node's Gini.
+
+139
+00:08:36,578 --> 00:08:42,436
+The root holds all one hundred and twelve
+flowers, of three species in equal parts.
+
+140
+00:08:42,436 --> 00:08:45,047
+Its Gini is zero point six six seven.
+
+141
+00:08:45,497 --> 00:08:50,938
+The first split sends thirty-seven flowers
+to a leaf with a Gini of zero: pure
+
+142
+00:08:50,938 --> 00:08:56,797
+setosa. The other seventy-five have a Gini
+of zero point five: two species, half and
+
+143
+00:08:56,797 --> 00:08:57,145
+half.
+
+144
+00:08:57,595 --> 00:09:03,272
+The second split leaves two groups, of
+thirty-nine and thirty-six, with Ginis of
+
+145
+00:09:03,272 --> 00:09:07,387
+zero point one four and zero point zero
+five. Almost pure.
+
+146
+00:09:08,537 --> 00:09:13,927
+The result: question A gives zero point
+two six seven, and question B gives zero
+
+147
+00:09:13,927 --> 00:09:16,217
+point four eight. The tree asks A.
+
+148
+00:09:16,667 --> 00:09:19,611
+A tip. A lower weighted Gini means a
+better question.
+
+149
+00:09:20,061 --> 00:09:24,499
+Another tip. A pure group has a Gini of
+zero, and the tree stops splitting it.
+
+150
+00:09:25,649 --> 00:09:26,971
+Three mistakes to avoid.
+
+151
+00:09:27,421 --> 00:09:30,259
+First, forgetting to weight the two groups
+by their size.
+
+152
+00:09:30,709 --> 00:09:35,760
+Second, thinking the tree plans ahead. It
+is greedy. It takes the best question now,
+
+153
+00:09:35,760 --> 00:09:37,023
+and never revises it.
+
+154
+00:09:37,473 --> 00:09:42,659
+Third, expecting a Gini above zero point
+five with two classes. That is the
+
+155
+00:09:42,659 --> 00:09:43,212
+maximum.
+
+156
+00:09:44,362 --> 00:09:45,151
+Your turn.
+
+157
+00:09:45,601 --> 00:09:51,191
+A group holds ten emails. Nine are spam,
+and one is not. What is its Gini impurity?
+
+158
+00:09:51,641 --> 00:09:52,579
+Pause and think.
+
+159
+00:09:53,029 --> 00:09:54,245
+Zero point one eight.
+
+160
+00:09:54,695 --> 00:10:00,063
+The fractions are zero point nine and zero
+point one. Their squares are zero point
+
+161
+00:10:00,063 --> 00:10:05,235
+eight one and zero point zero one. One
+minus zero point eight two is zero point
+
+162
+00:10:05,235 --> 00:10:09,031
+one eight. A low number, because the group
+is nearly pure.
+
+163
+00:10:10,181 --> 00:10:12,165
+Lesson 3. Depth and overfitting.
+
+164
+00:10:12,615 --> 00:10:17,167
+A tree will keep asking questions for as
+long as you let it. That is its great
+
+165
+00:10:17,167 --> 00:10:17,693
+weakness.
+
+166
+00:10:18,843 --> 00:10:20,827
+Think about what happens with no limit.
+
+167
+00:10:21,277 --> 00:10:26,251
+The tree splits until every leaf is pure.
+In the end, a leaf may hold a single
+
+168
+00:10:26,251 --> 00:10:27,335
+training example.
+
+169
+00:10:27,785 --> 00:10:33,254
+The training accuracy is then a perfect
+one point zero. The tree has memorised the
+
+170
+00:10:33,254 --> 00:10:34,655
+data, noise included.
+
+171
+00:10:35,105 --> 00:10:40,615
+That is the overfitting of Unit 5. A full
+tree is a model with low bias, and high
+
+172
+00:10:40,615 --> 00:10:41,227
+variance.
+
+173
+00:10:41,677 --> 00:10:46,847
+The cure is also the same: restrain the
+model. For a tree, that means limiting its
+
+174
+00:10:46,847 --> 00:10:47,288
+growth.
+
+175
+00:10:48,438 --> 00:10:50,315
+scikit-learn gives you several brakes.
+
+176
+00:10:50,765 --> 00:10:55,267
+max_depth limits the number of questions
+on any path. It is the most used.
+
+177
+00:10:55,717 --> 00:11:00,887
+min_samples_leaf says that every leaf must
+hold at least this many examples. It
+
+178
+00:11:00,887 --> 00:11:03,439
+prevents leaves built for one odd case.
+
+179
+00:11:03,889 --> 00:11:06,727
+max_leaf_nodes limits the total number of
+leaves.
+
+180
+00:11:07,177 --> 00:11:12,254
+These are hyperparameters, so you choose
+them the way you chose alpha in Unit 5:
+
+181
+00:11:12,254 --> 00:11:14,793
+with a grid search and cross-validation.
+
+182
+00:11:15,943 --> 00:11:20,764
+Let's work through an example. We'll use
+the breast cancer data from Unit 3: five
+
+183
+00:11:20,764 --> 00:11:24,455
+hundred and sixty-nine tumours, with
+thirty measurements each.
+
+184
+00:11:24,905 --> 00:11:29,227
+We'll train trees of depth one, two,
+three, four, and with no limit, and
+
+185
+00:11:29,227 --> 00:11:31,689
+compare their training and test accuracy.
+
+186
+00:11:32,839 --> 00:11:34,033
+Here is the program.
+
+187
+00:11:34,483 --> 00:11:36,638
+Load the data, and hold out a quarter.
+
+188
+00:11:37,088 --> 00:11:39,947
+For each depth, train a tree. None means
+no limit.
+
+189
+00:11:40,397 --> 00:11:44,813
+Print the depth, the number of leaves, the
+training accuracy, and the test accuracy.
+
+190
+00:11:45,263 --> 00:11:50,088
+With depth one, a single question already
+gets zero point eight eight eight on the
+
+191
+00:11:50,088 --> 00:11:50,617
+test set.
+
+192
+00:11:51,067 --> 00:11:56,123
+With depth three, eight leaves, the test
+accuracy peaks at zero point nine one six.
+
+193
+00:11:56,573 --> 00:12:01,889
+With no limit, the tree grows eighteen
+leaves, and its training accuracy reaches
+
+194
+00:12:01,889 --> 00:12:07,005
+one point zero. But the test accuracy
+falls back to zero point nine zero two.
+
+195
+00:12:08,155 --> 00:12:10,139
+Step by step. Let's read the table.
+
+196
+00:12:10,589 --> 00:12:15,925
+Depths one and two: the two accuracies are
+close, around zero point nine. The tree is
+
+197
+00:12:15,925 --> 00:12:17,117
+simple, and honest.
+
+198
+00:12:17,567 --> 00:12:21,471
+Depth three: the best test accuracy, zero
+point nine one six.
+
+199
+00:12:21,921 --> 00:12:26,637
+Depth four, and no limit: the training
+accuracy keeps climbing to a perfect
+
+200
+00:12:26,637 --> 00:12:31,415
+score, while the test accuracy slips. The
+gap grows from four points to ten.
+
+201
+00:12:31,865 --> 00:12:37,100
+It is the complexity curve of Unit 5
+again. And notice how small and jumpy the
+
+202
+00:12:37,100 --> 00:12:42,068
+differences are. A single tree is an
+unstable model. The next lesson fixes
+
+203
+00:12:42,068 --> 00:12:42,403
+that.
+
+204
+00:12:43,553 --> 00:12:47,628
+The result: depth three is best here, with
+zero point nine one six.
+
+205
+00:12:48,078 --> 00:12:53,437
+A tip. For a tree, a training accuracy of
+one point zero is a warning sign, not a
+
+206
+00:12:53,437 --> 00:12:53,966
+success.
+
+207
+00:12:54,416 --> 00:12:59,969
+Another tip. Choose the depth with a grid
+search and cross-validation, exactly as in
+
+208
+00:12:59,969 --> 00:13:00,432
+Unit 5.
+
+209
+00:13:01,582 --> 00:13:02,905
+Three mistakes to avoid.
+
+210
+00:13:03,355 --> 00:13:08,263
+First, leaving every setting at its
+default. By default, a tree grows without
+
+211
+00:13:08,263 --> 00:13:08,645
+limit.
+
+212
+00:13:09,095 --> 00:13:12,295
+Second, reading a perfect training score
+as a good model.
+
+213
+00:13:12,745 --> 00:13:14,815
+Third, choosing the depth on the test set.
+
+214
+00:13:15,965 --> 00:13:16,754
+Your turn.
+
+215
+00:13:17,204 --> 00:13:22,161
+A tree has four hundred leaves. Its
+training accuracy is one point zero, and
+
+216
+00:13:22,161 --> 00:13:26,857
+its test accuracy is zero point seven
+eight. What is wrong? And name two
+
+217
+00:13:26,857 --> 00:13:28,553
+settings you could change.
+
+218
+00:13:29,003 --> 00:13:29,942
+Pause and think.
+
+219
+00:13:30,392 --> 00:13:31,501
+It is overfitting.
+
+220
+00:13:31,951 --> 00:13:37,457
+The tree has memorised its training set.
+Lower the max_depth, or raise min_samples_
+
+221
+00:13:37,457 --> 00:13:40,613
+leaf, and choose the value by cross-
+validation.
+
+222
+00:13:41,763 --> 00:13:43,597
+Lesson 4. Random forests.
+
+223
+00:13:44,047 --> 00:13:48,883
+One tree is unstable. Change a few
+training examples, and you may get a very
+
+224
+00:13:48,883 --> 00:13:51,237
+different tree. So don't rely on one.
+
+225
+00:13:52,387 --> 00:13:55,843
+The idea is old, and it works far beyond
+machine learning.
+
+226
+00:13:56,293 --> 00:14:00,495
+Ask one person to guess the weight of an
+ox, and the guess may be far off.
+
+227
+00:14:00,945 --> 00:14:05,201
+Ask a large crowd, and average the
+guesses. The errors point in different
+
+228
+00:14:05,201 --> 00:14:06,833
+directions, and they cancel.
+
+229
+00:14:07,283 --> 00:14:12,203
+But this only works if the people think
+independently. A crowd that copies one
+
+230
+00:14:12,203 --> 00:14:14,537
+person is no better than that person.
+
+231
+00:14:14,987 --> 00:14:19,774
+So a forest needs many trees, and the
+trees must differ from one another. A
+
+232
+00:14:19,774 --> 00:14:23,029
+model built from many models is called an
+ensemble.
+
+233
+00:14:24,179 --> 00:14:27,145
+Here is how a random forest makes its
+trees different.
+
+234
+00:14:27,595 --> 00:14:32,552
+Each tree gets its own training set: a
+random sample of the data, drawn with
+
+235
+00:14:32,552 --> 00:14:37,771
+replacement. Some examples appear twice,
+and others not at all. This is called a
+
+236
+00:14:37,771 --> 00:14:38,880
+bootstrap sample.
+
+237
+00:14:39,330 --> 00:14:44,293
+At every split, the tree may only choose
+among a random handful of the features. So
+
+238
+00:14:44,293 --> 00:14:47,522
+different trees are forced to ask
+different questions.
+
+239
+00:14:47,972 --> 00:14:50,127
+Each tree is grown deep, with no limit.
+
+240
+00:14:50,577 --> 00:14:55,459
+To predict, every tree votes, and the
+majority wins. For regression, the forest
+
+241
+00:14:55,459 --> 00:14:56,571
+takes the average.
+
+242
+00:14:57,721 --> 00:14:59,492
+Why does this beat a single tree?
+
+243
+00:14:59,942 --> 00:15:04,556
+Each deep tree has low bias, and high
+variance. It overfits, in its own
+
+244
+00:15:04,556 --> 00:15:05,531
+particular way.
+
+245
+00:15:05,981 --> 00:15:10,483
+Averaging many of them keeps the low bias,
+and cancels much of the variance.
+
+246
+00:15:10,933 --> 00:15:15,280
+The price is readability. You can print
+one tree. You can't read a hundred of
+
+247
+00:15:15,280 --> 00:15:15,562
+them.
+
+248
+00:15:16,712 --> 00:15:20,083
+Let's work through an example, with the
+breast cancer data again.
+
+249
+00:15:20,533 --> 00:15:25,599
+We'll compare forests of one, ten, and a
+hundred trees by cross-validation. Then
+
+250
+00:15:25,599 --> 00:15:28,639
+we'll watch a hundred trees vote on one
+patient.
+
+251
+00:15:29,789 --> 00:15:30,984
+Here is the program.
+
+252
+00:15:31,434 --> 00:15:33,397
+The same data, and the same split.
+
+253
+00:15:33,847 --> 00:15:38,976
+For each size, create a random forest
+classifier. The number of trees is called
+
+254
+00:15:38,976 --> 00:15:39,820
+n_estimators.
+
+255
+00:15:40,270 --> 00:15:43,811
+Score it by five-fold cross-validation on
+the training set.
+
+256
+00:15:44,261 --> 00:15:46,373
+One tree: zero point nine two five.
+
+257
+00:15:46,823 --> 00:15:52,410
+Ten trees: zero point nine six. A hundred
+trees: zero point nine five eight. Most of
+
+258
+00:15:52,410 --> 00:15:55,869
+the gain comes early, and then the score
+levels off.
+
+259
+00:15:57,019 --> 00:15:58,619
+Now let's watch a forest vote.
+
+260
+00:15:59,069 --> 00:16:00,903
+Train a forest of a hundred trees.
+
+261
+00:16:01,353 --> 00:16:03,209
+Take one patient from the test set.
+
+262
+00:16:03,659 --> 00:16:08,267
+A fitted forest keeps its trees in a list.
+Ask every tree for its prediction.
+
+263
+00:16:08,717 --> 00:16:14,113
+Here are the first seven votes. Six trees
+say class one, which means benign. One
+
+264
+00:16:14,113 --> 00:16:17,891
+tree says zero, malignant. The trees
+really do disagree.
+
+265
+00:16:18,341 --> 00:16:21,967
+In total, ninety-two of the hundred trees
+vote for class one.
+
+266
+00:16:22,417 --> 00:16:27,684
+So the forest predicts one, and the true
+answer is one. On the whole test set, the
+
+267
+00:16:27,684 --> 00:16:32,822
+forest scores zero point nine four four.
+The best single tree in lesson 3 scored
+
+268
+00:16:32,822 --> 00:16:34,364
+zero point nine one six.
+
+269
+00:16:35,514 --> 00:16:37,967
+Step by step. Let's put the numbers
+together.
+
+270
+00:16:38,417 --> 00:16:42,407
+One tree alone, cross-validated: zero
+point nine two five.
+
+271
+00:16:42,857 --> 00:16:47,871
+Ten trees: zero point nine six.
+Thirty-five more correct answers in every
+
+272
+00:16:47,871 --> 00:16:48,489
+thousand.
+
+273
+00:16:48,939 --> 00:16:53,817
+A hundred trees: about the same. More
+trees never hurt the accuracy. They only
+
+274
+00:16:53,817 --> 00:16:54,443
+cost time.
+
+275
+00:16:54,893 --> 00:16:59,497
+And for our patient, the vote was
+ninety-two to eight. That share, zero
+
+276
+00:16:59,497 --> 00:17:04,879
+point nine two, is also what predict_proba
+returns. A forest's confidence is simply
+
+277
+00:17:04,879 --> 00:17:06,306
+the share of the vote.
+
+278
+00:17:07,456 --> 00:17:12,930
+The result: zero point nine two five, zero
+point nine six, and zero point nine five
+
+279
+00:17:12,930 --> 00:17:16,096
+eight. And the vote was ninety-two of a
+hundred.
+
+280
+00:17:16,546 --> 00:17:21,533
+A tip. A hundred trees is a good default.
+Add more only if the score is still
+
+281
+00:17:21,533 --> 00:17:21,986
+rising.
+
+282
+00:17:22,436 --> 00:17:27,731
+Another tip. Set n_jobs to minus one, and
+the trees are trained in parallel, on all
+
+283
+00:17:27,731 --> 00:17:29,071
+your processor cores.
+
+284
+00:17:30,221 --> 00:17:31,543
+Three mistakes to avoid.
+
+285
+00:17:31,993 --> 00:17:36,956
+First, limiting the depth of the trees in
+a forest, out of habit. The forest wants
+
+286
+00:17:36,956 --> 00:17:40,164
+deep, different trees. The vote does the
+restraining.
+
+287
+00:17:40,614 --> 00:17:44,219
+Second, expecting more trees to cause
+overfitting. They don't.
+
+288
+00:17:44,669 --> 00:17:49,032
+Third, forgetting random_state, and
+getting slightly different scores on every
+
+289
+00:17:49,032 --> 00:17:49,256
+run.
+
+290
+00:17:50,406 --> 00:17:51,195
+Your turn.
+
+291
+00:17:51,645 --> 00:17:57,004
+A forest of nine trees classifies an
+email. Five trees say spam, and four say
+
+292
+00:17:57,004 --> 00:18:01,459
+not spam. What does the forest predict?
+And how confident is it?
+
+293
+00:18:01,909 --> 00:18:02,847
+Pause and think.
+
+294
+00:18:03,297 --> 00:18:07,329
+It predicts spam, with a confidence of
+about zero point five six.
+
+295
+00:18:07,779 --> 00:18:13,167
+The majority wins, five to four. But five
+ninths is barely more than half. This is a
+
+296
+00:18:13,167 --> 00:18:17,657
+close call, and a careful system might
+send such an email to a person.
+
+297
+00:18:18,807 --> 00:18:20,727
+Lesson 5. Feature importance.
+
+298
+00:18:21,177 --> 00:18:26,235
+A forest is hard to read, tree by tree.
+But it can still tell you what it relies
+
+299
+00:18:26,235 --> 00:18:26,425
+on.
+
+300
+00:18:27,575 --> 00:18:28,641
+Here is the idea.
+
+301
+00:18:29,091 --> 00:18:34,358
+Every split lowers the impurity by some
+amount. You computed one such amount by
+
+302
+00:18:34,358 --> 00:18:35,491
+hand in lesson 2.
+
+303
+00:18:35,941 --> 00:18:40,354
+For each feature, add up all the
+reductions it produced, over every split,
+
+304
+00:18:40,354 --> 00:18:41,189
+in every tree.
+
+305
+00:18:41,639 --> 00:18:44,007
+Scale the totals so that they add up to
+one.
+
+306
+00:18:44,457 --> 00:18:49,742
+The result is a score for each feature. A
+high score means the forest leaned on that
+
+307
+00:18:49,742 --> 00:18:51,881
+feature often, and to good effect.
+
+308
+00:18:53,031 --> 00:18:55,293
+What is it good for, and where does it
+mislead?
+
+309
+00:18:55,743 --> 00:18:58,857
+It helps you understand a model, and
+explain it to others.
+
+310
+00:18:59,307 --> 00:19:04,150
+It helps you simplify: features with
+almost no importance can often be dropped.
+
+311
+00:19:04,600 --> 00:19:08,720
+But when two features are strongly
+correlated, they share the credit, and
+
+312
+00:19:08,720 --> 00:19:10,808
+each looks less important than it is.
+
+313
+00:19:11,258 --> 00:19:16,382
+And importance is not cause. It says what
+the model uses to predict. It doesn't say
+
+314
+00:19:16,382 --> 00:19:18,234
+what makes the outcome happen.
+
+315
+00:19:19,384 --> 00:19:24,091
+Let's work through an example, with the
+forest of a hundred trees from lesson 4.
+
+316
+00:19:24,091 --> 00:19:26,915
+It was given thirty measurements of each
+tumour.
+
+317
+00:19:27,365 --> 00:19:31,887
+Which four matter most? And how good is a
+forest that sees only the top five?
+
+318
+00:19:33,037 --> 00:19:35,875
+Here is the program. The forest is already
+trained.
+
+319
+00:19:36,325 --> 00:19:39,290
+feature_importances_ holds one score per
+feature.
+
+320
+00:19:39,740 --> 00:19:44,710
+argsort gives the positions in increasing
+order. Reversing it puts the most
+
+321
+00:19:44,710 --> 00:19:45,756
+important first.
+
+322
+00:19:46,206 --> 00:19:47,998
+Print the top four, with their names.
+
+323
+00:19:48,448 --> 00:19:53,547
+Worst perimeter leads, with zero point one
+nine five. Then worst radius, and two
+
+324
+00:19:53,547 --> 00:19:58,264
+measures of concave points. In this
+dataset, worst means the largest value
+
+325
+00:19:58,264 --> 00:20:03,618
+found in the sample. So the forest relies
+on the size and the outline of the largest
+
+326
+00:20:03,618 --> 00:20:04,000
+cells.
+
+327
+00:20:05,150 --> 00:20:06,537
+Now the second question.
+
+328
+00:20:06,987 --> 00:20:10,165
+Keep the positions of the five most
+important features.
+
+329
+00:20:10,615 --> 00:20:13,815
+Train a new forest that sees only those
+five columns.
+
+330
+00:20:14,265 --> 00:20:17,060
+Score it on the same five columns of the
+test set.
+
+331
+00:20:17,510 --> 00:20:22,704
+Zero point nine one six. The full forest,
+with thirty features, scored zero point
+
+332
+00:20:22,704 --> 00:20:27,833
+nine four four. So five measurements out
+of thirty carry most of the signal, but
+
+333
+00:20:27,833 --> 00:20:29,115
+not quite all of it.
+
+334
+00:20:30,265 --> 00:20:32,271
+Step by step. Let's read the scores.
+
+335
+00:20:32,721 --> 00:20:37,931
+The top four add up to about zero point
+five one. Four features out of thirty do
+
+336
+00:20:37,931 --> 00:20:38,843
+half the work.
+
+337
+00:20:39,293 --> 00:20:43,622
+Three of the four start with worst, and
+two measure concave points. They are
+
+338
+00:20:43,622 --> 00:20:45,843
+correlated, so they are sharing credit.
+
+339
+00:20:46,293 --> 00:20:51,457
+At the other end, the weakest features
+score about zero point zero zero three
+
+340
+00:20:51,457 --> 00:20:53,738
+each. The forest barely uses them.
+
+341
+00:20:54,188 --> 00:20:59,395
+And the top five alone reach zero point
+nine one six, against zero point nine four
+
+342
+00:20:59,395 --> 00:21:04,730
+four for all thirty. Whether that trade is
+worth it depends on what each measurement
+
+343
+00:21:04,730 --> 00:21:05,111
+costs.
+
+344
+00:21:06,261 --> 00:21:11,450
+The result: worst perimeter leads, and the
+top five features score zero point nine
+
+345
+00:21:11,450 --> 00:21:11,957
+one six.
+
+346
+00:21:12,407 --> 00:21:16,887
+A tip. The importances always sum to one,
+so each is a share of the total.
+
+347
+00:21:17,337 --> 00:21:20,857
+Another tip. Check for correlated features
+before you drop any.
+
+348
+00:21:22,007 --> 00:21:23,329
+Three mistakes to avoid.
+
+349
+00:21:23,779 --> 00:21:25,593
+First, reading importance as cause.
+
+350
+00:21:26,043 --> 00:21:31,104
+Second, trusting the exact ranking of two
+correlated features. Their order can flip
+
+351
+00:21:31,104 --> 00:21:32,933
+with a different random_state.
+
+352
+00:21:33,383 --> 00:21:38,537
+Third, using the importances of one
+overfitted tree. A forest's importances
+
+353
+00:21:38,537 --> 00:21:39,911
+are far more stable.
+
+354
+00:21:41,061 --> 00:21:41,851
+Your turn.
+
+355
+00:21:42,301 --> 00:21:47,128
+A forest gives a feature an importance of
+zero. What does that tell you about the
+
+356
+00:21:47,128 --> 00:21:49,810
+forest? And is the feature certainly
+useless?
+
+357
+00:21:50,260 --> 00:21:51,199
+Pause and think.
+
+358
+00:21:51,649 --> 00:21:54,870
+No tree ever used it, but it is not
+certainly useless.
+
+359
+00:21:55,320 --> 00:22:00,599
+An importance of zero means that no split,
+in any tree, chose that feature. Often
+
+360
+00:22:00,599 --> 00:22:05,749
+that means it carries no signal. But a
+correlated feature may simply have taken
+
+361
+00:22:05,749 --> 00:22:07,117
+its place every time.
+
+362
+00:22:08,267 --> 00:22:11,766
+Now let's put Unit 6 together with one
+complete program.
+
+363
+00:22:12,216 --> 00:22:16,426
+We'll tell three kinds of wine apart,
+first with one tree, and then with a
+
+364
+00:22:16,426 --> 00:22:16,824
+forest.
+
+365
+00:22:17,974 --> 00:22:22,608
+Here is the plan. The wine data has a
+hundred and seventy-eight wines, from
+
+366
+00:22:22,608 --> 00:22:26,315
+three growers. Each wine has thirteen
+chemical measurements.
+
+367
+00:22:26,765 --> 00:22:32,110
+Step one. Train a single decision tree,
+with no limit, and look at its size and
+
+368
+00:22:32,110 --> 00:22:34,275
+its two scores. Lessons 1 and 3.
+
+369
+00:22:34,725 --> 00:22:40,136
+Step two. Train a forest of a hundred
+trees, and compare the two models fairly,
+
+370
+00:22:40,136 --> 00:22:42,191
+by cross-validation. Lesson 4.
+
+371
+00:22:42,641 --> 00:22:46,951
+Step three. Ask the forest which
+measurements matter most. Lesson 5.
+
+372
+00:22:47,401 --> 00:22:50,942
+Step four. Predict one wine, and see how
+sure the forest is.
+
+373
+00:22:52,092 --> 00:22:53,671
+Part one: a single tree.
+
+374
+00:22:54,121 --> 00:22:57,385
+Load the wine data, and hold out a
+quarter, stratified.
+
+375
+00:22:57,835 --> 00:22:59,883
+Train a decision tree with no limits.
+
+376
+00:23:00,333 --> 00:23:04,685
+There are a hundred and thirty-three
+training wines, and forty-five test wines.
+
+377
+00:23:05,135 --> 00:23:08,655
+The tree has a depth of four, and seven
+leaves. A small tree.
+
+378
+00:23:09,105 --> 00:23:14,501
+Its training accuracy is a perfect one
+point zero. Its test accuracy is zero
+
+379
+00:23:14,501 --> 00:23:18,406
+point eight eight nine. The warning sign
+from lesson 3.
+
+380
+00:23:19,556 --> 00:23:20,793
+Part two: a forest.
+
+381
+00:23:21,243 --> 00:23:23,611
+A hundred trees, trained on the same
+wines.
+
+382
+00:23:24,061 --> 00:23:28,914
+On the test set, the forest scores a
+perfect one point zero. All forty-five
+
+383
+00:23:28,914 --> 00:23:29,949
+wines are right.
+
+384
+00:23:30,399 --> 00:23:35,823
+But forty-five wines is a small exam, and
+a perfect score on it could be luck. So
+
+385
+00:23:35,823 --> 00:23:39,103
+let's cross-validate both models on all
+the data.
+
+386
+00:23:39,553 --> 00:23:42,433
+The single tree averages zero point eight
+eight eight.
+
+387
+00:23:42,883 --> 00:23:48,113
+The forest averages zero point nine eight
+three. That is the honest comparison, and
+
+388
+00:23:48,113 --> 00:23:49,625
+the forest wins clearly.
+
+389
+00:23:50,775 --> 00:23:52,609
+Part three: explain, and predict.
+
+390
+00:23:53,059 --> 00:23:55,534
+Sort the importances, and print the top
+three.
+
+391
+00:23:55,984 --> 00:24:01,191
+Proline, an amino acid, leads with zero
+point one nine eight. Then flavanoids, and
+
+392
+00:24:01,191 --> 00:24:06,080
+colour intensity. Three of the thirteen
+measurements carry more than half the
+
+393
+00:24:06,080 --> 00:24:06,779
+importance.
+
+394
+00:24:07,229 --> 00:24:10,450
+Now take one test wine, and ask for the
+probabilities.
+
+395
+00:24:10,900 --> 00:24:16,434
+Zero point six one for grower zero, zero
+point three nine for grower one, and zero
+
+396
+00:24:16,434 --> 00:24:21,968
+for grower two. The true grower is zero.
+The forest is right, but it was not sure:
+
+397
+00:24:21,968 --> 00:24:24,532
+thirty-nine trees voted the other way.
+
+398
+00:24:25,682 --> 00:24:27,815
+Here are the two models, side by side.
+
+399
+00:24:28,265 --> 00:24:33,240
+The single tree: seven leaves, readable,
+and a cross-validated accuracy of zero
+
+400
+00:24:33,240 --> 00:24:34,751
+point eight eight eight.
+
+401
+00:24:35,201 --> 00:24:39,574
+The forest: a hundred trees, not readable,
+and zero point nine eight three.
+
+402
+00:24:40,024 --> 00:24:44,920
+So which should you use? If someone must
+be able to follow every decision, a small
+
+403
+00:24:44,920 --> 00:24:49,637
+tree is hard to beat. If you want the most
+reliable predictions, with almost no
+
+404
+00:24:49,637 --> 00:24:51,309
+tuning, start with a forest.
+
+405
+00:24:52,459 --> 00:24:54,315
+Here are the key terms from this unit.
+
+406
+00:24:54,765 --> 00:24:57,901
+A decision tree: a chain of yes-or-no
+questions.
+
+407
+00:24:58,351 --> 00:25:00,122
+The root, the splits, and the leaves.
+
+408
+00:25:00,572 --> 00:25:02,983
+The Gini impurity: how mixed a group is.
+
+409
+00:25:03,433 --> 00:25:05,502
+max_depth: the main brake on a tree.
+
+410
+00:25:05,952 --> 00:25:08,747
+A random forest: many different trees, and
+a vote.
+
+411
+00:25:09,197 --> 00:25:12,162
+And feature importance: each feature's
+share of the work.
+
+412
+00:25:13,312 --> 00:25:15,168
+Here is Unit 6 in four lines.
+
+413
+00:25:15,618 --> 00:25:19,202
+A tree predicts by following questions
+from the root to a leaf.
+
+414
+00:25:19,652 --> 00:25:23,087
+Each split is chosen to lower the weighted
+Gini impurity.
+
+415
+00:25:23,537 --> 00:25:26,886
+A deep tree overfits. Limit it, or better,
+average many.
+
+416
+00:25:27,336 --> 00:25:32,266
+And a forest trades readability for
+accuracy, but still reports what it relies
+
+417
+00:25:32,266 --> 00:25:32,456
+on.
+
+418
+00:25:33,606 --> 00:25:35,142
+One last question for you.
+
+419
+00:25:35,592 --> 00:25:41,160
+A bank must give every customer the reason
+for a loan decision. A hospital wants the
+
+420
+00:25:41,160 --> 00:25:46,131
+most accurate screening it can get. One
+tree, or a forest? Choose for each.
+
+421
+00:25:46,581 --> 00:25:47,519
+Pause and think.
+
+422
+00:25:47,969 --> 00:25:51,063
+A small tree for the bank, and a forest
+for the hospital.
+
+423
+00:25:51,513 --> 00:25:56,339
+The bank needs rules that a person can
+read and repeat, and a shallow tree gives
+
+424
+00:25:56,339 --> 00:26:01,287
+exactly that. The hospital needs accuracy
+first, and a forest is more accurate and
+
+425
+00:26:01,287 --> 00:26:05,209
+more stable. It can still report which
+measurements it relied on.
+
+426
+00:26:06,359 --> 00:26:11,058
+That's Unit 6 of Machine Learning
+Foundations. You can read a tree, explain
+
+427
+00:26:11,058 --> 00:26:13,313
+how it was built, and grow a forest.
+
+428
+00:26:13,763 --> 00:26:16,643
+If this helped, subscribe to Sigma AI
+Academy.
+
+429
+00:26:17,093 --> 00:26:22,082
+Next, in Unit 7, we meet models that learn
+from their neighbours, and models that
+
+430
+00:26:22,082 --> 00:26:24,176
+find groups with no labels at all.
+

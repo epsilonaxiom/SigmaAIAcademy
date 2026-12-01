@@ -1,0 +1,78 @@
+Decision trees make predictions by asking a chain of simple yes-or-no questions, and random forests combine hundreds of trees into one of the most reliable models in machine learning. Learn how a tree is read from root to leaf, how the Gini impurity chooses each split, why a tree grown to full depth overfits and how to limit it, how a random forest uses bootstrap samples, random features and a majority vote to cut the variance, and how feature importance shows what a model relies on. Every lesson is followed by a step-by-step worked example with a trace table, tips and a practice question, and the video ends with one complete scikit-learn program that tells three kinds of wine apart with a single tree and with a forest. Every program shown has been run, and its real output is on screen.
+
+Course: Machine Learning Foundations · Unit 6: Decision Trees and Random Forests
+Previous: Machine Learning Foundations, Unit 5: Overfitting and Regularization
+Next: Machine Learning Foundations, Unit 7: Nearest Neighbors and Clustering
+
+0:00 Introduction
+0:44 Lesson 1: How a tree decides
+1:26 Vocabulary
+1:46 Why trees?
+2:12 Worked example: train and read a tree
+2:25 The program
+2:54 The rules
+3:21 Step by step
+3:50 Result and tips
+4:05 Common mistakes
+4:25 Your turn
+4:53 Lesson 2: Choosing a split
+5:26 The Gini impurity
+5:48 Three examples
+6:21 Building a tree
+6:45 Worked example: which question is better?
+7:06 Step by step
+8:08 The program
+8:26 Inside the iris tree
+9:08 Result and tips
+9:25 Common mistakes
+9:44 Your turn
+10:10 Lesson 3: Depth and overfitting
+10:48 The brakes
+11:15 Worked example: how deep should it go?
+11:32 The program
+12:08 Step by step
+12:43 Result and tips
+13:01 Common mistakes
+13:15 Your turn
+13:41 Lesson 4: Random forests
+13:52 The wisdom of crowds
+14:24 How a forest is built
+14:57 Tree or forest?
+15:16 Worked example: how many trees?
+15:29 The program
+15:57 Watching the vote
+16:35 Step by step
+17:07 Result and tips
+17:30 Common mistakes
+17:50 Your turn
+18:18 Lesson 5: Feature importance
+18:53 Uses and limits
+19:19 Worked example: what does the forest use?
+19:33 The program
+20:05 Only the top five
+20:30 Step by step
+21:06 Result and tips
+21:22 Common mistakes
+21:41 Your turn
+22:08 Putting Unit 6 together: three wines
+22:52 Part 1: one tree
+23:19 Part 2: a forest
+23:50 Part 3: explain
+24:25 Tree against forest
+24:52 Key terms from Unit 6
+25:13 Unit 6 in four lines
+25:33 Your turn
+
+Machine Learning Foundations, the complete course (8 units):
+• Unit 1: How Machines Learn from Data
+• Unit 2: Linear Regression
+• Unit 3: Classification and Logistic Regression
+• Unit 4: Evaluating Models
+• Unit 5: Overfitting and Regularization
+▶ Unit 6: Decision Trees and Random Forests  (you are here)
+• Unit 7: Nearest Neighbors and Clustering
+• Unit 8: A Complete Machine Learning Project
+Follow the whole course in order in the "Machine Learning Foundations (Full Course)" playlist.
+
+Sigma AI Academy teaches artificial intelligence from the ground up: what AI is, how machine learning and neural networks work, large language models, and how to build with AI.
+#MachineLearning #RandomForest #AI
