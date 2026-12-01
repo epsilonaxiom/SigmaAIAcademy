@@ -1,0 +1,2043 @@
+1
+00:00:00,000 --> 00:00:02,048
+Welcome to Sigma AI Academy.
+
+2
+00:00:02,498 --> 00:00:07,895
+This is Machine Learning Foundations, Unit
+3: classification and logistic regression.
+
+3
+00:00:08,345 --> 00:00:13,285
+In Unit 2, the model predicted a number.
+Now it has to predict a category: spam or
+
+4
+00:00:13,285 --> 00:00:18,103
+not spam, pass or fail, healthy or ill.
+The standard first model for that job is
+
+5
+00:00:18,103 --> 00:00:23,103
+logistic regression. Despite its name, it
+is a classifier, and it is one small step
+
+6
+00:00:23,103 --> 00:00:25,753
+away from the linear model you already
+know.
+
+7
+00:00:26,203 --> 00:00:28,827
+First, how to turn a number into a
+probability.
+
+8
+00:00:29,277 --> 00:00:31,603
+Then how a probability becomes a decision.
+
+9
+00:00:32,053 --> 00:00:34,271
+You'll meet the loss that trains a
+classifier.
+
+10
+00:00:34,721 --> 00:00:37,260
+You'll use logistic regression in scikit-learn.
+
+11
+00:00:37,710 --> 00:00:39,907
+And you'll extend it to more than two
+classes.
+
+12
+00:00:40,357 --> 00:00:44,304
+After each lesson, we work through an
+example together, step by step.
+
+13
+00:00:45,454 --> 00:00:48,035
+Lesson 1. From a number to a probability.
+
+14
+00:00:48,485 --> 00:00:53,721
+A classifier answers a yes or no question.
+Let's see why a straight line can't do
+
+15
+00:00:53,721 --> 00:00:54,949
+that, and what can.
+
+16
+00:00:56,099 --> 00:01:01,575
+Here are eight students. The horizontal
+axis is the number of hours they studied.
+
+17
+00:01:01,575 --> 00:01:05,699
+The vertical axis is the result: one for
+pass, zero for fail.
+
+18
+00:01:06,149 --> 00:01:11,237
+The labels are only ever zero or one.
+Students who studied more mostly passed,
+
+19
+00:01:11,237 --> 00:01:16,389
+but not always: one student passed after
+four hours, and one failed after five.
+
+20
+00:01:16,839 --> 00:01:21,106
+Let's try linear regression anyway. The
+best line climbs through the points.
+
+21
+00:01:21,556 --> 00:01:26,712
+And there is the problem. For twelve hours
+of study, the line predicts one point
+
+22
+00:01:26,712 --> 00:01:32,126
+seven five. For one hour, it predicts less
+than zero. Those are not sensible answers
+
+23
+00:01:32,126 --> 00:01:33,673
+to a yes or no question.
+
+24
+00:01:34,823 --> 00:01:37,042
+What we want instead is a probability.
+
+25
+00:01:37,492 --> 00:01:39,263
+A number between zero and one.
+
+26
+00:01:39,713 --> 00:01:42,166
+Close to one means: almost certainly a
+pass.
+
+27
+00:01:42,616 --> 00:01:45,368
+Close to zero means: almost certainly a
+fail.
+
+28
+00:01:45,818 --> 00:01:50,478
+And one half means: the model can't tell.
+So we keep the weighted sum from linear
+
+29
+00:01:50,478 --> 00:01:55,311
+regression, and pass it through a function
+that squeezes any number into that range.
+
+30
+00:01:56,461 --> 00:02:01,562
+That function is the sigmoid. You met it
+in Math for AI, as the activation of a
+
+31
+00:02:01,562 --> 00:02:02,008
+neuron.
+
+32
+00:02:02,458 --> 00:02:08,512
+Its formula is one, divided by one plus e
+to the minus z. The input, z, can be any
+
+33
+00:02:08,512 --> 00:02:09,029
+number.
+
+34
+00:02:09,479 --> 00:02:12,785
+At z equals zero, the output is exactly
+one half.
+
+35
+00:02:13,235 --> 00:02:18,678
+For a large positive z, such as four, the
+output is close to one: zero point nine
+
+36
+00:02:18,678 --> 00:02:19,081
+eight.
+
+37
+00:02:19,531 --> 00:02:25,207
+For a large negative z, such as minus
+four, it is close to zero: zero point zero
+
+38
+00:02:25,207 --> 00:02:29,109
+two. The curve never leaves the range from
+zero to one.
+
+39
+00:02:30,259 --> 00:02:32,713
+So logistic regression works in two steps.
+
+40
+00:02:33,163 --> 00:02:34,400
+Start with the features.
+
+41
+00:02:34,850 --> 00:02:40,288
+Compute the weighted sum, z: the weights
+times the features, plus the bias. Exactly
+
+42
+00:02:40,288 --> 00:02:44,941
+as in linear regression. This number is
+called the score, or the logit.
+
+43
+00:02:45,391 --> 00:02:46,884
+Pass z through the sigmoid.
+
+44
+00:02:47,334 --> 00:02:52,330
+The result is the probability of the
+positive class. Here, the probability of a
+
+45
+00:02:52,330 --> 00:02:52,646
+pass.
+
+46
+00:02:53,796 --> 00:02:59,373
+Let's work through an example. A model for
+passing an exam has a weight of one point
+
+47
+00:02:59,373 --> 00:03:02,095
+two, and a bias of minus five point four.
+
+48
+00:03:02,545 --> 00:03:07,502
+We'll find the probability of passing
+after two, four, five, and seven hours of
+
+49
+00:03:07,502 --> 00:03:07,878
+study.
+
+50
+00:03:09,028 --> 00:03:10,009
+Step by step.
+
+51
+00:03:10,459 --> 00:03:15,824
+Two hours. The score is one point two
+times two, minus five point four: minus
+
+52
+00:03:15,824 --> 00:03:21,467
+three. The sigmoid of minus three is zero
+point zero five. A five percent chance.
+
+53
+00:03:21,917 --> 00:03:27,450
+Four hours. The score is minus zero point
+six, and the probability is zero point
+
+54
+00:03:27,450 --> 00:03:28,211
+three five.
+
+55
+00:03:28,661 --> 00:03:34,254
+Five hours. The score is plus zero point
+six. The probability is zero point six
+
+56
+00:03:34,254 --> 00:03:39,989
+five. Notice the symmetry: opposite scores
+give probabilities that add up to one.
+
+57
+00:03:40,439 --> 00:03:45,303
+Seven hours. The score is three, and the
+probability is zero point nine five.
+
+58
+00:03:46,453 --> 00:03:47,647
+Here is the program.
+
+59
+00:03:48,097 --> 00:03:50,764
+The sigmoid function, in one line of NumPy.
+
+60
+00:03:51,214 --> 00:03:52,473
+The four numbers of hours.
+
+61
+00:03:52,923 --> 00:03:55,845
+The scores: the weight times the hours,
+plus the bias.
+
+62
+00:03:56,295 --> 00:04:00,370
+Minus three, minus zero point six, zero
+point six, and three.
+
+63
+00:04:00,820 --> 00:04:05,472
+And the probabilities: five percent,
+thirty-five percent, sixty-five percent,
+
+64
+00:04:05,472 --> 00:04:06,921
+and ninety-five percent.
+
+65
+00:04:08,071 --> 00:04:13,721
+The result: the probabilities are zero
+point zero five, zero point three five,
+
+66
+00:04:13,721 --> 00:04:17,053
+zero point six five, and zero point nine
+five.
+
+67
+00:04:17,503 --> 00:04:21,407
+A tip. A score of zero always gives a
+probability of one half.
+
+68
+00:04:21,857 --> 00:04:26,875
+Another tip. A positive score gives more
+than one half. A negative score gives
+
+69
+00:04:26,875 --> 00:04:30,027
+less. You can tell the side without a
+calculator.
+
+70
+00:04:31,177 --> 00:04:32,500
+Three mistakes to avoid.
+
+71
+00:04:32,950 --> 00:04:38,657
+First, using linear regression for a yes
+or no label. Its outputs escape the range
+
+72
+00:04:38,657 --> 00:04:39,841
+from zero to one.
+
+73
+00:04:40,291 --> 00:04:45,509
+Second, reading the score, z, as a
+probability. It only becomes one after the
+
+74
+00:04:45,509 --> 00:04:46,051
+sigmoid.
+
+75
+00:04:46,501 --> 00:04:50,895
+Third, being fooled by the name. Logistic
+regression is a classifier.
+
+76
+00:04:52,045 --> 00:04:52,835
+Your turn.
+
+77
+00:04:53,285 --> 00:04:58,267
+With the same model, a student studies for
+four and a half hours. What is the score?
+
+78
+00:04:58,267 --> 00:05:00,581
+And what is the probability of passing?
+
+79
+00:05:01,031 --> 00:05:01,969
+Pause and think.
+
+80
+00:05:02,419 --> 00:05:05,427
+The score is zero, and the probability is
+one half.
+
+81
+00:05:05,877 --> 00:05:11,239
+One point two times four point five is
+five point four. Minus five point four
+
+82
+00:05:11,239 --> 00:05:16,530
+leaves zero. And the sigmoid of zero is
+exactly one half. At four and a half
+
+83
+00:05:16,530 --> 00:05:18,549
+hours, this model can't tell.
+
+84
+00:05:19,699 --> 00:05:21,918
+Lesson 2. Thresholds and boundaries.
+
+85
+00:05:22,368 --> 00:05:26,592
+A probability is useful, but in the end
+the model has to choose a class.
+
+86
+00:05:27,742 --> 00:05:29,427
+To decide, we pick a threshold.
+
+87
+00:05:29,877 --> 00:05:34,903
+The usual choice is one half. If the
+probability is one half or more, predict
+
+88
+00:05:34,903 --> 00:05:37,579
+class one. Otherwise, predict class zero.
+
+89
+00:05:38,029 --> 00:05:43,332
+A probability of one half is the same as a
+score of zero. So the rule is also:
+
+90
+00:05:43,332 --> 00:05:46,391
+predict class one when the score is
+positive.
+
+91
+00:05:46,841 --> 00:05:51,973
+The place where the score is exactly zero
+is called the decision boundary. On one
+
+92
+00:05:51,973 --> 00:05:55,140
+side the model says yes. On the other, it
+says no.
+
+93
+00:05:55,590 --> 00:06:00,581
+And the threshold is your choice. One half
+is only the default. We'll move it in the
+
+94
+00:06:00,581 --> 00:06:01,115
+capstone.
+
+95
+00:06:02,265 --> 00:06:06,468
+Here are the eight students again, with
+the sigmoid curve of a trained model.
+
+96
+00:06:06,918 --> 00:06:11,739
+The curve crosses one half at four and a
+half hours. That is the decision boundary.
+
+97
+00:06:12,189 --> 00:06:15,795
+To the right of it, the model predicts a
+pass. To the left, a fail.
+
+98
+00:06:16,245 --> 00:06:20,366
+Look at the two students near the
+boundary. The one who passed after four
+
+99
+00:06:20,366 --> 00:06:24,939
+hours is on the fail side, and the one who
+failed after five hours is on the pass
+
+100
+00:06:24,939 --> 00:06:29,343
+side. The model gets six out of eight
+right. With this data, no boundary could
+
+101
+00:06:29,343 --> 00:06:32,053
+do better, and that is fine. Real data
+overlaps.
+
+102
+00:06:33,203 --> 00:06:35,699
+With two features, the boundary becomes a
+line.
+
+103
+00:06:36,149 --> 00:06:40,831
+The score is the first weight times the
+first feature, plus the second weight
+
+104
+00:06:40,831 --> 00:06:45,879
+times the second feature, plus the bias.
+Setting it to zero gives the equation of a
+
+105
+00:06:45,879 --> 00:06:46,730
+straight line.
+
+106
+00:06:47,180 --> 00:06:51,857
+That is why logistic regression is called
+a linear classifier. It separates the
+
+107
+00:06:51,857 --> 00:06:56,592
+classes with a straight line, or with a
+flat plane when there are more features.
+
+108
+00:06:56,592 --> 00:07:01,447
+If the classes can only be separated by a
+curve, it will struggle, and later units
+
+109
+00:07:01,447 --> 00:07:03,223
+give you models that can bend.
+
+110
+00:07:04,373 --> 00:07:09,484
+Let's work through an example. This model
+uses two features: hours of study, and
+
+111
+00:07:09,484 --> 00:07:14,722
+hours of sleep. The weights are one point
+three and zero point three, and the bias
+
+112
+00:07:14,722 --> 00:07:16,447
+is minus seven point three.
+
+113
+00:07:16,897 --> 00:07:22,245
+Student A studied for five hours and slept
+for five. Student B studied for three
+
+114
+00:07:22,245 --> 00:07:25,921
+hours and slept for eight. We'll decide:
+pass, or fail.
+
+115
+00:07:27,071 --> 00:07:28,053
+Step by step.
+
+116
+00:07:28,503 --> 00:07:34,174
+Student A. One point three times five is
+six point five. Zero point three times
+
+117
+00:07:34,174 --> 00:07:40,061
+five is one point five. Together, eight.
+Minus seven point three leaves a score of
+
+118
+00:07:40,061 --> 00:07:41,281
+zero point seven.
+
+119
+00:07:41,731 --> 00:07:47,311
+The score is positive, so the answer is
+already known: pass. The sigmoid gives the
+
+120
+00:07:47,311 --> 00:07:49,625
+probability: zero point six seven.
+
+121
+00:07:50,075 --> 00:07:55,642
+Student B. One point three times three is
+three point nine. Zero point three times
+
+122
+00:07:55,642 --> 00:08:00,937
+eight is two point four. Together, six
+point three. Minus seven point three is
+
+123
+00:08:00,937 --> 00:08:01,616
+minus one.
+
+124
+00:08:02,066 --> 00:08:06,920
+The score is negative: fail. The
+probability of passing is zero point two
+
+125
+00:08:06,920 --> 00:08:12,371
+seven. Extra sleep helps a little, but in
+this model, study time counts four times
+
+126
+00:08:12,371 --> 00:08:12,903
+as much.
+
+127
+00:08:14,053 --> 00:08:15,248
+Here is the program.
+
+128
+00:08:15,698 --> 00:08:19,837
+Each row of X is one student: hours of
+study, and hours of sleep.
+
+129
+00:08:20,287 --> 00:08:21,588
+The weights, and the bias.
+
+130
+00:08:22,038 --> 00:08:27,094
+The scores are a dot product, plus the
+bias: zero point seven, and minus one.
+
+131
+00:08:27,544 --> 00:08:31,853
+The probabilities: zero point six seven,
+and zero point two seven.
+
+132
+00:08:32,303 --> 00:08:37,165
+And the decision. Comparing with one half
+gives true for student A, and false for
+
+133
+00:08:37,165 --> 00:08:37,765
+student B.
+
+134
+00:08:38,915 --> 00:08:43,882
+The result: student A passes, with a
+probability of zero point six seven.
+
+135
+00:08:43,882 --> 00:08:46,808
+Student B fails, with zero point two
+seven.
+
+136
+00:08:47,258 --> 00:08:51,910
+A tip. With a threshold of one half, the
+sign of the score gives the class. You
+
+137
+00:08:51,910 --> 00:08:54,383
+only need the sigmoid for the probability.
+
+138
+00:08:54,833 --> 00:08:59,828
+Another tip. Probabilities near one half
+mark the uncertain cases. They are worth a
+
+139
+00:08:59,828 --> 00:09:00,551
+second look.
+
+140
+00:09:01,701 --> 00:09:03,023
+Three mistakes to avoid.
+
+141
+00:09:03,473 --> 00:09:06,759
+First, treating one half as the only
+possible threshold.
+
+142
+00:09:07,209 --> 00:09:11,219
+Second, expecting a straight boundary to
+fit data that needs a curve.
+
+143
+00:09:11,669 --> 00:09:17,185
+Third, throwing the probability away after
+deciding. Zero point five one and zero
+
+144
+00:09:17,185 --> 00:09:21,611
+point nine nine are both a yes, but they
+are not the same answer.
+
+145
+00:09:22,761 --> 00:09:23,550
+Your turn.
+
+146
+00:09:23,1000 --> 00:09:29,152
+A spam filter computes a score: two times
+the number of links, plus one times the
+
+147
+00:09:29,152 --> 00:09:34,241
+number of words in capitals, minus three.
+An email has one link, and no words in
+
+148
+00:09:34,241 --> 00:09:37,931
+capitals. With a threshold of one half:
+spam, or not spam?
+
+149
+00:09:38,381 --> 00:09:39,319
+Pause and think.
+
+150
+00:09:39,769 --> 00:09:40,644
+Not spam.
+
+151
+00:09:41,094 --> 00:09:46,144
+The score is two, plus zero, minus three:
+minus one. It is negative, so the
+
+152
+00:09:46,144 --> 00:09:51,732
+probability is below one half. In fact, it
+is about zero point two seven. The email
+
+153
+00:09:51,732 --> 00:09:52,742
+is let through.
+
+154
+00:09:53,892 --> 00:09:55,471
+Lesson 3. The log loss.
+
+155
+00:09:55,921 --> 00:10:00,010
+To train the model, we need a loss: one
+number that says how wrong its
+
+156
+00:10:00,010 --> 00:10:01,062
+probabilities are.
+
+157
+00:10:02,212 --> 00:10:04,345
+Why not use the mean squared error again?
+
+158
+00:10:04,795 --> 00:10:09,574
+Because a classifier can be confidently
+wrong, and that deserves a heavy penalty.
+
+159
+00:10:10,024 --> 00:10:14,653
+Suppose the true answer is yes. A model
+that says ninety percent did well.
+
+160
+00:10:15,103 --> 00:10:19,370
+A model that says fifty percent was
+unsure. A small penalty is fair.
+
+161
+00:10:19,820 --> 00:10:25,057
+A model that says one percent was almost
+certain of the wrong answer. The squared
+
+162
+00:10:25,057 --> 00:10:29,776
+error barely notices the difference. The
+log loss makes that mistake very
+
+163
+00:10:29,776 --> 00:10:30,423
+expensive.
+
+164
+00:10:31,573 --> 00:10:36,727
+Here is the log loss for one example. The
+horizontal axis is the probability that
+
+165
+00:10:36,727 --> 00:10:39,018
+the model gave to the correct class.
+
+166
+00:10:39,468 --> 00:10:44,955
+The loss is minus the natural logarithm of
+that probability. You met logarithms in
+
+167
+00:10:44,955 --> 00:10:45,825
+Math for AI.
+
+168
+00:10:46,275 --> 00:10:51,435
+If the model gave the correct class a
+probability of zero point nine, the loss
+
+169
+00:10:51,435 --> 00:10:53,486
+is small: about zero point one.
+
+170
+00:10:53,936 --> 00:10:56,645
+At one half, the loss is zero point six
+nine.
+
+171
+00:10:57,095 --> 00:11:02,321
+And as the probability of the correct
+class approaches zero, the loss shoots up
+
+172
+00:11:02,321 --> 00:11:06,290
+without limit. At zero point zero five, it
+is already three.
+
+173
+00:11:07,440 --> 00:11:09,168
+For the whole dataset, we average.
+
+174
+00:11:09,618 --> 00:11:15,030
+For each example, take the probability
+that the model gave to the correct class.
+
+175
+00:11:15,030 --> 00:11:19,901
+If the label is one, that is p. If the
+label is zero, it is one minus p.
+
+176
+00:11:20,351 --> 00:11:25,881
+Take minus the logarithm, and average over
+all the examples. This is the log loss. It
+
+177
+00:11:25,881 --> 00:11:30,825
+is also called the cross entropy, and it
+is the same loss that trains neural
+
+178
+00:11:30,825 --> 00:11:32,127
+network classifiers.
+
+179
+00:11:33,277 --> 00:11:36,178
+Training works exactly as it did in Math
+for AI.
+
+180
+00:11:36,628 --> 00:11:37,993
+Start with weights of zero.
+
+181
+00:11:38,443 --> 00:11:40,769
+Compute the probabilities, with the
+sigmoid.
+
+182
+00:11:41,219 --> 00:11:46,588
+Compute the gradient of the log loss. It
+has a beautifully simple form: the mean of
+
+183
+00:11:46,588 --> 00:11:49,176
+the error, p minus y, times the feature.
+
+184
+00:11:49,626 --> 00:11:54,517
+Take a small step downhill, and repeat.
+Unlike linear regression, there is no
+
+185
+00:11:54,517 --> 00:11:59,915
+exact formula here. Gradient descent, or a
+close relative of it, is the only way. The
+
+186
+00:11:59,915 --> 00:12:03,599
+good news: this loss is also a bowl, with
+a single bottom.
+
+187
+00:12:04,749 --> 00:12:10,378
+Let's work through an example. There are
+four examples, with labels one, zero, one,
+
+188
+00:12:10,378 --> 00:12:15,870
+zero. The model gives them probabilities
+of zero point nine, zero point two, zero
+
+189
+00:12:15,870 --> 00:12:18,040
+point six, and zero point seven.
+
+190
+00:12:18,490 --> 00:12:19,898
+We'll compute the log loss.
+
+191
+00:12:21,048 --> 00:12:22,029
+Step by step.
+
+192
+00:12:22,479 --> 00:12:28,071
+The first label is one, and the model said
+zero point nine. The probability of the
+
+193
+00:12:28,071 --> 00:12:33,253
+correct class is zero point nine. Minus
+its logarithm is zero point one one.
+
+194
+00:12:33,703 --> 00:12:39,237
+The second label is zero, and the model
+said zero point two. So the probability of
+
+195
+00:12:39,237 --> 00:12:44,704
+the correct class is one minus zero point
+two: zero point eight. The loss is zero
+
+196
+00:12:44,704 --> 00:12:45,649
+point two two.
+
+197
+00:12:46,099 --> 00:12:51,648
+The third label is one, and the model said
+zero point six. The loss is zero point
+
+198
+00:12:51,648 --> 00:12:52,265
+five one.
+
+199
+00:12:52,715 --> 00:12:57,825
+The fourth label is zero, but the model
+said zero point seven. The correct class
+
+200
+00:12:57,825 --> 00:13:02,870
+only got zero point three. The loss is one
+point two: more than the other three
+
+201
+00:13:02,870 --> 00:13:03,445
+together.
+
+202
+00:13:03,895 --> 00:13:06,434
+The mean of the four is zero point five
+one.
+
+203
+00:13:07,584 --> 00:13:08,779
+Here is the program.
+
+204
+00:13:09,229 --> 00:13:11,597
+The labels, and the model's probabilities.
+
+205
+00:13:12,047 --> 00:13:17,473
+np.where picks p when the label is one,
+and one minus p when it is zero. That is
+
+206
+00:13:17,473 --> 00:13:19,983
+the probability of the correct class.
+
+207
+00:13:20,433 --> 00:13:22,886
+Minus the logarithm, for each example.
+
+208
+00:13:23,336 --> 00:13:29,555
+Zero point one zero five, zero point two
+two three, zero point five one one, and
+
+209
+00:13:29,555 --> 00:13:31,421
+one point two zero four.
+
+210
+00:13:31,871 --> 00:13:34,154
+And the mean: zero point five one one.
+
+211
+00:13:35,304 --> 00:13:37,949
+And here is the training loop, on the
+eight students.
+
+212
+00:13:38,399 --> 00:13:40,597
+Start with a weight and a bias of zero.
+
+213
+00:13:41,047 --> 00:13:43,351
+Compute the probabilities with the
+sigmoid.
+
+214
+00:13:43,801 --> 00:13:49,437
+Update the weight and the bias with the
+gradient: the mean of p minus y, times x,
+
+215
+00:13:49,437 --> 00:13:51,246
+and the mean of p minus y.
+
+216
+00:13:51,696 --> 00:13:56,690
+After the first step, the loss is zero
+point six four. After a hundred steps,
+
+217
+00:13:56,690 --> 00:13:58,117
+zero point four eight.
+
+218
+00:13:58,567 --> 00:14:03,672
+After five thousand steps, the weight is
+one point two seven, the bias is minus
+
+219
+00:14:03,672 --> 00:14:08,777
+five point seven one, and the loss has
+settled at zero point three one. That is
+
+220
+00:14:08,777 --> 00:14:11,943
+close to the model from the first worked
+example.
+
+221
+00:14:13,093 --> 00:14:16,357
+The result: the log loss is zero point
+five one one.
+
+222
+00:14:16,807 --> 00:14:22,681
+A tip. A model that always says one half
+scores zero point six nine three. A useful
+
+223
+00:14:22,681 --> 00:14:24,167
+model must beat that.
+
+224
+00:14:24,617 --> 00:14:29,659
+Another tip. One confident mistake can
+dominate the loss. In this example, a
+
+225
+00:14:29,659 --> 00:14:33,108
+single wrong answer was more than half of
+the total.
+
+226
+00:14:34,258 --> 00:14:35,581
+Three mistakes to avoid.
+
+227
+00:14:36,031 --> 00:14:42,030
+First, using p for every example, even
+when the label is zero. For those, use one
+
+228
+00:14:42,030 --> 00:14:42,623
+minus p.
+
+229
+00:14:43,073 --> 00:14:48,076
+Second, predicting a probability of
+exactly zero or one. If it is wrong, the
+
+230
+00:14:48,076 --> 00:14:49,195
+loss is infinite.
+
+231
+00:14:49,645 --> 00:14:54,271
+Third, comparing the log loss with the
+accuracy. For the loss, lower is better.
+
+232
+00:14:54,271 --> 00:14:57,901
+For accuracy, higher is better. They
+measure different things.
+
+233
+00:14:59,051 --> 00:14:59,841
+Your turn.
+
+234
+00:15:00,291 --> 00:15:05,692
+The label is one. Model A says zero point
+eight. Model B says zero point one. Which
+
+235
+00:15:05,692 --> 00:15:09,336
+has the larger loss? The logarithms are
+given on screen.
+
+236
+00:15:09,786 --> 00:15:10,725
+Pause and think.
+
+237
+00:15:11,175 --> 00:15:12,988
+Model B, by a factor of ten.
+
+238
+00:15:13,438 --> 00:15:18,736
+The correct class is one, so we use p
+directly. Model A's loss is zero point two
+
+239
+00:15:18,736 --> 00:15:24,166
+two. Model B's is two point three. Model B
+put ninety percent on the wrong answer,
+
+240
+00:15:24,166 --> 00:15:26,153
+and the log loss makes it pay.
+
+241
+00:15:27,303 --> 00:15:30,353
+Lesson 4. Logistic regression in scikit-learn.
+
+242
+00:15:30,803 --> 00:15:35,411
+You've seen all the parts. In practice,
+three lines of scikit-learn do the work.
+
+243
+00:15:36,561 --> 00:15:39,420
+A fitted logistic regression gives you
+four things.
+
+244
+00:15:39,870 --> 00:15:43,241
+Predict returns the class for each row:
+zero or one.
+
+245
+00:15:43,691 --> 00:15:49,029
+predict_proba returns the probabilities,
+with one column per class. The first
+
+246
+00:15:49,029 --> 00:15:54,229
+column is class zero, and the second is
+class one. Each row adds up to one.
+
+247
+00:15:54,679 --> 00:15:58,605
+Score returns the accuracy: the fraction
+of correct predictions.
+
+248
+00:15:59,055 --> 00:16:03,727
+And coef and intercept hold the weights
+and the bias, as in linear regression.
+
+249
+00:16:04,877 --> 00:16:06,221
+Three practical points.
+
+250
+00:16:06,671 --> 00:16:11,545
+Scale your features. Training uses small
+steps, and it works best when all the
+
+251
+00:16:11,545 --> 00:16:16,420
+features have similar sizes. A standard
+scaler in a pipeline takes care of it.
+
+252
+00:16:16,870 --> 00:16:21,700
+Scikit-learn's version holds the weights
+back a little, to avoid overfitting. That
+
+253
+00:16:21,700 --> 00:16:26,353
+is called regularization, and it is the
+subject of Unit 5. For now, it explains
+
+254
+00:16:26,353 --> 00:16:30,417
+why its weights are somewhat smaller than
+the ones from our own loop.
+
+255
+00:16:30,867 --> 00:16:36,209
+And read each weight as you did in Unit 2.
+A positive weight pushes the probability
+
+256
+00:16:36,209 --> 00:16:38,397
+up. A negative one pushes it down.
+
+257
+00:16:39,547 --> 00:16:43,975
+Let's work through an example. We have the
+eight students, with their hours of study
+
+258
+00:16:43,975 --> 00:16:44,923
+and their results.
+
+259
+00:16:45,373 --> 00:16:50,430
+We'll fit a logistic regression, and ask
+for the probability of passing after three
+
+260
+00:16:50,430 --> 00:16:51,709
+hours, and after six.
+
+261
+00:16:52,859 --> 00:16:54,054
+Here is the program.
+
+262
+00:16:54,504 --> 00:16:59,261
+As in Unit 2, reshape turns the list of
+hours into a table with one column.
+
+263
+00:16:59,711 --> 00:17:01,183
+Create the model, and fit it.
+
+264
+00:17:01,633 --> 00:17:06,497
+The weight is zero point eight seven, and
+the bias is minus three point nine one.
+
+265
+00:17:06,947 --> 00:17:12,321
+predict_proba, for three hours and for
+six. Each row has two numbers. For three
+
+266
+00:17:12,321 --> 00:17:17,695
+hours: zero point seven nine for fail, and
+zero point two one for pass. For six
+
+267
+00:17:17,695 --> 00:17:19,939
+hours, it is the other way round.
+
+268
+00:17:20,389 --> 00:17:25,881
+Predict gives the classes: zero, then one.
+And the accuracy on the eight students is
+
+269
+00:17:25,881 --> 00:17:28,496
+zero point seven five: six out of eight.
+
+270
+00:17:29,646 --> 00:17:32,270
+Step by step. Let's check that output by
+hand.
+
+271
+00:17:32,720 --> 00:17:38,320
+For three hours, the score is zero point
+eight seven times three, minus three point
+
+272
+00:17:38,320 --> 00:17:41,019
+nine one. That is minus one point three.
+
+273
+00:17:41,469 --> 00:17:46,549
+The sigmoid of minus one point three is
+zero point two one. That matches the
+
+274
+00:17:46,549 --> 00:17:47,485
+second column.
+
+275
+00:17:47,935 --> 00:17:53,277
+For six hours, the score is plus one point
+three one, and the probability is zero
+
+276
+00:17:53,277 --> 00:17:54,399
+point seven nine.
+
+277
+00:17:54,849 --> 00:17:59,828
+And the boundary is where the score is
+zero: three point nine one, divided by
+
+278
+00:17:59,828 --> 00:18:05,130
+zero point eight seven. Four and a half
+hours. That is the curve you saw in lesson
+
+279
+00:18:05,130 --> 00:18:05,259
+2.
+
+280
+00:18:06,409 --> 00:18:12,045
+The result: the probability of passing is
+zero point two one after three hours, and
+
+281
+00:18:12,045 --> 00:18:14,217
+zero point seven nine after six.
+
+282
+00:18:14,667 --> 00:18:19,937
+A tip. In predict_proba, the columns
+follow the order of the classes. Column
+
+283
+00:18:19,937 --> 00:18:23,265
+zero is class zero, and column one is
+class one.
+
+284
+00:18:23,715 --> 00:18:28,422
+Another tip. Put the scaler and the model
+in a pipeline, so the scaling is learned
+
+285
+00:18:28,422 --> 00:18:30,029
+from the training data only.
+
+286
+00:18:31,179 --> 00:18:32,502
+Three mistakes to avoid.
+
+287
+00:18:32,952 --> 00:18:35,597
+First, reading the wrong column of predict_proba.
+
+288
+00:18:36,047 --> 00:18:40,702
+Second, forgetting to scale. Training
+becomes slow, and scikit-learn may warn
+
+289
+00:18:40,702 --> 00:18:42,213
+that it did not converge.
+
+290
+00:18:42,663 --> 00:18:47,676
+Third, judging the model by its training
+accuracy. As always, use a test set.
+
+291
+00:18:48,826 --> 00:18:49,615
+Your turn.
+
+292
+00:18:50,065 --> 00:18:55,776
+For one email, predict_proba returns zero
+point three, and zero point seven. Class
+
+293
+00:18:55,776 --> 00:19:01,486
+zero is not spam, and class one is spam.
+What does predict return? And how sure is
+
+294
+00:19:01,486 --> 00:19:02,183
+the model?
+
+295
+00:19:02,633 --> 00:19:03,571
+Pause and think.
+
+296
+00:19:04,021 --> 00:19:07,840
+Predict returns one: spam. The model is
+seventy percent sure.
+
+297
+00:19:08,290 --> 00:19:13,291
+The second column belongs to class one.
+Zero point seven is above the threshold of
+
+298
+00:19:13,291 --> 00:19:18,048
+one half, so the prediction is spam. But
+thirty percent is a real doubt, and a
+
+299
+00:19:18,048 --> 00:19:22,501
+careful system might treat this email
+differently from one at ninety-nine
+
+300
+00:19:22,501 --> 00:19:22,989
+percent.
+
+301
+00:19:24,139 --> 00:19:26,251
+Lesson 5. More than two classes.
+
+302
+00:19:26,701 --> 00:19:31,933
+Many problems have three classes or more:
+the species of a flower, the digit in an
+
+303
+00:19:31,933 --> 00:19:33,911
+image, the topic of an article.
+
+304
+00:19:35,061 --> 00:19:36,768
+The idea extends naturally.
+
+305
+00:19:37,218 --> 00:19:38,455
+Start with the features.
+
+306
+00:19:38,905 --> 00:19:43,613
+Compute one score for every class. Each
+class has its own weights and its own
+
+307
+00:19:43,613 --> 00:19:43,919
+bias.
+
+308
+00:19:44,369 --> 00:19:47,142
+Pass all the scores through a function
+called softmax.
+
+309
+00:19:47,592 --> 00:19:52,330
+The result is one probability per class,
+and together they add up to one. The
+
+310
+00:19:52,330 --> 00:19:55,592
+prediction is the class with the highest
+probability.
+
+311
+00:19:56,742 --> 00:19:58,171
+Softmax has two steps.
+
+312
+00:19:58,621 --> 00:20:03,487
+First, raise e to the power of each score.
+That makes every number positive, and it
+
+313
+00:20:03,487 --> 00:20:05,363
+stretches the gaps between them.
+
+314
+00:20:05,813 --> 00:20:10,777
+Then divide each result by their total.
+Now they add up to one. With only two
+
+315
+00:20:10,777 --> 00:20:15,1000
+classes, softmax gives exactly the same
+answer as the sigmoid. And it is the same
+
+316
+00:20:15,1000 --> 00:20:20,255
+function that a large language model uses
+to choose its next word.
+
+317
+00:20:21,405 --> 00:20:26,894
+Let's work through an example. A model
+scores a photo for three classes. Cat gets
+
+318
+00:20:26,894 --> 00:20:29,469
+two, dog gets one, and bird gets zero.
+
+319
+00:20:29,919 --> 00:20:32,159
+We'll turn those scores into
+probabilities.
+
+320
+00:20:33,309 --> 00:20:34,291
+Step by step.
+
+321
+00:20:34,741 --> 00:20:40,426
+e to the power of two is seven point three
+nine. e to the power of one is two point
+
+322
+00:20:40,426 --> 00:20:43,509
+seven two. And e to the power of zero is
+one.
+
+323
+00:20:43,959 --> 00:20:46,028
+The total is eleven point one one.
+
+324
+00:20:46,478 --> 00:20:52,127
+Divide each by the total. Cat: seven point
+three nine over eleven point one one,
+
+325
+00:20:52,127 --> 00:20:54,457
+which is zero point six six five.
+
+326
+00:20:54,907 --> 00:20:59,237
+Dog: zero point two four five. Bird: zero
+point zero nine.
+
+327
+00:20:59,687 --> 00:21:05,061
+They add up to one, and the prediction is
+cat. Notice that a score of zero did not
+
+328
+00:21:05,061 --> 00:21:09,714
+give a probability of zero. Softmax never
+rules a class out completely.
+
+329
+00:21:10,864 --> 00:21:12,059
+Here is the program.
+
+330
+00:21:12,509 --> 00:21:13,554
+The three scores.
+
+331
+00:21:14,004 --> 00:21:15,519
+e to the power of each score.
+
+332
+00:21:15,969 --> 00:21:19,062
+Seven point three nine, two point seven
+two, and one.
+
+333
+00:21:19,512 --> 00:21:25,432
+Divide by the total: zero point six six
+five, zero point two four five, and zero
+
+334
+00:21:25,432 --> 00:21:26,616
+point zero nine.
+
+335
+00:21:27,066 --> 00:21:32,526
+And argmax returns the position of the
+largest probability: zero, the first
+
+336
+00:21:32,526 --> 00:21:33,317
+class. Cat.
+
+337
+00:21:34,467 --> 00:21:39,651
+In scikit-learn, nothing changes. The same
+model handles three classes by itself.
+
+338
+00:21:39,651 --> 00:21:44,963
+Here is the classic iris data: a hundred
+and fifty flowers, four measurements each,
+
+339
+00:21:44,963 --> 00:21:46,115
+and three species.
+
+340
+00:21:46,565 --> 00:21:51,537
+Split the data. Stratify keeps the same
+share of each species in the training set
+
+341
+00:21:51,537 --> 00:21:52,581
+and the test set.
+
+342
+00:21:53,031 --> 00:21:58,321
+Fit a logistic regression. max_iter gives
+the training a few more steps to finish.
+
+343
+00:21:58,771 --> 00:22:03,809
+For the first two test flowers, predict_proba now has three columns. The first
+
+344
+00:22:03,809 --> 00:22:09,106
+flower is species two, with ninety-eight
+percent. The second is species zero, with
+
+345
+00:22:09,106 --> 00:22:10,462
+ninety-seven percent.
+
+346
+00:22:10,912 --> 00:22:16,251
+Both are right, and the accuracy on the
+thirty test flowers is zero point nine six
+
+347
+00:22:16,251 --> 00:22:18,400
+seven: twenty-nine out of thirty.
+
+348
+00:22:19,550 --> 00:22:25,567
+The result: cat zero point six six five,
+dog zero point two four five, and bird
+
+349
+00:22:25,567 --> 00:22:27,166
+zero point zero nine.
+
+350
+00:22:27,616 --> 00:22:32,420
+A tip. Only the gaps between the scores
+matter. Add ten to every score, and the
+
+351
+00:22:32,420 --> 00:22:34,123
+probabilities stay the same.
+
+352
+00:22:34,573 --> 00:22:38,434
+Another tip. Check that each row of
+probabilities adds up to one.
+
+353
+00:22:39,584 --> 00:22:40,907
+Three mistakes to avoid.
+
+354
+00:22:41,357 --> 00:22:46,512
+First, dividing the raw scores by their
+sum. Scores can be negative. Take e to the
+
+355
+00:22:46,512 --> 00:22:47,266
+power first.
+
+356
+00:22:47,716 --> 00:22:51,855
+Second, expecting a score of zero to mean
+a probability of zero.
+
+357
+00:22:52,305 --> 00:22:57,591
+Third, using the class numbers as if they
+had an order. Species two is not twice
+
+358
+00:22:57,591 --> 00:22:59,771
+species one. They are only names.
+
+359
+00:23:00,921 --> 00:23:01,711
+Your turn.
+
+360
+00:23:02,161 --> 00:23:07,712
+A model gives two classes the same score.
+Yes gets three, and no gets three. What
+
+361
+00:23:07,712 --> 00:23:09,905
+probabilities does softmax give?
+
+362
+00:23:10,355 --> 00:23:11,293
+Pause and think.
+
+363
+00:23:11,743 --> 00:23:12,767
+One half each.
+
+364
+00:23:13,217 --> 00:23:18,442
+e to the power of three is the same for
+both, so each one is half of the total.
+
+365
+00:23:18,442 --> 00:23:23,071
+Equal scores always give equal
+probabilities, whatever the scores are.
+
+366
+00:23:23,071 --> 00:23:24,460
+Only the gaps matter.
+
+367
+00:23:25,610 --> 00:23:29,045
+Now let's put Unit 3 together with one
+complete program.
+
+368
+00:23:29,495 --> 00:23:34,551
+It decides whether a tumour is malignant
+or benign, from real medical measurements.
+
+369
+00:23:35,701 --> 00:23:40,993
+Here is the problem. You met this dataset
+in Unit 1: five hundred and sixty-nine
+
+370
+00:23:40,993 --> 00:23:46,352
+tumours, with thirty measurements each.
+Class zero is malignant, and class one is
+
+371
+00:23:46,352 --> 00:23:46,815
+benign.
+
+372
+00:23:47,265 --> 00:23:49,313
+Step one. Load the data, and split it.
+
+373
+00:23:49,763 --> 00:23:55,216
+Step two. Fit a baseline, and a pipeline
+with a scaler and a logistic regression.
+
+374
+00:23:55,216 --> 00:23:55,822
+Lesson 4.
+
+375
+00:23:56,272 --> 00:23:58,960
+Step three. Compare their accuracy on the
+test set.
+
+376
+00:23:59,410 --> 00:24:04,617
+Step four. Look at the probabilities, and
+choose the threshold with care. Lessons 1
+
+377
+00:24:04,617 --> 00:24:08,946
+and 2. In medicine, the two kinds of
+mistake are not equally serious.
+
+378
+00:24:10,096 --> 00:24:11,269
+Part one: the data.
+
+379
+00:24:11,719 --> 00:24:13,426
+Load the features and the labels.
+
+380
+00:24:13,876 --> 00:24:18,838
+Hold out twenty percent as the test set,
+and stratify, so both sets have the same
+
+381
+00:24:18,838 --> 00:24:20,063
+share of each class.
+
+382
+00:24:20,513 --> 00:24:24,778
+There are five hundred and sixty-nine
+tumours, with thirty features. Four
+
+383
+00:24:24,778 --> 00:24:29,451
+hundred and fifty-five are for training,
+and a hundred and fourteen for testing.
+
+384
+00:24:29,901 --> 00:24:35,105
+Bincount counts each class in the test
+set: forty-two malignant, and seventy-two
+
+385
+00:24:35,105 --> 00:24:35,555
+benign.
+
+386
+00:24:36,705 --> 00:24:38,134
+Part two: fit, and score.
+
+387
+00:24:38,584 --> 00:24:43,204
+The baseline is the dummy classifier,
+which always predicts the most common
+
+388
+00:24:43,204 --> 00:24:44,067
+class: benign.
+
+389
+00:24:44,517 --> 00:24:48,719
+The model is a pipeline: a standard
+scaler, then a logistic regression.
+
+390
+00:24:49,169 --> 00:24:52,071
+The baseline is right sixty-three percent
+of the time.
+
+391
+00:24:52,521 --> 00:24:56,275
+The model scores zero point nine eight
+seven on the training set.
+
+392
+00:24:56,725 --> 00:25:01,818
+And zero point nine nine one on the test
+set. It gets a hundred and thirteen of the
+
+393
+00:25:01,818 --> 00:25:06,789
+hundred and fourteen tumours right. The
+two scores are close, so there is no sign
+
+394
+00:25:06,789 --> 00:25:07,648
+of memorising.
+
+395
+00:25:08,798 --> 00:25:10,185
+Part three: the threshold.
+
+396
+00:25:10,635 --> 00:25:15,861
+Take column zero of predict_proba: the
+probability that each tumour is malignant.
+
+397
+00:25:16,311 --> 00:25:21,378
+For the first four test tumours: eight
+percent, ninety-eight percent, sixteen
+
+398
+00:25:21,378 --> 00:25:26,445
+percent, and zero. The real classes agree:
+benign, malignant, benign, benign.
+
+399
+00:25:26,895 --> 00:25:31,453
+Now the loop. For a threshold, flag every
+tumour whose probability of being
+
+400
+00:25:31,453 --> 00:25:36,438
+malignant reaches it. Then count two kinds
+of mistake: malignant tumours that were
+
+401
+00:25:36,438 --> 00:25:38,991
+not flagged, and benign tumours that were.
+
+402
+00:25:39,441 --> 00:25:44,359
+With the usual threshold of one half: one
+malignant tumour is missed, and there are
+
+403
+00:25:44,359 --> 00:25:45,307
+no false alarms.
+
+404
+00:25:45,757 --> 00:25:50,877
+With a threshold of zero point one: no
+malignant tumour is missed, at the price
+
+405
+00:25:50,877 --> 00:25:56,255
+of six false alarms. Six patients get an
+extra test, and nobody is sent home with a
+
+406
+00:25:56,255 --> 00:25:59,560
+cancer. For this problem, that is the
+better trade.
+
+407
+00:26:00,710 --> 00:26:02,417
+What did we learn from this model?
+
+408
+00:26:02,867 --> 00:26:07,283
+It is far better than the baseline:
+ninety-nine percent, against sixty-three.
+
+409
+00:26:07,733 --> 00:26:11,735
+Its probabilities are useful in
+themselves. Most tumours get a clear
+
+410
+00:26:11,735 --> 00:26:16,266
+answer, and the few in the middle are the
+ones a doctor should look at first.
+
+411
+00:26:16,716 --> 00:26:22,138
+The threshold is a decision about costs,
+not about mathematics. Lowering it caught
+
+412
+00:26:22,138 --> 00:26:26,039
+every malignant tumour, in exchange for a
+few false alarms.
+
+413
+00:26:26,489 --> 00:26:31,585
+And accuracy alone hid that choice. In the
+next unit, you'll learn the scores that
+
+414
+00:26:31,585 --> 00:26:33,635
+reveal it: precision, and recall.
+
+415
+00:26:34,785 --> 00:26:36,641
+Here are the key terms from this unit.
+
+416
+00:26:37,091 --> 00:26:40,931
+Logistic regression is a linear model,
+followed by a sigmoid.
+
+417
+00:26:41,381 --> 00:26:45,371
+The sigmoid squeezes any number into the
+range from zero to one.
+
+418
+00:26:45,821 --> 00:26:49,362
+The threshold is the probability at which
+the model says yes.
+
+419
+00:26:49,812 --> 00:26:52,479
+The decision boundary is where the score
+is zero.
+
+420
+00:26:52,929 --> 00:26:57,368
+The log loss is the mean of minus the
+logarithm of the probability of the
+
+421
+00:26:57,368 --> 00:26:58,219
+correct class.
+
+422
+00:26:58,669 --> 00:27:03,000
+And softmax turns several scores into
+probabilities that add up to one.
+
+423
+00:27:04,150 --> 00:27:05,963
+Here is Unit 3 in four lines.
+
+424
+00:27:06,413 --> 00:27:09,933
+The model is the sigmoid of w times x,
+plus b.
+
+425
+00:27:10,383 --> 00:27:13,733
+The loss is the log loss, minimised by
+gradient descent.
+
+426
+00:27:14,183 --> 00:27:17,191
+The decision compares the probability with
+a threshold.
+
+427
+00:27:17,641 --> 00:27:20,883
+And for several classes, softmax replaces
+the sigmoid.
+
+428
+00:27:22,033 --> 00:27:23,569
+One last question for you.
+
+429
+00:27:24,019 --> 00:27:29,494
+A smoke alarm uses a classifier. A missed
+fire is far worse than a false alarm.
+
+430
+00:27:29,494 --> 00:27:34,067
+Should its threshold for fire be above or
+below one half? And why?
+
+431
+00:27:34,517 --> 00:27:35,456
+Pause and think.
+
+432
+00:27:35,906 --> 00:27:36,866
+Below one half.
+
+433
+00:27:37,316 --> 00:27:42,603
+A low threshold makes the alarm sound even
+when the model is unsure. That means more
+
+434
+00:27:42,603 --> 00:27:47,575
+false alarms, and fewer missed fires. When
+one mistake costs much more than the
+
+435
+00:27:47,575 --> 00:27:51,225
+other, move the threshold away from the
+expensive mistake.
+
+436
+00:27:52,375 --> 00:27:57,008
+That's Unit 3 of Machine Learning
+Foundations. You can turn a score into a
+
+437
+00:27:57,008 --> 00:28:01,453
+probability, a probability into a
+decision, and choose the threshold on
+
+438
+00:28:01,453 --> 00:28:01,954
+purpose.
+
+439
+00:28:02,404 --> 00:28:05,284
+If this helped, subscribe to Sigma AI
+Academy.
+
+440
+00:28:05,734 --> 00:28:11,369
+Next, in Unit 4, we look closely at how to
+evaluate a model: the confusion matrix,
+
+441
+00:28:11,369 --> 00:28:14,118
+precision, recall, and cross validation.
+

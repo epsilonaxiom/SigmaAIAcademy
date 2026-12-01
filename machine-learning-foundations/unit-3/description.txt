@@ -1,0 +1,79 @@
+Logistic regression is the standard first model for classification: predicting a category instead of a number. Learn why a straight line is the wrong tool for a yes-or-no question, how the sigmoid function turns a weighted sum into a probability, how a threshold and a decision boundary turn that probability into a decision, how the log loss punishes confident mistakes and how gradient descent minimises it, how to use LogisticRegression and predict_proba in scikit-learn, and how softmax extends the idea to three or more classes. Every lesson is followed by a step-by-step worked example with a trace table, tips and a practice question, and the video ends with one complete scikit-learn program that classifies tumours from real medical data, compares the model with a baseline, and shows how moving the threshold trades missed cases for false alarms. Every program shown has been run, and its real output is on screen.
+
+Course: Machine Learning Foundations · Unit 3: Classification and Logistic Regression
+Previous: Machine Learning Foundations, Unit 2: Linear Regression
+Next: Machine Learning Foundations, Unit 4: Evaluating Models
+
+0:00 Introduction
+0:45 Lesson 1: From a number to a probability
+0:56 Eight students
+1:34 What we want
+1:56 The sigmoid function
+2:30 Two steps
+2:53 Worked example: from hours to a probability
+3:09 Step by step
+3:46 The program
+4:08 Result and tips
+4:31 Common mistakes
+4:52 Your turn
+5:19 Lesson 2: Thresholds and boundaries
+6:02 The boundary, with one feature
+6:33 A linear classifier
+7:04 Worked example: classify two students
+7:27 Step by step
+8:14 The program
+8:38 Result and tips
+9:01 Common mistakes
+9:22 Your turn
+9:53 Lesson 3: The log loss
+10:31 The loss for one example
+11:07 The log loss
+11:33 Training
+12:04 Worked example: compute the log loss
+12:21 Step by step
+13:07 The program
+13:35 Training in a few lines
+14:13 Result and tips
+14:34 Common mistakes
+14:59 Your turn
+15:27 Lesson 4: Logistic regression in scikit-learn
+16:04 Practical points
+16:39 Worked example: fit the eight students
+16:52 The program
+17:29 Step by step
+18:06 Result and tips
+18:31 Common mistakes
+18:48 Your turn
+19:24 Lesson 5: More than two classes
+19:35 One score per class
+19:56 Softmax
+20:21 Worked example: softmax by hand
+20:33 Step by step
+21:10 The program
+21:34 Three classes in scikit-learn
+22:19 Result and tips
+22:39 Common mistakes
+23:00 Your turn
+23:25 Putting Unit 3 together: classify tumours
+23:35 The plan
+24:10 Part 1: data
+24:36 Part 2: fit and score
+25:08 Part 3: the threshold
+26:00 What we learned
+26:34 Key terms from Unit 3
+27:04 Unit 3 in four lines
+27:22 Your turn
+
+Machine Learning Foundations, the complete course (8 units):
+• Unit 1: How Machines Learn from Data
+• Unit 2: Linear Regression
+▶ Unit 3: Classification and Logistic Regression  (you are here)
+• Unit 4: Evaluating Models
+• Unit 5: Overfitting and Regularization
+• Unit 6: Decision Trees and Random Forests
+• Unit 7: Nearest Neighbors and Clustering
+• Unit 8: A Complete Machine Learning Project
+Follow the whole course in order in the "Machine Learning Foundations (Full Course)" playlist.
+
+Sigma AI Academy teaches artificial intelligence from the ground up: what AI is, how machine learning and neural networks work, large language models, and how to build with AI.
+#MachineLearning #LogisticRegression #AI
