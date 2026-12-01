@@ -679,8 +679,8 @@ if either of the two is low. A precision
 
 146
 00:09:22,501 --> 00:09:27,819
-of one with a recall of zero gives an F
-one of zero, not one half. To get a high F
+of one with a recall of zero gives an
+F1 of zero, not one half. To get a high F
 
 147
 00:09:27,819 --> 00:09:30,154
