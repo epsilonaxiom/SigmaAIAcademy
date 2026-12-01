@@ -1,0 +1,1920 @@
+1
+00:00:00,000 --> 00:00:02,048
+Welcome to Sigma AI Academy.
+
+2
+00:00:02,498 --> 00:00:07,551
+This is Deep Learning and Neural Networks,
+Unit 7: sequences, embeddings and
+
+3
+00:00:07,551 --> 00:00:08,215
+attention.
+
+4
+00:00:08,665 --> 00:00:13,442
+Until now, our networks have read numbers
+and images. In this unit, you'll teach a
+
+5
+00:00:13,442 --> 00:00:18,103
+network to read sentences, where the order
+of the words changes the meaning. And
+
+6
+00:00:18,103 --> 00:00:22,297
+you'll meet attention, the idea at the
+heart of today's language models.
+
+7
+00:00:22,747 --> 00:00:24,561
+First, turning text into numbers.
+
+8
+00:00:25,011 --> 00:00:27,699
+Then embeddings: a learned vector for
+every word.
+
+9
+00:00:28,149 --> 00:00:29,877
+Attention, computed by hand.
+
+10
+00:00:30,327 --> 00:00:33,036
+The attention layer in PyTorch, with
+positions.
+
+11
+00:00:33,486 --> 00:00:35,705
+And finally, training a network that
+reads.
+
+12
+00:00:36,155 --> 00:00:40,101
+After each lesson, we work through an
+example together, step by step.
+
+13
+00:00:41,251 --> 00:00:43,086
+Lesson 1. Text as numbers.
+
+14
+00:00:43,536 --> 00:00:48,477
+A network can only work with numbers. So
+the first job is to turn a sentence into
+
+15
+00:00:48,477 --> 00:00:51,344
+numbers, without losing the order of its
+words.
+
+16
+00:00:52,494 --> 00:00:53,710
+It takes three steps.
+
+17
+00:00:54,160 --> 00:00:59,664
+Split the text into pieces, called tokens.
+In this unit, a token is simply a word.
+
+18
+00:01:00,114 --> 00:01:04,761
+Build a vocabulary: a table that gives
+every different token its own whole
+
+19
+00:01:04,761 --> 00:01:05,703
+number, its id.
+
+20
+00:01:06,153 --> 00:01:11,360
+Replace each token by its id. A sentence
+becomes a list of whole numbers, in the
+
+21
+00:01:11,360 --> 00:01:12,596
+order of its words.
+
+22
+00:01:13,046 --> 00:01:17,898
+A sentence is a sequence. Unlike a row of
+features, its length can vary, and its
+
+23
+00:01:17,898 --> 00:01:19,233
+order carries meaning.
+
+24
+00:01:20,383 --> 00:01:24,903
+One practical problem remains. A batch
+must be a rectangular tensor, and
+
+25
+00:01:24,903 --> 00:01:26,975
+sentences have different lengths.
+
+26
+00:01:27,425 --> 00:01:32,304
+The fix is padding. Choose a length, and
+fill every shorter sentence up with a
+
+27
+00:01:32,304 --> 00:01:33,867
+special id, usually zero.
+
+28
+00:01:34,317 --> 00:01:37,304
+So id zero is reserved. It means: nothing
+here.
+
+29
+00:01:37,754 --> 00:01:40,271
+The real words get the ids from one
+upwards.
+
+30
+00:01:40,721 --> 00:01:45,073
+Later, we must make sure the network
+ignores the padding. Keep that in mind.
+
+31
+00:01:46,223 --> 00:01:51,304
+Here is the task for this unit: tiny
+reviews, to be labelled as positive, one,
+
+32
+00:01:51,304 --> 00:01:54,757
+or negative, zero. There are three kinds
+of sentence.
+
+33
+00:01:55,207 --> 00:01:57,596
+Plain ones. The film was good: positive.
+
+34
+00:01:58,046 --> 00:02:00,883
+Negated ones. The film was not good:
+negative.
+
+35
+00:02:01,333 --> 00:02:06,683
+And contrasts. The film was good, not bad:
+positive. The film was bad, not good:
+
+36
+00:02:06,683 --> 00:02:07,285
+negative.
+
+37
+00:02:07,735 --> 00:02:12,773
+Look closely at the last two. They contain
+exactly the same words. Only the order
+
+38
+00:02:12,773 --> 00:02:16,567
+tells them apart. That is what makes this
+a sequence problem.
+
+39
+00:02:17,717 --> 00:02:23,059
+Let's work through an example. We'll build
+five hundred and seventy-six tiny reviews,
+
+40
+00:02:23,059 --> 00:02:24,693
+and give every word an id.
+
+41
+00:02:25,143 --> 00:02:30,554
+Then we'll turn all the reviews into one
+tensor of ids, padded to a length of seven
+
+42
+00:02:30,554 --> 00:02:31,010
+tokens.
+
+43
+00:02:32,160 --> 00:02:36,757
+We generate the reviews with a few loops,
+so that you can run this yourself without
+
+44
+00:02:36,757 --> 00:02:37,920
+downloading anything.
+
+45
+00:02:38,370 --> 00:02:40,909
+Four positive words, and four negative
+ones.
+
+46
+00:02:41,359 --> 00:02:45,327
+Four subjects and three verbs give twelve
+ways to start a sentence.
+
+47
+00:02:45,777 --> 00:02:49,062
+For each adjective, add the plain
+sentence, with its label.
+
+48
+00:02:49,512 --> 00:02:52,051
+Add the negated sentence, with the label
+flipped.
+
+49
+00:02:52,501 --> 00:02:57,088
+And add the contrasts, with every
+adjective of the opposite kind. The comma
+
+50
+00:02:57,088 --> 00:03:00,330
+is a token of its own, so there is a space
+before it.
+
+51
+00:03:01,480 --> 00:03:06,451
+Five hundred and seventy-six reviews. Here
+are the first two, each with its label.
+
+52
+00:03:06,901 --> 00:03:11,216
+Now the vocabulary. Collect every
+different word from every sentence, and
+
+53
+00:03:11,216 --> 00:03:11,807
+sort them.
+
+54
+00:03:12,257 --> 00:03:16,012
+Number them from one upwards, because zero
+is reserved for padding.
+
+55
+00:03:16,462 --> 00:03:21,731
+Eighteen different tokens. Good has the id
+eleven, and not has the id fourteen.
+
+56
+00:03:22,881 --> 00:03:25,719
+The function encode turns a sentence into
+ids.
+
+57
+00:03:26,169 --> 00:03:28,451
+It looks up every word in the vocabulary.
+
+58
+00:03:28,901 --> 00:03:33,467
+Then it adds zeros until the length is
+seven, the length of our longest sentence.
+
+59
+00:03:33,917 --> 00:03:36,647
+The film was good: four ids, and three
+zeros.
+
+60
+00:03:37,097 --> 00:03:40,447
+The film was good, not bad: seven ids, and
+no padding.
+
+61
+00:03:40,897 --> 00:03:46,779
+Encode every sentence, and stack them into
+one tensor: five hundred and seventy-six
+
+62
+00:03:46,779 --> 00:03:49,473
+rows of seven ids. The labels go in y.
+
+63
+00:03:50,623 --> 00:03:52,479
+Step by step, for one sentence.
+
+64
+00:03:52,929 --> 00:03:55,467
+Split it into tokens: the, film, was,
+good.
+
+65
+00:03:55,917 --> 00:03:59,075
+Look up their ids: seventeen, eight,
+eighteen, eleven.
+
+66
+00:03:59,525 --> 00:04:01,786
+And pad with zeros, to a length of seven.
+
+67
+00:04:02,936 --> 00:04:08,044
+The result: a tensor of ids, with five
+hundred and seventy-six rows, and seven
+
+68
+00:04:08,044 --> 00:04:08,568
+columns.
+
+69
+00:04:09,018 --> 00:04:11,471
+A tip. Reserve the id zero for padding.
+
+70
+00:04:11,921 --> 00:04:17,715
+Another tip. The ids are names, not
+quantities. Id fourteen is not larger than
+
+71
+00:04:17,715 --> 00:04:20,092
+id eleven in any meaningful way.
+
+72
+00:04:21,242 --> 00:04:22,565
+Three mistakes to avoid.
+
+73
+00:04:23,015 --> 00:04:26,709
+First, feeding the ids straight to a
+linear layer, as if they were
+
+74
+00:04:26,709 --> 00:04:28,668
+measurements. They are only labels.
+
+75
+00:04:29,118 --> 00:04:33,918
+Second, giving a real word the id zero. It
+would be mistaken for padding.
+
+76
+00:04:34,368 --> 00:04:39,499
+Third, building the vocabulary from the
+test set. In a real project, it comes from
+
+77
+00:04:39,499 --> 00:04:40,939
+the training text only.
+
+78
+00:04:42,089 --> 00:04:42,878
+Your turn.
+
+79
+00:04:43,328 --> 00:04:49,289
+The vocabulary gives a the id one, cat the
+id two, and sat the id three. Encode the
+
+80
+00:04:49,289 --> 00:04:52,736
+sentence, a cat sat, padded to a length of
+five.
+
+81
+00:04:53,186 --> 00:04:54,125
+Pause and think.
+
+82
+00:04:54,575 --> 00:04:56,324
+One, two, three, zero, zero.
+
+83
+00:04:56,774 --> 00:04:59,974
+Three ids for the three words, and two
+zeros of padding.
+
+84
+00:05:01,124 --> 00:05:02,532
+Lesson 2. Embeddings.
+
+85
+00:05:02,982 --> 00:05:08,198
+Ids are only names. To compute with words,
+the network needs to turn each id into
+
+86
+00:05:08,198 --> 00:05:10,001
+something it can learn from.
+
+87
+00:05:11,151 --> 00:05:15,582
+That something is an embedding: a vector
+of numbers for every word in the
+
+88
+00:05:15,582 --> 00:05:16,249
+vocabulary.
+
+89
+00:05:16,699 --> 00:05:22,278
+An embedding layer is simply a table, with
+one row for each id. To embed a word, it
+
+90
+00:05:22,278 --> 00:05:24,294
+looks up the row with that id.
+
+91
+00:05:24,744 --> 00:05:29,651
+The rows start as random numbers. They are
+parameters, so training adjusts them, like
+
+92
+00:05:29,651 --> 00:05:30,632
+any other weight.
+
+93
+00:05:31,082 --> 00:05:35,647
+After training, words that are used in
+similar ways end up with similar vectors.
+
+94
+00:05:36,097 --> 00:05:41,153
+The length of each vector is yours to
+choose. We'll use sixteen. Large language
+
+95
+00:05:41,153 --> 00:05:42,497
+models use thousands.
+
+96
+00:05:43,647 --> 00:05:48,690
+nn.Embedding takes the number of
+rows, nineteen, for eighteen words and the
+
+97
+00:05:48,690 --> 00:05:53,354
+padding. And the length of each vector:
+four, just for this demonstration.
+
+98
+00:05:53,804 --> 00:05:59,509
+padding_idx=0 tells it that
+row zero is padding. That row stays at
+
+99
+00:05:59,509 --> 00:06:01,484
+zero, and is never trained.
+
+100
+00:06:01,934 --> 00:06:04,494
+Encode one sentence, and pass the ids in.
+
+101
+00:06:04,944 --> 00:06:08,805
+Seven ids go in. Seven vectors of four
+numbers come out.
+
+102
+00:06:09,255 --> 00:06:12,967
+Here is the vector for the word good. Four
+random numbers, for now.
+
+103
+00:06:13,417 --> 00:06:16,127
+And the vector at a padded position: all
+zeros.
+
+104
+00:06:17,277 --> 00:06:20,754
+With embeddings, we can already build a
+first network that reads.
+
+105
+00:06:21,204 --> 00:06:23,145
+Embed every token of the sentence.
+
+106
+00:06:23,595 --> 00:06:28,560
+Average the vectors of the real tokens
+into one single vector. This is called
+
+107
+00:06:28,560 --> 00:06:29,398
+mean pooling.
+
+108
+00:06:29,848 --> 00:06:32,365
+And classify that vector with a small
+network.
+
+109
+00:06:32,815 --> 00:06:37,863
+Averaging forgets the order of the words
+completely. That is why this is called a
+
+110
+00:06:37,863 --> 00:06:42,350
+bag of words model: the sentence is
+treated as a bag that the words were
+
+111
+00:06:42,350 --> 00:06:43,098
+thrown into.
+
+112
+00:06:44,248 --> 00:06:49,234
+Let's work through an example. We'll train
+a network that embeds each word, averages
+
+113
+00:06:49,234 --> 00:06:51,608
+the vectors, and classifies the average.
+
+114
+00:06:52,058 --> 00:06:55,002
+Then we'll ask how well it can read our
+reviews, and why.
+
+115
+00:06:56,152 --> 00:06:59,693
+mean_pool averages the vectors of the real
+tokens only.
+
+116
+00:07:00,143 --> 00:07:03,429
+Real marks the positions where the id is
+not zero.
+
+117
+00:07:03,879 --> 00:07:07,100
+Add up the vectors there, and divide by
+how many there are.
+
+118
+00:07:07,550 --> 00:07:11,305
+The model has an embedding table, with
+vectors of length sixteen.
+
+119
+00:07:11,755 --> 00:07:15,808
+And a small classifier with two outputs:
+negative, and positive.
+
+120
+00:07:16,258 --> 00:07:18,455
+Forward: embed, average, classify.
+
+121
+00:07:19,605 --> 00:07:24,567
+Split the reviews at random: four hundred
+and sixty for training, one hundred and
+
+122
+00:07:24,567 --> 00:07:25,792
+sixteen for testing.
+
+123
+00:07:26,242 --> 00:07:30,253
+The training function is the loop you
+know, with Adam, for thirty epochs.
+
+124
+00:07:30,703 --> 00:07:31,705
+Train the model.
+
+125
+00:07:32,155 --> 00:07:34,779
+On the training set, it gets seventy
+percent right.
+
+126
+00:07:35,229 --> 00:07:40,063
+On the test set, fifty-three percent. With
+two classes, that is hardly better than
+
+127
+00:07:40,063 --> 00:07:40,947
+tossing a coin.
+
+128
+00:07:42,097 --> 00:07:47,057
+Why so poor? Encode two reviews with
+opposite meanings: good, not bad. And bad,
+
+129
+00:07:47,057 --> 00:07:47,622
+not good.
+
+130
+00:07:48,072 --> 00:07:50,035
+Sort the ids of each, and compare.
+
+131
+00:07:50,485 --> 00:07:55,602
+True. They are the same seven ids, in a
+different order. After averaging, the two
+
+132
+00:07:55,602 --> 00:08:00,845
+sentences are exactly the same vector. No
+classifier, however clever, can give them
+
+133
+00:08:00,845 --> 00:08:01,919
+different labels.
+
+134
+00:08:03,069 --> 00:08:05,587
+Step by step, through the three kinds of
+review.
+
+135
+00:08:06,037 --> 00:08:09,365
+Plain reviews are easy. The adjective
+alone decides.
+
+136
+00:08:09,815 --> 00:08:13,676
+Negated reviews are possible. The bag
+contains the word not.
+
+137
+00:08:14,126 --> 00:08:18,955
+Contrasts are impossible. Both versions
+put the same words in the bag, so the
+
+138
+00:08:18,955 --> 00:08:20,398
+network can only guess.
+
+139
+00:08:20,848 --> 00:08:25,533
+Two thirds of our reviews are contrasts.
+So the bag of words network is stuck,
+
+140
+00:08:25,533 --> 00:08:27,035
+however long we train it.
+
+141
+00:08:28,185 --> 00:08:32,177
+The result: seventy percent on the
+training set, and fifty-three on the test
+
+142
+00:08:32,177 --> 00:08:32,387
+set.
+
+143
+00:08:32,837 --> 00:08:37,019
+A tip. Pass padding_idx=0 to
+the embedding layer.
+
+144
+00:08:37,469 --> 00:08:41,906
+Another tip. When you average, average
+only the real tokens, not the padding.
+
+145
+00:08:43,056 --> 00:08:44,379
+Three mistakes to avoid.
+
+146
+00:08:44,829 --> 00:08:48,925
+First, averaging the padding in. A short
+sentence would be watered down.
+
+147
+00:08:49,375 --> 00:08:53,087
+Second, expecting a bag of words to know
+the order of the words.
+
+148
+00:08:53,537 --> 00:08:58,079
+Third, blaming the training, when the
+model itself is the limit. More epochs
+
+149
+00:08:58,079 --> 00:09:01,067
+can't fix a network that can't see the
+difference.
+
+150
+00:09:02,217 --> 00:09:03,007
+Your turn.
+
+151
+00:09:03,457 --> 00:09:08,594
+An embedding layer has one thousand rows,
+and vectors of length thirty-two. How many
+
+152
+00:09:08,594 --> 00:09:13,487
+parameters does it have? And what shape
+comes out, for a batch of ids with eight
+
+153
+00:09:13,487 --> 00:09:14,955
+rows and twenty columns?
+
+154
+00:09:15,405 --> 00:09:16,344
+Pause and think.
+
+155
+00:09:16,794 --> 00:09:21,295
+Thirty-two thousand parameters, and an
+output of eight, by twenty, by thirty-two.
+
+156
+00:09:21,745 --> 00:09:27,301
+One thousand rows of thirty-two numbers.
+And every id is replaced by a vector, so a
+
+157
+00:09:27,301 --> 00:09:30,513
+new dimension of thirty-two is added at
+the end.
+
+158
+00:09:31,663 --> 00:09:33,669
+Lesson 3. Attention, by hand.
+
+159
+00:09:34,119 --> 00:09:39,019
+To read not good correctly, the word good
+needs to know that not stands in front of
+
+160
+00:09:39,019 --> 00:09:41,735
+it. Attention is how words look at each
+other.
+
+161
+00:09:42,885 --> 00:09:45,466
+Here is the idea, for one word of a
+sentence.
+
+162
+00:09:45,916 --> 00:09:50,908
+Compare this word's vector with the vector
+of every word in the sentence. Each
+
+163
+00:09:50,908 --> 00:09:55,004
+comparison gives a score: how relevant is
+that word to this one?
+
+164
+00:09:55,454 --> 00:10:00,226
+Turn the scores into weights with softmax
+, so that they are positive, and add up
+
+165
+00:10:00,226 --> 00:10:00,638
+to one.
+
+166
+00:10:01,088 --> 00:10:04,245
+Take the weighted sum of all the vectors,
+using those weights.
+
+167
+00:10:04,695 --> 00:10:09,613
+The result is a new vector for our word: a
+blend of the whole sentence, with the most
+
+168
+00:10:09,613 --> 00:10:11,522
+relevant words counting the most.
+
+169
+00:10:12,672 --> 00:10:17,377
+How do you compare two vectors? With the
+dot product, which you met in Math for AI
+
+170
+00:10:17,377 --> 00:10:17,493
+.
+
+171
+00:10:17,943 --> 00:10:21,335
+Multiply the two vectors, element by
+element, and add up.
+
+172
+00:10:21,785 --> 00:10:26,590
+When two vectors point in a similar
+direction, their dot product is large.
+
+173
+00:10:26,590 --> 00:10:29,252
+When they are unrelated, it is near zero.
+
+174
+00:10:29,702 --> 00:10:33,563
+So the score between two words is the dot
+product of their vectors.
+
+175
+00:10:34,013 --> 00:10:38,790
+Because every word of a sentence attends
+to the words of that same sentence, this
+
+176
+00:10:38,790 --> 00:10:40,264
+is called self-attention.
+
+177
+00:10:41,414 --> 00:10:43,995
+Here are three words, as vectors of two
+numbers.
+
+178
+00:10:44,445 --> 00:10:49,332
+Our word is the third one. In attention,
+the vector that does the asking is called
+
+179
+00:10:49,332 --> 00:10:49,928
+the query.
+
+180
+00:10:50,378 --> 00:10:55,398
+Its scores are the dot products with all
+three vectors: one, one, and two. It
+
+181
+00:10:55,398 --> 00:10:57,354
+scores highest against itself.
+
+182
+00:10:57,804 --> 00:11:03,438
+softmax turns the scores into weights:
+zero point two one, zero point two one,
+
+183
+00:11:03,438 --> 00:11:05,292
+and zero point five eight.
+
+184
+00:11:05,742 --> 00:11:09,539
+And the weighted sum of the three vectors
+is the new vector for our word.
+
+185
+00:11:10,689 --> 00:11:15,261
+Let's work through an example. We'll
+compute self-attention for all three words
+
+186
+00:11:15,261 --> 00:11:15,724
+at once.
+
+187
+00:11:16,174 --> 00:11:19,651
+That gives a three by three table of
+weights, and three new vectors.
+
+188
+00:11:20,801 --> 00:11:26,363
+X, times its own transpose, gives every
+dot product at once: a three by three
+
+189
+00:11:26,363 --> 00:11:29,975
+table of scores. Row i holds the scores of
+word i.
+
+190
+00:11:30,425 --> 00:11:35,281
+The scores are divided by the square root
+of the vector length, here two. That keeps
+
+191
+00:11:35,281 --> 00:11:38,403
+them from growing too large when the
+vectors are long.
+
+192
+00:11:38,853 --> 00:11:40,411
+softmax, along each row.
+
+193
+00:11:40,861 --> 00:11:45,595
+Here are the weights. The first word gives
+forty percent of its attention to itself,
+
+194
+00:11:45,595 --> 00:11:48,413
+twenty to the second word, and forty to
+the third.
+
+195
+00:11:48,863 --> 00:11:50,420
+Every row adds up to one.
+
+196
+00:11:50,870 --> 00:11:54,625
+And the weights, times x, give three new
+vectors, one for each word.
+
+197
+00:11:55,775 --> 00:11:57,609
+Step by step, for the first word.
+
+198
+00:11:58,059 --> 00:12:01,686
+Its dot products with the three words are
+one, zero, and one.
+
+199
+00:12:02,136 --> 00:12:07,574
+Divided by the square root of two: zero
+point seven one, zero, and zero point
+
+200
+00:12:07,574 --> 00:12:08,280
+seven one.
+
+201
+00:12:08,730 --> 00:12:13,530
+After softmax: zero point four, zero
+point two, and zero point four.
+
+202
+00:12:13,980 --> 00:12:18,764
+So its new vector is forty percent of the
+first word, twenty percent of the second,
+
+203
+00:12:18,764 --> 00:12:20,551
+and forty percent of the third.
+
+204
+00:12:21,701 --> 00:12:25,903
+The result: a three by three table of
+attention weights, and three new vectors.
+
+205
+00:12:26,353 --> 00:12:28,807
+A tip. Every row of weights adds up to
+one.
+
+206
+00:12:29,257 --> 00:12:34,409
+Another tip. The output has the same shape
+as the input. Attention doesn't shorten a
+
+207
+00:12:34,409 --> 00:12:38,089
+sentence. It rewrites every word in the
+light of the others.
+
+208
+00:12:39,239 --> 00:12:40,561
+Three mistakes to avoid.
+
+209
+00:12:41,011 --> 00:12:46,095
+First, taking the softmax along the wrong
+dimension. Each word's own weights must
+
+210
+00:12:46,095 --> 00:12:46,963
+add up to one.
+
+211
+00:12:47,413 --> 00:12:52,535
+Second, thinking that attention only looks
+at nearby words. Any word can attend to
+
+212
+00:12:52,535 --> 00:12:54,347
+any other, however far apart.
+
+213
+00:12:54,797 --> 00:12:59,951
+Third, expecting plain attention to know
+the order of the words. It doesn't, and
+
+214
+00:12:59,951 --> 00:13:01,239
+lesson 4 fixes that.
+
+215
+00:13:02,389 --> 00:13:03,179
+Your turn.
+
+216
+00:13:03,629 --> 00:13:07,894
+A word's attention scores are two, two,
+two, and two. What are its attention
+
+217
+00:13:07,894 --> 00:13:08,343
+weights?
+
+218
+00:13:08,793 --> 00:13:09,732
+Pause and think.
+
+219
+00:13:10,182 --> 00:13:11,163
+A quarter each.
+
+220
+00:13:11,613 --> 00:13:16,805
+Equal scores give equal weights, and four
+equal weights that add up to one are zero
+
+221
+00:13:16,805 --> 00:13:18,056
+point two five each.
+
+222
+00:13:19,206 --> 00:13:21,019
+Lesson 4. The attention layer.
+
+223
+00:13:21,469 --> 00:13:26,557
+In lesson 3, the words attended with their
+raw vectors. A real attention layer adds
+
+224
+00:13:26,557 --> 00:13:30,664
+parameters, so that the network can learn
+what to pay attention to.
+
+225
+00:13:31,814 --> 00:13:35,099
+The layer gives every word three learned
+views of its vector.
+
+226
+00:13:35,549 --> 00:13:37,725
+The query: what this word is looking for.
+
+227
+00:13:38,175 --> 00:13:42,250
+The key: what this word offers, to be
+matched against the queries of the others.
+
+228
+00:13:42,700 --> 00:13:46,497
+The value: what this word passes on, when
+another word attends to it.
+
+229
+00:13:46,947 --> 00:13:52,026
+The scores are dot products of queries
+with keys, and the output is the weighted
+
+230
+00:13:52,026 --> 00:13:57,296
+sum of the values. Each view is a linear
+layer, so training decides what words look
+
+231
+00:13:57,296 --> 00:13:57,550
+for.
+
+232
+00:13:58,700 --> 00:14:03,190
+PyTorch packs all of this into MultiheadAttention
+. It takes the vector
+
+233
+00:14:03,190 --> 00:14:08,226
+length, sixteen, and the number of heads.
+One head is one set of attention weights.
+
+234
+00:14:08,226 --> 00:14:11,927
+batch_first means our tensors start with
+the batch dimension.
+
+235
+00:14:12,377 --> 00:14:14,211
+Take five reviews, and embed them.
+
+236
+00:14:14,661 --> 00:14:16,432
+Pad marks the padded positions.
+
+237
+00:14:16,882 --> 00:14:21,954
+Call the layer with x three times: as the
+source of the queries, the keys, and the
+
+238
+00:14:21,954 --> 00:14:26,902
+values. That is self-attention. The key_padding_mask
+ tells it which positions to
+
+239
+00:14:26,902 --> 00:14:27,335
+ignore.
+
+240
+00:14:27,785 --> 00:14:32,797
+It returns two things. The new vectors,
+with the same shape as the input. And the
+
+241
+00:14:32,797 --> 00:14:36,447
+attention weights: for each review, a
+seven by seven table.
+
+242
+00:14:36,897 --> 00:14:42,044
+Here are the weights of the first word of
+the first review. Four real words share
+
+243
+00:14:42,044 --> 00:14:45,793
+the attention. The three padded positions
+get exactly zero.
+
+244
+00:14:46,943 --> 00:14:50,697
+One problem is left, and it is the one
+that sank the bag of words.
+
+245
+00:14:51,147 --> 00:14:56,105
+Attention compares every word with every
+other, but nothing in it says which word
+
+246
+00:14:56,105 --> 00:15:00,939
+came first. Shuffle the words, and each
+one gets the same new vector as before.
+
+247
+00:15:01,389 --> 00:15:06,891
+The fix is simple. Give every position its
+own learned vector: one for position zero,
+
+248
+00:15:06,891 --> 00:15:08,963
+one for position one, and so on.
+
+249
+00:15:09,413 --> 00:15:12,847
+Add the position's vector to the word's
+vector, before attention.
+
+250
+00:15:13,297 --> 00:15:17,843
+Now the word not at position three, and
+the word not at position five, look
+
+251
+00:15:17,843 --> 00:15:20,935
+different to the network. Order has become
+visible.
+
+252
+00:15:22,085 --> 00:15:27,655
+A position embedding is one more embedding
+table: seven positions, vectors of length
+
+253
+00:15:27,655 --> 00:15:28,186
+sixteen.
+
+254
+00:15:28,636 --> 00:15:30,449
+Look up positions zero to six.
+
+255
+00:15:30,899 --> 00:15:32,819
+Seven vectors of sixteen numbers.
+
+256
+00:15:33,269 --> 00:15:38,133
+Adding them to x gives the same shape as
+before. The seven position vectors are
+
+257
+00:15:38,133 --> 00:15:40,288
+added to every review in the batch.
+
+258
+00:15:41,438 --> 00:15:46,169
+Let's work through an example. We'll build
+a network for the reviews, with word and
+
+259
+00:15:46,169 --> 00:15:48,734
+position embeddings, and one attention
+layer.
+
+260
+00:15:49,184 --> 00:15:54,322
+After the attention layer, it averages the
+new vectors, and classifies, exactly as
+
+261
+00:15:54,322 --> 00:15:56,139
+the bag of words network did.
+
+262
+00:15:57,289 --> 00:15:58,611
+Here is the constructor.
+
+263
+00:15:59,061 --> 00:16:03,819
+A switch, use_pos, so that we can turn the
+positions off later, for an experiment.
+
+264
+00:16:04,269 --> 00:16:05,911
+The word embeddings, as before.
+
+265
+00:16:06,361 --> 00:16:07,663
+The position embeddings.
+
+266
+00:16:08,113 --> 00:16:09,947
+The attention layer, with one head.
+
+267
+00:16:10,397 --> 00:16:12,680
+And the same small classifier as before.
+
+268
+00:16:13,830 --> 00:16:15,025
+And the forward method.
+
+269
+00:16:15,475 --> 00:16:16,499
+Embed the words.
+
+270
+00:16:16,949 --> 00:16:18,357
+Add the position vectors.
+
+271
+00:16:18,807 --> 00:16:19,809
+Mark the padding.
+
+272
+00:16:20,259 --> 00:16:25,129
+self-attention. The underscore throws the
+weights away, because we only need the new
+
+273
+00:16:25,129 --> 00:16:25,593
+vectors.
+
+274
+00:16:26,043 --> 00:16:29,008
+Then average over the real tokens, and
+classify.
+
+275
+00:16:29,458 --> 00:16:33,191
+Try it on five reviews: five rows of two
+scores come out.
+
+276
+00:16:34,341 --> 00:16:37,499
+Step by step, with the shapes for a batch
+of five reviews.
+
+277
+00:16:37,949 --> 00:16:39,741
+The ids: five by seven.
+
+278
+00:16:40,191 --> 00:16:44,948
+After the embeddings, and adding the
+positions: five, by seven, by sixteen.
+
+279
+00:16:45,398 --> 00:16:50,454
+After attention: still five, by seven, by
+sixteen. Every word has been rewritten.
+
+280
+00:16:50,904 --> 00:16:55,875
+After mean pooling: five by sixteen. And
+after the classifier: five by two.
+
+281
+00:16:57,025 --> 00:17:00,630
+The result: a network that takes ids, and
+gives two scores.
+
+282
+00:17:01,080 --> 00:17:03,320
+A tip. Always pass a mask for the padding.
+
+283
+00:17:03,770 --> 00:17:07,738
+Another tip. Add the positions before the
+attention layer, not after.
+
+284
+00:17:08,888 --> 00:17:10,211
+Three mistakes to avoid.
+
+285
+00:17:10,661 --> 00:17:15,885
+First, forgetting batch_first=True.
+Without it, the layer expects the sequence
+
+286
+00:17:15,885 --> 00:17:16,869
+dimension first.
+
+287
+00:17:17,319 --> 00:17:22,140
+Second, leaving out the padding mask. Real
+words would attend to empty positions.
+
+288
+00:17:22,590 --> 00:17:25,683
+Third, leaving out the positions. Let's
+see what that costs.
+
+289
+00:17:26,833 --> 00:17:27,623
+Your turn.
+
+290
+00:17:28,073 --> 00:17:32,678
+self-attention runs on a batch of
+thirty-two sentences, of ten tokens each,
+
+291
+00:17:32,678 --> 00:17:37,591
+with vectors of length sixty-four. What
+are the shapes of the output, and of the
+
+292
+00:17:37,591 --> 00:17:38,697
+attention weights?
+
+293
+00:17:39,147 --> 00:17:40,085
+Pause and think.
+
+294
+00:17:40,535 --> 00:17:45,925
+The output is thirty-two, by ten, by
+sixty-four. The weights are thirty-two, by
+
+295
+00:17:45,925 --> 00:17:46,743
+ten, by ten.
+
+296
+00:17:47,193 --> 00:17:52,231
+The output keeps the shape of the input.
+And every one of the ten tokens has ten
+
+297
+00:17:52,231 --> 00:17:55,001
+weights, one for each token of its
+sentence.
+
+298
+00:17:56,151 --> 00:17:58,583
+Lesson 5. Training a network that reads.
+
+299
+00:17:59,033 --> 00:18:03,449
+Once more, the training loop doesn't
+change. So let's run a fair experiment.
+
+300
+00:18:04,599 --> 00:18:08,461
+We'll compare three networks, on the same
+reviews, with the same training.
+
+301
+00:18:08,911 --> 00:18:11,151
+The bag of words network from lesson 2.
+
+302
+00:18:11,601 --> 00:18:14,331
+The attention network, with its positions
+switched off.
+
+303
+00:18:14,781 --> 00:18:16,851
+And the attention network with positions.
+
+304
+00:18:17,301 --> 00:18:22,165
+If the argument of this unit is right,
+only the third one can read the contrasts.
+
+305
+00:18:23,315 --> 00:18:27,571
+Let's work through an example. We'll train
+the three networks, for thirty epochs
+
+306
+00:18:27,571 --> 00:18:27,837
+each.
+
+307
+00:18:28,287 --> 00:18:32,831
+Then we'll compare their accuracy on the
+one hundred and sixteen test reviews.
+
+308
+00:18:33,981 --> 00:18:37,075
+First, the attention network with use_pos
+set to false.
+
+309
+00:18:37,525 --> 00:18:39,509
+The same seed, and the same training.
+
+310
+00:18:39,959 --> 00:18:42,113
+On the training set: sixty-five percent.
+
+311
+00:18:42,563 --> 00:18:47,114
+On the test set: sixty-four percent.
+Better than the bag of words, but still
+
+312
+00:18:47,114 --> 00:18:52,145
+far from reading. Without positions, good,
+not bad, and bad, not good, are still the
+
+313
+00:18:52,145 --> 00:18:52,803
+same to it.
+
+314
+00:18:53,953 --> 00:18:55,084
+Now the full network.
+
+315
+00:18:55,534 --> 00:18:57,518
+The same seed, and the same training.
+
+316
+00:18:57,968 --> 00:19:02,085
+On the training set: one point zero. Every
+review is read correctly.
+
+317
+00:19:02,535 --> 00:19:07,734
+And on the test set: one point zero as
+well. One hundred and sixteen reviews that
+
+318
+00:19:07,734 --> 00:19:10,237
+it has never seen, and not one mistake.
+
+319
+00:19:11,387 --> 00:19:16,591
+One more look at the bag of words network.
+Let's split the test reviews by kind,
+
+320
+00:19:16,591 --> 00:19:21,925
+using their length: four tokens for plain,
+five for negated, seven for a contrast.
+
+321
+00:19:22,375 --> 00:19:27,104
+For each kind, print the accuracy of the
+bag of words network, and of the attention
+
+322
+00:19:27,104 --> 00:19:27,559
+network.
+
+323
+00:19:28,009 --> 00:19:30,804
+Plain reviews: both networks get
+everything right.
+
+324
+00:19:31,254 --> 00:19:35,777
+Negated reviews: both get everything
+right, too. The word not is in the bag.
+
+325
+00:19:36,227 --> 00:19:41,128
+Contrasts: the attention network is
+perfect. The bag of words scores zero
+
+326
+00:19:41,128 --> 00:19:44,888
+point three two five. That is worse than
+tossing a coin.
+
+327
+00:19:45,338 --> 00:19:50,438
+Here is why. It memorized the contrasts in
+its training set. And for many of those,
+
+328
+00:19:50,438 --> 00:19:55,353
+the test set holds the mirror image: the
+same words in the other order, with the
+
+329
+00:19:55,353 --> 00:19:58,671
+opposite label. So what it memorized is
+exactly wrong.
+
+330
+00:19:59,821 --> 00:20:00,803
+Step by step.
+
+331
+00:20:01,253 --> 00:20:04,687
+The bag of words network: fifty-three
+percent on the test set.
+
+332
+00:20:05,137 --> 00:20:07,868
+Attention without positions: sixty-four
+percent.
+
+333
+00:20:08,318 --> 00:20:10,750
+Attention with positions: one hundred
+percent.
+
+334
+00:20:11,200 --> 00:20:15,954
+A word of honesty. These reviews follow
+three simple patterns, so a perfect score
+
+335
+00:20:15,954 --> 00:20:20,649
+is possible here. Real language is far
+messier. But the lesson carries over: the
+
+336
+00:20:20,649 --> 00:20:25,520
+network needed both things. Words that can
+look at each other, and a sense of where
+
+337
+00:20:25,520 --> 00:20:26,517
+each word stands.
+
+338
+00:20:27,667 --> 00:20:31,998
+The result: fifty-three, sixty-four, and
+one hundred percent on the test set.
+
+339
+00:20:32,448 --> 00:20:37,440
+A tip. In an experiment, change one thing
+at a time. Here, only the model changed.
+
+340
+00:20:37,890 --> 00:20:41,069
+Another tip. When a model is stuck, ask
+what it cannot see.
+
+341
+00:20:42,219 --> 00:20:43,541
+Three mistakes to avoid.
+
+342
+00:20:43,991 --> 00:20:47,938
+First, training longer to fix a model that
+is blind to what matters.
+
+343
+00:20:48,388 --> 00:20:51,588
+Second, comparing models on different
+splits of the data.
+
+344
+00:20:52,038 --> 00:20:57,371
+Third, reading a result on a toy problem
+as a general one. It shows what a model
+
+345
+00:20:57,371 --> 00:21:00,038
+can do, not how it will do on real text.
+
+346
+00:21:01,188 --> 00:21:01,977
+Your turn.
+
+347
+00:21:02,427 --> 00:21:07,514
+An attention network without positions
+reads the sentence, dog bites man. Does it
+
+348
+00:21:07,514 --> 00:21:10,214
+give a different result for, man bites
+dog?
+
+349
+00:21:10,664 --> 00:21:11,603
+Pause and think.
+
+350
+00:21:12,053 --> 00:21:12,650
+No.
+
+351
+00:21:13,100 --> 00:21:18,065
+The words are the same, so after pooling,
+the vector is the same. To tell the two
+
+352
+00:21:18,065 --> 00:21:20,823
+apart, the network needs position
+embeddings.
+
+353
+00:21:21,973 --> 00:21:23,850
+Now let's put Unit 7 together.
+
+354
+00:21:24,300 --> 00:21:28,832
+We'll write the review reader as one
+complete program, from raw sentences to
+
+355
+00:21:28,832 --> 00:21:29,548
+predictions.
+
+356
+00:21:30,698 --> 00:21:31,722
+Here is the plan.
+
+357
+00:21:32,172 --> 00:21:35,628
+Turn the reviews into padded ids, and
+split off a test set.
+
+358
+00:21:36,078 --> 00:21:37,593
+Define the attention network.
+
+359
+00:21:38,043 --> 00:21:39,493
+Train it for thirty epochs.
+
+360
+00:21:39,943 --> 00:21:43,762
+Then test it, and ask it to read a few
+reviews it has never seen.
+
+361
+00:21:44,912 --> 00:21:49,947
+Part one: the data. The list of reviews is
+the one we generated in lesson 1.
+
+362
+00:21:50,397 --> 00:21:52,274
+The vocabulary, numbered from one.
+
+363
+00:21:52,724 --> 00:21:56,415
+The function encode, which looks up the
+ids, and pads to seven.
+
+364
+00:21:56,865 --> 00:21:58,209
+The tensors X and y.
+
+365
+00:21:58,659 --> 00:22:03,603
+And a random split: four hundred and sixty
+reviews for training, one hundred and
+
+366
+00:22:03,603 --> 00:22:07,683
+sixteen for testing. The loss and the
+loader are the same as ever.
+
+367
+00:22:08,833 --> 00:22:13,658
+Part two: the model. Its layers are the
+ones from lesson 4: word embeddings,
+
+368
+00:22:13,658 --> 00:22:16,769
+position embeddings, attention, and a
+classifier.
+
+369
+00:22:17,219 --> 00:22:19,800
+Forward. Embed the words, and add the
+positions.
+
+370
+00:22:20,250 --> 00:22:22,255
+self-attention, with the padding masked.
+
+371
+00:22:22,705 --> 00:22:24,519
+Mean pooling, and the classifier.
+
+372
+00:22:24,969 --> 00:22:28,467
+Build it, and count: one thousand eight
+hundred and ten parameters.
+
+373
+00:22:29,617 --> 00:22:30,876
+Part three: training.
+
+374
+00:22:31,326 --> 00:22:33,950
+Fix the seed, build the model, and create
+Adam.
+
+375
+00:22:34,400 --> 00:22:36,277
+Thirty epochs of the mini-batch loop.
+
+376
+00:22:36,727 --> 00:22:40,226
+Print the average loss for the first four
+epochs, and for the last.
+
+377
+00:22:40,676 --> 00:22:45,573
+After the first epoch, the loss is zero
+point six seven. That is the loss of a
+
+378
+00:22:45,573 --> 00:22:48,399
+network that is guessing between two
+classes.
+
+379
+00:22:48,849 --> 00:22:54,158
+Then it falls fast: zero point two six,
+zero point one three, zero point zero
+
+380
+00:22:54,158 --> 00:22:58,363
+nine. Within a few epochs, the network has
+found the pattern.
+
+381
+00:22:58,813 --> 00:23:00,968
+And by the end, the loss rounds to zero.
+
+382
+00:23:02,118 --> 00:23:03,334
+Part four: the test.
+
+383
+00:23:03,784 --> 00:23:06,067
+The test accuracy is one point zero.
+
+384
+00:23:06,517 --> 00:23:11,267
+The function predict encodes one sentence,
+runs the model, and returns the
+
+385
+00:23:11,267 --> 00:23:13,834
+probability that the review is positive.
+
+386
+00:23:14,284 --> 00:23:18,901
+Now take the first four test reviews, and
+print each one, with the prediction, and
+
+387
+00:23:18,901 --> 00:23:19,745
+the true label.
+
+388
+00:23:20,195 --> 00:23:24,547
+Good, not bad: the probability of positive
+is one, and the label is one.
+
+389
+00:23:24,997 --> 00:23:29,499
+Every prediction matches its label. The
+network reads the order of the words.
+
+390
+00:23:30,649 --> 00:23:35,613
+What you have just built is, in miniature,
+the core of a transformer: the kind of
+
+391
+00:23:35,613 --> 00:23:38,371
+network behind today's large language
+models.
+
+392
+00:23:38,821 --> 00:23:42,299
+They start the same way: tokens,
+embeddings, and positions.
+
+393
+00:23:42,749 --> 00:23:47,142
+They use the same attention, with many
+heads, in many layers stacked on top of
+
+394
+00:23:47,142 --> 00:23:47,762
+each other.
+
+395
+00:23:48,212 --> 00:23:52,159
+And they have billions of parameters,
+where ours has under two thousand.
+
+396
+00:23:52,609 --> 00:23:57,623
+The scale is different. The idea is the
+one you now know. We'll build on it in the
+
+397
+00:23:57,623 --> 00:23:59,947
+next course, on large language models.
+
+398
+00:24:01,097 --> 00:24:03,081
+Here is Unit 7 in four lines.
+
+399
+00:24:03,531 --> 00:24:08,395
+Text becomes tokens, tokens become ids,
+and short sentences are padded.
+
+400
+00:24:08,845 --> 00:24:11,491
+An embedding gives every id a learned
+vector.
+
+401
+00:24:11,941 --> 00:24:15,503
+Attention lets every word become a
+weighted blend of the others.
+
+402
+00:24:15,953 --> 00:24:18,620
+And position embeddings tell the network
+the order.
+
+403
+00:24:19,770 --> 00:24:20,922
+One last question.
+
+404
+00:24:21,372 --> 00:24:25,968
+Your attention model reads short sentences
+worse than long ones. The short ones
+
+405
+00:24:25,968 --> 00:24:29,052
+contain a lot of padding. What would you
+check first?
+
+406
+00:24:29,502 --> 00:24:30,441
+Pause and think.
+
+407
+00:24:30,891 --> 00:24:31,957
+The padding mask.
+
+408
+00:24:32,407 --> 00:24:37,367
+Check that the attention layer receives
+the key_padding_mask, and that the pooling
+
+409
+00:24:37,367 --> 00:24:42,327
+skips the padded positions. Otherwise the
+padding is diluting the short sentences.
+
+410
+00:24:43,477 --> 00:24:48,608
+That's Unit 7. You can turn text into
+padded ids, embed them, compute attention
+
+411
+00:24:48,608 --> 00:24:53,803
+by hand, and build and train an attention
+network that reads the order of words.
+
+412
+00:24:54,253 --> 00:24:57,133
+If this helped, subscribe to Sigma AI
+Academy.
+
+413
+00:24:57,583 --> 00:25:02,798
+Next, Unit 8: a complete deep learning
+project. You'll take one problem from raw
+
+414
+00:25:02,798 --> 00:25:06,905
+data to a tested, saved model, using
+everything in this course.
+

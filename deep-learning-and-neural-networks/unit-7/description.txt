@@ -1,0 +1,84 @@
+Teach a neural network to read text. Turn sentences into token ids with a vocabulary and padding, give every word a learned vector with nn.Embedding, and see why a bag-of-words network cannot tell 'good, not bad' from 'bad, not good'. Then compute attention by hand, with scores, softmax weights and a weighted sum, use nn.MultiheadAttention with a padding mask, and add position embeddings so that word order counts. Every lesson is followed by a step-by-step worked example with a trace table, tips and a practice question, and the video ends with one complete program: a small attention network that classifies sentences a bag-of-words network gets wrong. Every program shown has been run, and its real output is on screen.
+
+Course: Deep Learning and Neural Networks · Unit 7: Sequences, Embeddings and Attention
+Previous: Deep Learning and Neural Networks, Unit 6: Convolutional Neural Networks
+Next: Deep Learning and Neural Networks, Unit 8: A Complete Deep Learning Project
+
+0:00 Introduction
+0:41 Lesson 1: Text as numbers
+0:52 Three steps
+1:20 Padding
+1:46 The task
+2:17 Worked example: sentences to a tensor
+2:32 Building the reviews
+3:01 The vocabulary
+3:22 Encode and pad
+3:50 Step by step
+4:02 Result and tips
+4:21 Common mistakes
+4:42 Your turn
+5:01 Lesson 2: Embeddings
+5:11 What an embedding is
+5:43 nn.Embedding
+6:17 A first network
+6:44 Worked example: a bag of words classifier
+6:56 Mean pooling and the model
+7:19 Train the bag of words network
+7:42 Why it fails
+8:03 Step by step
+8:28 Result and tips
+8:43 Common mistakes
+9:02 Your turn
+9:31 Lesson 3: Attention by hand
+9:42 The idea
+10:12 The score
+10:41 One word attends
+11:10 Worked example: every word attends
+11:20 Every word attends
+11:55 Step by step
+12:21 Result and tips
+12:39 Common mistakes
+13:02 Your turn
+13:19 Lesson 4: The attention layer
+13:31 Query, key, value
+13:58 nn.MultiheadAttention
+14:46 Positions
+15:22 Position embeddings
+15:41 Worked example: an attention network
+15:57 The layers
+16:13 The forward pass
+16:34 Step by step
+16:57 Result and tips
+17:08 Common mistakes
+17:26 Your turn
+17:56 Lesson 5: Training a network that reads
+18:23 Worked example: three networks, one test
+18:33 Attention without positions
+18:53 Attention with positions
+19:11 Where the bag fails
+19:59 Step by step
+20:27 Result and tips
+20:42 Common mistakes
+21:01 Your turn
+21:21 Putting it all together: a network that reads
+21:44 Part 1: data
+22:08 Part 2: the model
+22:29 Part 3: training
+23:02 Part 4: test and read
+23:30 The bigger picture
+24:01 Unit 7 in four lines
+24:19 Your turn
+
+Deep Learning and Neural Networks, the complete course (8 units):
+• Unit 1: Tensors and Automatic Differentiation
+• Unit 2: Building Neural Networks
+• Unit 3: Training a Network
+• Unit 4: Batches, Optimizers and Learning Rates
+• Unit 5: Regularizing Deep Networks
+• Unit 6: Convolutional Neural Networks
+▶ Unit 7: Sequences, Embeddings and Attention  (you are here)
+• Unit 8: A Complete Deep Learning Project
+Follow the whole course in order in the "Deep Learning and Neural Networks (Full Course)" playlist.
+
+Sigma AI Academy teaches artificial intelligence from the ground up: what AI is, how machine learning and neural networks work, large language models, and how to build with AI.
+#DeepLearning #PyTorch #Attention
