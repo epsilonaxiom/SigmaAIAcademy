@@ -1,0 +1,79 @@
+Stop a neural network from memorizing its training data. Watch a network overfit by tracking its training loss and its validation loss, then fix it three ways: early stopping that keeps the best checkpoint, dropout with nn.Dropout and the difference between model.train() and model.eval(), and weight decay through the optimizer. Finally, learn to choose between settings with a validation set and to touch the test set only once. Every lesson is followed by a step-by-step worked example with a trace table, tips and a practice question, and the video ends with one complete program that combines dropout, weight decay and checkpointing on handwritten digits. Every program shown has been run, and its real output is on screen.
+
+Course: Deep Learning and Neural Networks · Unit 5: Regularizing Deep Networks
+Previous: Deep Learning and Neural Networks, Unit 4: Batches, Optimizers and Learning Rates
+Next: Deep Learning and Neural Networks, Unit 6: Convolutional Neural Networks
+
+0:00 Introduction
+0:42 Lesson 1: Watching a network overfit
+0:54 Three sets
+1:33 The setup
+2:10 Two modes
+2:37 Worked example: seeing the gap open
+2:52 Three sets, and an evaluate function
+3:19 One epoch of training
+3:36 Sixty epochs
+4:23 The two curves
+4:53 Step by step
+5:36 Result and tips
+5:54 Common mistakes
+6:11 Your turn
+6:36 Lesson 2: Early stopping
+6:47 Two parts
+7:12 Two details
+7:44 Worked example: stopping at the right time
+7:56 The loop with early stopping
+8:24 What we kept
+8:55 Step by step
+9:25 Result and tips
+9:43 Common mistakes
+10:04 Your turn
+10:37 Lesson 3: Dropout
+11:21 nn.Dropout
+11:59 Worked example: dropout against the gap
+12:15 Dropout on eight ones
+12:41 A network with dropout
+13:05 With and without dropout
+13:42 Step by step
+14:19 Result and tips
+14:37 Common mistakes
+15:02 Your turn
+15:29 Lesson 4: Weight decay
+16:16 In PyTorch
+16:47 Worked example: smaller weights, smaller gap
+17:01 Measuring the weights
+17:16 With and without weight decay
+17:54 Step by step
+18:32 Result and tips
+18:53 Common mistakes
+19:09 Your turn
+19:32 Lesson 5: Choosing with validation
+20:00 Three tools
+20:30 Worked example: four candidates
+20:44 Four candidates
+21:18 Step by step
+21:48 Result and tips
+22:05 Common mistakes
+22:27 Your turn
+22:56 Putting it all together: a regularized network
+23:28 Part 1: data
+23:47 Part 2: model and optimizer
+24:09 Part 3: train and checkpoint
+24:50 Part 4: the test
+25:22 Reading the result
+26:08 Unit 5 in four lines
+26:27 Your turn
+
+Deep Learning and Neural Networks, the complete course (8 units):
+• Unit 1: Tensors and Automatic Differentiation
+• Unit 2: Building Neural Networks
+• Unit 3: Training a Network
+• Unit 4: Batches, Optimizers and Learning Rates
+▶ Unit 5: Regularizing Deep Networks  (you are here)
+• Unit 6: Convolutional Neural Networks
+• Unit 7: Sequences, Embeddings and Attention
+• Unit 8: A Complete Deep Learning Project
+Follow the whole course in order in the "Deep Learning and Neural Networks (Full Course)" playlist.
+
+Sigma AI Academy teaches artificial intelligence from the ground up: what AI is, how machine learning and neural networks work, large language models, and how to build with AI.
+#DeepLearning #PyTorch #NeuralNetworks

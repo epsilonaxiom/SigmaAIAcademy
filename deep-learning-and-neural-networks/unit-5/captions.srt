@@ -1,0 +1,2035 @@
+1
+00:00:00,000 --> 00:00:02,048
+Welcome to Sigma AI Academy.
+
+2
+00:00:02,498 --> 00:00:07,639
+This is Deep Learning and Neural Networks,
+Unit 5: regularizing deep networks.
+
+3
+00:00:08,089 --> 00:00:12,300
+At the end of Unit 4, our network scored
+ninety-nine point seven percent on its
+
+4
+00:00:12,300 --> 00:00:16,244
+training images, and ninety-six point nine
+on the test images. That gap is
+
+5
+00:00:16,244 --> 00:00:20,668
+overfitting: the network has learned some
+things that are only true of its training
+
+6
+00:00:20,668 --> 00:00:24,825
+set. In this unit, you'll learn to see
+overfitting as it happens, and to fight
+
+7
+00:00:24,825 --> 00:00:24,985
+it.
+
+8
+00:00:25,435 --> 00:00:28,870
+First, you'll watch a network overfit,
+with a validation set.
+
+9
+00:00:29,320 --> 00:00:31,411
+Then three remedies. Early stopping.
+
+10
+00:00:31,861 --> 00:00:32,650
+Dropout.
+
+11
+00:00:33,100 --> 00:00:34,145
+And weight decay.
+
+12
+00:00:34,595 --> 00:00:37,049
+Finally, how to choose between them
+honestly.
+
+13
+00:00:37,499 --> 00:00:41,445
+After each lesson, we work through an
+example together, step by step.
+
+14
+00:00:42,595 --> 00:00:44,878
+Lesson 1. Watching a network overfit.
+
+15
+00:00:45,328 --> 00:00:49,725
+You met overfitting in Machine Learning
+Foundations. Neural networks are
+
+16
+00:00:49,725 --> 00:00:53,755
+especially prone to it, and they show it
+in a very particular way.
+
+17
+00:00:54,905 --> 00:01:00,135
+To see overfitting, we need three sets of
+data, not two. You know the idea from
+
+18
+00:01:00,135 --> 00:01:02,585
+Machine Learning Foundations, Unit 7.
+
+19
+00:01:03,035 --> 00:01:05,552
+The training set is what the network
+learns from.
+
+20
+00:01:06,002 --> 00:01:11,405
+The validation set is never trained on. We
+look at it after every epoch, to watch how
+
+21
+00:01:11,405 --> 00:01:15,410
+the network is doing on unseen data, and
+to make our decisions.
+
+22
+00:01:15,860 --> 00:01:20,774
+The test set is locked away until the very
+end, and used once, for the final honest
+
+23
+00:01:20,774 --> 00:01:21,129
+score.
+
+24
+00:01:21,579 --> 00:01:26,659
+Why not simply watch the test set? Because
+every decision that you base on a set of
+
+25
+00:01:26,659 --> 00:01:31,556
+data leaks a little of it into your model.
+The validation set is there to absorb
+
+26
+00:01:31,556 --> 00:01:31,862
+that.
+
+27
+00:01:33,012 --> 00:01:37,300
+Overfitting needs two ingredients, and to
+see it clearly, we'll supply both.
+
+28
+00:01:37,750 --> 00:01:42,452
+A network with plenty of capacity. Ours
+will have two hidden layers, of one
+
+29
+00:01:42,452 --> 00:01:47,279
+hundred and twenty-eight and sixty-four
+neurons: more than seventeen thousand
+
+30
+00:01:47,279 --> 00:01:47,969
+parameters.
+
+31
+00:01:48,419 --> 00:01:52,408
+And only a little data. We'll keep just
+three hundred training images.
+
+32
+00:01:52,858 --> 00:01:57,985
+Seventeen thousand adjustable numbers, and
+three hundred examples. The network can
+
+33
+00:01:57,985 --> 00:02:00,111
+easily memorize every one of them.
+
+34
+00:02:00,561 --> 00:02:05,854
+This is the usual situation in deep
+learning, by the way. Real networks almost
+
+35
+00:02:05,854 --> 00:02:09,585
+always have far more parameters than
+training examples.
+
+36
+00:02:10,735 --> 00:02:15,557
+One more thing before the code. From this
+unit on, every model has two modes.
+
+37
+00:02:16,007 --> 00:02:18,396
+model.train puts it in training mode.
+
+38
+00:02:18,846 --> 00:02:21,683
+model.eval puts it in evaluation mode.
+
+39
+00:02:22,133 --> 00:02:27,038
+For the networks you've built so far, the
+two modes behave the same. But dropout,
+
+40
+00:02:27,038 --> 00:02:30,368
+which comes in lesson 3, does different
+things in each.
+
+41
+00:02:30,818 --> 00:02:35,330
+So we build the habit now: call train
+before the training steps, and eval before
+
+42
+00:02:35,330 --> 00:02:36,514
+you measure anything.
+
+43
+00:02:37,664 --> 00:02:42,695
+Let's work through an example. We'll train
+the large network on three hundred digits,
+
+44
+00:02:42,695 --> 00:02:43,701
+for sixty epochs.
+
+45
+00:02:44,151 --> 00:02:48,708
+After every epoch, we'll measure the loss
+on three hundred and sixty validation
+
+46
+00:02:48,708 --> 00:02:51,362
+digits, and compare it with the training
+loss.
+
+47
+00:02:52,512 --> 00:02:55,349
+First, the data. The digits are loaded as
+before.
+
+48
+00:02:55,799 --> 00:02:58,978
+The first split sets aside twenty percent
+as the test set.
+
+49
+00:02:59,428 --> 00:03:03,609
+The second split takes a quarter of what
+is left as the validation set.
+
+50
+00:03:04,059 --> 00:03:09,030
+And we keep only the first three hundred
+training images, to make memorizing easy.
+
+51
+00:03:09,480 --> 00:03:14,835
+The function evaluate measures a model on
+any set. It starts with model.eval.
+
+52
+00:03:15,285 --> 00:03:18,186
+It returns two numbers: the loss, and the
+accuracy.
+
+53
+00:03:19,336 --> 00:03:20,893
+Next, two small functions.
+
+54
+00:03:21,343 --> 00:03:23,242
+make_net builds the large network.
+
+55
+00:03:23,692 --> 00:03:29,009
+train_epoch runs one epoch of the mini-batch
+ loop from Unit 4. It starts with
+
+56
+00:03:29,009 --> 00:03:30,113
+model.train.
+
+57
+00:03:30,563 --> 00:03:32,227
+The five lines, on each batch.
+
+58
+00:03:32,677 --> 00:03:35,515
+And it returns the average training loss
+of the epoch.
+
+59
+00:03:36,665 --> 00:03:37,795
+Now the experiment.
+
+60
+00:03:38,245 --> 00:03:42,917
+The model, and Adam, with a learning rate
+of zero point zero zero three.
+
+61
+00:03:43,367 --> 00:03:47,954
+Sixty epochs. In each one: train, then
+evaluate on the validation set.
+
+62
+00:03:48,404 --> 00:03:53,231
+Every tenth epoch, print the epoch, the
+training loss, the validation loss, and
+
+63
+00:03:53,231 --> 00:03:54,697
+the validation accuracy.
+
+64
+00:03:55,147 --> 00:04:00,027
+After ten epochs, the training loss is
+zero point one five five, and the
+
+65
+00:04:00,027 --> 00:04:02,806
+validation loss is zero point three four.
+
+66
+00:04:03,256 --> 00:04:07,955
+After twenty, the training loss has
+dropped to zero point zero four. The
+
+67
+00:04:07,955 --> 00:04:09,848
+validation loss hasn't moved.
+
+68
+00:04:10,298 --> 00:04:15,688
+From there on, the training loss keeps
+falling, all the way to zero point zero
+
+69
+00:04:15,688 --> 00:04:21,284
+zero two. And the validation loss goes up:
+zero point three six, zero point four,
+
+70
+00:04:21,284 --> 00:04:22,735
+zero point four four.
+
+71
+00:04:23,885 --> 00:04:27,213
+Here are the two losses as curves, from
+epoch five onwards.
+
+72
+00:04:27,663 --> 00:04:32,984
+The training loss falls smoothly towards
+zero. On its own, it says that everything
+
+73
+00:04:32,984 --> 00:04:33,893
+is going well.
+
+74
+00:04:34,343 --> 00:04:38,503
+The validation loss falls with it at
+first. Then it turns, and climbs.
+
+75
+00:04:38,953 --> 00:04:44,002
+Its lowest point is at epoch sixteen, at
+zero point three. Everything the network
+
+76
+00:04:44,002 --> 00:04:48,989
+learned after that point made it better on
+the training images, and worse on new
+
+77
+00:04:48,989 --> 00:04:52,542
+ones. That turning point is the signature
+of overfitting.
+
+78
+00:04:53,692 --> 00:04:55,761
+Step by step. Compare three moments.
+
+79
+00:04:56,211 --> 00:05:01,019
+At epoch ten, the two losses are close.
+The network is still learning things that
+
+80
+00:05:01,019 --> 00:05:02,206
+are true in general.
+
+81
+00:05:02,656 --> 00:05:07,713
+At epoch twenty, the training loss is nine
+times smaller than the validation loss.
+
+82
+00:05:07,713 --> 00:05:08,885
+The gap has opened.
+
+83
+00:05:09,335 --> 00:05:14,565
+At epoch fifty-nine, the training loss is
+practically zero. The network is certain
+
+84
+00:05:14,565 --> 00:05:19,157
+about every training image. On the
+validation images, its loss is almost
+
+85
+00:05:19,157 --> 00:05:21,581
+fifty percent higher than at its best.
+
+86
+00:05:22,031 --> 00:05:27,411
+Notice that the validation accuracy stayed
+near ninety-three percent. The loss reacts
+
+87
+00:05:27,411 --> 00:05:31,969
+first, because it also measures
+confidence. An overfitted network is not
+
+88
+00:05:31,969 --> 00:05:35,577
+only wrong more often. It is wrong with
+great confidence.
+
+89
+00:05:36,727 --> 00:05:42,652
+The result: a training loss of zero point
+zero zero two, against a validation loss
+
+90
+00:05:42,652 --> 00:05:44,386
+of zero point four four.
+
+91
+00:05:44,836 --> 00:05:47,823
+A tip. Always print both losses, side by
+side.
+
+92
+00:05:48,273 --> 00:05:53,071
+Another tip. A validation loss that rises
+while the training loss falls means
+
+93
+00:05:53,071 --> 00:05:53,819
+overfitting.
+
+94
+00:05:54,969 --> 00:05:56,292
+Three mistakes to avoid.
+
+95
+00:05:56,742 --> 00:06:00,305
+First, watching only the training loss. It
+always looks good.
+
+96
+00:06:00,755 --> 00:06:05,313
+Second, using the test set as the
+validation set. Then you have no honest
+
+97
+00:06:05,313 --> 00:06:06,749
+number left at the end.
+
+98
+00:06:07,199 --> 00:06:10,015
+Third, forgetting model.eval before
+you measure.
+
+99
+00:06:11,165 --> 00:06:11,955
+Your turn.
+
+100
+00:06:12,405 --> 00:06:18,202
+At epoch thirty, the training loss is zero
+point zero five, and the validation loss
+
+101
+00:06:18,202 --> 00:06:23,999
+zero point three. At epoch sixty, they are
+zero point zero one, and zero point four
+
+102
+00:06:23,999 --> 00:06:26,165
+five. Is the network improving?
+
+103
+00:06:26,615 --> 00:06:27,553
+Pause and think.
+
+104
+00:06:28,003 --> 00:06:29,305
+Only on the training set.
+
+105
+00:06:29,755 --> 00:06:34,543
+On new data, it is getting worse. The
+validation loss went up by half. That is
+
+106
+00:06:34,543 --> 00:06:35,280
+overfitting.
+
+107
+00:06:36,430 --> 00:06:38,073
+Lesson 2. Early stopping.
+
+108
+00:06:38,523 --> 00:06:43,956
+If the network was at its best at epoch
+sixteen, the simplest cure is obvious: use
+
+109
+00:06:43,956 --> 00:06:46,011
+the network from epoch sixteen.
+
+110
+00:06:47,161 --> 00:06:49,529
+That is early stopping, and it has two
+parts.
+
+111
+00:06:49,979 --> 00:06:52,624
+After every epoch, measure the validation
+loss.
+
+112
+00:06:53,074 --> 00:06:57,960
+If it is the lowest so far, save a copy of
+the model's parameters. That copy is
+
+113
+00:06:57,960 --> 00:06:59,197
+called a checkpoint.
+
+114
+00:06:59,647 --> 00:07:03,927
+If it hasn't improved for a number of
+epochs in a row, stop training. That
+
+115
+00:07:03,927 --> 00:07:05,663
+number is called the patience.
+
+116
+00:07:06,113 --> 00:07:10,394
+At the end, load the checkpoint back. You
+get the network from its best epoch,
+
+117
+00:07:10,394 --> 00:07:11,766
+however long you trained.
+
+118
+00:07:12,916 --> 00:07:15,135
+Two details make this work in practice.
+
+119
+00:07:15,585 --> 00:07:20,863
+First, the copy must be a real copy. A
+state_dict holds references to the live
+
+120
+00:07:20,863 --> 00:07:26,006
+tensors, which keep changing as training
+goes on. copy.deepcopy takes a
+
+121
+00:07:26,006 --> 00:07:27,766
+snapshot that stays fixed.
+
+122
+00:07:28,216 --> 00:07:32,291
+Second, why wait at all? Why not stop at
+the first epoch that is worse?
+
+123
+00:07:32,741 --> 00:07:38,278
+Because the validation loss is noisy. You
+saw it wobble in Unit 4. One bad epoch
+
+124
+00:07:38,278 --> 00:07:39,247
+means nothing.
+
+125
+00:07:39,697 --> 00:07:43,452
+A patience of five to twenty epochs is
+typical. We'll use ten.
+
+126
+00:07:44,602 --> 00:07:49,377
+Let's work through an example. We'll train
+the same network again, keeping the best
+
+127
+00:07:49,377 --> 00:07:52,943
+checkpoint, and stopping after ten epochs
+without improvement.
+
+128
+00:07:53,393 --> 00:07:55,249
+When does it stop? And what do we keep?
+
+129
+00:07:56,399 --> 00:07:57,359
+Here is the loop.
+
+130
+00:07:57,809 --> 00:08:01,265
+The model and the optimizer, exactly as in
+lesson 1.
+
+131
+00:08:01,715 --> 00:08:06,912
+Three variables: the best validation loss
+so far, starting high. The best state. And
+
+132
+00:08:06,912 --> 00:08:08,521
+a counter for the waiting.
+
+133
+00:08:08,971 --> 00:08:10,699
+Train one epoch, and evaluate.
+
+134
+00:08:11,149 --> 00:08:15,074
+If the validation loss beats the best,
+record it, reset the counter,
+
+135
+00:08:15,524 --> 00:08:17,615
+and take a deepcopy of the state_dict.
+
+136
+00:08:18,065 --> 00:08:20,326
+Otherwise, count one more epoch of
+waiting.
+
+137
+00:08:20,776 --> 00:08:23,421
+And when the counter reaches ten, break
+out of the loop.
+
+138
+00:08:24,571 --> 00:08:25,745
+Let's see what happened.
+
+139
+00:08:26,195 --> 00:08:31,289
+The loop stopped at epoch twenty-six, and
+the best validation loss was zero point
+
+140
+00:08:31,289 --> 00:08:32,232
+two nine seven.
+
+141
+00:08:32,682 --> 00:08:38,286
+Right now, the model holds the parameters
+of epoch twenty-six. Its validation loss
+
+142
+00:08:38,286 --> 00:08:40,405
+is zero point three five seven.
+
+143
+00:08:40,855 --> 00:08:42,135
+Load the checkpoint back.
+
+144
+00:08:42,585 --> 00:08:48,287
+And the validation loss is zero point two
+nine seven again. We have the network from
+
+145
+00:08:48,287 --> 00:08:53,515
+epoch sixteen. Compare that with zero
+point four four, after sixty epochs, in
+
+146
+00:08:53,515 --> 00:08:54,126
+lesson 1.
+
+147
+00:08:55,276 --> 00:08:57,281
+Step by step. Here is the timeline.
+
+148
+00:08:57,731 --> 00:09:02,983
+Until epoch sixteen, the validation loss
+kept reaching new lows, and each time, a
+
+149
+00:09:02,983 --> 00:09:04,345
+checkpoint was saved.
+
+150
+00:09:04,795 --> 00:09:08,443
+Epoch sixteen set the record: zero point
+two nine seven.
+
+151
+00:09:08,893 --> 00:09:13,351
+For the next ten epochs, nothing beat it,
+so the counter climbed from one to ten.
+
+152
+00:09:13,801 --> 00:09:18,994
+At epoch twenty-six, the loop stopped. We
+trained twenty-seven epochs instead of
+
+153
+00:09:18,994 --> 00:09:23,992
+sixty, and kept a better network. Early
+stopping saves time, and improves the
+
+154
+00:09:23,992 --> 00:09:24,447
+result.
+
+155
+00:09:25,597 --> 00:09:30,118
+The result: training stopped at epoch
+twenty-six, and we kept the network from
+
+156
+00:09:30,118 --> 00:09:30,930
+epoch sixteen.
+
+157
+00:09:31,380 --> 00:09:35,348
+A tip. Always keep the best checkpoint,
+even if you don't stop early.
+
+158
+00:09:35,798 --> 00:09:41,139
+Another tip. Monitor the validation loss,
+not the accuracy. The loss reacts earlier,
+
+159
+00:09:41,139 --> 00:09:42,283
+and more smoothly.
+
+160
+00:09:43,433 --> 00:09:44,756
+Three mistakes to avoid.
+
+161
+00:09:45,206 --> 00:09:50,249
+First, saving the state_dict without a
+deepcopy. Your checkpoint would silently
+
+162
+00:09:50,249 --> 00:09:53,590
+follow the model, and end up equal to the
+last epoch.
+
+163
+00:09:54,040 --> 00:09:58,456
+Second, a patience of one. Noise would
+stop the training far too soon.
+
+164
+00:09:58,906 --> 00:10:03,599
+Third, stopping on the test loss. The test
+set must play no part in training.
+
+165
+00:10:04,749 --> 00:10:05,539
+Your turn.
+
+166
+00:10:05,989 --> 00:10:11,338
+The validation loss, epoch by epoch, from
+epoch zero, is zero point five, zero point
+
+167
+00:10:11,338 --> 00:10:16,178
+four, zero point four two, zero point
+three eight, zero point four one, zero
+
+168
+00:10:16,178 --> 00:10:21,337
+point four three, zero point four four.
+The patience is three. When does training
+
+169
+00:10:21,337 --> 00:10:23,247
+stop, and which epoch is kept?
+
+170
+00:10:23,697 --> 00:10:24,636
+Pause and think.
+
+171
+00:10:25,086 --> 00:10:27,689
+It stops at epoch six, and keeps epoch
+three.
+
+172
+00:10:28,139 --> 00:10:33,576
+Epoch three sets the record, at zero point
+three eight. Epochs four, five, and six
+
+173
+00:10:33,576 --> 00:10:36,096
+are all worse. That is three in a row.
+
+174
+00:10:37,246 --> 00:10:38,697
+Lesson 3. Dropout.
+
+175
+00:10:39,147 --> 00:10:44,315
+Early stopping limits how long a network
+can memorize. Dropout makes memorizing
+
+176
+00:10:44,315 --> 00:10:46,016
+harder in the first place.
+
+177
+00:10:47,166 --> 00:10:49,086
+The idea sounds strange at first.
+
+178
+00:10:49,536 --> 00:10:54,644
+During training, at every step, switch off
+a random selection of the neurons in a
+
+179
+00:10:54,644 --> 00:10:56,725
+layer. Set their outputs to zero.
+
+180
+00:10:57,175 --> 00:10:59,522
+A different random selection at every
+step.
+
+181
+00:10:59,972 --> 00:11:05,495
+Now, no neuron can rely on any particular
+other neuron being there. A fragile chain
+
+182
+00:11:05,495 --> 00:11:11,152
+of neurons that has memorized one training
+image stops working as soon as one link is
+
+183
+00:11:11,152 --> 00:11:11,684
+dropped.
+
+184
+00:11:12,134 --> 00:11:16,901
+What survives is knowledge that is spread
+out, and stored in more than one place.
+
+185
+00:11:16,901 --> 00:11:20,667
+And that kind of knowledge carries over to
+new data much better.
+
+186
+00:11:21,817 --> 00:11:26,745
+In PyTorch, dropout is a layer: nn.Dropout
+, with one number, p.
+
+187
+00:11:27,195 --> 00:11:32,558
+P is the probability that each value is
+set to zero. Zero point five means that
+
+188
+00:11:32,558 --> 00:11:34,662
+about half of them are dropped.
+
+189
+00:11:35,112 --> 00:11:37,971
+You place it after the activation of a
+hidden layer.
+
+190
+00:11:38,421 --> 00:11:43,712
+In training mode, it drops values, and
+multiplies the survivors by one over one
+
+191
+00:11:43,712 --> 00:11:47,530
+minus p, to keep the average size of the
+signal the same.
+
+192
+00:11:47,980 --> 00:11:53,126
+In evaluation mode, it does nothing at
+all. Every neuron is used. That is why
+
+193
+00:11:53,126 --> 00:11:58,071
+model.train and model.eval matter:
+they switch dropout on and off.
+
+194
+00:11:59,221 --> 00:12:04,185
+Let's work through an example. First,
+we'll apply a dropout of zero point five
+
+195
+00:12:04,185 --> 00:12:06,794
+to a tensor of eight ones, in both modes.
+
+196
+00:12:07,244 --> 00:12:12,067
+Then we'll add dropout to the network,
+train for sixty epochs, and compare the
+
+197
+00:12:12,067 --> 00:12:13,921
+validation loss with lesson 1.
+
+198
+00:12:15,071 --> 00:12:16,565
+Here is the layer on its own.
+
+199
+00:12:17,015 --> 00:12:22,071
+A dropout layer with p equal to zero point
+five, and a tensor of eight ones.
+
+200
+00:12:22,521 --> 00:12:24,419
+Switch to training mode, and apply it.
+
+201
+00:12:24,869 --> 00:12:29,918
+Five of the eight values are zero. The
+three survivors are two, not one: one
+
+202
+00:12:29,918 --> 00:12:34,768
+divided by one minus a half. The sum is
+six, close to the original eight.
+
+203
+00:12:35,218 --> 00:12:37,778
+Switch to evaluation mode, and apply it
+again.
+
+204
+00:12:38,228 --> 00:12:39,892
+Eight ones. Nothing was changed.
+
+205
+00:12:41,042 --> 00:12:42,023
+Now the network.
+
+206
+00:12:42,473 --> 00:12:46,185
+make_drop builds the same network as
+before, with one addition.
+
+207
+00:12:46,635 --> 00:12:49,345
+A dropout layer after each of the two ray
+loos.
+
+208
+00:12:49,795 --> 00:12:55,395
+The function fit wraps up a whole training
+run. It takes the dropout probability, and
+
+209
+00:12:55,395 --> 00:12:58,755
+a second setting, wd, that we'll need in
+lesson 4.
+
+210
+00:12:59,205 --> 00:13:01,338
+It builds the model and the optimizer,
+
+211
+00:13:01,788 --> 00:13:04,540
+trains for sixty epochs, and returns the
+model.
+
+212
+00:13:05,690 --> 00:13:06,885
+And the comparison.
+
+213
+00:13:07,335 --> 00:13:13,218
+Two runs: p equal to zero, which is no
+dropout at all, and p equal to zero point
+
+214
+00:13:13,218 --> 00:13:13,585
+five.
+
+215
+00:13:14,035 --> 00:13:18,089
+For each, print the result on the training
+set, and on the validation set.
+
+216
+00:13:18,539 --> 00:13:24,459
+Without dropout: a training loss of zero
+point zero zero two, and a validation loss
+
+217
+00:13:24,459 --> 00:13:28,096
+of zero point four four. The numbers from
+lesson 1.
+
+218
+00:13:28,546 --> 00:13:33,877
+With dropout: a training loss of zero
+point zero one two, and a validation loss
+
+219
+00:13:33,877 --> 00:13:39,343
+of zero point two eight five. The gap has
+shrunk, and the validation accuracy has
+
+220
+00:13:39,343 --> 00:13:41,773
+risen to zero point nine three nine.
+
+221
+00:13:42,923 --> 00:13:44,629
+Step by step. What changed?
+
+222
+00:13:45,079 --> 00:13:50,114
+The training loss is six times higher with
+dropout. Training has become harder, on
+
+223
+00:13:50,114 --> 00:13:50,605
+purpose.
+
+224
+00:13:51,055 --> 00:13:55,535
+The validation loss is a third lower. The
+network is better on new data.
+
+225
+00:13:55,985 --> 00:14:01,336
+And after sixty epochs, the network with
+dropout is better than the one without was
+
+226
+00:14:01,336 --> 00:14:04,625
+at its very best moment, zero point two
+nine seven.
+
+227
+00:14:05,075 --> 00:14:09,565
+One warning. During training, the loss
+printed for the training batches is
+
+228
+00:14:09,565 --> 00:14:14,601
+measured with dropout switched on, so it
+looks worse than it is. To compare fairly,
+
+229
+00:14:14,601 --> 00:14:17,939
+evaluate the training set in eval mode, as
+we did here.
+
+230
+00:14:19,089 --> 00:14:24,257
+The result: dropout took the validation
+loss from zero point four four, down to
+
+231
+00:14:24,257 --> 00:14:25,958
+zero point two eight five.
+
+232
+00:14:26,408 --> 00:14:29,821
+A tip. Put dropout after the activation of
+a hidden layer.
+
+233
+00:14:30,271 --> 00:14:34,983
+Another tip. Call model.eval before
+every measurement, and model.train
+
+234
+00:14:34,983 --> 00:14:36,373
+before you train again.
+
+235
+00:14:37,523 --> 00:14:38,845
+Three mistakes to avoid.
+
+236
+00:14:39,295 --> 00:14:44,239
+First, leaving the model in training mode
+when you test it. Half of the neurons are
+
+237
+00:14:44,239 --> 00:14:48,170
+missing, and the predictions are random
+from one call to the next.
+
+238
+00:14:48,620 --> 00:14:53,333
+Second, putting dropout after the output
+layer. It would delete some of the final
+
+239
+00:14:53,333 --> 00:14:53,740
+scores.
+
+240
+00:14:54,190 --> 00:14:59,162
+Third, a very high p on a small network.
+With too few neurons left, the network
+
+241
+00:14:59,162 --> 00:15:01,742
+can't learn at all. That is underfitting.
+
+242
+00:15:02,892 --> 00:15:03,681
+Your turn.
+
+243
+00:15:04,131 --> 00:15:09,654
+A dropout layer with p equal to zero point
+two is in training mode. About what share
+
+244
+00:15:09,654 --> 00:15:14,585
+of the values is set to zero? And by what
+factor are the others multiplied?
+
+245
+00:15:15,035 --> 00:15:15,973
+Pause and think.
+
+246
+00:15:16,423 --> 00:15:19,709
+About twenty percent, and a factor of one
+point two five.
+
+247
+00:15:20,159 --> 00:15:25,550
+P is the share that is dropped. The
+survivors are multiplied by one over one
+
+248
+00:15:25,550 --> 00:15:28,671
+minus p, which is one over zero point
+eight.
+
+249
+00:15:29,821 --> 00:15:31,485
+Lesson 4. Weight decay.
+
+250
+00:15:31,935 --> 00:15:37,070
+The third remedy is the oldest. You met it
+in Machine Learning Foundations, under the
+
+251
+00:15:37,070 --> 00:15:38,399
+name ridge regression.
+
+252
+00:15:39,549 --> 00:15:40,701
+Here is the reasoning.
+
+253
+00:15:41,151 --> 00:15:46,669
+To memorize individual training examples,
+a network needs sharp, extreme behaviour:
+
+254
+00:15:46,669 --> 00:15:51,456
+a big reaction to a tiny difference
+between two images. That takes large
+
+255
+00:15:51,456 --> 00:15:51,988
+weights.
+
+256
+00:15:52,438 --> 00:15:57,619
+A network with small weights changes its
+output gently as the input changes. It is
+
+257
+00:15:57,619 --> 00:16:02,294
+a smoother function, and smoother
+functions carry over to new data better.
+
+258
+00:16:02,744 --> 00:16:06,819
+Weight decay pushes every weight a little
+towards zero, at every step.
+
+259
+00:16:07,269 --> 00:16:12,701
+A weight then only stays large if the data
+keeps pulling it back. Weights that serve
+
+260
+00:16:12,701 --> 00:16:15,546
+a single training example quietly fade
+away.
+
+261
+00:16:16,696 --> 00:16:21,901
+In PyTorch, weight decay is not a layer.
+It is one argument of the optimizer.
+
+262
+00:16:22,351 --> 00:16:25,786
+weight_decay=0 is the default:
+no shrinking.
+
+263
+00:16:26,236 --> 00:16:32,551
+Values between zero point zero zero zero
+one and zero point zero one are typical.
+
+264
+00:16:33,001 --> 00:16:37,775
+Too high, and the weights are squeezed so
+hard that the network can't fit even the
+
+265
+00:16:37,775 --> 00:16:38,590
+training data.
+
+266
+00:16:39,040 --> 00:16:44,085
+Like the learning rate, the right value is
+found by trying a few, in factors of ten,
+
+267
+00:16:44,085 --> 00:16:46,187
+and looking at the validation loss.
+
+268
+00:16:47,337 --> 00:16:52,725
+Let's work through an example. We'll train
+the network for sixty epochs, once with a
+
+269
+00:16:52,725 --> 00:16:56,318
+weight decay of zero, and once with zero
+point zero one.
+
+270
+00:16:56,768 --> 00:16:59,947
+We'll compare the size of the weights, and
+the validation loss.
+
+271
+00:17:01,097 --> 00:17:03,742
+First, a way to measure how large the
+weights are.
+
+272
+00:17:04,192 --> 00:17:06,005
+The function size takes a model.
+
+273
+00:17:06,455 --> 00:17:09,549
+It squares every parameter, and adds all
+the squares up.
+
+274
+00:17:09,999 --> 00:17:15,472
+And returns that sum as a rounded number.
+A model with larger weights gets a larger
+
+275
+00:17:15,472 --> 00:17:15,801
+size.
+
+276
+00:17:16,951 --> 00:17:22,561
+Now the comparison. The function fit, from
+lesson 3, passes its second argument to
+
+277
+00:17:22,561 --> 00:17:24,887
+the optimizer as the weight decay.
+
+278
+00:17:25,337 --> 00:17:30,671
+Two runs, without dropout: a weight decay
+of zero, and of zero point zero one.
+
+279
+00:17:31,121 --> 00:17:35,431
+Print the weight decay, the size of the
+weights, and the result on the validation
+
+280
+00:17:35,431 --> 00:17:35,643
+set.
+
+281
+00:17:36,093 --> 00:17:41,057
+Without weight decay, the size is two
+hundred and eighty-six, and the validation
+
+282
+00:17:41,057 --> 00:17:42,856
+loss is zero point four four.
+
+283
+00:17:43,306 --> 00:17:48,091
+With weight decay, the size is
+seventy-five point five. The weights are
+
+284
+00:17:48,091 --> 00:17:53,145
+almost four times smaller. And the
+validation loss is zero point three zero
+
+285
+00:17:53,145 --> 00:17:53,482
+four.
+
+286
+00:17:54,632 --> 00:17:56,616
+Step by step. Read the two rows.
+
+287
+00:17:57,066 --> 00:18:00,997
+The sum of the squared weights fell from
+two hundred and eighty-six, to
+
+288
+00:18:00,997 --> 00:18:01,717
+seventy-five.
+
+289
+00:18:02,167 --> 00:18:06,924
+The validation loss fell from zero point
+four four, to zero point three.
+
+290
+00:18:07,374 --> 00:18:12,875
+But look at the accuracy. It went down
+slightly, from zero point nine three one,
+
+291
+00:18:12,875 --> 00:18:17,550
+to zero point nine one seven. Five more
+validation images are wrong.
+
+292
+00:18:18,000 --> 00:18:22,616
+So this network is less overconfident,
+which is why its loss is better, but it
+
+293
+00:18:22,616 --> 00:18:27,470
+isn't more accurate. Regularization always
+trades something. Whether this trade is
+
+294
+00:18:27,470 --> 00:18:31,376
+worth it is exactly the kind of question
+the next lesson is about.
+
+295
+00:18:32,526 --> 00:18:37,555
+The result: weights almost four times
+smaller, and a validation loss of zero
+
+296
+00:18:37,555 --> 00:18:39,011
+point three zero four.
+
+297
+00:18:39,461 --> 00:18:45,383
+A tip. Start with a weight decay between
+zero point zero zero zero one, and zero
+
+298
+00:18:45,383 --> 00:18:46,864
+point zero zero one.
+
+299
+00:18:47,314 --> 00:18:51,603
+Another tip. Check the loss and the
+accuracy together. They don't always move
+
+300
+00:18:51,603 --> 00:18:52,327
+the same way.
+
+301
+00:18:53,477 --> 00:18:54,800
+Three mistakes to avoid.
+
+302
+00:18:55,250 --> 00:19:00,059
+First, a weight decay so high that even
+the training loss stays large. That is
+
+303
+00:19:00,059 --> 00:19:00,861
+underfitting.
+
+304
+00:19:01,311 --> 00:19:06,388
+Second, looking for a layer called weight
+decay. It is an argument of the optimizer.
+
+305
+00:19:06,838 --> 00:19:08,459
+Third, tuning it on the test set.
+
+306
+00:19:09,609 --> 00:19:10,399
+Your turn.
+
+307
+00:19:10,849 --> 00:19:15,973
+With a weight decay of zero point five,
+the training loss stays at two point one,
+
+308
+00:19:15,973 --> 00:19:18,187
+and never falls. What is happening?
+
+309
+00:19:18,637 --> 00:19:19,576
+Pause and think.
+
+310
+00:19:20,026 --> 00:19:20,901
+Underfitting.
+
+311
+00:19:21,351 --> 00:19:26,576
+The weights are pushed towards zero faster
+than the data can grow them. The network
+
+312
+00:19:26,576 --> 00:19:31,676
+can't even fit its training set. Divide
+the weight decay by ten, or by a hundred.
+
+313
+00:19:32,826 --> 00:19:35,045
+Lesson 5. Choosing with validation.
+
+314
+00:19:35,495 --> 00:19:40,145
+You now have three tools, and each one has
+a setting. How do you decide what to use?
+
+315
+00:19:41,295 --> 00:19:45,705
+The procedure is the one you learned for
+classical models, and it applies
+
+316
+00:19:45,705 --> 00:19:46,309
+unchanged.
+
+317
+00:19:46,759 --> 00:19:49,191
+Write down a short list of candidate
+settings.
+
+318
+00:19:49,641 --> 00:19:51,774
+Train each candidate on the training set.
+
+319
+00:19:52,224 --> 00:19:55,253
+Compare them on the validation set, and
+choose the best.
+
+320
+00:19:55,703 --> 00:19:59,266
+Only then, measure the chosen model on the
+test set. Once.
+
+321
+00:20:00,416 --> 00:20:02,208
+Here is how the three tools compare.
+
+322
+00:20:02,658 --> 00:20:07,865
+Early stopping costs nothing, and saves
+time. There is almost no reason not to use
+
+323
+00:20:07,865 --> 00:20:08,055
+it.
+
+324
+00:20:08,505 --> 00:20:13,510
+Dropout is the strongest of the three for
+large networks. Its price is slower
+
+325
+00:20:13,510 --> 00:20:14,095
+training.
+
+326
+00:20:14,545 --> 00:20:17,339
+Weight decay is a gentle, general purpose
+brake.
+
+327
+00:20:17,789 --> 00:20:22,170
+They don't compete. They are routinely
+used together: a little dropout, a little
+
+328
+00:20:22,170 --> 00:20:26,714
+weight decay, and the best checkpoint. And
+never forget the fourth remedy, the best
+
+329
+00:20:26,714 --> 00:20:29,288
+of all when you can get it: more training
+data.
+
+330
+00:20:30,438 --> 00:20:35,293
+Let's work through an example. We'll train
+four versions of the network for sixty
+
+331
+00:20:35,293 --> 00:20:40,209
+epochs: the plain one, one with dropout,
+one with weight decay, and one with both.
+
+332
+00:20:40,659 --> 00:20:43,197
+Which has the best result on the
+validation set?
+
+333
+00:20:44,347 --> 00:20:46,267
+Here is the comparison, in one loop.
+
+334
+00:20:46,717 --> 00:20:50,600
+Four pairs of settings: the dropout
+probability, and the weight decay.
+
+335
+00:20:51,050 --> 00:20:52,629
+Train each candidate with fit.
+
+336
+00:20:53,079 --> 00:20:57,414
+Print the settings, and the result on the
+validation set. The test set isn't
+
+337
+00:20:57,414 --> 00:20:58,497
+mentioned anywhere.
+
+338
+00:20:58,947 --> 00:21:02,041
+The plain network: a loss of zero point
+four four.
+
+339
+00:21:02,491 --> 00:21:08,447
+Dropout alone: zero point two eight five.
+Weight decay alone: zero point three zero
+
+340
+00:21:08,447 --> 00:21:08,805
+four.
+
+341
+00:21:09,255 --> 00:21:14,568
+And both together: a loss of zero point
+two four eight, and an accuracy of zero
+
+342
+00:21:14,568 --> 00:21:17,661
+point nine four four. The best on both
+counts.
+
+343
+00:21:18,811 --> 00:21:21,051
+Step by step. Rank the four candidates.
+
+344
+00:21:21,501 --> 00:21:25,938
+The combination comes first, with the
+lowest loss, and the highest accuracy.
+
+345
+00:21:26,388 --> 00:21:27,924
+Dropout alone is second.
+
+346
+00:21:28,374 --> 00:21:31,873
+Weight decay alone is third on loss, and
+last on accuracy.
+
+347
+00:21:32,323 --> 00:21:37,342
+The plain network is last on loss. So the
+decision is made: dropout of zero point
+
+348
+00:21:37,342 --> 00:21:42,361
+five, with a weight decay of zero point
+zero zero one. And notice what we haven't
+
+349
+00:21:42,361 --> 00:21:47,256
+done. We haven't looked at the test set.
+Its score is still an honest surprise.
+
+350
+00:21:48,406 --> 00:21:53,971
+The result: dropout of zero point five,
+with a weight decay of zero point zero
+
+351
+00:21:53,971 --> 00:21:55,041
+zero one, wins.
+
+352
+00:21:55,491 --> 00:21:59,757
+A tip. At first, change one setting at a
+time, so you know what caused what.
+
+353
+00:22:00,207 --> 00:22:04,133
+Another tip. Decide on the validation set.
+Report on the test set.
+
+354
+00:22:05,283 --> 00:22:06,605
+Three mistakes to avoid.
+
+355
+00:22:07,055 --> 00:22:11,538
+First, choosing the candidate with the
+best test score. That score then flatters
+
+356
+00:22:11,538 --> 00:22:12,154
+your model.
+
+357
+00:22:12,604 --> 00:22:16,572
+Second, comparing candidates that started
+from different random weights.
+
+358
+00:22:17,022 --> 00:22:21,855
+Third, regularizing a network that
+underfits. If the training loss is still
+
+359
+00:22:21,855 --> 00:22:26,302
+high, the network needs more capacity, or
+more training. Not a brake.
+
+360
+00:22:27,452 --> 00:22:28,241
+Your turn.
+
+361
+00:22:28,691 --> 00:22:34,094
+Candidate A has a validation loss of zero
+point two five, and a test loss of zero
+
+362
+00:22:34,094 --> 00:22:39,429
+point three one. Candidate B has zero
+point two eight, and zero point two seven.
+
+363
+00:22:39,429 --> 00:22:41,363
+Which do you choose, and why?
+
+364
+00:22:41,813 --> 00:22:42,752
+Pause and think.
+
+365
+00:22:43,202 --> 00:22:44,205
+Candidate A.
+
+366
+00:22:44,655 --> 00:22:49,867
+The choice is made on the validation set.
+In a real project, you wouldn't even know
+
+367
+00:22:49,867 --> 00:22:55,080
+the two test losses at this point. If you
+let them decide, the test set stops being
+
+368
+00:22:55,080 --> 00:22:55,833
+a fair exam.
+
+369
+00:22:56,983 --> 00:22:58,754
+Now let's put Unit 5 together.
+
+370
+00:22:59,204 --> 00:23:03,978
+We'll train the winning configuration with
+a checkpoint, and then, for the first time
+
+371
+00:23:03,978 --> 00:23:05,775
+in this unit, open the test set.
+
+372
+00:23:06,925 --> 00:23:07,949
+Here is the plan.
+
+373
+00:23:08,399 --> 00:23:13,109
+Three sets of data: three hundred training
+images, three hundred and sixty for
+
+374
+00:23:13,109 --> 00:23:16,249
+validation, and three hundred and sixty
+for testing.
+
+375
+00:23:16,699 --> 00:23:19,622
+The network with dropout, and Adam with
+weight decay.
+
+376
+00:23:20,072 --> 00:23:24,104
+Sixty epochs, keeping the checkpoint with
+the lowest validation loss.
+
+377
+00:23:24,554 --> 00:23:26,858
+Then load that checkpoint, and test it
+once.
+
+378
+00:23:28,008 --> 00:23:29,181
+Part one: the data.
+
+379
+00:23:29,631 --> 00:23:31,359
+The digits, as scaled tensors.
+
+380
+00:23:31,809 --> 00:23:34,988
+Two splits give the training, validation,
+and test sets.
+
+381
+00:23:35,438 --> 00:23:37,294
+Keep three hundred training images.
+
+382
+00:23:37,744 --> 00:23:42,385
+And the loss function, and a shuffled
+loader with batches of thirty-two. The
+
+383
+00:23:42,385 --> 00:23:46,171
+functions evaluate and train_epoch are the
+ones from lesson 1.
+
+384
+00:23:47,321 --> 00:23:49,411
+Part two: the model, and the optimizer.
+
+385
+00:23:49,861 --> 00:23:53,040
+The network, with a dropout layer after
+each hidden layer.
+
+386
+00:23:53,490 --> 00:23:57,223
+Fix the seed, and build it with p equal to
+zero point five.
+
+387
+00:23:57,673 --> 00:24:03,153
+Adam, with a learning rate of zero point
+zero zero three, and a weight decay of
+
+388
+00:24:03,153 --> 00:24:08,703
+zero point zero zero one. These are the
+settings that won on the validation set.
+
+389
+00:24:09,853 --> 00:24:11,815
+Part three: training, with a checkpoint.
+
+390
+00:24:12,265 --> 00:24:15,295
+The best validation loss so far, and the
+best state.
+
+391
+00:24:15,745 --> 00:24:19,371
+Sixty epochs: train, then evaluate on the
+validation set.
+
+392
+00:24:19,821 --> 00:24:24,263
+Whenever the validation loss sets a
+record, remember the epoch, and take a
+
+393
+00:24:24,263 --> 00:24:25,944
+deepcopy of the parameters.
+
+394
+00:24:26,394 --> 00:24:31,123
+Every tenth epoch, print. After ten
+epochs, the training loss is zero point
+
+395
+00:24:31,123 --> 00:24:36,419
+six six, and the validation loss is lower,
+at zero point five five. That is dropout:
+
+396
+00:24:36,419 --> 00:24:40,517
+the training loss is measured with half
+the neurons switched off.
+
+397
+00:24:40,967 --> 00:24:46,310
+By epoch thirty, the validation loss is
+zero point two eight. And at the end, zero
+
+398
+00:24:46,310 --> 00:24:49,308
+point two four eight. It never turned
+upwards.
+
+399
+00:24:50,458 --> 00:24:51,674
+Part four: the test.
+
+400
+00:24:52,124 --> 00:24:56,781
+The best epoch was the last one,
+fifty-nine, with a validation loss of zero
+
+401
+00:24:56,781 --> 00:25:01,127
+point two four eight. The network was
+still improving when we stopped.
+
+402
+00:25:01,577 --> 00:25:02,921
+Load the best checkpoint.
+
+403
+00:25:03,371 --> 00:25:08,708
+And now, once, the test set. A loss of
+zero point two four two, and an accuracy
+
+404
+00:25:08,708 --> 00:25:10,667
+of zero point nine two eight.
+
+405
+00:25:11,117 --> 00:25:16,624
+For comparison, train the plain network
+from lesson 1, and test it too: a loss of
+
+406
+00:25:16,624 --> 00:25:21,655
+zero point three eight four, and an
+accuracy of zero point nine one seven.
+
+407
+00:25:22,805 --> 00:25:24,491
+Let's read this result honestly.
+
+408
+00:25:24,941 --> 00:25:30,178
+The test loss fell from zero point three
+eight, to zero point two four. More than a
+
+409
+00:25:30,178 --> 00:25:30,935
+third lower.
+
+410
+00:25:31,385 --> 00:25:36,616
+The test accuracy rose from ninety-one
+point seven percent, to ninety-two point
+
+411
+00:25:36,616 --> 00:25:42,178
+eight. That is four more test images read
+correctly, out of three hundred and sixty.
+
+412
+00:25:42,178 --> 00:25:44,164
+A real gain, but a modest one.
+
+413
+00:25:44,614 --> 00:25:49,235
+That is typical. Regularization doesn't
+work miracles. It makes a network more
+
+414
+00:25:49,235 --> 00:25:52,315
+trustworthy on new data, and a little more
+accurate.
+
+415
+00:25:52,765 --> 00:25:57,225
+The big jump comes from somewhere else.
+With all one thousand four hundred
+
+416
+00:25:57,225 --> 00:26:02,167
+training images, in Unit 4, the same kind
+of network reached ninety-seven percent.
+
+417
+00:26:02,167 --> 00:26:07,109
+Data beats tricks. And so does a better
+architecture, which is the subject of Unit
+
+418
+00:26:07,109 --> 00:26:07,229
+6.
+
+419
+00:26:08,379 --> 00:26:10,235
+Here is Unit 5 in four lines.
+
+420
+00:26:10,685 --> 00:26:15,781
+Watch the validation loss. When it rises
+while the training loss falls, the network
+
+421
+00:26:15,781 --> 00:26:16,701
+is overfitting.
+
+422
+00:26:17,151 --> 00:26:19,797
+Keep the checkpoint with the best
+validation loss.
+
+423
+00:26:20,247 --> 00:26:23,191
+Dropout and weight decay make memorizing
+harder.
+
+424
+00:26:23,641 --> 00:26:26,350
+And choose on the validation set, then
+test once.
+
+425
+00:26:27,500 --> 00:26:28,652
+One last question.
+
+426
+00:26:29,102 --> 00:26:33,850
+A model with dropout gives a different
+prediction each time you call it on the
+
+427
+00:26:33,850 --> 00:26:35,737
+same image. What was forgotten?
+
+428
+00:26:36,187 --> 00:26:37,125
+Pause and think.
+
+429
+00:26:37,575 --> 00:26:38,706
+model.eval.
+
+430
+00:26:39,156 --> 00:26:44,225
+The model is still in training mode, so
+dropout is still switching off random
+
+431
+00:26:44,225 --> 00:26:49,426
+neurons on every call. In evaluation mode,
+the same input always gives the same
+
+432
+00:26:49,426 --> 00:26:49,887
+output.
+
+433
+00:26:51,037 --> 00:26:56,082
+That's Unit 5. You can spot overfitting
+with a validation set, stop early, keep
+
+434
+00:26:56,082 --> 00:27:00,809
+the best checkpoint, add dropout and
+weight decay, and choose between them
+
+435
+00:27:00,809 --> 00:27:01,383
+honestly.
+
+436
+00:27:01,833 --> 00:27:04,713
+If this helped, subscribe to Sigma AI
+Academy.
+
+437
+00:27:05,163 --> 00:27:09,672
+Next, Unit 6: convolutional neural
+networks. You'll build a network that
+
+438
+00:27:09,672 --> 00:27:14,744
+looks at an image the way we do, patch by
+patch, and reads digits better with far
+
+439
+00:27:14,744 --> 00:27:15,809
+fewer parameters.
+
