@@ -1,0 +1,86 @@
+A language model never sees letters or words. It sees tokens. In this unit you learn what tokens are and build three tokenizers from scratch in plain Python. Start with a character tokenizer and a word tokenizer, and see exactly where each one fails. Then build the method that real language models use, byte-pair encoding: count neighboring pairs, merge the most common pair, and repeat, until useful pieces of words appear by themselves. Train it, use it to encode words it has never seen, decode the result back to text, and turn tokens into the ids a model reads. Finish with what tokens mean in practice: vocabulary size, context windows, and why models can stumble on spelling. Every lesson is followed by a step-by-step worked example with a trace table, tips and a practice question, and the video ends with a complete tokenizer class. Every program shown has been run, and its real output is on screen.
+
+Course: Large Language Models · Unit 2: Tokens and Tokenization
+Previous: Large Language Models, Unit 1: What Is a Language Model?
+Next: Large Language Models, Unit 3: A Neural Language Model
+
+0:00 Introduction
+0:38 Lesson 1: Why tokens?
+0:50 Text to ids
+1:11 How big is a token?
+1:44 The trade
+2:17 Real tokens
+2:53 Worked example: counting the pieces
+3:04 The text
+3:36 Step by step
+3:59 Result and tips
+4:23 Common mistakes
+4:40 Your turn
+5:04 Lesson 2: Character and word tokenizers
+5:15 Three parts
+5:39 A character tokenizer
+5:58 The round trip
+6:16 Worked example: a word tokenizer, and its weakness
+6:27 A word tokenizer
+6:57 Unknown words
+7:30 Step by step
+7:46 Result and tips
+8:02 Common mistakes
+8:25 Your turn
+8:43 Lesson 3: Byte-pair encoding: the idea
+8:56 The idea
+9:27 One round
+9:40 Where the name comes from
+10:18 Start from characters
+10:46 Worked example: one round by hand
+10:56 Count the pairs
+11:39 Merge a pair
+12:12 Step by step
+12:32 Result and tips
+12:47 Common mistakes
+13:10 Your turn
+13:27 Lesson 4: Training a tokenizer
+13:39 What training means
+14:15 train
+14:33 Worked example: twenty-four merges
+14:44 The first merges
+15:29 The later merges
+16:04 The text, as tokens
+16:36 More merges, shorter text
+17:02 Step by step
+17:28 Result and tips
+17:50 Common mistakes
+18:15 Your turn
+18:33 Lesson 5: Encode, decode and ids
+19:04 encode and decode
+19:20 Worked example: a word it has never seen
+19:34 Encode new text
+20:00 From tokens to ids
+20:21 Fewer merges, smaller pieces
+20:53 Tokens in practice
+21:40 Step by step
+21:57 Result and tips
+22:15 Common mistakes
+22:33 Your turn
+22:55 Putting it all together: a complete tokenizer
+23:19 Part 1: helpers
+23:36 Part 2: the class
+23:51 Part 3: encode and decode
+24:04 Part 4: use it
+24:27 Ours and a real one
+25:05 The unit in four lines
+25:33 Your turn
+
+Large Language Models, the complete course (8 units):
+• Unit 1: What Is a Language Model?
+▶ Unit 2: Tokens and Tokenization  (you are here)
+• Unit 3: A Neural Language Model
+• Unit 4: Self-Attention and the Transformer Block
+• Unit 5: Building a Small GPT
+• Unit 6: Generating Text: Sampling and Decoding
+• Unit 7: Pretraining, Fine-Tuning and Prompts
+• Unit 8: A Complete Language Model Project
+Follow the whole course in order in the "Large Language Models (Full Course)" playlist.
+
+Sigma AI Academy teaches artificial intelligence from the ground up: what AI is, how machine learning and neural networks work, large language models, and how to build with AI.
+#LLM #Tokenization #AI
