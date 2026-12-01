@@ -1,0 +1,85 @@
+Counting only goes so far. In this unit you build your first real neural language model in PyTorch, the direct ancestor of today's large language models. See why a table of counts breaks down when the context gets longer, and why it can say nothing about a sentence it has never seen. Then give every token an embedding, a short list of numbers that the model learns. Slide a window over the text to make training examples, build a small network that reads four tokens and predicts the next one, and train it with the loop from the Deep Learning course. Finally, test it on a sentence that was held out of the training text, look at which words ended up with similar embeddings, and let the model write. Every lesson is followed by a step-by-step worked example with a trace table, tips and a practice question, and the video ends with one complete program. Every program shown has been run, and its real output is on screen.
+
+Course: Large Language Models · Unit 3: A Neural Language Model
+Previous: Large Language Models, Unit 2: Tokens and Tokenization
+Next: Large Language Models, Unit 4: Self-Attention and the Transformer Block
+
+0:00 Introduction
+0:41 Lesson 1: Why counting is not enough
+0:55 The text
+1:34 What a bigram model sees
+1:58 The table explodes
+2:43 Worked example: a table for four words of context
+2:55 Count four-word contexts
+3:23 Ask the table
+3:51 Step by step
+4:10 Result and tips
+4:27 Common mistakes
+4:53 Your turn
+5:13 Lesson 2: Embeddings
+5:25 What an embedding is
+5:59 From token to vector
+6:17 An embedding table
+6:41 How many numbers?
+7:09 Worked example: from four words to sixteen numbers
+7:21 Look up a context
+7:49 Step by step
+8:16 Common mistakes
+8:40 Your turn
+8:58 Lesson 3: Contexts and training examples
+9:11 A sliding window
+9:41 The window moves
+9:54 Build the examples
+10:24 Worked example: reading the examples
+10:35 The first examples
+11:02 Count the targets
+11:23 Step by step
+11:34 Result and tips
+11:52 Common mistakes
+12:14 Your turn
+12:32 Lesson 4: The model and its training
+12:42 The path
+13:07 The model
+13:39 Before training
+14:11 Counting the weights
+14:46 Follow the shapes
+15:22 Worked example: training the model
+15:34 The training loop
+16:10 Why not zero?
+16:41 Step by step
+17:07 Result and tips
+17:29 Common mistakes
+17:52 Your turn
+18:14 Lesson 5: Predict, generalize, generate
+18:26 Predict the next token
+19:01 Worked example: the sentence it never saw
+19:13 A new context
+19:44 Similar words, similar vectors
+20:23 Let it write
+20:56 Embeddings at scale
+21:29 Step by step
+21:46 Result and tips
+22:06 Common mistakes
+22:27 Your turn
+22:49 Putting it all together: a neural language model
+23:00 The plan
+23:12 Part 1: text and ids
+23:36 Part 3: train
+24:08 The limits
+24:43 Ours and a large model
+25:13 The unit in four lines
+25:39 Your turn
+
+Large Language Models, the complete course (8 units):
+• Unit 1: What Is a Language Model?
+• Unit 2: Tokens and Tokenization
+▶ Unit 3: A Neural Language Model  (you are here)
+• Unit 4: Self-Attention and the Transformer Block
+• Unit 5: Building a Small GPT
+• Unit 6: Generating Text: Sampling and Decoding
+• Unit 7: Pretraining, Fine-Tuning and Prompts
+• Unit 8: A Complete Language Model Project
+Follow the whole course in order in the "Large Language Models (Full Course)" playlist.
+
+Sigma AI Academy teaches artificial intelligence from the ground up: what AI is, how machine learning and neural networks work, large language models, and how to build with AI.
+#LLM #Embeddings #PyTorch
