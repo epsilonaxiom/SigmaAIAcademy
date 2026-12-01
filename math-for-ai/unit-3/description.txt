@@ -1,0 +1,83 @@
+Matrices are the tables of numbers that hold the data and the weights of every AI model. Learn what a matrix is and how to read its shape, how to add, scale and transpose matrices, how a matrix multiplies a vector and why that is exactly one layer of a neural network, how two matrices multiply and the shape rule that decides when they can, and how a matrix moves, turns and stretches points. Every lesson is followed by a step-by-step worked example with a trace table, tips and a practice question, and the video ends with one complete Python program: a two-layer neural network that makes predictions for a whole class at once. Every program shown has been run, and its real output is on screen.
+
+Course: Math for AI · Unit 3: Matrices
+Previous: Math for AI, Unit 2: Vectors
+Next: Math for AI, Unit 4: Derivatives and Slopes
+
+0:00 Introduction
+0:47 Lesson 1: What a matrix is
+1:34 A matrix in NumPy
+2:02 Three matrices in AI
+2:38 Worked example: a picture as a matrix
+2:56 The program
+3:23 Step by step
+3:46 Result and tips
+4:09 Common mistakes
+4:32 Your turn
+4:50 Lesson 2: Add, scale, transpose
+5:19 The transpose
+5:48 In NumPy
+6:10 Where AI uses them
+6:43 Worked example: editing a picture
+6:59 The program
+7:23 Step by step
+7:47 Result and tips
+8:01 Common mistakes
+8:21 Your turn
+8:43 Lesson 3: A matrix times a vector
+8:54 One dot product for each row
+9:32 In NumPy
+9:50 A layer is a matrix
+10:29 One layer, start to finish
+10:55 Worked example: a layer with two neurons
+11:13 The program
+11:37 Step by step
+12:03 Result and tips
+12:24 Common mistakes
+12:43 Your turn
+13:00 Lesson 4: A matrix times a matrix
+13:10 Rows meet columns
+13:45 The rule of shapes
+14:11 In NumPy
+14:37 Why AI needs it
+15:14 Worked example: a whole class at once
+15:33 The program
+16:05 Step by step
+16:31 Result and tips
+16:49 Common mistakes
+17:13 Your turn
+17:36 Lesson 5: Matrices move points
+17:47 A matrix is a transformation
+18:25 The identity matrix
+18:56 In NumPy
+19:22 What a network does
+19:52 Worked example: turn, then stretch
+20:10 The program
+20:35 Step by step
+20:54 Result and tips
+21:23 Common mistakes
+21:45 Your turn
+22:05 Putting Unit 3 together: a two-layer network
+22:18 The problem
+22:54 Step 1: the data
+23:26 Step 3: the first layer
+23:45 Step 4: the second layer
+24:02 The complete program
+24:48 Matrices in modern AI
+25:23 Key terms from Unit 3
+25:49 Unit 3 in four lines
+26:14 Your turn
+
+Math for AI, the complete course (8 units):
+• Unit 1: Numbers, Functions and Graphs
+• Unit 2: Vectors
+▶ Unit 3: Matrices  (you are here)
+• Unit 4: Derivatives and Slopes
+• Unit 5: Gradients and Gradient Descent
+• Unit 6: Probability
+• Unit 7: Statistics and Distributions
+• Unit 8: The Math Inside a Neural Network
+Follow the whole course in order in the "Math for AI (Full Course)" playlist.
+
+Sigma AI Academy teaches artificial intelligence from the ground up: what AI is, how machine learning and neural networks work, large language models, and how to build with AI.
+#MathForAI #LinearAlgebra #AI

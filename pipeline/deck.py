@@ -254,6 +254,46 @@ class Deck(Scene):
                 fitw(nn, 4.0); nn.move_to([s.get("lx", 4.3), s.get("ny", -2.2), 0])
                 an += ([FadeOut(note)] if note else []) + [FadeIn(nn)]; note = nn
             if an: self.play(*an, run_time=0.7)
+    def k_matrix(self, s):
+        """items: operator strings or {rows: [[..]], label?, hide?}; steps[i] at sentence i:
+        {hl: [[m, r, c]], rows: [[m, r]], cols: [[m, c]], show: [[m, r, c]], showall: [m], note}"""
+        self.head(s)
+        G = VGroup(); M = []; BR = []; LB = VGroup()
+        for it in s["items"]:
+            if isinstance(it, str):
+                G.add(txt(it, 0.9, ON, weight=BOLD)); continue
+            rows = it["rows"]; nr, nc = len(rows), len(rows[0])
+            cells = [[txt(str(v), 0.6, INK) for v in r] for r in rows]
+            cw = max(c.width for r in cells for c in r) + 0.55; rh = 0.8
+            body = VGroup()
+            for i, r in enumerate(cells):
+                for j, c in enumerate(r): c.move_to([j * cw, -i * rh, 0]); body.add(c)
+            x0 = -cw / 2; x1 = x0 + nc * cw; y0 = rh / 2; y1 = y0 - nr * rh; k = 0.18
+            br = VGroup(*[Line(a, b, color=MUTED, stroke_width=4) for a, b in [([x0 + k, y0, 0], [x0, y0, 0]), ([x0, y0, 0], [x0, y1, 0]), ([x0, y1, 0], [x0 + k, y1, 0]), ([x1 - k, y0, 0], [x1, y0, 0]), ([x1, y0, 0], [x1, y1, 0]), ([x1, y1, 0], [x1 - k, y1, 0])]])
+            if it.get("hide"):
+                for c in body: c.set_opacity(0)
+            G.add(VGroup(br, body)); M.append(cells); BR.append((br, it.get("label")))
+        G.arrange(RIGHT, buff=0.45)
+        for br, lb in BR:
+            if lb: LB.add(txt(lb, 0.42, MUTED).next_to(br, DOWN, buff=0.28))
+        self.place(VGroup(G, LB), 12.4, 3.9, s.get("y", 0.0), cap=s.get("cap", 1.4))
+        self.play(FadeIn(G), FadeIn(LB), run_time=0.7)
+        note = None; prev = []
+        for i, st in enumerate(s.get("steps", [])):
+            if not st or i >= len(self.cue): continue
+            self.until(max(0.0, self.cue[i] - 0.1))
+            tg = [M[m][r][c] for m, r, c in st.get("hl", [])] + [c for m, r in st.get("rows", []) for c in M[m][r]] + [rw[c] for m, c in st.get("cols", []) for rw in M[m]]
+            new = [M[m][r][c] for m, r, c in st.get("show", [])] + [c for m in st.get("showall", []) for rw in M[m] for c in rw]
+            an = [c.animate.set_color(INK) for c in prev if c not in tg and c not in new]
+            for c in new: c.set_color(HL)
+            an += [c.animate.set_opacity(1) for c in new]
+            an += [c.animate.set_color(ON) for c in tg if c not in new]; prev = [c for c in tg if c not in new]
+            if st.get("note"):
+                nn = para(st["note"], 0.55, ON, 62)
+                for l in nn: l.set_x(0)
+                nn.move_to([0, s.get("note_y", -3.0), 0])
+                an += ([FadeOut(note)] if note else []) + [FadeIn(nn)]; note = nn
+            if an: self.play(*an, run_time=0.5)
     def k_timeline(self, s):
         self.head(s)
         pts = s["points"]; n = len(pts)

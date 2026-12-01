@@ -1,0 +1,1961 @@
+1
+00:00:00,000 --> 00:00:02,048
+Welcome to Sigma AI Academy.
+
+2
+00:00:02,498 --> 00:00:05,293
+This is Math for AI, Unit 3: matrices.
+
+3
+00:00:05,743 --> 00:00:10,260
+In Unit 2, a vector held one example, and
+a single neuron was one dot product. But a
+
+4
+00:00:10,260 --> 00:00:14,778
+real model looks at thousands of examples,
+with thousands of neurons. Doing that one
+
+5
+00:00:14,778 --> 00:00:19,295
+dot product at a time would be hopeless. A
+matrix lets us do all of them in a single
+
+6
+00:00:19,295 --> 00:00:23,490
+step, and that single step is what the
+chips inside AI data centres are built
+
+7
+00:00:23,490 --> 00:00:23,705
+for.
+
+8
+00:00:24,155 --> 00:00:27,377
+First, you'll see what a matrix is, and
+how to read its shape.
+
+9
+00:00:27,827 --> 00:00:30,109
+Then you'll add, scale, and flip matrices.
+
+10
+00:00:30,559 --> 00:00:34,719
+You'll multiply a matrix by a vector,
+which is one layer of a network.
+
+11
+00:00:35,169 --> 00:00:38,455
+You'll multiply two matrices, and learn
+the rule of shapes.
+
+12
+00:00:38,905 --> 00:00:42,126
+And you'll see a matrix as something that
+moves points around.
+
+13
+00:00:42,576 --> 00:00:46,523
+After each lesson, we work through an
+example together, step by step.
+
+14
+00:00:47,673 --> 00:00:49,507
+Lesson 1. What a matrix is.
+
+15
+00:00:49,957 --> 00:00:55,461
+A vector is a list of numbers. A matrix is
+a table of numbers, with rows and columns.
+
+16
+00:00:56,611 --> 00:01:01,284
+Here are four students. For each one we
+know the hours studied, the hours slept,
+
+17
+00:01:01,284 --> 00:01:02,627
+and the classes missed.
+
+18
+00:01:03,077 --> 00:01:08,312
+Each row is one student. The first row is
+a vector you know from Unit 2: five,
+
+19
+00:01:08,312 --> 00:01:09,051
+seven, one.
+
+20
+00:01:09,501 --> 00:01:14,447
+Each column is one feature. The first
+column holds the hours studied, for all
+
+21
+00:01:14,447 --> 00:01:15,346
+four students.
+
+22
+00:01:15,796 --> 00:01:21,093
+The shape of a matrix is its number of
+rows, then its number of columns. This one
+
+23
+00:01:21,093 --> 00:01:23,775
+is four by three. Rows always come first.
+
+24
+00:01:24,225 --> 00:01:29,779
+And one entry is named by its row and its
+column. Row three, column two, is eight.
+
+25
+00:01:29,779 --> 00:01:33,505
+In notation, that is x, with the
+subscripts three, two.
+
+26
+00:01:34,655 --> 00:01:39,113
+In NumPy, a matrix is an array with two
+dimensions: a list of rows.
+
+27
+00:01:39,563 --> 00:01:42,379
+Shape gives four, three. Four rows, three
+columns.
+
+28
+00:01:42,829 --> 00:01:47,854
+Two numbers in the brackets pick one
+entry: the row, then the column. Python
+
+29
+00:01:47,854 --> 00:01:51,491
+counts from zero, so row two, column one,
+is the eight.
+
+30
+00:01:51,941 --> 00:01:54,863
+One number alone picks a whole row: the
+first student.
+
+31
+00:01:55,313 --> 00:02:00,369
+And a colon means all the rows. So this
+picks a whole column: the hours studied by
+
+32
+00:02:00,369 --> 00:02:00,924
+everyone.
+
+33
+00:02:02,074 --> 00:02:06,725
+Matrices are everywhere in AI. Here are
+the three you will meet most often.
+
+34
+00:02:07,175 --> 00:02:12,213
+A dataset is a matrix. Each row is an
+example, and each column is a feature.
+
+35
+00:02:12,213 --> 00:02:15,196
+That is the capital X from the Python
+course.
+
+36
+00:02:15,646 --> 00:02:21,171
+A grey picture is a matrix. Each entry is
+the brightness of one pixel, in its place.
+
+37
+00:02:21,621 --> 00:02:27,054
+And the weights of a layer of neurons form
+a matrix. Each row holds the weights of
+
+38
+00:02:27,054 --> 00:02:29,771
+one neuron. We'll build that in Lesson 3.
+
+39
+00:02:30,221 --> 00:02:35,500
+By tradition, a matrix gets a capital
+letter, and a vector gets a small one. X
+
+40
+00:02:35,500 --> 00:02:37,666
+for the data, W for the weights.
+
+41
+00:02:38,816 --> 00:02:44,310
+Let's work through an example. A tiny grey
+picture has three rows of four pixels. The
+
+42
+00:02:44,310 --> 00:02:49,675
+top half is black on the left, and white
+on the right. The bottom row is dark grey.
+
+43
+00:02:50,125 --> 00:02:54,662
+We'll find its shape, look up one pixel,
+and compute the average brightness of the
+
+44
+00:02:54,662 --> 00:02:55,437
+whole picture.
+
+45
+00:02:56,587 --> 00:02:57,781
+Here is the program.
+
+46
+00:02:58,231 --> 00:03:03,181
+The picture, as a matrix. Zero is black,
+and two hundred and fifty-five is white.
+
+47
+00:03:03,631 --> 00:03:08,111
+The shape is three, four, and size counts
+all the entries: twelve pixels.
+
+48
+00:03:08,561 --> 00:03:13,909
+The pixel in the first row and the third
+column is white. In Python, that is row
+
+49
+00:03:13,909 --> 00:03:15,046
+zero, column two.
+
+50
+00:03:15,496 --> 00:03:20,732
+And mean, without an axis, averages every
+entry in the matrix: one hundred and
+
+51
+00:03:20,732 --> 00:03:22,813
+fifteen. A fairly dark picture.
+
+52
+00:03:23,963 --> 00:03:25,222
+Let's trace the average.
+
+53
+00:03:25,672 --> 00:03:30,831
+The first row holds two black pixels and
+two white ones. Its sum is five hundred
+
+54
+00:03:30,831 --> 00:03:31,347
+and ten.
+
+55
+00:03:31,797 --> 00:03:33,269
+The second row is the same.
+
+56
+00:03:33,719 --> 00:03:37,857
+The third row holds four pixels of ninety:
+three hundred and sixty.
+
+57
+00:03:38,307 --> 00:03:42,785
+Together that is one thousand three
+hundred and eighty. Divided by twelve
+
+58
+00:03:42,785 --> 00:03:45,667
+pixels, the average is one hundred and
+fifteen.
+
+59
+00:03:46,817 --> 00:03:51,582
+The result: the shape is three by four,
+the pixel is two hundred and fifty-five,
+
+60
+00:03:51,582 --> 00:03:53,964
+and the mean is one hundred and fifteen.
+
+61
+00:03:54,414 --> 00:03:58,553
+A tip. Rows first, then columns. Always.
+For the shape, and for an entry.
+
+62
+00:03:59,003 --> 00:04:03,740
+Another tip. Check the shape of every
+matrix you create. Most bugs in AI code
+
+63
+00:04:03,740 --> 00:04:08,112
+are shapes that don't fit, and printing
+the shape finds them in seconds.
+
+64
+00:04:09,262 --> 00:04:10,585
+Three mistakes to avoid.
+
+65
+00:04:11,035 --> 00:04:16,364
+First, swapping rows and columns. A four
+by three matrix and a three by four matrix
+
+66
+00:04:16,364 --> 00:04:17,712
+are different things.
+
+67
+00:04:18,162 --> 00:04:23,895
+Second, counting from one in Python. In
+math, the top left entry is one, one. In
+
+68
+00:04:23,895 --> 00:04:25,543
+code, it is zero, zero.
+
+69
+00:04:25,993 --> 00:04:30,745
+Third, rows of different lengths. Every
+row of a matrix must have the same number
+
+70
+00:04:30,745 --> 00:04:31,391
+of entries.
+
+71
+00:04:32,541 --> 00:04:33,330
+Your turn.
+
+72
+00:04:33,780 --> 00:04:38,761
+A matrix has five rows and two columns.
+How many numbers does it hold? And what
+
+73
+00:04:38,761 --> 00:04:40,841
+does NumPy print for its shape?
+
+74
+00:04:41,291 --> 00:04:42,230
+Pause and think.
+
+75
+00:04:42,680 --> 00:04:44,899
+Ten numbers, and the shape is five, two.
+
+76
+00:04:45,349 --> 00:04:49,573
+Five rows of two entries make ten. And the
+shape lists the rows first.
+
+77
+00:04:50,723 --> 00:04:53,027
+Lesson 2. Add, scale, and transpose.
+
+78
+00:04:53,477 --> 00:04:57,871
+The first two work exactly as they did for
+vectors. The third one is new.
+
+79
+00:04:59,021 --> 00:05:02,819
+To add two matrices, add the entries that
+sit in the same place.
+
+80
+00:05:03,269 --> 00:05:04,783
+One plus ten is eleven.
+
+81
+00:05:05,233 --> 00:05:07,025
+Two plus twenty is twenty-two.
+
+82
+00:05:07,475 --> 00:05:10,782
+And the same for the second row:
+thirty-three, and forty-four.
+
+83
+00:05:11,232 --> 00:05:16,898
+So the two matrices must have the same
+shape. Scaling is just as simple: a scalar
+
+84
+00:05:16,898 --> 00:05:18,507
+multiplies every entry.
+
+85
+00:05:19,657 --> 00:05:24,051
+The transpose flips a matrix over, so that
+its rows become its columns.
+
+86
+00:05:24,501 --> 00:05:29,600
+The first row of A is one, two, three. It
+becomes the first column of the transpose.
+
+87
+00:05:30,050 --> 00:05:33,591
+The second row, four, five, six, becomes
+the second column.
+
+88
+00:05:34,041 --> 00:05:38,500
+The shape flips too. A is two by three, so
+its transpose is three by two.
+
+89
+00:05:38,950 --> 00:05:44,026
+The transpose is written with a small T.
+It looks like a detail, but you'll use it
+
+90
+00:05:44,026 --> 00:05:47,739
+constantly, to make the shapes of two
+matrices fit together.
+
+91
+00:05:48,889 --> 00:05:50,447
+Here are all three in NumPy.
+
+92
+00:05:50,897 --> 00:05:56,638
+A plus B adds entry by entry. To keep the
+output short, we print just the first row:
+
+93
+00:05:56,638 --> 00:05:57,937
+eleven, twenty-two.
+
+94
+00:05:58,387 --> 00:06:02,205
+Two times A doubles every entry. Its first
+row is two, four.
+
+95
+00:06:02,655 --> 00:06:07,775
+And A dot T is the transpose. Printed in
+full, the rows one, two and three, four
+
+96
+00:06:07,775 --> 00:06:09,311
+have become the columns.
+
+97
+00:06:10,461 --> 00:06:11,763
+Where does AI use these?
+
+98
+00:06:12,213 --> 00:06:17,410
+Training changes the weights a little at
+every step. The weights are a matrix, W,
+
+99
+00:06:17,410 --> 00:06:20,490
+and the changes form a matrix of the same
+shape.
+
+100
+00:06:20,940 --> 00:06:26,433
+The update is the one you met in Unit 2,
+now on a whole table: scale the changes by
+
+101
+00:06:26,433 --> 00:06:29,345
+the learning rate, and subtract them from
+W.
+
+102
+00:06:29,795 --> 00:06:34,437
+Pictures are edited in the same way.
+Scaling a picture's matrix makes it
+
+103
+00:06:34,437 --> 00:06:35,662
+brighter or darker.
+
+104
+00:06:36,112 --> 00:06:41,477
+And the transpose is the standard tool for
+lining up rows with columns, as you'll see
+
+105
+00:06:41,477 --> 00:06:42,235
+in Lesson 4.
+
+106
+00:06:43,385 --> 00:06:47,895
+Let's work through an example. A tiny
+picture is a two by two matrix of
+
+107
+00:06:47,895 --> 00:06:49,038
+brightness values.
+
+108
+00:06:49,488 --> 00:06:54,028
+First we'll make it half as bright. Then
+we'll make its negative, where dark
+
+109
+00:06:54,028 --> 00:06:58,149
+becomes light, by taking two hundred and
+fifty-five minus each pixel.
+
+110
+00:06:59,299 --> 00:07:00,494
+Here is the program.
+
+111
+00:07:00,944 --> 00:07:01,776
+The picture.
+
+112
+00:07:02,226 --> 00:07:07,244
+Zero point five times the picture halves
+every pixel: fifty, one hundred,
+
+113
+00:07:07,244 --> 00:07:09,031
+twenty-five, seventy-five.
+
+114
+00:07:09,481 --> 00:07:14,919
+And two hundred and fifty-five minus the
+picture gives the negative. NumPy treats
+
+115
+00:07:14,919 --> 00:07:20,356
+the single number as if it filled a whole
+matrix. The brightest pixel, two hundred,
+
+116
+00:07:20,356 --> 00:07:22,452
+becomes the darkest, fifty-five.
+
+117
+00:07:23,602 --> 00:07:25,266
+Let's trace all four pixels.
+
+118
+00:07:25,716 --> 00:07:30,218
+One hundred becomes fifty when halved, and
+one hundred and fifty-five in the
+
+119
+00:07:30,218 --> 00:07:30,751
+negative.
+
+120
+00:07:31,201 --> 00:07:33,910
+Two hundred becomes one hundred, and
+fifty-five.
+
+121
+00:07:34,360 --> 00:07:37,283
+Fifty becomes twenty-five, and two hundred
+and five.
+
+122
+00:07:37,733 --> 00:07:42,417
+And one hundred and fifty becomes
+seventy-five, and one hundred and five.
+
+123
+00:07:42,417 --> 00:07:46,074
+Each entry is handled on its own, and
+stays in its place.
+
+124
+00:07:47,224 --> 00:07:49,805
+The result: the darker picture, and its
+negative.
+
+125
+00:07:50,255 --> 00:07:54,842
+A tip. Adding and scaling never move an
+entry. They only change its value.
+
+126
+00:07:55,292 --> 00:07:59,857
+Another tip. Of the three operations, only
+the transpose changes the shape.
+
+127
+00:08:01,007 --> 00:08:02,330
+Three mistakes to avoid.
+
+128
+00:08:02,780 --> 00:08:05,084
+First, adding matrices with different
+shapes.
+
+129
+00:08:05,534 --> 00:08:10,851
+Second, mixing up the operations. Scaling
+changes the values. Transposing moves
+
+130
+00:08:10,851 --> 00:08:11,187
+them.
+
+131
+00:08:11,637 --> 00:08:17,359
+Third, forgetting that the transpose swaps
+the shape. A matrix with two rows and five
+
+132
+00:08:17,359 --> 00:08:20,725
+columns comes back with five rows and two
+columns.
+
+133
+00:08:21,875 --> 00:08:22,665
+Your turn.
+
+134
+00:08:23,115 --> 00:08:28,257
+A is the matrix with the rows one, two,
+and three, four. What is three A, minus
+
+135
+00:08:28,257 --> 00:08:29,493
+the transpose of A?
+
+136
+00:08:29,943 --> 00:08:30,882
+Pause and think.
+
+137
+00:08:31,332 --> 00:08:33,337
+The rows are two, three, and seven, eight.
+
+138
+00:08:33,787 --> 00:08:39,555
+Three A has the rows three, six, and nine,
+twelve. The transpose has the rows one,
+
+139
+00:08:39,555 --> 00:08:42,790
+three, and two, four. Subtract entry by
+entry.
+
+140
+00:08:43,940 --> 00:08:46,351
+Lesson 3. A matrix times a vector.
+
+141
+00:08:46,801 --> 00:08:52,308
+This is where matrices start to earn their
+place. One multiplication does the work of
+
+142
+00:08:52,308 --> 00:08:53,798
+a whole row of neurons.
+
+143
+00:08:54,948 --> 00:09:00,111
+To multiply a matrix by a vector, take the
+dot product of each row with the vector.
+
+144
+00:09:00,561 --> 00:09:06,267
+The first row is one, two, zero. Its dot
+product with two, one, three is two, plus
+
+145
+00:09:06,267 --> 00:09:07,729
+two, plus zero: four.
+
+146
+00:09:08,179 --> 00:09:13,722
+The second row is zero, one, three. Its
+dot product with the vector is zero, plus
+
+147
+00:09:13,722 --> 00:09:15,091
+one, plus nine: ten.
+
+148
+00:09:15,541 --> 00:09:20,618
+So the answer is a vector with one entry
+for each row of the matrix: four, ten.
+
+149
+00:09:21,068 --> 00:09:25,995
+Notice the shapes. The matrix has three
+columns, and the vector has three entries.
+
+150
+00:09:25,995 --> 00:09:30,742
+Those two numbers must match, because
+every row needs a partner for each of its
+
+151
+00:09:30,742 --> 00:09:31,223
+entries.
+
+152
+00:09:32,373 --> 00:09:35,701
+In NumPy, it is the same at sign as the
+dot product.
+
+153
+00:09:36,151 --> 00:09:39,159
+W is two by three, and x has three
+entries.
+
+154
+00:09:39,609 --> 00:09:41,443
+W at x gives four, ten.
+
+155
+00:09:41,893 --> 00:09:46,686
+Print the three shapes, and you can read
+the rule: two by three, times three, gives
+
+156
+00:09:46,686 --> 00:09:49,573
+two. The threes meet in the middle, and
+disappear.
+
+157
+00:09:50,723 --> 00:09:55,806
+Now connect this to Unit 2. One neuron
+computes the dot product of its weights
+
+158
+00:09:55,806 --> 00:09:57,891
+with the input, and adds a bias.
+
+159
+00:09:58,341 --> 00:10:03,449
+A layer is several neurons that all look
+at the same input. Put each neuron's
+
+160
+00:10:03,449 --> 00:10:06,235
+weights in a row, and you get a matrix, W.
+
+161
+00:10:06,685 --> 00:10:12,643
+W times x computes every neuron's dot
+product at once. Add the vector of biases,
+
+162
+00:10:12,643 --> 00:10:15,026
+b, and you have the whole layer.
+
+163
+00:10:15,476 --> 00:10:20,780
+A layer with two neurons and three inputs
+has a weight matrix of two by three.
+
+164
+00:10:20,780 --> 00:10:22,004
+Neurons by inputs.
+
+165
+00:10:22,454 --> 00:10:27,669
+This short formula, W x plus b, is the
+most repeated line in all of deep
+
+166
+00:10:27,669 --> 00:10:28,321
+learning.
+
+167
+00:10:29,471 --> 00:10:31,476
+Here is a complete layer, as a picture.
+
+168
+00:10:31,926 --> 00:10:34,977
+The input is a vector, x. Here, it has
+three numbers.
+
+169
+00:10:35,427 --> 00:10:39,224
+The layer multiplies by its weight matrix,
+and adds its biases.
+
+170
+00:10:39,674 --> 00:10:44,291
+It passes each result through an
+activation function, such as the sigmoid
+
+171
+00:10:44,291 --> 00:10:45,050
+from Unit 1.
+
+172
+00:10:45,500 --> 00:10:50,484
+And out comes a new vector, with one
+number for each neuron. Three numbers went
+
+173
+00:10:50,484 --> 00:10:54,396
+in. Two came out. The next layer takes
+those two as its input.
+
+174
+00:10:55,546 --> 00:11:00,397
+Let's work through an example. Our student
+from Unit 2 studied five hours, slept
+
+175
+00:11:00,397 --> 00:11:02,095
+seven, and missed one class.
+
+176
+00:11:02,545 --> 00:11:06,927
+This time, two neurons look at the
+student. The first is the neuron you
+
+177
+00:11:06,927 --> 00:11:11,865
+already know. The second cares mostly
+about sleep. We'll compute the whole layer
+
+178
+00:11:11,865 --> 00:11:12,359
+at once.
+
+179
+00:11:13,509 --> 00:11:14,703
+Here is the program.
+
+180
+00:11:15,153 --> 00:11:20,145
+W has one row for each neuron, and b has
+one bias for each neuron.
+
+181
+00:11:20,595 --> 00:11:25,182
+One line computes z for both neurons: zero
+point four, and zero.
+
+182
+00:11:25,632 --> 00:11:31,184
+And one more line applies the sigmoid to
+both: zero point six, and zero point five.
+
+183
+00:11:31,184 --> 00:11:36,469
+The first value matches what we found in
+Unit 2, when this neuron worked alone.
+
+184
+00:11:37,619 --> 00:11:39,091
+Let's trace both neurons.
+
+185
+00:11:39,541 --> 00:11:45,249
+Neuron one: three, plus one point four,
+minus one, gives three point four. Add the
+
+186
+00:11:45,249 --> 00:11:50,677
+bias, minus three, and z is zero point
+four. The sigmoid gives zero point six.
+
+187
+00:11:51,127 --> 00:11:57,143
+Neuron two: zero point five, plus three
+point five, plus zero, gives four. Add the
+
+188
+00:11:57,143 --> 00:12:02,498
+bias, minus four, and z is exactly zero.
+The sigmoid of zero is one half.
+
+189
+00:12:03,648 --> 00:12:08,533
+The result: the layer outputs the vector
+zero point six, zero point five.
+
+190
+00:12:08,983 --> 00:12:14,804
+A tip. The output always has one entry for
+each row of W. That is, one for each
+
+191
+00:12:14,804 --> 00:12:15,319
+neuron.
+
+192
+00:12:15,769 --> 00:12:21,258
+Another tip. Before you multiply, compare
+the number of columns of W with the length
+
+193
+00:12:21,258 --> 00:12:23,023
+of x. If they differ, stop.
+
+194
+00:12:24,173 --> 00:12:25,495
+Three mistakes to avoid.
+
+195
+00:12:25,945 --> 00:12:29,999
+First, using a matrix whose number of
+columns doesn't match the vector.
+
+196
+00:12:30,449 --> 00:12:35,167
+Second, taking the dot product with each
+column. It is each row that meets the
+
+197
+00:12:35,167 --> 00:12:35,590
+vector.
+
+198
+00:12:36,040 --> 00:12:41,124
+Third, forgetting the bias. It is added
+after the multiplication, one bias for
+
+199
+00:12:41,124 --> 00:12:41,907
+each neuron.
+
+200
+00:12:43,057 --> 00:12:43,846
+Your turn.
+
+201
+00:12:44,296 --> 00:12:50,514
+W has the rows one, zero, and two, three.
+x is the vector four, five. What is W
+
+202
+00:12:50,514 --> 00:12:51,144
+times x?
+
+203
+00:12:51,594 --> 00:12:52,533
+Pause and think.
+
+204
+00:12:52,983 --> 00:12:54,156
+Four, twenty-three.
+
+205
+00:12:54,606 --> 00:12:59,363
+The first row gives four plus zero. The
+second row gives eight plus fifteen.
+
+206
+00:13:00,513 --> 00:13:02,945
+Lesson 4. A matrix times a matrix.
+
+207
+00:13:03,395 --> 00:13:08,241
+This is the operation that AI chips spend
+their lives doing. It has one rule,
+
+208
+00:13:08,241 --> 00:13:09,731
+applied again and again.
+
+209
+00:13:10,881 --> 00:13:15,922
+The rule: each entry of the result is the
+dot product of a row of the first matrix,
+
+210
+00:13:15,922 --> 00:13:17,623
+with a column of the second.
+
+211
+00:13:18,073 --> 00:13:23,808
+Top left: row one of A, with column one of
+B. One times five, plus two times seven.
+
+212
+00:13:23,808 --> 00:13:24,430
+Nineteen.
+
+213
+00:13:24,880 --> 00:13:28,955
+Top right: row one, with column two. Six,
+plus sixteen. Twenty-two.
+
+214
+00:13:29,405 --> 00:13:34,226
+Bottom left: row two, with column one.
+Fifteen, plus twenty-eight. Forty-three.
+
+215
+00:13:34,676 --> 00:13:39,941
+And bottom right: row two, with column
+two. Eighteen, plus thirty-two. Fifty. The
+
+216
+00:13:39,941 --> 00:13:44,425
+position of the answer tells you which
+row, and which column, to use.
+
+217
+00:13:45,575 --> 00:13:48,221
+Because rows meet columns, the shapes must
+fit.
+
+218
+00:13:48,671 --> 00:13:53,626
+A row of the first matrix must be as long
+as a column of the second. In other words,
+
+219
+00:13:53,626 --> 00:13:58,345
+the columns of the first must equal the
+rows of the second. Write the two shapes
+
+220
+00:13:58,345 --> 00:14:01,236
+next to each other: the inner numbers must
+match.
+
+221
+00:14:01,686 --> 00:14:07,001
+And the outer numbers give the shape of
+the result. A two by three matrix, times a
+
+222
+00:14:07,001 --> 00:14:10,177
+three by four matrix, gives a two by four
+matrix.
+
+223
+00:14:11,327 --> 00:14:13,631
+In NumPy, it is the at sign once more.
+
+224
+00:14:14,081 --> 00:14:17,302
+A at B gives the matrix we just computed
+by hand.
+
+225
+00:14:17,752 --> 00:14:22,979
+Now a surprise. B at A gives a different
+answer. With matrices, the order matters.
+
+226
+00:14:22,979 --> 00:14:27,951
+That is very unlike ordinary numbers,
+where three times four equals four times
+
+227
+00:14:27,951 --> 00:14:28,333
+three.
+
+228
+00:14:28,783 --> 00:14:34,307
+And the shape rule in action. A matrix of
+two by three, times one of three by four,
+
+229
+00:14:34,307 --> 00:14:36,037
+has the shape two by four.
+
+230
+00:14:37,187 --> 00:14:38,445
+Why does AI need this?
+
+231
+00:14:38,895 --> 00:14:43,878
+In Lesson 3, one layer handled one
+student. But a model never looks at one
+
+232
+00:14:43,878 --> 00:14:49,534
+example at a time. It takes a batch: many
+examples, stacked as the rows of a matrix,
+
+233
+00:14:49,534 --> 00:14:49,669
+X.
+
+234
+00:14:50,119 --> 00:14:56,151
+Multiply X by the transpose of W, and
+every example meets every neuron, in one
+
+235
+00:14:56,151 --> 00:14:56,924
+operation.
+
+236
+00:14:57,374 --> 00:15:02,723
+Graphics chips, called G P Us, can do
+billions of these small multiplications
+
+237
+00:15:02,723 --> 00:15:06,057
+side by side. That is why they power
+modern AI.
+
+238
+00:15:06,507 --> 00:15:11,625
+When you read that training a model took
+weeks on thousands of chips, nearly all of
+
+239
+00:15:11,625 --> 00:15:13,845
+that time was matrix multiplication.
+
+240
+00:15:14,995 --> 00:15:20,585
+Let's work through an example. The four
+students from Lesson 1 are the rows of X,
+
+241
+00:15:20,585 --> 00:15:26,037
+which is four by three. The layer from
+Lesson 3 has two neurons, so W is two by
+
+242
+00:15:26,037 --> 00:15:26,451
+three.
+
+243
+00:15:26,901 --> 00:15:31,543
+We want z for every student and every
+neuron. Before computing anything, we'll
+
+244
+00:15:31,543 --> 00:15:32,555
+check the shapes.
+
+245
+00:15:33,705 --> 00:15:37,865
+Here is the program. The layer, W and b,
+is the same as before.
+
+246
+00:15:38,315 --> 00:15:44,115
+X is four by three. W is two by three, so
+its transpose is three by two. The inner
+
+247
+00:15:44,115 --> 00:15:46,379
+numbers match: three, and three.
+
+248
+00:15:46,829 --> 00:15:48,471
+One line computes everything.
+
+249
+00:15:48,921 --> 00:15:54,486
+The result has four rows and two columns:
+one row for each student, one column for
+
+250
+00:15:54,486 --> 00:15:55,300
+each neuron.
+
+251
+00:15:55,750 --> 00:16:01,247
+And here it is. The first row, zero point
+four and zero, is the student we computed
+
+252
+00:16:01,247 --> 00:16:04,625
+by hand in Lesson 3. The other three came
+for free.
+
+253
+00:16:05,775 --> 00:16:08,761
+Let's trace the shapes, because the shapes
+are the whole trick.
+
+254
+00:16:09,211 --> 00:16:11,771
+X is four by three: students by features.
+
+255
+00:16:12,221 --> 00:16:17,405
+W is two by three: neurons by features.
+Its transpose is three by two.
+
+256
+00:16:17,855 --> 00:16:24,079
+X times W transposed: four by three, times
+three by two. The threes match, and the
+
+257
+00:16:24,079 --> 00:16:25,749
+result is four by two.
+
+258
+00:16:26,199 --> 00:16:30,657
+Adding b keeps that shape. NumPy adds
+the two biases to every row.
+
+259
+00:16:31,807 --> 00:16:37,397
+The result: Z is four by two. One row for
+each student, one column for each neuron.
+
+260
+00:16:37,847 --> 00:16:41,857
+A tip. Write the two shapes side by side.
+The inner numbers must match.
+
+261
+00:16:42,307 --> 00:16:46,929
+Another tip. If they don't match, a
+transpose is often the fix. But make sure
+
+262
+00:16:46,929 --> 00:16:48,430
+it means what you intend.
+
+263
+00:16:49,580 --> 00:16:50,903
+Three mistakes to avoid.
+
+264
+00:16:51,353 --> 00:16:56,554
+First, multiplying entry by entry. In NumPy, the star does that. Matrix
+
+265
+00:16:56,554 --> 00:16:58,691
+multiplication is the at sign.
+
+266
+00:16:59,141 --> 00:17:03,003
+Second, assuming that A B equals B A.
+Usually, it does not.
+
+267
+00:17:03,453 --> 00:17:08,374
+Third, multiplying shapes whose inner
+numbers differ. NumPy will stop with an
+
+268
+00:17:08,374 --> 00:17:12,050
+error, and the error message shows the two
+shapes. Read it.
+
+269
+00:17:13,200 --> 00:17:13,989
+Your turn.
+
+270
+00:17:14,439 --> 00:17:19,773
+A is three by five, and B is five by two.
+What is the shape of A B? And can you
+
+271
+00:17:19,773 --> 00:17:20,583
+compute B A?
+
+272
+00:17:21,033 --> 00:17:21,972
+Pause and think.
+
+273
+00:17:22,422 --> 00:17:25,217
+A B is three by two. And B A is not
+possible.
+
+274
+00:17:25,667 --> 00:17:30,426
+For A B, the inner numbers are five and
+five, so it works, and the outer numbers
+
+275
+00:17:30,426 --> 00:17:34,888
+give three by two. For B A, the inner
+numbers are two and three. They don't
+
+276
+00:17:34,888 --> 00:17:35,245
+match.
+
+277
+00:17:36,395 --> 00:17:38,614
+Lesson 5. Matrices move points.
+
+278
+00:17:39,064 --> 00:17:44,252
+So far, a matrix has been a table. Here is
+a second way to see it, and it explains
+
+279
+00:17:44,252 --> 00:17:46,403
+what a neural network really does.
+
+280
+00:17:47,553 --> 00:17:52,926
+Multiply a vector by a matrix, and you get
+a new vector. So a matrix is a machine
+
+281
+00:17:52,926 --> 00:17:56,043
+that moves points. Take v, the vector two,
+one.
+
+282
+00:17:56,493 --> 00:18:02,086
+This matrix has twos on its diagonal. It
+doubles both entries, and v moves to four,
+
+283
+00:18:02,086 --> 00:18:03,299
+two. It stretches.
+
+284
+00:18:03,749 --> 00:18:08,831
+This one sends v to minus one, two. Same
+length, but turned by a quarter of a
+
+285
+00:18:08,831 --> 00:18:10,085
+circle. It rotates.
+
+286
+00:18:10,535 --> 00:18:15,442
+And this one changes the sign of the
+second entry, so v moves to two, minus
+
+287
+00:18:15,442 --> 00:18:17,340
+one. It flips, like a mirror.
+
+288
+00:18:17,790 --> 00:18:22,536
+Every matrix does some mix of stretching,
+turning, and flipping. And it does the
+
+289
+00:18:22,536 --> 00:18:24,553
+same thing to every point at once.
+
+290
+00:18:25,703 --> 00:18:28,625
+One matrix is special, because it does
+nothing at all.
+
+291
+00:18:29,075 --> 00:18:34,128
+It has ones on the diagonal, and zeros
+everywhere else. It is called the identity
+
+292
+00:18:34,128 --> 00:18:36,435
+matrix, and written with a capital I.
+
+293
+00:18:36,885 --> 00:18:42,136
+Multiply it by any vector, and the vector
+comes back unchanged. The first row picks
+
+294
+00:18:42,136 --> 00:18:45,995
+out the first entry, and the second row
+picks out the second.
+
+295
+00:18:46,445 --> 00:18:51,669
+The identity is to matrices what the
+number one is to multiplication. It is the
+
+296
+00:18:51,669 --> 00:18:55,703
+starting point from which every other
+transformation departs.
+
+297
+00:18:56,853 --> 00:18:58,325
+Let's check these in NumPy.
+
+298
+00:18:58,775 --> 00:19:01,250
+R is the quarter turn, and S is the
+stretch.
+
+299
+00:19:01,700 --> 00:19:06,820
+R at v gives minus one, two. S at v gives
+four, two. Just like the picture.
+
+300
+00:19:07,270 --> 00:19:11,771
+The function eye builds an identity
+matrix, and it returns v unchanged.
+
+301
+00:19:12,221 --> 00:19:18,323
+Now the important one. S at R is a single
+matrix that turns, and then stretches. Two
+
+302
+00:19:18,323 --> 00:19:21,011
+transformations, multiplied into one.
+
+303
+00:19:22,161 --> 00:19:24,742
+This is the best way to picture a neural
+network.
+
+304
+00:19:25,192 --> 00:19:30,169
+The data starts as a cloud of points. Each
+layer multiplies by a matrix, which
+
+305
+00:19:30,169 --> 00:19:32,467
+stretches and turns the whole cloud.
+
+306
+00:19:32,917 --> 00:19:34,965
+It adds a bias, which shifts the cloud.
+
+307
+00:19:35,415 --> 00:19:40,512
+And it applies an activation function,
+which bends it. That bend is what a matrix
+
+308
+00:19:40,512 --> 00:19:41,708
+alone can never do.
+
+309
+00:19:42,158 --> 00:19:47,318
+Layer after layer, the cloud is reshaped,
+until the points of different classes lie
+
+310
+00:19:47,318 --> 00:19:50,862
+far apart, and a simple line can separate
+cats from dogs.
+
+311
+00:19:52,012 --> 00:19:57,022
+Let's work through an example. We take the
+point three, one. First, we turn it by a
+
+312
+00:19:57,022 --> 00:20:01,669
+quarter of a circle, with the matrix R.
+Then we stretch it sideways, with the
+
+313
+00:20:01,669 --> 00:20:04,385
+matrix S, which doubles only the first
+entry.
+
+314
+00:20:04,835 --> 00:20:09,486
+We'll do it in two steps. Then we'll find
+a single matrix that does both at once.
+
+315
+00:20:10,636 --> 00:20:11,831
+Here is the program.
+
+316
+00:20:12,281 --> 00:20:14,030
+The point, and the two matrices.
+
+317
+00:20:14,480 --> 00:20:17,808
+Step one: R at p turns the point to minus
+one, three.
+
+318
+00:20:18,258 --> 00:20:22,951
+Step two: S doubles the first entry. The
+point lands on minus two, three.
+
+319
+00:20:23,401 --> 00:20:28,792
+Now the shortcut. M is S at R. Applied to
+p, it gives minus two, three directly.
+
+320
+00:20:28,792 --> 00:20:33,980
+Notice the order: the matrix that acts
+first stands on the right, next to the
+
+321
+00:20:33,980 --> 00:20:34,452
+vector.
+
+322
+00:20:35,602 --> 00:20:37,287
+Let's follow the point on a graph.
+
+323
+00:20:37,737 --> 00:20:39,060
+It starts at three, one.
+
+324
+00:20:39,510 --> 00:20:42,091
+The quarter turn carries it to minus one,
+three.
+
+325
+00:20:42,541 --> 00:20:47,256
+The sideways stretch doubles the first
+entry, and it lands on minus two, three.
+
+326
+00:20:47,706 --> 00:20:53,183
+The single matrix M takes it there in one
+move. In a network, each layer is one such
+
+327
+00:20:53,183 --> 00:20:53,509
+move.
+
+328
+00:20:54,659 --> 00:21:00,117
+The result: the point lands on minus two,
+three, and the single matrix M has the
+
+329
+00:21:00,117 --> 00:21:02,573
+rows zero, minus two, and one, zero.
+
+330
+00:21:03,023 --> 00:21:08,043
+A tip. The matrix that acts first stands
+nearest to the vector. Read a product from
+
+331
+00:21:08,043 --> 00:21:08,890
+right to left.
+
+332
+00:21:09,340 --> 00:21:14,241
+Another tip, and a deep one. Several
+matrices in a row can always be multiplied
+
+333
+00:21:14,241 --> 00:21:19,019
+into one. So a network needs activation
+functions between its layers. Without
+
+334
+00:21:19,019 --> 00:21:22,183
+them, a hundred layers would be no better
+than one.
+
+335
+00:21:23,333 --> 00:21:24,655
+Three mistakes to avoid.
+
+336
+00:21:25,105 --> 00:21:27,665
+First, applying the matrices in the wrong
+order.
+
+337
+00:21:28,115 --> 00:21:33,706
+Second, expecting S at R to equal R at S.
+Stretching and then turning is not the
+
+338
+00:21:33,706 --> 00:21:36,222
+same as turning and then stretching.
+
+339
+00:21:36,672 --> 00:21:41,807
+Third, thinking a matrix can bend space.
+It can't. Straight lines stay straight.
+
+340
+00:21:41,807 --> 00:21:43,989
+Only an activation function bends.
+
+341
+00:21:45,139 --> 00:21:45,929
+Your turn.
+
+342
+00:21:46,379 --> 00:21:51,609
+What does the matrix with the rows zero,
+one, and one, zero, do to the vector five,
+
+343
+00:21:51,609 --> 00:21:51,861
+two?
+
+344
+00:21:52,311 --> 00:21:53,250
+Pause and think.
+
+345
+00:21:53,700 --> 00:21:56,217
+It gives two, five. It swaps the two
+entries.
+
+346
+00:21:56,667 --> 00:22:01,693
+The first row picks out the second entry,
+and the second row picks out the first. On
+
+347
+00:22:01,693 --> 00:22:04,326
+a graph, that is a flip across the
+diagonal.
+
+348
+00:22:05,476 --> 00:22:08,911
+Now let's put Unit 3 together with one
+complete program.
+
+349
+00:22:09,361 --> 00:22:14,455
+It is a small neural network with two
+layers, written with nothing but matrices.
+
+350
+00:22:14,455 --> 00:22:17,702
+It makes predictions for four students in
+one pass.
+
+351
+00:22:18,852 --> 00:22:23,358
+Here is the problem. For four students, we
+know the hours studied and the hours
+
+352
+00:22:23,358 --> 00:22:28,207
+slept. A small network, whose weights have
+already been trained, will give each one a
+
+353
+00:22:28,207 --> 00:22:29,519
+probability of passing.
+
+354
+00:22:29,969 --> 00:22:35,018
+The network has two layers. The first has
+three neurons, with ReLU. The second
+
+355
+00:22:35,018 --> 00:22:40,068
+has one neuron, with a sigmoid. Running
+the data through it is called the forward
+
+356
+00:22:40,068 --> 00:22:40,379
+pass.
+
+357
+00:22:40,829 --> 00:22:44,243
+The plan has four steps. Put the students
+in a matrix, X.
+
+358
+00:22:44,693 --> 00:22:47,317
+Write down the weights and biases of both
+layers.
+
+359
+00:22:47,767 --> 00:22:49,836
+Compute the first layer, for everyone.
+
+360
+00:22:50,286 --> 00:22:53,166
+And compute the second layer, to get the
+probabilities.
+
+361
+00:22:54,316 --> 00:22:55,617
+Step one. The data.
+
+362
+00:22:56,067 --> 00:22:59,267
+Four students, two features each. X is
+four by two.
+
+363
+00:23:00,417 --> 00:23:01,633
+Step two. The weights.
+
+364
+00:23:02,083 --> 00:23:06,896
+Layer one has three neurons and two
+inputs, so W one is three by two, with
+
+365
+00:23:06,896 --> 00:23:12,164
+three biases. The first neuron watches the
+hours of study. The second watches the
+
+366
+00:23:12,164 --> 00:23:16,782
+sleep. The third fires when a student
+sleeps much more than they study.
+
+367
+00:23:17,232 --> 00:23:23,209
+Layer two has one neuron, which reads the
+three outputs of layer one. So W two is
+
+368
+00:23:23,209 --> 00:23:25,275
+one by three, with one bias.
+
+369
+00:23:26,425 --> 00:23:28,025
+Step three. The first layer.
+
+370
+00:23:28,475 --> 00:23:35,050
+X times W one transposed, plus b one. Four
+by two, times two by three, gives four by
+
+371
+00:23:35,050 --> 00:23:37,947
+three: three values for each student.
+
+372
+00:23:38,397 --> 00:23:43,589
+Then ReLU turns every negative value
+into zero. We call the result H, for
+
+373
+00:23:43,589 --> 00:23:44,477
+hidden layer.
+
+374
+00:23:45,627 --> 00:23:47,269
+Step four. The second layer.
+
+375
+00:23:47,719 --> 00:23:54,226
+H times W two transposed, plus b two. Four
+by three, times three by one, gives four
+
+376
+00:23:54,226 --> 00:23:57,362
+by one: a single value for each student.
+
+377
+00:23:57,812 --> 00:24:00,905
+And the sigmoid turns that value into a
+probability.
+
+378
+00:24:02,055 --> 00:24:04,615
+Here is the complete program, and a real
+run.
+
+379
+00:24:05,065 --> 00:24:10,150
+First, the hidden layer, H. One row for
+each student, one column for each neuron.
+
+380
+00:24:10,150 --> 00:24:15,047
+Look at the second student, who studied
+two hours and slept six. The first two
+
+381
+00:24:15,047 --> 00:24:18,185
+neurons stay silent, and the third fires
+strongly.
+
+382
+00:24:18,635 --> 00:24:23,766
+Then the probabilities. The first student
+gets zero point three eight. The second,
+
+383
+00:24:23,766 --> 00:24:28,960
+only zero point zero five. The third, who
+studied eight hours, gets zero point nine
+
+384
+00:24:28,960 --> 00:24:31,713
+eight. And the fourth, zero point one
+eight.
+
+385
+00:24:32,163 --> 00:24:37,130
+Count what the program did. Two matrix
+multiplications, two additions, and two
+
+386
+00:24:37,130 --> 00:24:40,696
+activation functions. That is a complete
+neural network.
+
+387
+00:24:41,146 --> 00:24:46,194
+The largest models in the world run the
+same few lines, with far bigger matrices,
+
+388
+00:24:46,194 --> 00:24:47,503
+and many more layers.
+
+389
+00:24:48,653 --> 00:24:50,424
+This is how the idea scales up.
+
+390
+00:24:50,874 --> 00:24:55,884
+A model's knowledge lives in its weight
+matrices. A large language model has
+
+391
+00:24:55,884 --> 00:24:58,917
+hundreds of them, holding billions of
+numbers.
+
+392
+00:24:59,367 --> 00:25:04,615
+Answering a question means one forward
+pass: the input goes through every layer,
+
+393
+00:25:04,615 --> 00:25:07,239
+one matrix multiplication after another.
+
+394
+00:25:07,689 --> 00:25:12,628
+Training means adjusting every entry of
+every matrix, a little at a time, until
+
+395
+00:25:12,628 --> 00:25:14,003
+the outputs are right.
+
+396
+00:25:14,453 --> 00:25:19,038
+How does the model know which way to
+adjust each number? That is the question
+
+397
+00:25:19,038 --> 00:25:22,432
+of the next two units: derivatives, and
+gradient descent.
+
+398
+00:25:23,582 --> 00:25:25,438
+Here are the key terms from this unit.
+
+399
+00:25:25,888 --> 00:25:30,005
+A matrix is a table of numbers, and its
+shape is rows by columns.
+
+400
+00:25:30,455 --> 00:25:32,695
+The transpose swaps rows and columns.
+
+401
+00:25:33,145 --> 00:25:37,796
+Matrix multiplication takes the dot
+product of each row with each column.
+
+402
+00:25:38,246 --> 00:25:40,401
+The identity matrix changes nothing.
+
+403
+00:25:40,851 --> 00:25:45,075
+A layer computes W x plus b, followed by
+an activation.
+
+404
+00:25:45,525 --> 00:25:48,405
+And a forward pass sends the data through
+all the layers.
+
+405
+00:25:49,555 --> 00:25:51,368
+Here is Unit 3 in four lines.
+
+406
+00:25:51,818 --> 00:25:57,052
+A matrix is a table: rows by columns.
+Data, pictures and weights are all
+
+407
+00:25:57,052 --> 00:25:57,706
+matrices.
+
+408
+00:25:58,156 --> 00:26:02,892
+Add and scale work entry by entry. The
+transpose swaps rows and columns.
+
+409
+00:26:03,342 --> 00:26:07,993
+To multiply, rows meet columns, and the
+inner numbers of the shapes must match.
+
+410
+00:26:08,443 --> 00:26:13,797
+And a layer of a network is one matrix
+multiplication, a bias, and an activation.
+
+411
+00:26:14,947 --> 00:26:16,483
+One last question for you.
+
+412
+00:26:16,933 --> 00:26:22,633
+A network takes ten inputs. Layer one has
+six neurons, and layer two has three
+
+413
+00:26:22,633 --> 00:26:26,213
+neurons. What are the shapes of W one, and
+W two?
+
+414
+00:26:26,663 --> 00:26:27,602
+Pause and think.
+
+415
+00:26:28,052 --> 00:26:32,041
+W one is six by ten, and W two is three by
+six.
+
+416
+00:26:32,491 --> 00:26:37,639
+The shape of a weight matrix is always
+neurons by inputs. Layer one has six
+
+417
+00:26:37,639 --> 00:26:43,061
+neurons and ten inputs. Layer two has
+three neurons, and its inputs are the six
+
+418
+00:26:43,061 --> 00:26:44,502
+outputs of layer one.
+
+419
+00:26:45,652 --> 00:26:50,269
+That's Unit 3 of Math for AI. You've
+built a neural network out of matrices,
+
+420
+00:26:50,269 --> 00:26:52,308
+and you know what every line does.
+
+421
+00:26:52,758 --> 00:26:55,638
+If this helped, subscribe to Sigma AI
+Academy.
+
+422
+00:26:56,088 --> 00:27:01,163
+Next, in Unit 4, we ask how a model
+improves. The answer starts with slopes,
+
+423
+00:27:01,163 --> 00:27:02,232
+and derivatives.
+
