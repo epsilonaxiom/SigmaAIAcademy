@@ -1,0 +1,1957 @@
+1
+00:00:00,000 --> 00:00:02,048
+Welcome to Sigma AI Academy.
+
+2
+00:00:02,498 --> 00:00:07,682
+This is Large Language Models, Unit 7:
+pretraining, fine-tuning and prompts.
+
+3
+00:00:08,132 --> 00:00:13,370
+A large language model is trained once, at
+great cost, and then used for thousands of
+
+4
+00:00:13,370 --> 00:00:18,299
+different tasks. In this unit, you'll see
+the three ways a model is shaped for a
+
+5
+00:00:18,299 --> 00:00:21,380
+task, and you'll try each of them on your
+own GPT.
+
+6
+00:00:21,830 --> 00:00:23,025
+First, pretraining.
+
+7
+00:00:23,475 --> 00:00:24,584
+Then fine-tuning.
+
+8
+00:00:25,034 --> 00:00:26,357
+Why pretraining matters.
+
+9
+00:00:26,807 --> 00:00:27,959
+The risk of forgetting.
+
+10
+00:00:28,409 --> 00:00:29,219
+And prompts.
+
+11
+00:00:29,669 --> 00:00:33,616
+After each lesson, we work through an
+example together, step by step.
+
+12
+00:00:34,766 --> 00:00:36,302
+Lesson 1. Pretraining.
+
+13
+00:00:36,752 --> 00:00:41,759
+Pretraining is the long first stage, in
+which a model learns a language from a
+
+14
+00:00:41,759 --> 00:00:43,685
+large amount of ordinary text.
+
+15
+00:00:44,835 --> 00:00:49,977
+What is pretraining? It is exactly what we
+did in Unit 5, on a much larger scale.
+
+16
+00:00:50,427 --> 00:00:52,560
+The task is to predict the next token.
+
+17
+00:00:53,010 --> 00:00:57,742
+The data is plain text. Nobody has to
+label it, because the next token is
+
+18
+00:00:57,742 --> 00:01:03,058
+already there, in the text itself. That is
+why the amount of data can be enormous.
+
+19
+00:01:03,508 --> 00:01:08,560
+It is expensive: weeks of computing, on
+thousands of processors. So it is done
+
+20
+00:01:08,560 --> 00:01:08,884
+once.
+
+21
+00:01:09,334 --> 00:01:14,367
+And the result is a general model. It is
+not trained for any one job. It has picked
+
+22
+00:01:14,367 --> 00:01:18,976
+up grammar, facts and patterns, because
+all of them help to predict the next
+
+23
+00:01:18,976 --> 00:01:19,339
+token.
+
+24
+00:01:20,489 --> 00:01:25,268
+Why does such a simple task teach so much?
+Think about what it takes to predict well.
+
+25
+00:01:25,718 --> 00:01:30,291
+To continue the words, the dog sees a
+blue, the model needs to know which things
+
+26
+00:01:30,291 --> 00:01:31,606
+are blue in this world.
+
+27
+00:01:32,056 --> 00:01:36,667
+To finish, near the, it needs to remember
+who the sentence is about, and where that
+
+28
+00:01:36,667 --> 00:01:37,667
+character belongs.
+
+29
+00:01:38,117 --> 00:01:42,554
+Nobody told our model these rules. It
+found them, because they lower the loss.
+
+30
+00:01:43,004 --> 00:01:47,920
+On real text, the same pressure produces
+grammar, facts about the world, and even
+
+31
+00:01:47,920 --> 00:01:52,775
+some reasoning. Everything that helps to
+guess the next token is worth learning.
+
+32
+00:01:53,925 --> 00:01:56,015
+Here is the life of a language model.
+
+33
+00:01:56,465 --> 00:01:59,559
+First, pretraining, on a huge amount of
+general text.
+
+34
+00:02:00,009 --> 00:02:05,167
+Then, often, fine-tuning: a short second
+training, on a small amount of text for a
+
+35
+00:02:05,167 --> 00:02:06,174
+particular task.
+
+36
+00:02:06,624 --> 00:02:09,248
+And then the model is used, and steered
+with prompts.
+
+37
+00:02:09,698 --> 00:02:15,219
+The cost falls sharply from left to right.
+Pretraining is done by a few laboratories.
+
+38
+00:02:15,219 --> 00:02:19,831
+Fine-tuning can be done by a small team.
+And anyone can write a prompt.
+
+39
+00:02:20,981 --> 00:02:26,088
+Our pretrained model is the GPT from Unit
+5. It was trained on four hundred
+
+40
+00:02:26,088 --> 00:02:31,602
+sentences. That is tiny, but the principle
+is the same. This function creates the
+
+41
+00:02:31,602 --> 00:02:32,011
+model,
+
+42
+00:02:32,461 --> 00:02:37,327
+and loads the saved weights. We'll call it
+every time we need a fresh copy of the
+
+43
+00:02:37,327 --> 00:02:38,349
+pretrained model.
+
+44
+00:02:38,799 --> 00:02:39,972
+Make one, and check it.
+
+45
+00:02:40,422 --> 00:02:44,241
+The validation loss is zero point two one
+one, as before.
+
+46
+00:02:45,391 --> 00:02:50,280
+To test a model, we let it finish
+sentences. Complete is the function from
+
+47
+00:02:50,280 --> 00:02:52,196
+Unit 6, in its simplest form.
+
+48
+00:02:52,646 --> 00:02:55,185
+It starts on a new line, with the text we
+give it.
+
+49
+00:02:55,635 --> 00:02:59,091
+At each step, it takes the model's scores
+for the next character,
+
+50
+00:02:59,541 --> 00:03:04,425
+picks the most likely one, and stops at
+the end of the line. So it is greedy: a
+
+51
+00:03:04,425 --> 00:03:09,495
+temperature of zero. The same start always
+gives the same answer, which is what we
+
+52
+00:03:09,495 --> 00:03:10,485
+want for a test.
+
+53
+00:03:10,935 --> 00:03:12,343
+Try it. The dog sees,
+
+54
+00:03:12,793 --> 00:03:16,965
+a blue kite in the garden. A correct
+sentence, with the right place for the
+
+55
+00:03:16,965 --> 00:03:17,187
+dog.
+
+56
+00:03:18,337 --> 00:03:22,782
+Let's work through an example. We'll test
+the pretrained model on a task it was
+
+57
+00:03:22,782 --> 00:03:23,457
+trained for.
+
+58
+00:03:23,907 --> 00:03:28,351
+And then on a new kind of sentence, which
+it has never seen: the dog is in the
+
+59
+00:03:28,351 --> 00:03:28,750
+garden.
+
+60
+00:03:29,900 --> 00:03:34,846
+The function score runs one test. For each
+of the six characters, it lets the model
+
+61
+00:03:34,846 --> 00:03:38,540
+complete a sentence that starts with the
+character and a verb.
+
+62
+00:03:38,990 --> 00:03:43,193
+And it counts how many of the six results
+are in a set of correct answers.
+
+63
+00:03:43,643 --> 00:03:48,552
+For the new task, the correct answers are
+six sentences of the form: the cat is in
+
+64
+00:03:48,552 --> 00:03:49,211
+the garden.
+
+65
+00:03:49,661 --> 00:03:52,946
+First, the old task, with the verb sees.
+Six out of six.
+
+66
+00:03:53,396 --> 00:03:56,468
+Now the new task, with the verb is. Zero
+out of six.
+
+67
+00:03:56,918 --> 00:04:01,431
+Let's look at one. The dog is a blue kite
+in the garden. The model has never seen
+
+68
+00:04:01,431 --> 00:04:06,055
+the word is, so it treats it like a verb
+it knows, and continues in the only way it
+
+69
+00:04:06,055 --> 00:04:10,178
+has learned. But look at the end of the
+sentence. The garden is right. The
+
+70
+00:04:10,178 --> 00:04:12,406
+knowledge is there. The form is missing.
+
+71
+00:04:13,556 --> 00:04:14,537
+Step by step.
+
+72
+00:04:14,987 --> 00:04:19,041
+On the kind of sentence it was trained on,
+the model scores six out of six.
+
+73
+00:04:19,491 --> 00:04:21,944
+On the new kind of sentence, zero out of
+six.
+
+74
+00:04:22,394 --> 00:04:27,085
+And yet the place at the end of its
+answers is right. A pretrained model knows
+
+75
+00:04:27,085 --> 00:04:30,031
+a lot. What it lacks is the form of the
+new task.
+
+76
+00:04:31,181 --> 00:04:35,917
+The result: six out of six on the old
+task, and zero out of six on the new one.
+
+77
+00:04:36,367 --> 00:04:40,906
+A tip. Always test a pretrained model
+before you train it further. You need to
+
+78
+00:04:40,906 --> 00:04:42,127
+know where you start.
+
+79
+00:04:42,577 --> 00:04:47,161
+Another tip. Use greedy decoding for
+tests. Then a change in the score comes
+
+80
+00:04:47,161 --> 00:04:49,212
+from the model, and not from luck.
+
+81
+00:04:50,362 --> 00:04:51,685
+Three mistakes to avoid.
+
+82
+00:04:52,135 --> 00:04:56,913
+First, thinking that pretraining needs
+labelled data. The text is its own label.
+
+83
+00:04:57,363 --> 00:05:02,226
+Second, expecting a pretrained model to
+know the form of your task. It knows the
+
+84
+00:05:02,226 --> 00:05:03,806
+language, not your format.
+
+85
+00:05:04,256 --> 00:05:07,904
+Third, testing with random sampling, and
+comparing single runs.
+
+86
+00:05:09,054 --> 00:05:09,843
+Your turn.
+
+87
+00:05:10,293 --> 00:05:14,496
+Why can pretraining use far more data than
+most other kinds of training?
+
+88
+00:05:14,946 --> 00:05:15,885
+Pause and think.
+
+89
+00:05:16,335 --> 00:05:18,255
+Because the next token is the label.
+
+90
+00:05:18,705 --> 00:05:23,419
+Any plain text can be used as it is.
+Nobody has to sit down and label it.
+
+91
+00:05:24,569 --> 00:05:26,127
+Lesson 2. Fine-tuning.
+
+92
+00:05:26,577 --> 00:05:31,225
+Fine-tuning means: take the pretrained
+weights, and continue training, on a small
+
+93
+00:05:31,225 --> 00:05:32,315
+amount of new text.
+
+94
+00:05:33,465 --> 00:05:38,052
+Fine-tuning uses the same training loop as
+before. Three things are different.
+
+95
+00:05:38,502 --> 00:05:42,683
+The starting point. The weights are not
+random. They are the pretrained weights.
+
+96
+00:05:43,133 --> 00:05:46,397
+The data. It is small, and it shows the
+task you care about.
+
+97
+00:05:46,847 --> 00:05:51,613
+The size of the steps. The learning rate
+is lower, and there are far fewer steps.
+
+98
+00:05:51,613 --> 00:05:54,378
+We want to adjust the model, not to
+rebuild it.
+
+99
+00:05:54,828 --> 00:05:59,991
+Everything else is unchanged: the same
+model, the same loss, the same optimizer.
+
+100
+00:06:01,141 --> 00:06:05,429
+Here is the data for our new task. Make
+data takes a list of characters.
+
+101
+00:06:05,879 --> 00:06:08,311
+It picks forty of them at random, with
+repeats,
+
+102
+00:06:08,761 --> 00:06:12,323
+and writes one sentence for each: the
+character is in its place.
+
+103
+00:06:12,773 --> 00:06:17,787
+Then it turns the text into token ids,
+with the same vocabulary as before.
+
+104
+00:06:18,237 --> 00:06:23,206
+Now the important part. We use only four
+of the six characters. The dog and the
+
+105
+00:06:23,206 --> 00:06:24,338
+king are left out.
+
+106
+00:06:24,788 --> 00:06:28,920
+The new data has one thousand and
+thirty-nine characters, about one
+
+107
+00:06:28,920 --> 00:06:31,017
+sixteenth of the pretraining text.
+
+108
+00:06:31,467 --> 00:06:36,746
+And these are its first two sentences.
+Notice how narrow this text is. It has one
+
+109
+00:06:36,746 --> 00:06:41,372
+sentence form, and only four different
+sentences in all, repeated. Real
+
+110
+00:06:41,372 --> 00:06:45,803
+fine-tuning data is often like this:
+small, and all about one thing.
+
+111
+00:06:46,953 --> 00:06:51,573
+Tune is the training loop from Unit 5,
+made a little more general. It takes a
+
+112
+00:06:51,573 --> 00:06:54,932
+model, the data, a number of steps, and a
+learning rate.
+
+113
+00:06:55,382 --> 00:06:58,027
+The optimizer is the same, AdamW.
+
+114
+00:06:58,477 --> 00:07:01,549
+Each step draws sixteen random windows
+from the data,
+
+115
+00:07:01,999 --> 00:07:04,133
+computes the loss on the next characters,
+
+116
+00:07:04,583 --> 00:07:09,708
+and updates the weights. Nothing in this
+code knows whether the model is pretrained
+
+117
+00:07:09,708 --> 00:07:12,796
+or new. That depends only on the model we
+pass in.
+
+118
+00:07:13,946 --> 00:07:18,650
+Let's work through an example. We'll
+fine-tune the pretrained GPT on the new
+
+119
+00:07:18,650 --> 00:07:18,959
+data.
+
+120
+00:07:19,409 --> 00:07:24,042
+And then the real question: does it learn
+the new sentences, even for the dog and
+
+121
+00:07:24,042 --> 00:07:26,215
+the king, who are not in the new data?
+
+122
+00:07:27,365 --> 00:07:29,669
+Take a fresh copy of the pretrained model.
+
+123
+00:07:30,119 --> 00:07:35,168
+Fine-tune it for one hundred steps, with a
+learning rate of three ten-thousandths.
+
+124
+00:07:35,168 --> 00:07:39,602
+That is ten times lower than in
+pretraining, and twenty-five times fewer
+
+125
+00:07:39,602 --> 00:07:41,511
+steps. It takes about a second.
+
+126
+00:07:41,961 --> 00:07:43,667
+The new task: six out of six.
+
+127
+00:07:44,117 --> 00:07:45,504
+The dog is in the garden.
+
+128
+00:07:45,954 --> 00:07:50,865
+The king is in the market. The model has
+never seen these two sentences. The new
+
+129
+00:07:50,865 --> 00:07:55,900
+data taught it the form, from four other
+characters. The places of the dog and the
+
+130
+00:07:55,900 --> 00:07:59,522
+king come from pretraining. Fine-tuning
+has joined the two.
+
+131
+00:08:00,672 --> 00:08:05,618
+We can see the same thing in the loss.
+Estimate, from Unit 5, measures the loss
+
+132
+00:08:05,618 --> 00:08:09,312
+on any text. Here is the pretrained model,
+on the new data.
+
+133
+00:08:09,762 --> 00:08:15,369
+One point four two. For a model whose loss
+on its own text is zero point two one,
+
+134
+00:08:15,369 --> 00:08:20,215
+that is very high. The new sentences
+surprise it at almost every word.
+
+135
+00:08:20,665 --> 00:08:23,119
+Now the fine-tuned model, on the same
+data.
+
+136
+00:08:23,569 --> 00:08:28,271
+Zero point one one. The new sentences have
+become easy to predict. They are even
+
+137
+00:08:28,271 --> 00:08:32,679
+easier than the old ones, because there is
+less to guess: once you know the
+
+138
+00:08:32,679 --> 00:08:35,323
+character, the rest of the sentence is
+fixed.
+
+139
+00:08:36,473 --> 00:08:37,455
+Step by step.
+
+140
+00:08:37,905 --> 00:08:41,233
+Before fine-tuning, the new task scored
+zero out of six.
+
+141
+00:08:41,683 --> 00:08:44,349
+After one hundred small steps, six out of
+six.
+
+142
+00:08:44,799 --> 00:08:47,274
+Four of those were in the new data. Two
+were not.
+
+143
+00:08:47,724 --> 00:08:52,559
+This is called transfer. What the model
+learned in pretraining is carried over to
+
+144
+00:08:52,559 --> 00:08:53,335
+the new task.
+
+145
+00:08:54,485 --> 00:08:59,039
+The result: six out of six, including two
+characters that were never in the new
+
+146
+00:08:59,039 --> 00:08:59,327
+data.
+
+147
+00:08:59,777 --> 00:09:04,129
+A tip. Fine-tune with a lower learning
+rate than the one used in pretraining.
+
+148
+00:09:04,579 --> 00:09:09,400
+Another tip. Keep some cases out of the
+fine-tuning data, as we did with the dog
+
+149
+00:09:09,400 --> 00:09:14,522
+and the king. That is the only way to know
+whether the model has learned the task, or
+
+150
+00:09:14,522 --> 00:09:16,270
+only memorized your examples.
+
+151
+00:09:17,420 --> 00:09:18,743
+Three mistakes to avoid.
+
+152
+00:09:19,193 --> 00:09:23,444
+First, starting from random weights by
+accident. If you forget to load the
+
+153
+00:09:23,444 --> 00:09:25,742
+pretrained weights, the code still runs.
+
+154
+00:09:26,192 --> 00:09:31,742
+Second, using a different vocabulary. The
+token ids must mean the same thing as they
+
+155
+00:09:31,742 --> 00:09:32,997
+did in pretraining.
+
+156
+00:09:33,447 --> 00:09:36,733
+Third, testing only on the examples you
+fine-tuned on.
+
+157
+00:09:37,883 --> 00:09:38,672
+Your turn.
+
+158
+00:09:39,122 --> 00:09:43,933
+Fine-tuning used one hundred steps, and
+pretraining used two thousand five
+
+159
+00:09:43,933 --> 00:09:49,004
+hundred. Fine-tuning also used half the
+batch size: sixteen windows instead of
+
+160
+00:09:49,004 --> 00:09:51,474
+thirty-two. How much less work was it?
+
+161
+00:09:51,924 --> 00:09:52,863
+Pause and think.
+
+162
+00:09:53,313 --> 00:09:54,507
+Fifty times less.
+
+163
+00:09:54,957 --> 00:10:00,298
+Twenty-five times fewer steps, and each
+step is half the size. Twenty-five times
+
+164
+00:10:00,298 --> 00:10:01,165
+two is fifty.
+
+165
+00:10:02,315 --> 00:10:04,363
+Lesson 3. Why pretraining matters.
+
+166
+00:10:04,813 --> 00:10:09,997
+Maybe the new task is just easy. Let's
+check, by training a model on the new data
+
+167
+00:10:09,997 --> 00:10:10,381
+alone.
+
+168
+00:10:11,531 --> 00:10:12,939
+Here is a fair experiment.
+
+169
+00:10:13,389 --> 00:10:17,165
+Take the same architecture, with random
+weights. No pretraining.
+
+170
+00:10:17,615 --> 00:10:19,727
+Train it on the same forty sentences.
+
+171
+00:10:20,177 --> 00:10:24,487
+Give it every advantage: three times as
+many steps, and the full learning rate.
+
+172
+00:10:24,937 --> 00:10:29,742
+And run the same test. If it also scores
+six out of six, pretraining did not
+
+173
+00:10:29,742 --> 00:10:30,185
+matter.
+
+174
+00:10:31,335 --> 00:10:36,451
+Let's work through an example. We'll train
+a new GPT, from random weights, on the
+
+175
+00:10:36,451 --> 00:10:37,777
+forty sentences only.
+
+176
+00:10:38,227 --> 00:10:40,041
+How does it do on the dog and the king?
+
+177
+00:10:41,191 --> 00:10:43,303
+Create a new model, with random weights.
+
+178
+00:10:43,753 --> 00:10:48,549
+Train it on the new data: three hundred
+steps, at the learning rate we used in
+
+179
+00:10:48,549 --> 00:10:48,979
+Unit 5.
+
+180
+00:10:49,429 --> 00:10:50,859
+It scores four out of six.
+
+181
+00:10:51,309 --> 00:10:53,399
+The dog is in the forest. That is wrong.
+
+182
+00:10:53,849 --> 00:10:58,456
+And the king: the king is the forest. Not
+even a proper sentence. The four
+
+183
+00:10:58,456 --> 00:11:03,561
+characters it has seen are fine. But it
+has never read a word about the dog or the
+
+184
+00:11:03,561 --> 00:11:05,241
+king, so it can only guess.
+
+185
+00:11:06,391 --> 00:11:07,373
+Step by step.
+
+186
+00:11:07,823 --> 00:11:12,454
+The pretrained model alone: zero out of
+six. It has the knowledge, and not the
+
+187
+00:11:12,454 --> 00:11:12,751
+form.
+
+188
+00:11:13,201 --> 00:11:17,619
+The model trained from scratch: four out
+of six. It has the form, and not the
+
+189
+00:11:17,619 --> 00:11:18,193
+knowledge.
+
+190
+00:11:18,643 --> 00:11:21,757
+The fine-tuned model: six out of six. It
+has both.
+
+191
+00:11:22,207 --> 00:11:27,430
+That is the whole case for pretraining. A
+small dataset can teach a form. It cannot
+
+192
+00:11:27,430 --> 00:11:30,890
+teach everything a model needs to know
+about the world.
+
+193
+00:11:32,040 --> 00:11:36,243
+What exactly was carried over from
+pretraining? Three layers of knowledge.
+
+194
+00:11:36,693 --> 00:11:41,566
+The spelling of every word. The fine-tuned
+model never had to learn how to write
+
+195
+00:11:41,566 --> 00:11:42,602
+garden or market.
+
+196
+00:11:43,052 --> 00:11:47,631
+The shape of a sentence: a character
+first, a place at the end, a full stop,
+
+197
+00:11:47,631 --> 00:11:48,535
+and a new line.
+
+198
+00:11:48,985 --> 00:11:53,200
+And the links between characters and
+places, including the two that the new
+
+199
+00:11:53,200 --> 00:11:54,211
+data never showed.
+
+200
+00:11:54,661 --> 00:11:59,340
+The model trained from scratch had to
+learn the first two from forty sentences,
+
+201
+00:11:59,340 --> 00:12:01,531
+and it had no way to learn the third.
+
+202
+00:12:02,681 --> 00:12:06,627
+The same thing happens with real models,
+on a much larger scale.
+
+203
+00:12:07,077 --> 00:12:11,890
+Pretraining on a large part of the web
+gives a model grammar, facts, and styles
+
+204
+00:12:11,890 --> 00:12:12,560
+of writing.
+
+205
+00:12:13,010 --> 00:12:17,832
+Fine-tuning then adapts it: to medical
+notes, to a company's support tickets, to
+
+206
+00:12:17,832 --> 00:12:19,218
+a programming language.
+
+207
+00:12:19,668 --> 00:12:24,282
+The best known example is the chat
+assistant. A pretrained model only
+
+208
+00:12:24,282 --> 00:12:29,899
+continues text. It becomes an assistant by
+fine-tuning on many examples of questions
+
+209
+00:12:29,899 --> 00:12:31,103
+with good answers.
+
+210
+00:12:31,553 --> 00:12:36,335
+In every case, the fine-tuning data is
+tiny, compared with what the model has
+
+211
+00:12:36,335 --> 00:12:37,142
+already read.
+
+212
+00:12:38,292 --> 00:12:42,644
+The result: four out of six from scratch,
+and six out of six with pretraining.
+
+213
+00:12:43,094 --> 00:12:48,119
+A tip. When someone says that pretraining
+helps, ask for the from-scratch baseline.
+
+214
+00:12:48,119 --> 00:12:49,814
+Now you know how to run one.
+
+215
+00:12:50,264 --> 00:12:55,265
+Another tip. Remember what small data can
+do. It teaches a form. It does not teach
+
+216
+00:12:55,265 --> 00:12:55,875
+knowledge.
+
+217
+00:12:57,025 --> 00:12:58,347
+Three mistakes to avoid.
+
+218
+00:12:58,797 --> 00:13:03,021
+First, giving fine-tuning the credit for
+knowledge that came from pretraining.
+
+219
+00:13:03,471 --> 00:13:07,695
+Second, training from scratch on a tiny
+dataset, and trusting the result.
+
+220
+00:13:08,145 --> 00:13:12,918
+Third, comparing models on different
+tests. We used the same six sentences
+
+221
+00:13:12,918 --> 00:13:13,628
+every time.
+
+222
+00:13:14,778 --> 00:13:15,567
+Your turn.
+
+223
+00:13:16,017 --> 00:13:20,604
+The model trained from scratch got four
+out of six. Which four, and why those?
+
+224
+00:13:21,054 --> 00:13:21,993
+Pause and think.
+
+225
+00:13:22,443 --> 00:13:24,491
+The four characters in its training data.
+
+226
+00:13:24,941 --> 00:13:30,246
+The cat, the bird, my sister and the fox.
+It has never read anything about the dog
+
+227
+00:13:30,246 --> 00:13:32,834
+or the king, so it has nothing to go on.
+
+228
+00:13:33,984 --> 00:13:35,392
+Lesson 4. Forgetting.
+
+229
+00:13:35,842 --> 00:13:40,590
+Fine-tuning changes the weights. And the
+same weights were holding everything the
+
+230
+00:13:40,590 --> 00:13:41,645
+model knew before.
+
+231
+00:13:42,795 --> 00:13:45,632
+Let's fine-tune again, exactly as in
+lesson 2.
+
+232
+00:13:46,082 --> 00:13:51,268
+And this time, test the old task, with the
+verb sees. Before fine-tuning, it scored
+
+233
+00:13:51,268 --> 00:13:52,205
+six out of six.
+
+234
+00:13:52,655 --> 00:13:53,977
+Now: zero out of six.
+
+235
+00:13:54,427 --> 00:13:59,575
+The dog sees in the garden. The model has
+lost its old sentences. It now turns
+
+236
+00:13:59,575 --> 00:14:01,489
+everything into the new form.
+
+237
+00:14:01,939 --> 00:14:07,262
+And the validation loss on the original
+text has gone from zero point two one to
+
+238
+00:14:07,262 --> 00:14:12,453
+zero point six four. This is called
+catastrophic forgetting. One hundred small
+
+239
+00:14:12,453 --> 00:14:13,651
+steps were enough.
+
+240
+00:14:14,801 --> 00:14:19,350
+Why does this happen? There is no separate
+place in the model for old skills and new
+
+241
+00:14:19,350 --> 00:14:19,729
+skills.
+
+242
+00:14:20,179 --> 00:14:22,269
+All knowledge is stored in the same
+weights.
+
+243
+00:14:22,719 --> 00:14:26,346
+During fine-tuning, the loss is measured
+on the new text only.
+
+244
+00:14:26,796 --> 00:14:31,520
+So every step moves the weights toward the
+new sentences, and nothing in the loss
+
+245
+00:14:31,520 --> 00:14:34,028
+rewards the model for keeping the old
+ones.
+
+246
+00:14:34,478 --> 00:14:38,553
+The model is not careless. It is doing
+exactly what the loss asks.
+
+247
+00:14:39,703 --> 00:14:44,468
+It gets worse with larger steps. Fine-tune
+once more, but with the pretraining
+
+248
+00:14:44,468 --> 00:14:46,423
+learning rate, ten times higher.
+
+249
+00:14:46,873 --> 00:14:48,942
+The new task drops from six to five.
+
+250
+00:14:49,392 --> 00:14:54,393
+The king is in the garden. The steps were
+so large that they damaged the knowledge
+
+251
+00:14:54,393 --> 00:14:58,480
+from pretraining. The model no longer
+knows where the king belongs.
+
+252
+00:14:58,930 --> 00:15:03,744
+And the loss on the original text is now
+one point three two. That is why
+
+253
+00:15:03,744 --> 00:15:06,183
+fine-tuning uses a low learning rate.
+
+254
+00:15:07,333 --> 00:15:11,513
+So how do we protect what the model
+already knows? There are three common
+
+255
+00:15:11,513 --> 00:15:11,856
+tools.
+
+256
+00:15:12,306 --> 00:15:16,999
+Small steps, and few of them. Change the
+weights as little as the task allows.
+
+257
+00:15:17,449 --> 00:15:22,384
+Mix in old data. Show the model some of
+its original text during fine-tuning, so
+
+258
+00:15:22,384 --> 00:15:24,852
+that it keeps practising its old skills.
+
+259
+00:15:25,302 --> 00:15:29,885
+Or freeze part of the model, and train
+only some of the weights. Many modern
+
+260
+00:15:29,885 --> 00:15:34,710
+methods add a small set of new weights,
+and leave the pretrained ones untouched.
+
+261
+00:15:35,160 --> 00:15:36,504
+We'll try the second tool.
+
+262
+00:15:37,654 --> 00:15:42,627
+Here is tune again, with one new argument:
+old, the number of old windows to add to
+
+263
+00:15:42,627 --> 00:15:43,286
+each batch.
+
+264
+00:15:43,736 --> 00:15:48,557
+If it is not zero, we draw that many
+windows from the original training text.
+
+265
+00:15:49,007 --> 00:15:53,806
+And we join them to the new ones. Torch
+dot cat puts the two batches together, for
+
+266
+00:15:53,806 --> 00:15:55,621
+the inputs and for the targets.
+
+267
+00:15:56,071 --> 00:16:00,892
+The rest is unchanged. Each step now
+learns from both kinds of text at once.
+
+268
+00:16:02,042 --> 00:16:06,642
+Let's work through an example. We'll
+fine-tune again, with sixteen old windows
+
+269
+00:16:06,642 --> 00:16:09,295
+in every batch, next to the sixteen new
+ones.
+
+270
+00:16:09,745 --> 00:16:11,281
+Then we'll test both tasks.
+
+271
+00:16:12,431 --> 00:16:16,485
+A fresh pretrained model, and the same
+hundred steps, now with the mix.
+
+272
+00:16:16,935 --> 00:16:20,476
+The old task: six out of six. Nothing has
+been forgotten.
+
+273
+00:16:20,926 --> 00:16:23,145
+The new task: five out of six. Almost.
+
+274
+00:16:23,595 --> 00:16:28,256
+The one that fails is the king. The king
+is a big cake in the market. Can you see
+
+275
+00:16:28,256 --> 00:16:32,917
+why? The king is not in the new data. But
+he is in the old data, again and again,
+
+276
+00:16:32,917 --> 00:16:37,347
+always in an old sentence. So the mix
+keeps telling the model: after the king
+
+277
+00:16:37,347 --> 00:16:38,613
+comes an old sentence.
+
+278
+00:16:39,063 --> 00:16:44,476
+And the loss on the original text is zero
+point two three, close to the zero point
+
+279
+00:16:44,476 --> 00:16:46,061
+two one we started from.
+
+280
+00:16:47,211 --> 00:16:48,192
+Step by step.
+
+281
+00:16:48,642 --> 00:16:52,589
+Plain fine-tuning: the new task is
+perfect, and the old task is gone.
+
+282
+00:16:53,039 --> 00:16:55,385
+With too high a learning rate, both are
+damaged.
+
+283
+00:16:55,835 --> 00:16:59,803
+With the mix: the old task is kept, and
+the new task is nearly perfect.
+
+284
+00:17:00,253 --> 00:17:05,229
+Fine-tuning is a balance between learning
+the new and keeping the old. And the one
+
+285
+00:17:05,229 --> 00:17:10,083
+failure tells us something useful about
+data, which we'll use at the end of this
+
+286
+00:17:10,083 --> 00:17:10,387
+unit.
+
+287
+00:17:11,537 --> 00:17:15,974
+The result: with old data mixed in, the
+old task stays at six out of six.
+
+288
+00:17:16,424 --> 00:17:21,076
+A tip. After fine-tuning, test the old
+skills too. Forgetting is silent. The
+
+289
+00:17:21,076 --> 00:17:22,973
+training loss will not show it.
+
+290
+00:17:23,423 --> 00:17:27,497
+Another tip. Start with a low learning
+rate. You can always train a little
+
+291
+00:17:27,497 --> 00:17:27,882
+longer.
+
+292
+00:17:29,032 --> 00:17:30,355
+Three mistakes to avoid.
+
+293
+00:17:30,805 --> 00:17:34,005
+First, checking only the new task, and
+missing what was lost.
+
+294
+00:17:34,455 --> 00:17:37,185
+Second, fine-tuning at the pretraining
+learning rate.
+
+295
+00:17:37,635 --> 00:17:42,704
+Third, assuming that more steps are always
+better. Every extra step moves the model
+
+296
+00:17:42,704 --> 00:17:44,291
+further from what it knew.
+
+297
+00:17:45,441 --> 00:17:46,231
+Your turn.
+
+298
+00:17:46,681 --> 00:17:51,491
+After fine-tuning, the training loss is
+very low. Does that show that the model
+
+299
+00:17:51,491 --> 00:17:52,953
+has kept its old skills?
+
+300
+00:17:53,403 --> 00:17:54,341
+Pause and think.
+
+301
+00:17:54,791 --> 00:17:55,389
+No.
+
+302
+00:17:55,839 --> 00:18:00,824
+That loss is measured on the new data
+only. It says nothing about the old task.
+
+303
+00:18:00,824 --> 00:18:03,412
+You have to test the old task separately.
+
+304
+00:18:04,562 --> 00:18:05,906
+Lesson 5. Prompts.
+
+305
+00:18:06,356 --> 00:18:11,728
+The third way to shape a model's behaviour
+changes no weights at all. You only choose
+
+306
+00:18:11,728 --> 00:18:13,119
+the text it continues.
+
+307
+00:18:14,269 --> 00:18:17,234
+A prompt is the text you give the model to
+continue.
+
+308
+00:18:17,684 --> 00:18:21,972
+The model's weights stay exactly the same.
+Only its input changes.
+
+309
+00:18:22,422 --> 00:18:26,797
+And since every prediction depends on the
+text so far, a different prompt gives
+
+310
+00:18:26,797 --> 00:18:27,905
+different behaviour.
+
+311
+00:18:28,355 --> 00:18:31,469
+It costs nothing to try, and it takes
+effect immediately.
+
+312
+00:18:31,919 --> 00:18:35,802
+But a prompt can only bring out what the
+model is already able to do.
+
+313
+00:18:36,952 --> 00:18:41,824
+Here is the model we fine-tuned with the
+mix. It knows both kinds of sentence.
+
+314
+00:18:41,824 --> 00:18:44,760
+Which one it writes depends only on the
+prompt.
+
+315
+00:18:45,210 --> 00:18:47,429
+The dog is: in the garden. The new form.
+
+316
+00:18:47,879 --> 00:18:51,057
+The dog wants: a big cake in the garden.
+The old form.
+
+317
+00:18:51,507 --> 00:18:52,915
+A bird is: in the forest.
+
+318
+00:18:53,365 --> 00:18:58,226
+A bird paints: a big cake in the forest.
+One set of weights, and two behaviours.
+
+319
+00:18:58,226 --> 00:19:00,171
+The prompt selects between them.
+
+320
+00:19:01,321 --> 00:19:05,737
+With a large model, a prompt can carry
+much more than the start of a sentence.
+
+321
+00:19:06,187 --> 00:19:08,661
+An instruction: what you want, in plain
+words.
+
+322
+00:19:09,111 --> 00:19:13,805
+Context: a document, a table, or notes
+that the answer should be based on.
+
+323
+00:19:14,255 --> 00:19:18,998
+Examples: a few inputs with the outputs
+you expect. This is called few-shot
+
+324
+00:19:18,998 --> 00:19:19,631
+prompting.
+
+325
+00:19:20,081 --> 00:19:25,439
+And the question itself. A large model can
+pick up a new format from the examples
+
+326
+00:19:25,439 --> 00:19:29,937
+alone, with no training. That ability is
+called in-context learning.
+
+327
+00:19:31,087 --> 00:19:33,220
+This is also how a chat assistant works.
+
+328
+00:19:33,670 --> 00:19:36,614
+The model still does one thing: it
+continues a text.
+
+329
+00:19:37,064 --> 00:19:41,965
+That text begins with instructions from
+the company that runs the assistant. They
+
+330
+00:19:41,965 --> 00:19:44,083
+are often called the system prompt.
+
+331
+00:19:44,533 --> 00:19:49,655
+Then comes the whole conversation so far:
+your messages, and the assistant's earlier
+
+332
+00:19:49,655 --> 00:19:50,143
+answers.
+
+333
+00:19:50,593 --> 00:19:55,469
+The model continues that text with the
+next answer. So the entire conversation is
+
+334
+00:19:55,469 --> 00:20:00,345
+the prompt, and that is why an assistant
+can refer to something you said earlier,
+
+335
+00:20:00,345 --> 00:20:02,753
+as long as it still fits in the context.
+
+336
+00:20:03,903 --> 00:20:08,278
+Let's work through an example. We go back
+to the pretrained model, before any
+
+337
+00:20:08,278 --> 00:20:08,959
+fine-tuning.
+
+338
+00:20:09,409 --> 00:20:13,902
+We'll put two examples of the new kind of
+sentence in its prompt. Does it pick up
+
+339
+00:20:13,902 --> 00:20:14,401
+the form?
+
+340
+00:20:15,551 --> 00:20:16,981
+A fresh pretrained model.
+
+341
+00:20:17,431 --> 00:20:22,615
+The prompt has two examples: the cat is in
+the garden, and the fox is in the forest.
+
+342
+00:20:22,615 --> 00:20:25,516
+Then the start of a third sentence: the
+dog is.
+
+343
+00:20:25,966 --> 00:20:28,675
+Let the model complete it, and print the
+last line.
+
+344
+00:20:29,125 --> 00:20:33,010
+The dog is a blue kite in the garden.
+Exactly what it wrote without the
+
+345
+00:20:33,010 --> 00:20:37,277
+examples. Our model cannot learn from its
+prompt. It is far too small, and its
+
+346
+00:20:37,277 --> 00:20:41,653
+context is forty-eight characters, so the
+first example is already out of sight.
+
+347
+00:20:41,653 --> 00:20:45,921
+In-context learning appears only in much
+larger models. For ours, the new form
+
+348
+00:20:45,921 --> 00:20:46,960
+needed fine-tuning.
+
+349
+00:20:48,110 --> 00:20:52,761
+So there are three ways to shape what a
+model does. Let's put them side by side.
+
+350
+00:20:53,211 --> 00:20:58,238
+Pretraining needs a huge amount of text
+and computing. It changes all the weights,
+
+351
+00:20:58,238 --> 00:21:00,997
+and it gives the model its general
+knowledge.
+
+352
+00:21:01,447 --> 00:21:06,821
+Fine-tuning needs a small dataset and a
+little computing. It changes the weights
+
+353
+00:21:06,821 --> 00:21:10,045
+too, and it teaches a task, a format or a
+style.
+
+354
+00:21:10,495 --> 00:21:14,966
+Prompting needs no training at all. It
+changes nothing in the model, and it
+
+355
+00:21:14,966 --> 00:21:17,172
+steers what the model already can do.
+
+356
+00:21:17,622 --> 00:21:22,815
+In practice, you try them from the bottom
+up. Start with a prompt. Fine-tune only if
+
+357
+00:21:22,815 --> 00:21:24,299
+prompting is not enough.
+
+358
+00:21:25,449 --> 00:21:29,850
+The result: for our model, a prompt
+selects a behaviour. It does not teach a
+
+359
+00:21:29,850 --> 00:21:30,313
+new one.
+
+360
+00:21:30,763 --> 00:21:34,049
+A tip. Try a prompt before you fine-tune.
+It costs nothing.
+
+361
+00:21:34,499 --> 00:21:39,421
+Another tip. A prompt works best when it
+looks like the text the model was trained
+
+362
+00:21:39,421 --> 00:21:43,203
+on. Our fine-tuned model expects a
+character, then the word is.
+
+363
+00:21:44,353 --> 00:21:45,675
+Three mistakes to avoid.
+
+364
+00:21:46,125 --> 00:21:50,936
+First, expecting a prompt to add knowledge
+the model does not have, unless you put
+
+365
+00:21:50,936 --> 00:21:53,165
+that knowledge into the prompt itself.
+
+366
+00:21:53,615 --> 00:21:56,325
+Second, fine-tuning before you have tried
+a prompt.
+
+367
+00:21:56,775 --> 00:22:01,530
+Third, writing a prompt that is longer
+than the context. The model cannot see
+
+368
+00:22:01,530 --> 00:22:02,641
+what does not fit.
+
+369
+00:22:03,791 --> 00:22:04,581
+Your turn.
+
+370
+00:22:05,031 --> 00:22:09,936
+You want a large model to answer in the
+style of your company, and you have five
+
+371
+00:22:09,936 --> 00:22:12,327
+example answers. What do you try first?
+
+372
+00:22:12,777 --> 00:22:13,715
+Pause and think.
+
+373
+00:22:14,165 --> 00:22:16,875
+A few-shot prompt, with the five examples
+in it.
+
+374
+00:22:17,325 --> 00:22:22,439
+It needs no training, and you can test it
+in a minute. Fine-tune only if that is not
+
+375
+00:22:22,439 --> 00:22:23,170
+good enough.
+
+376
+00:22:24,320 --> 00:22:26,197
+Now let's put Unit 7 together.
+
+377
+00:22:26,647 --> 00:22:31,204
+Here is a complete fine-tuning program, in
+four parts, with one improvement that
+
+378
+00:22:31,204 --> 00:22:33,026
+comes from what we have learned.
+
+379
+00:22:34,176 --> 00:22:35,200
+Here is the plan.
+
+380
+00:22:35,650 --> 00:22:37,015
+Load the pretrained model.
+
+381
+00:22:37,465 --> 00:22:42,132
+Build the new data. In lesson 4, the king
+failed, because the new data never
+
+382
+00:22:42,132 --> 00:22:46,063
+mentioned him. So this time, the data
+covers all six characters.
+
+383
+00:22:46,513 --> 00:22:48,433
+Fine-tune, with old data mixed in.
+
+384
+00:22:48,883 --> 00:22:51,827
+And test everything: the new task, and
+every old verb.
+
+385
+00:22:52,977 --> 00:22:58,496
+Part one: the pretrained model. The data,
+the GPT class and the saved weights all
+
+386
+00:22:58,496 --> 00:22:59,654
+come from Unit 5.
+
+387
+00:23:00,104 --> 00:23:01,960
+One call gives us a fresh copy.
+
+388
+00:23:03,110 --> 00:23:06,843
+Part two: the data. make_data is the
+function from lesson 2.
+
+389
+00:23:07,293 --> 00:23:09,405
+But now we pass all six characters.
+
+390
+00:23:09,855 --> 00:23:14,122
+It is still forty sentences: one thousand
+and forty-five characters.
+
+391
+00:23:15,272 --> 00:23:17,725
+Part three: tune, with the mix from lesson
+4.
+
+392
+00:23:18,175 --> 00:23:22,697
+One hundred steps, a learning rate of
+three ten-thousandths, and sixteen old
+
+393
+00:23:22,697 --> 00:23:25,791
+windows next to the sixteen new ones in
+every batch.
+
+394
+00:23:26,941 --> 00:23:29,352
+Part four: the tests. First, the new task.
+
+395
+00:23:29,802 --> 00:23:32,447
+Six out of six. The king is in the market
+now.
+
+396
+00:23:32,897 --> 00:23:35,543
+Then the old task, for every one of the
+five verbs.
+
+397
+00:23:35,993 --> 00:23:39,065
+Six out of six, five times. Nothing was
+forgotten.
+
+398
+00:23:39,515 --> 00:23:44,592
+And the loss on the original text: zero
+point two three. One model, with an old
+
+399
+00:23:44,592 --> 00:23:49,861
+skill and a new one. It took one second of
+training, on top of a pretrained model.
+
+400
+00:23:51,011 --> 00:23:55,107
+Finally, let's ask the finished model a
+few questions, in both forms.
+
+401
+00:23:55,557 --> 00:24:00,132
+The king is in the market. The king likes
+a big cake in the market. The same
+
+402
+00:24:00,132 --> 00:24:05,008
+character, in the new form and in the old
+one, and the place is right both times.
+
+403
+00:24:05,458 --> 00:24:10,012
+My sister is in the market. My sister
+likes a blue kite in the market. This is
+
+404
+00:24:10,012 --> 00:24:14,917
+what a successful fine-tuning looks like:
+the model has gained a skill, and has kept
+
+405
+00:24:14,917 --> 00:24:19,005
+the ones it had. And we did not find that
+out by hoping. We tested it.
+
+406
+00:24:20,155 --> 00:24:22,224
+Let's collect the unit in four lines.
+
+407
+00:24:22,674 --> 00:24:27,003
+Pretraining gives a model general
+knowledge, from a huge amount of plain
+
+408
+00:24:27,003 --> 00:24:27,303
+text.
+
+409
+00:24:27,753 --> 00:24:32,489
+Fine-tuning adapts it with small data and
+small steps, and what was pretrained
+
+410
+00:24:32,489 --> 00:24:34,068
+transfers to the new task.
+
+411
+00:24:34,518 --> 00:24:39,873
+Fine-tuning can also make a model forget.
+Test the old skills, and mix in old data.
+
+412
+00:24:40,323 --> 00:24:43,800
+And a prompt steers a model without
+changing it. Try it first.
+
+413
+00:24:44,950 --> 00:24:46,102
+One last question.
+
+414
+00:24:46,552 --> 00:24:51,494
+A fine-tuned model is great on your task,
+but it has become worse at everything
+
+415
+00:24:51,494 --> 00:24:53,933
+else. Name two things you would change.
+
+416
+00:24:54,383 --> 00:24:55,322
+Pause and think.
+
+417
+00:24:55,772 --> 00:24:59,974
+Lower the learning rate or the number of
+steps, and mix general data into the
+
+418
+00:24:59,974 --> 00:25:00,465
+training.
+
+419
+00:25:00,915 --> 00:25:03,049
+Both protect what the model already knew.
+
+420
+00:25:04,199 --> 00:25:08,573
+That's Unit 7. You've pretrained,
+fine-tuned and prompted the same model,
+
+421
+00:25:08,573 --> 00:25:10,791
+and you've seen what each one can do.
+
+422
+00:25:11,241 --> 00:25:14,121
+If this helped, subscribe to Sigma AI
+Academy.
+
+423
+00:25:14,571 --> 00:25:19,722
+Next, Unit 8, the last unit of this
+course: a complete language model project,
+
+424
+00:25:19,722 --> 00:25:22,165
+from raw text to a model that writes.
+

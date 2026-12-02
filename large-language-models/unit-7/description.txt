@@ -1,0 +1,80 @@
+How is one language model adapted to many tasks? In this unit you take the small GPT from Unit 5 as a pretrained model and teach it something new. Test what the pretrained model already knows, fine-tune it on forty short sentences, and watch it answer correctly about characters that never appeared in the new data. Train the same network from scratch on the same data and see why pretraining matters. Then meet the main risk of fine-tuning, forgetting, measure it, and reduce it by mixing old data into the training. Finally, see what a prompt can do and what it cannot, and compare the three ways of adapting a model: pretraining, fine-tuning and prompting. Every lesson is followed by a step-by-step worked example with a results table, tips and a practice question, and the video ends with one complete fine-tuning program. Every program shown has been run, and the output on screen is its real output.
+
+Course: Large Language Models · Unit 7: Pretraining, Fine-Tuning and Prompts
+Previous: Large Language Models, Unit 6: Generating Text: Sampling and Decoding
+Next: Large Language Models, Unit 8: A Complete Language Model Project
+
+0:00 Introduction
+0:34 Lesson 1: Pretraining
+0:44 What pretraining is
+1:20 Why prediction teaches
+1:53 The life of a model
+2:20 Load the pretrained GPT
+2:45 Finish a sentence
+3:18 Worked example: what does the model know?
+3:29 Two tests
+4:13 Step by step
+4:31 Result and tips
+4:50 Common mistakes
+5:09 Your turn
+5:24 Lesson 2: Fine-tuning
+6:01 The new data
+6:46 The tune function
+7:13 Worked example: fine-tune the GPT
+7:27 Fine-tune
+8:00 The loss on the new data
+8:36 Step by step
+8:54 Result and tips
+9:17 Common mistakes
+9:37 Your turn
+10:02 Lesson 3: Why pretraining matters
+10:31 Worked example: train from scratch
+11:06 Step by step
+11:32 What was carried over
+12:02 In the real world
+12:38 Result and tips
+12:57 Common mistakes
+13:14 Your turn
+13:33 Lesson 4: Forgetting
+14:14 Why models forget
+14:39 A learning rate that is too high
+15:07 Protecting old knowledge
+15:37 Mixing in old data
+16:02 Worked example: fine-tune without forgetting
+16:12 Fine-tune with a mix
+16:47 Step by step
+17:11 Result and tips
+17:29 Common mistakes
+17:45 Your turn
+18:04 Lesson 5: Prompts
+18:36 One model, two behaviours
+19:01 Prompts for large models
+19:31 A chat is a prompt
+20:03 Worked example: can a prompt replace fine-tuning?
+20:15 A few-shot prompt
+20:48 Three ways to adapt a model
+21:25 Result and tips
+21:44 Common mistakes
+22:03 Your turn
+22:24 Putting it all together: a complete fine-tuning
+22:52 Part 1: the model
+23:03 Part 2: the data
+23:15 Part 3: fine-tune
+23:26 Part 4: test
+23:51 Ask the finished model
+24:20 The unit in four lines
+24:44 Your turn
+
+Large Language Models, the complete course (8 units):
+• Unit 1: What Is a Language Model?
+• Unit 2: Tokens and Tokenization
+• Unit 3: A Neural Language Model
+• Unit 4: Self-Attention and the Transformer Block
+• Unit 5: Building a Small GPT
+• Unit 6: Generating Text: Sampling and Decoding
+▶ Unit 7: Pretraining, Fine-Tuning and Prompts  (you are here)
+• Unit 8: A Complete Language Model Project
+Follow the whole course in order in the "Large Language Models (Full Course)" playlist.
+
+Sigma AI Academy teaches artificial intelligence from the ground up: what AI is, how machine learning and neural networks work, large language models, and how to build with AI.
+#LLM #FineTuning #GPT
