@@ -13,11 +13,13 @@ R = [(r"\bA\s+N\s+T\s+H\s+R\s+O\s+P\s+I\s+C\b", "ANTHROPIC"), (r"\bunderscore\s+
      (r"\b[Pp]arsed\s+output\b", "parsed_output"), (r"\b[Aa]dditional\s+properties\b", "additionalProperties"), (r"\bBase\s+Model\b", "BaseModel"),
      (r"\b([rp])\s+dot\s+(content|age)\b", r"\1.\2"), (r"\bJSON\s+decode\s+error\b", "JSONDecodeError"), (r"\bdot\s+get\b", ".get()"),
      (r"\btool\s+use\s+I\s+Ds?\b", "tool_use_id"), (r"\bI\s+D(s?)\b", r"ID\1"), (r"\bis\s+error\b", "is_error"),
-     (r"\b[Gg]et\s+(stock|price)\b", r"get_\1"), (r"\b[Ss]earch\s+books\b", "search_books"), (r"\b[Rr]un\s+tool\b", "run_tool"), (r"\b[Ss]earch\s+handbook\b", "search_handbook"), (r"\bText\s+of\s+is\b", "text_of is"), (r"\b[Ll]ist\s+rooms\b", "list_rooms"), (r"\bmax\s+steps\b", "max_steps"), (r"\bSchool\s+agent\s+is\b", "SchoolAgent is"), (r"\bA\s+one\b(?!-)", "A1"), (r"\bB\s+two\b", "B2"), (r"\bfifteen\s+hundred\b", "15:00")]
+     (r"\b[Gg]et\s+(stock|price)\b", r"get_\1"), (r"\b[Ss]earch\s+books\b", "search_books"), (r"\b[Rr]un\s+tool\b", "run_tool"), (r"\b[Ss]earch\s+handbook\b", "search_handbook"), (r"\bText\s+of\s+is\b", "text_of is"), (r"\b[Ll]ist\s+rooms\b", "list_rooms"), (r"\bmax\s+steps\b", "max_steps"), (r"\bSchool\s+agent\s+is\b", "SchoolAgent is"), (r"\bA\s+one\b(?!-)", "A1"), (r"\bB\s+two\b", "B2"), (r"\bfifteen\s+hundred\b", "15:00"), (r"\b[Ss]earch\s+notes\b", "search_notes"), (r"\b[Aa]dd\s+session\b", "add_session"), (r"\b[Ff]ree\s+time\s+(on\s+)?(Monday|Tuesday|Wednesday)\b", r"free_time \1\2")]
 NUM = dict(one=1, two=2, three=3, four=4, five=5, six=6, seven=7, eight=8, nine=9)
+R.append((r"\bN(\s+)(one|two|three|four|five)\b", lambda m: ("\n" if "\n" in m.group(1) else "") + "N" + str(NUM[m.group(2)])))
 R.append((r"\bD(\s+)(one|two|three|four|five|six|seven|eight|nine)\b", lambda m: ("\n" if "\n" in m.group(1) else "") + "D" + str(NUM[m.group(2)])))
 p = sys.argv[1]; t = open(p).read(); n0 = t.count("-->")
 t = re.sub(r" D\n\n(\d+\n[^\n]+-->[^\n]+\n)(one|two|three|four|five|six|seven|eight|nine)\b", lambda m: "\n\n" + m.group(1) + "D" + str(NUM[m.group(2)]), t)
+t = re.sub(r" N\n\n(\d+\n[^\n]+-->[^\n]+\n)(one|two|three|four|five)\b", lambda m: "\n\n" + m.group(1) + "N" + str(NUM[m.group(2)]), t)
 for a, b in R:
     t, n = re.subn(a, b, t)
     if n: print(a[:30], n)

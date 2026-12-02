@@ -1,0 +1,72 @@
+Put the whole course together and build a complete AI agent project from start to finish: a revision planner that reads a student's notes, finds their tests, checks their free time and books study sessions, with Claude choosing every step. Plan the project as a short spec, build and test the data and tools in plain Python first, describe the tools to the model with strict schemas and a finish tool that returns a structured result, write the agent loop, and then test it in code, including a request that can't be done. Every lesson is followed by a step-by-step worked example with a results table, tips and a practice question, and the video ends with a full run of the finished planner, checked by automatic tests. Every program shown was run against the real API, and the replies on screen are real replies.
+
+Course: Building AI Apps and Agents · Unit 8: A Complete AI Agent Project
+Previous: Building AI Apps and Agents, Unit 7: Building an Agent: The Agent Loop
+Next: Building AI Apps and Agents (full course playlist)
+
+0:00 Introduction
+1:02 Lesson 1: Plan the project
+1:49 The spec
+2:22 Build order
+2:45 Worked example: a spec for another agent
+2:56 Step by step
+3:27 Result and tips
+3:49 Common mistakes
+4:13 Your turn
+4:36 Lesson 2: Data and tools
+5:30 Searching the notes
+6:01 Free time and sessions
+6:32 Worked example: testing the tools by hand
+6:42 Trying the tools
+7:10 Step by step
+7:39 Result and tips
+8:00 Common mistakes
+8:24 Your turn
+8:44 Lesson 3: Describing the tools
+9:32 A finish tool
+10:07 The system prompt
+10:39 Worked example: what strict tools allow
+10:51 Step by step
+11:29 Result and tips
+11:51 Common mistakes
+12:14 Your turn
+12:34 Lesson 4: The agent
+13:23 Running one tool
+14:01 Worked example: a first small goal
+15:03 Step by step
+15:31 Result and tips
+15:53 Common mistakes
+16:14 Your turn
+16:30 Lesson 5: Testing the agent
+17:06 Tests in code
+17:28 Worked example: a request that can't be done
+17:43 An impossible request
+18:35 Step by step
+19:02 Result and tips
+19:22 Common mistakes
+19:42 Your turn
+20:00 The whole project: the revision planner
+20:31 The full run
+21:01 Adding sessions
+21:29 The report
+22:05 Checking the plan
+22:19 Step by step
+22:51 The whole course
+23:19 What could go wrong
+23:53 Going further
+24:18 The unit in five lines
+24:40 Your turn
+
+Building AI Apps and Agents, the complete course (8 units):
+• Unit 1: Your First AI App: Calling a Model
+• Unit 2: Conversations and System Prompts
+• Unit 3: Prompt Engineering for Apps
+• Unit 4: Structured Output: Data, Not Just Text
+• Unit 5: Tool Use: Letting the Model Call Functions
+• Unit 6: Retrieval: Answering from Your Documents
+• Unit 7: Building an Agent: The Agent Loop
+▶ Unit 8: A Complete AI Agent Project  (you are here)
+Follow the whole course in order in the "Building AI Apps and Agents (Full Course)" playlist.
+
+Sigma AI Academy teaches artificial intelligence from the ground up: what AI is, how machine learning and neural networks work, large language models, and how to build with AI.
+#AI #AIAgents #ClaudeAPI

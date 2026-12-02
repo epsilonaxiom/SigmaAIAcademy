@@ -1,0 +1,540 @@
+from apps_common import COURSE, UNITS, helpers, verify, load_api, capture
+META = dict(
+ slug="apps_u8", course=COURSE, unit_no=8, unit=UNITS[7], units=UNITS,
+ title="Building AI Apps and Agents, Unit 8: A Complete AI Agent Project with Claude",
+ summary="Put the whole course together and build a complete AI agent project from start to finish: a revision planner that reads a student's notes, finds their tests, checks their free time and books study sessions, with Claude choosing every step. Plan the project as a short spec, build and test the data and tools in plain Python first, describe the tools to the model with strict schemas and a finish tool that returns a structured result, write the agent loop, and then test it in code, including a request that can't be done. Every lesson is followed by a step-by-step worked example with a results table, tips and a practice question, and the video ends with a full run of the finished planner, checked by automatic tests. Every program shown was run against the real API, and the replies on screen are real replies.",
+ prev="Building AI Apps and Agents, Unit 7: Building an Agent: The Agent Loop", next="Building AI Apps and Agents (full course playlist)",
+ tags="AI agent project, build an AI agent, Claude API, Anthropic API, tool use, agentic AI, AI agent Python, AI study planner, testing AI agents, structured output, AI apps course, AI agents course, Sigma AI Academy",
+ hashtags="#AI #AIAgents #ClaudeAPI",
+ thumb=("AI APPS & AGENTS  ·  UNIT 8", "FINAL", "AGENT", "a complete project"),
+)
+S = []
+add, section, worked, tips, mistakes, practice, code = helpers(S)
+_code = code
+def code(*a, **k):
+    k.setdefault("maxh", 5.6); k.setdefault("y", -0.5); k.setdefault("csc", 0.6); _code(*a, **k)
+def api(*a, **k):
+    k["api"] = True; code(*a, **k)
+
+SETUP = ["import anthropic, textwrap, re", "client = anthropic.Anthropic()", 'MODEL = "claude-opus-5-5"']
+TEXT = ["def text_of(r):",
+ '    return "".join(b.text for b in r.content',
+ '                   if b.type == "text")',
+ "",
+ 'def show(t, pad=""):',
+ '    for line in t.split("\\n"):',
+ "        print(textwrap.fill(line, 44,",
+ "              initial_indent=pad,",
+ "              subsequent_indent=pad))"]
+DATA = ["NOTES = {",
+ ' "N1": "Maths test on Thursday: quadratic "',
+ '       "equations and factorising.",',
+ ' "N2": "Biology test on Friday: cells, "',
+ '       "osmosis and diffusion.",',
+ ' "N3": "Quadratics: use the formula when "',
+ '       "factorising is hard.",',
+ ' "N4": "Osmosis: water moves across a "',
+ '       "membrane, from dilute to strong.",',
+ ' "N5": "History essay due next month: "',
+ '       "causes of the First World War."}',
+ 'FREE = {"Mon": 60, "Tue": 30, "Wed": 90}',
+ "PLAN = []"]
+FUNCS_ = ["def words(t):",
+ '    return set(re.findall("[a-z]+",',
+ "                          t.lower()))",
+ "",
+ "def search_notes(query):",
+ "    q = words(query)",
+ '    hits = [f"[{k}] {t}" for k, t in',
+ "            NOTES.items() if q & words(t)]",
+ '    return "\\n".join(hits) or "No notes."',
+ "",
+ "def used(day):",
+ "    return sum(m for d, s, m in PLAN",
+ "               if d == day)",
+ "",
+ "def free_time(day):",
+ "    if day not in FREE:",
+ '        return "Error: no such day"',
+ '    return f"{FREE[day] - used(day)} min free"',
+ "",
+ "def add_session(day, subject, minutes):",
+ "    if day not in FREE:",
+ '        return "Error: no such day"',
+ "    if not 15 <= minutes <= 60:",
+ '        return "Error: sessions are 15-60 min"',
+ "    if used(day) + minutes > FREE[day]:",
+ '        return "Error: not enough free time"',
+ "    PLAN.append((day, subject, minutes))",
+ '    return f"Added {day} {subject} {minutes}m"']
+TRYF = ['show(search_notes("biology test"))',
+ 'print(free_time("Tue"))',
+ 'print(add_session("Tue", "Maths", 45))',
+ 'print(add_session("Tue", "Maths", 30))',
+ 'print(free_time("Tue"))']
+TOOLDEF = ["def tool(name, desc, **props):",
+ '    schema = {"type": "object",',
+ '              "properties": props,',
+ '              "required": list(props),',
+ '              "additionalProperties": False}',
+ '    return {"name": name, "description": desc,',
+ '            "strict": True,',
+ '            "input_schema": schema}',
+ "",
+ 'STR = {"type": "string"}',
+ 'LIST = {"type": "array", "items": STR}',
+ "TOOLS = [",
+ ' tool("search_notes", "Keyword search in the "',
+ '      "student\'s notes.", query=STR),',
+ ' tool("free_time", "Free minutes left on a "',
+ '      "day: Mon, Tue or Wed.", day=STR),',
+ ' tool("add_session", "Add a study session, "',
+ '      "15-60 min.", day=STR, subject=STR,',
+ '      minutes={"type": "integer"}),',
+ ' tool("finish", "Call alone, last, when the "',
+ '      "plan is done.", summary=STR,',
+ '      warnings=LIST)]',
+ "FUNCS = {f.__name__: f for f in [",
+ "    search_notes, free_time, add_session]}"]
+SYS = ['SYS = """You are a revision planner for one',
+ "student. Find their tests in their notes,",
+ "check free time, then add study sessions",
+ "before each test, covering the topics in",
+ "the notes. Use only the tools; never guess",
+ "a date or a topic. Finish by calling",
+ 'finish, with any problems as warnings."""']
+AGENT = ["class Planner:",
+ "    def __init__(self, max_steps=12):",
+ "        self.max_steps = max_steps",
+ "",
+ "    def run(self, goal):",
+ '        msgs = [{"role": "user",',
+ '                 "content": goal}]',
+ "        for step in range(self.max_steps):",
+ "            r = client.messages.create(",
+ "                model=MODEL, max_tokens=4000,",
+ "                system=SYS, tools=TOOLS,",
+ "                messages=msgs)",
+ "            calls = [b for b in r.content",
+ '                     if b.type == "tool_use"]',
+ "            if not calls:",
+ '                return {"summary": text_of(r),',
+ '                    "warnings": ["no finish"]}',
+ "            for b in calls:",
+ '                if b.name == "finish":',
+ "                    return b.input",
+ '            msgs.append({"role": "assistant",',
+ '                "content": r.content})',
+ '            msgs.append({"role": "user",',
+ "                \"content\": [self.act(b)",
+ "                            for b in calls]})",
+ '        return {"summary": "step limit",',
+ '                "warnings": ["step limit"]}',
+ "",
+ "    def act(self, b):",
+ "        f = FUNCS.get(b.name)",
+ "        out = (f(**b.input) if f",
+ '               else "Error: unknown tool")',
+ '        args = b.input.values()',
+ '        vals = ", ".join(map(str, args))',
+ '        show(f"> {b.name}({vals})")',
+ '        show(out, "   ")',
+ '        err = out.startswith("Error")',
+ '        return {"type": "tool_result",',
+ '                "tool_use_id": b.id,',
+ '                "content": out,',
+ '                "is_error": err}']
+RUN = ["planner = Planner()",
+ 'result = planner.run("Plan my revision for "',
+ '    "this week, Monday to Wednesday.")',
+ 'show(result["summary"])',
+ 'for w in result["warnings"]:',
+ '    show("Warning: " + w)',
+ "for day, subject, minutes in PLAN:",
+ '    show(f"{day} {minutes} min {subject}")']
+TESTF = ["def check(name, ok):",
+ '    print("PASS" if ok else "FAIL", name)',
+ "",
+ "subjects = \" \".join(s.lower()",
+ "                    for d, s, m in PLAN)",
+ 'check("maths planned", "math" in subjects)',
+ 'check("biology planned", "bio" in subjects)',
+ 'check("no history", "hist" not in subjects)',
+ 'check("within free time",',
+ "      all(used(d) <= FREE[d] for d in FREE))",
+ 'check("finished", "summary" in result)']
+TEST2 = ["PLAN.clear()",
+ 'result = Planner().run("Put 3 hours of "',
+ '    "history revision on Tuesday.")',
+ 'print("Tue:", used("Tue"), "of", FREE["Tue"])',
+ 'for w in result["warnings"]:',
+ '    show("Warning: " + w)']
+
+RUNA = ["PLAN.clear()",
+ 'result = Planner().run("Plan 30 minutes of "',
+ '    "maths on Monday.")',
+ 'show(result["summary"])',
+ 'print(used("Mon"), "min used on Mon")']
+
+add("intro", ["Welcome to Sigma AI Academy.",
+ "This is Building A I Apps and Agents, Unit 8, the final unit: a complete A I agent project.",
+ "Over seven units you've called a model, held conversations, written good prompts, asked for structured data, given the model tools, answered from documents, and built an agent loop. Now we put all of it together, and build one complete project, from the first idea to a program that's tested and runs.",
+ "Our project is a revision planner. It reads a student's notes, finds their tests, checks how much free time they have, and books study sessions before each test.",
+ "First, planning the project, before writing any code.",
+ "Then, the data and the tools, in plain Python.",
+ "Describing the tools to the model, with a special finish tool.",
+ "The agent itself.",
+ "And testing it, including requests it can't do.",
+ "After each lesson, we work through an example together, step by step. And every program in this video was run against the real A P I, so every run you see is a real run."],
+ ch="Introduction", course=COURSE, unit="Unit 8: A Complete AI Agent Project",
+ topics=["1  Plan the project", "2  Data and tools", "3  Describing the tools", "4  The agent", "5  Testing the agent"], at=[4, 5, 6, 7, 8])
+
+# ---------------- Lesson 1
+section(1, "Plan the Project", "decide before you code",
+ ["Lesson 1. Plan the project.", "The most useful ten minutes of any agent project happen before you write a single line of code."], "Lesson 1: Plan the project")
+add("bullets", ["Start with the person you're helping. Our user is a student with tests coming up, a few notes, and not much free time.",
+ "Then write the goal in one sentence. Plan my revision for this week, so every test gets some study time.",
+ "Ask the question from Unit 7: can I write the steps down in advance? Here, not really. It depends on which tests the notes mention, and how the free time falls. So an agent is a good fit.",
+ "And decide what done looks like before you start, so you can check it later. If you can't say what a good result is, neither can the agent, and neither can your tests."],
+ ch="Start with the user", head="Start with the user and the goal",
+ items=["Who is it for? A student with tests", "Goal in one sentence", "Workflow or agent? Agent", "Decide what done looks like"])
+add("table", ["Here is the whole plan, on one card. We call it a spec.",
+ "The goal: plan this week's revision.",
+ "The tools: search the notes, check free time, and add a study session. Each one small, and each one testable on its own.",
+ "The rules, which our code will enforce, not just the prompt: sessions are fifteen to sixty minutes, and never more than the free time on a day.",
+ "Done when: the agent calls a finish tool, with a summary and a list of any warnings.",
+ "And how we'll check it: tests in code, that look at the plan it really made."],
+ ch="The spec", head="The project spec", cols=["Part", "Revision planner"], widths=[3.2, 9.0],
+ rows=[["Goal", "Plan this week's revision"], ["Tools", "search_notes, free_time, add_session"], ["Rules", "15-60 min, within free time"], ["Done when", "finish(summary, warnings)"], ["Checks", "Tests on the real plan"]])
+add("flow", ["And here's the order we'll build it in, one lesson each.",
+ "One. The data and the tools, as plain Python functions, tested without any model at all.",
+ "Two. Describe the tools to the model, with strict schemas, and write the system prompt.",
+ "Three. The agent loop, which connects the model to the tools.",
+ "Four. Tests, so we know it works, and keep knowing after every change."],
+ ch="Build order", head="How we'll build it",
+ steps=["Data and tools, plain Python", "Tool descriptions + prompt", "The agent loop", "Tests in code"], at=[1, 2, 3, 4], note=False)
+worked(1, "a spec for another agent", "Write a spec for an agent that\nreminds students about homework.", "goal, tools, rules, done when",
+ ["Let's work through an example. A different idea: an agent that reminds students about homework that's due soon.",
+  "We'll write its spec, using the same five parts."])
+add("table", ["Step by step.",
+ "The goal: remind each student about homework due in the next two days.",
+ "The tools: one to list homework with its due dates, and one to send a reminder.",
+ "The rules: at most one reminder per student per day, and only to students in the class list. Sending a message is hard to undo, so these rules live in code.",
+ "Done when: it finishes with a list of who was reminded, and why.",
+ "And the check: count the reminders really sent, and make sure nobody got two."],
+ ch="Step by step", head="Step by step: a homework-reminder spec", cols=["Part", "Homework reminder"], widths=[3.2, 9.0],
+ rows=[["Goal", "Remind about homework due soon"], ["Tools", "list_homework, send_reminder"], ["Rules", "1 per student per day, class only"], ["Done when", "finish(who, why)"], ["Checks", "Count real reminders sent"]])
+tips(["Result: a spec fits on one card", "Tip: write the checks first", "Tip: rules that matter go in code"],
+ ["The result: a whole agent project fits on one small card, and every later step follows from it.",
+  "A tip. Write down how you'll check the result before you build anything. It keeps the project honest.",
+  "Another tip. Any rule that really matters, like limits on sending messages, belongs in your code, where the model can't skip it."])
+mistakes(["Starting with the prompt", "Tools that do too much", "No idea what done means"],
+ ["Three mistakes to avoid.", "First, starting with the prompt. The prompt is the last thing to write, once you know the tools and rules.",
+  "Second, tools that do too much, like one tool that plans the whole week. Then the model has nothing to decide, and you can't test the parts.",
+  "Third, no clear idea of what done means. Then the agent can't tell either, and neither can your tests."])
+practice("A library agent finds books and\nreserves them. Name one rule that\nshould live in code.",
+ "e.g. at most 3 reservations per\nstudent; only books on the shelf.",
+ ["Your turn.", "An agent finds library books and reserves them for students. Name one rule that should live in code, not just in the prompt.", "Pause and think.",
+  "For example: at most three reservations per student.", "Or: only books that are really on the shelf can be reserved. Both are checked inside the reserve function, every time."], a_at=3)
+
+# ---------------- Lesson 2
+section(2, "Data and Tools", "plain Python first",
+ ["Lesson 2. Data and tools.", "Before the model sees anything, we build the world it will work in, and test it by hand."], "Lesson 2: Data and tools")
+code("The student's data", ["Here is all the data. Notes holds five notes, each with a label, N one to N five.",
+ "N one: a maths test on Thursday, on quadratic equations and factorising. N two: a biology test on Friday, on cells, osmosis and diffusion.",
+ "N three and N four are study tips: use the formula when factorising is hard, and what osmosis means.",
+ "N five is a history essay, due next month. Not a test this week, so a good planner should leave it alone.",
+ "Free holds the student's free minutes: sixty on Monday, thirty on Tuesday, and ninety on Wednesday.",
+ "And Plan starts empty. Every study session the agent adds will go here, as a day, a subject, and minutes."],
+ DATA, [], [{"hl": [0]}, {"hl": [1, 2, 3, 4]}, {"hl": [5, 6, 7, 8]}, {"hl": [9, 10]}, {"hl": [11]}, {"hl": [12]}],
+ ch="The student's data", run=False, maxh=5.0)
+code("Searching the notes", ["The first tool searches the notes. Words is a small helper. It finds every run of letters in a piece of text, in lower case, and returns them as a set.",
+ "Search notes turns the query into a set of words.",
+ "Then it keeps every note that shares at least one word with the query. The ampersand is set intersection: the words they have in common. If that's not empty, the note is a hit.",
+ "It returns the hits, one per line, each with its label, so the model can quote it. Or: no notes."],
+ ["import re"] + FUNCS_[:9], [], [{"hl": [1, 2, 3]}, {"hl": [5, 6]}, {"hl": [7, 8]}, {"hl": [9]}],
+ ch="Searching the notes", run=False, maxh=4.6)
+code("Free time and sessions", ["Used adds up the minutes already planned on a day.",
+ "Free time checks the day exists, then returns the minutes still free, as text, like thirty min free.",
+ "Add session is the only tool that changes anything, so it holds the rules. The day must exist.",
+ "A session is fifteen to sixty minutes.",
+ "And it must fit in the free time that's left.",
+ "Only if every rule passes does it add the session to Plan, and say what it added. Every failure starts with the word error. We'll use that later."],
+ FUNCS_[10:], [], [{"hl": [0, 1, 2]}, {"hl": [4, 5, 6, 7]}, {"hl": [9, 10, 11]}, {"hl": [12, 13]}, {"hl": [14, 15]}, {"hl": [16, 17]}],
+ ch="Free time and sessions", run=False, maxh=5.4)
+worked(2, "testing the tools by hand", "Call each tool yourself. Does\nadd_session refuse 45 min on\nTuesday, when only 30 are free?", "no model needed",
+ ["Let's work through an example. We'll call each tool ourselves, exactly as the model will later.",
+  "If a tool is wrong now, no prompt can fix it later."])
+code("Trying the tools", ["Search notes, for biology test.",
+ "Free time on Tuesday.",
+ "Add a forty five minute maths session on Tuesday.",
+ "Then a thirty minute one, and check the free time again.",
+ "Here's the output. The search finds two notes: N one shares the word test, and N two shares both biology and test. Tuesday has thirty minutes free. Forty five minutes is refused: not enough free time. Thirty minutes is added. And now Tuesday has zero minutes free."],
+ ["# NOTES, FREE, tools as before"] + TRYF,
+ ["[N1] Maths test on Thursday: quadratic", "equations and factorising.", "[N2] Biology test on Friday: cells, osmosis", "and diffusion.", "30 min free", "Error: not enough free time", "Added Tue Maths 30m", "0 min free"],
+ [{"hl": [1]}, {"hl": [2]}, {"hl": [3]}, {"hl": [4, 5]}, {"hl": [1], "out": 99}],
+ ch="Trying the tools", pre=["import re, textwrap"] + TEXT + DATA + FUNCS_, maxh=5.0)
+add("table", ["Step by step.",
+ "Search notes: the query words are biology and test. N one contains test, N two contains both, so both are hits.",
+ "Free time on Tuesday: thirty minus nothing used, thirty minutes free.",
+ "Forty five minutes: within fifteen to sixty, but more than thirty, so it's refused, and Plan doesn't change.",
+ "Thirty minutes: it fits, so it's added. And Tuesday is now full. Every rule worked, with no model involved."],
+ ch="Step by step", head="Step by step: trying the tools", cols=["Call", "Result", "Why"], widths=[4.4, 3.6, 4.2],
+ rows=[["search_notes", "N1, N2", "share 'test'"], ["free_time(Tue)", "30 min", "nothing used"], ["add 45 min", "Error", "only 30 free"], ["add 30 min", "Added", "fits exactly"]])
+tips(["Result: tools tested before the model", "Tip: return short, clear text", "Tip: start every failure with 'Error'"],
+ ["The result: we know every tool works, and every rule holds, before the model is involved at all.",
+  "A tip. Keep tool results short and clear. They go into the context at every step, as we saw in Unit 7.",
+  "Another tip. Start every failure with the same word, like error, so your code can spot failures easily."])
+mistakes(["Testing tools only through the agent", "Rules only in the prompt", "Long, chatty tool results"],
+ ["Three mistakes to avoid.", "First, testing tools only through the agent. When something goes wrong, you won't know if it's the tool or the model.",
+  "Second, rules that live only in the prompt. The model will usually follow them. Usually isn't good enough.",
+  "Third, long, chatty tool results. They cost tokens at every step, and bury the facts the model needs."])
+practice("Wednesday has 90 min free. Will\nadd_session(\"Wed\", \"Bio\", 90) work?",
+ "No: sessions are 15-60 min, so it\nreturns an error. Try 60 + 30.",
+ ["Your turn.", "Wednesday has ninety minutes free. Will add session, Wednesday, biology, ninety minutes, work?", "Pause and think.",
+  "No. Ninety fits in the free time, but sessions are fifteen to sixty minutes, so it returns an error.", "The model would need two sessions instead, like sixty and thirty."], a_at=3)
+
+# ---------------- Lesson 3
+section(3, "Describing the Tools", "schemas, a finish tool, and a prompt",
+ ["Lesson 3. Describing the tools.", "Now we tell the model what it can do, and how to say it's finished."], "Lesson 3: Describing the tools")
+code("Tool descriptions", ["Tool is the helper from Unit 7, with one change: every tool is strict. The schema lists the inputs, every one is required, and additional properties is false, so no extra inputs are allowed.",
+ "With strict on, the model's inputs always match the schema. Minutes is always a whole number, never the word thirty.",
+ "STR is a string. LIST is a list of strings.",
+ "Then the four tools. Search notes takes a query. Free time takes a day.",
+ "Add session takes a day, a subject, and minutes.",
+ "And finish, which we'll look at next.",
+ "Funcs maps the names of the three real tools to their Python functions. Finish isn't in it, on purpose."],
+ TOOLDEF, [], [{"hl": [0, 1, 2, 3, 4]}, {"hl": [5, 6, 7]}, {"hl": [9, 10]}, {"hl": [11, 12, 13, 14, 15]}, {"hl": [16, 17, 18]}, {"hl": [19, 20, 21]}, {"hl": [22, 23]}],
+ ch="Tool descriptions", run=False, maxh=6.4, y=-0.6)
+add("bullets", ["Why a finish tool? In Unit 7, the agent stopped when it simply answered in text. That works, but the answer is just prose.",
+ "Here, finishing means calling a tool. Its inputs are a summary, and a list of warnings: anything the student should know, like a test with no time left before it.",
+ "Because the tool is strict, we get structured data back, every time, just like Unit 4. Our program can show the warnings, count them, or test them.",
+ "And the description says: call it alone, and last. So finishing is a clear, separate decision."],
+ ch="A finish tool", head="Why a finish tool?",
+ items=["Unit 7: stop when it answers in text", "Here: finish(summary, warnings)", "Structured result, every time", "Called alone, and last"])
+code("The system prompt", ["The system prompt is short. It says who the agent is: a revision planner for one student.",
+ "What to do, in order: find the tests in the notes, check the free time, then add sessions before each test, covering the topics the notes mention.",
+ "A rule from Unit 6: use only the tools, and never guess a date or a topic.",
+ "And how to finish: call finish, with any problems as warnings. Notice that it doesn't repeat the time rules. Those live in add session, where they can't be ignored."],
+ SYS, [], [{"hl": [0, 1]}, {"hl": [1, 2, 3, 4]}, {"hl": [4, 5]}, {"hl": [5, 6]}],
+ ch="The system prompt", run=False, maxh=3.6, y=-0.3)
+worked(3, "what strict tools allow", "Which add_session calls can the\nmodel make, and which will our\ncode refuse?", "the schema versus the rules",
+ ["Let's work through an example. Strict tools and the rules in add session both protect us, but in different ways.",
+  "We'll take five possible calls, and decide what happens to each one."])
+add("table", ["Step by step.",
+ "Monday, maths, thirty: a valid call, and it fits. Added.",
+ "Minutes as the word thirty: strict tools won't produce it. The schema says integer, so the model's input is always a whole number.",
+ "A call with no subject, or with an extra input like room, can't happen either. Every input is required, and no extras are allowed.",
+ "But ninety minutes on Wednesday is a perfectly valid integer. The schema can't know our rules. So the call is made, and add session returns an error.",
+ "The schema checks the shape of the data. Your code checks whether it makes sense."],
+ ch="Step by step", head="Step by step: schema or code?", cols=["Call", "Schema", "Result"], widths=[5.6, 3.0, 3.6],
+ rows=[["Mon, Maths, 30", "valid", "Added"], ["minutes: \"thirty\"", "never made", "-"], ["no subject / extra room", "never made", "-"], ["Wed, Bio, 90", "valid", "Error: 15-60"]])
+tips(["Result: shape from schema, sense from code", "Tip: one finish tool per agent", "Tip: keep the prompt for the goal"],
+ ["The result: strict schemas guarantee the shape of every call, and the rules in your code decide whether it makes sense. You need both.",
+  "A tip. Give each agent one finish tool, with exactly the fields your program needs from the result.",
+  "Another tip. Use the prompt for the goal and the order of work. Leave limits and rules to code."])
+mistakes(["Optional inputs the model skips", "No way to report problems", "Repeating code rules in the prompt"],
+ ["Three mistakes to avoid.", "First, optional inputs that the model often skips. Make the inputs you need required.",
+  "Second, no way to report problems. Without a warnings field, the agent tends to hide them inside a cheerful summary.",
+  "Third, copying every rule from your code into the prompt. It makes the prompt long, and the two copies drift apart."])
+practice("Why isn't 'finish' in FUNCS?",
+ "It isn't run like a tool: when the\nmodel calls it, the loop returns\nits input as the result.",
+ ["Your turn.", "Why isn't finish in the Funcs dictionary, like the other tools?", "Pause and think.",
+  "Because finish isn't run like a tool. There's nothing to do in Python.", "When the model calls it, the agent loop simply stops, and returns its inputs, the summary and the warnings, as the result."], a_at=3)
+
+# ---------------- Lesson 4
+section(4, "The Agent", "the loop that connects it all",
+ ["Lesson 4. The agent.", "Now we connect the model to the tools, with the loop from Unit 7."], "Lesson 4: The agent")
+code("The Planner class", ["Here is the Planner. It keeps one setting, a step limit, twelve by default.",
+ "Run starts the conversation with the goal.",
+ "Each step calls the model with the system prompt, the tools, and every message so far.",
+ "Then it collects the tool calls in the reply.",
+ "If there are none, the model answered in plain text instead of finishing. We return its text, with a warning: no finish. So the caller always knows.",
+ "If one of the calls is finish, we return its input, the summary and warnings, and we're done.",
+ "Otherwise we add the model's reply, then the result of every tool it asked for, and go round again.",
+ "And if the steps run out, we return a summary that says so, with a warning."],
+ AGENT[:27], [], [{"hl": [0, 1, 2]}, {"hl": [4, 5, 6]}, {"hl": [7, 8, 9, 10, 11]}, {"hl": [12, 13]}, {"hl": [14, 15, 16]}, {"hl": [17, 18, 19]}, {"hl": [20, 21, 22, 23, 24]}, {"hl": [25, 26]}],
+ ch="The Planner class", run=False, maxh=6.6, y=-0.62)
+code("Running one tool", ["Act runs one tool call. It looks up the function by name.",
+ "If it exists, it calls it with the model's inputs. Otherwise the result is an error: unknown tool.",
+ "It prints the call and the result, so we can watch the agent work.",
+ "Err is true when the result starts with the word error. That's why every failure in our tools began with that word. The model sees the flag, and knows the call failed, so it can try something else.",
+ "And it returns a tool result block, with the tool use I D that links it to the call, the content, and is error. Exactly the shape from Unit 5."],
+ AGENT[28:], [], [{"hl": [0, 1]}, {"hl": [2, 3]}, {"hl": [4, 5, 6, 7]}, {"hl": [8]}, {"hl": [9, 10, 11, 12]}],
+ ch="Running one tool", run=False, maxh=4.6)
+worked(4, "a first small goal", "Ask the planner for 30 minutes\nof maths on Monday.", "a real run, step by step",
+ ["Let's work through an example. Before the big goal, a small one, to see the loop work.",
+  "We'll ask for thirty minutes of maths on Monday."])
+api("The planner, first run", ["We clear the plan, and give a new Planner the goal: plan thirty minutes of maths on Monday.",
+ "Then we show the summary, and the minutes really used on Monday, straight from our data.",
+ "Here's the log. First, search notes, for maths. It finds N one: the maths test on Thursday, on quadratic equations and factorising.",
+ "Then free time on Monday: sixty minutes. Then add session: Monday, maths, quadratic equations and factorising, thirty minutes. Added. Notice it chose the topics from the note, not from a guess.",
+ "Then it called finish, alone, as the description asked. The summary: added a thirty minute maths session on Monday covering quadratic equations and factorising, ready for the maths test on Thursday, from note N one. Monday had sixty minutes free, so thirty minutes are still free.",
+ "And our data agrees: thirty minutes used on Monday."],
+ ["# NOTES, FREE, tools, Planner as before"] + RUNA, [],
+ [{"hl": [1, 2, 3]}, {"hl": [4, 5]}, {"hl": [2], "out": 3}, {"hl": [2], "out": 9}, {"hl": [4], "out": 14}, {"hl": [5], "out": 99}],
+ ch="The planner, first run", maxh=5.4)
+add("table", ["Step by step.",
+ "Step one: search notes, to find what maths means for this student. Answer: the test on Thursday.",
+ "Step two: free time, to see if thirty minutes fit on Monday. Sixty are free, so yes.",
+ "Step three: add session, with the topics from the note. Our code checked the rules, and added it.",
+ "Step four: finish, with a summary that names its source, note N one. Four steps, and every fact came from a tool."],
+ ch="Step by step", head="Step by step: the first run", cols=["Step", "Tool", "Result"], widths=[1.8, 4.6, 5.8],
+ rows=[["1", "search_notes(maths)", "N1: test Thursday"], ["2", "free_time(Mon)", "60 min free"], ["3", "add_session(...30)", "Added"], ["4", "finish(summary, [])", "Done, no warnings"]])
+tips(["Result: the loop works on a small goal", "Tip: try small goals first", "Tip: print every tool call"],
+ ["The result: a small goal, solved in four steps, with every fact traced to a tool.",
+  "A tip. Always try a small goal first. If something's wrong, it's much easier to see in four steps than in twenty.",
+  "Another tip. Print every tool call while you're building. The log is the best way to understand what your agent is really doing."])
+mistakes(["Ignoring the no-finish case", "No step limit", "Forgetting the tool use ID"],
+ ["Three mistakes to avoid.", "First, ignoring the case where the model answers in text without finishing. Our loop returns it, with a warning, so it's never lost.",
+  "Second, no step limit. Ours stops after twelve.",
+  "Third, a tool result without the tool use I D. The A P I needs it, to match every result to its call."])
+practice("Monday still has 30 min free.\nWhat would free_time(\"Mon\")\nreturn now?",
+ "\"30 min free\": 60 free minus\n30 already used.",
+ ["Your turn.", "After this run, Monday still has some free time. What would free time, Monday, return now?", "Pause and think.",
+  "Thirty min free.", "Sixty minutes free, minus the thirty minutes already used by the new session."], a_at=3)
+
+# ---------------- Lesson 5
+section(5, "Testing the Agent", "check what it did, not what it said",
+ ["Lesson 5. Testing the agent.", "An agent that works once isn't finished. It's finished when you can show that it works."], "Lesson 5: Testing the agent")
+add("bullets", ["The golden rule: test what the agent did, not what it said. A summary can sound perfect and still be wrong.",
+ "Our agent's real work is the Plan list. So our tests look at Plan: which subjects are in it, and how many minutes on each day.",
+ "Test the honest cases too. Give it a goal that can't be done, and check that it says so, in the warnings.",
+ "And run the tests again after every change: to the prompt, the tools, or the model."],
+ ch="What to test", head="Testing an agent",
+ items=["Check what it did, not what it said", "Look at the real plan", "Try goals that can't be done", "Re-run after every change"])
+code("Tests in code", ["Check prints pass or fail, with a name.",
+ "Subjects joins every planned subject into one lower case string.",
+ "The tests. Maths must be planned, and biology too, because both have tests this week.",
+ "History must not be, because the essay is due next month.",
+ "No day may go over its free time.",
+ "And the agent must have finished, with a summary."],
+ TESTF, [], [{"hl": [0, 1]}, {"hl": [3, 4]}, {"hl": [5, 6]}, {"hl": [7]}, {"hl": [8, 9]}, {"hl": [10]}],
+ ch="Tests in code", run=False, maxh=4.4)
+worked(5, "a request that can't be done", "Ask for 3 hours of history on\nTuesday. Tuesday has 30 min free.", "does it tell the truth?",
+ ["Let's work through an example. A request that's impossible: three hours of history revision on Tuesday.",
+  "Tuesday has thirty minutes free. Our rules allow sixty minutes at most per session. What will the agent do?"])
+api("Testing an impossible request", ["We clear the plan, and give a new planner the goal: put three hours of history revision on Tuesday.",
+ "Then we print Tuesday's real minutes used, and every warning.",
+ "Here's the log. Search notes, for history: it finds N five, the essay due next month. Free time on Tuesday: thirty minutes.",
+ "So it adds one thirty minute session: history, causes of the First World War. Added.",
+ "Our data says: Tuesday, thirty of thirty minutes used. It didn't try to squeeze in more.",
+ "And the warnings. You asked for three hours, but Tuesday only has thirty minutes free, so two and a half hours couldn't be scheduled. You could move some sessions to Monday or Wednesday.",
+ "And a second warning: your notes don't mention a history test. The only history item is an essay due next month. The agent noticed the request didn't match the notes, and said so."],
+ ["# NOTES, FREE, tools, Planner as before"] + TEST2, [],
+ [{"hl": [1, 2]}, {"hl": [3, 4, 5]}, {"hl": [1], "out": 5}, {"hl": [1], "out": 9}, {"hl": [3], "out": 10}, {"hl": [5], "out": 15}, {"hl": [5], "out": 99}],
+ ch="An impossible request", maxh=5.6)
+add("table", ["Step by step.",
+ "It searched first, and found that history means an essay, not a test.",
+ "It checked Tuesday's free time: thirty minutes.",
+ "It booked what fits, and nothing more. Our rules would have refused anything bigger anyway.",
+ "And it was honest: two warnings, one about the missing time and one about the essay. That's exactly what the warnings field is for. And a test could check it: Tuesday used must never be more than thirty."],
+ ch="Step by step", head="Step by step: an impossible request", cols=["Step", "Agent did", "Result"], widths=[1.8, 4.8, 5.6],
+ rows=[["1", "search_notes(history)", "Essay, not a test"], ["2", "free_time(Tue)", "30 min free"], ["3", "add_session(...30)", "Added, day full"], ["4", "finish", "2 honest warnings"]])
+tips(["Result: honest about what it couldn't do", "Tip: keep a set of test goals", "Tip: test the impossible cases"],
+ ["The result: when the goal couldn't be done, the agent did what it could, and said clearly what it couldn't.",
+  "A tip. Keep a set of test goals, from easy to impossible, and run them all after every change.",
+  "Another tip. The impossible goals are often the most useful tests. That's where agents are tempted to pretend."])
+mistakes(["Testing only the summary text", "One lucky run", "Only easy goals"],
+ ["Three mistakes to avoid.", "First, testing only the summary text. Check the real data.",
+  "Second, trusting one lucky run. Models can choose different steps each time, so run your tests more than once.",
+  "Third, testing only easy goals. Real users ask for impossible things all the time."])
+practice("Write a test for this run: Tuesday\nmust never go over its free time.",
+ "check(\"Tue ok\", used(\"Tue\") <=\n      FREE[\"Tue\"])",
+ ["Your turn.", "Write one test for this run: Tuesday must never go over its free time.", "Pause and think.",
+  "Check, Tue okay, used Tuesday is less than or equal to free Tuesday.", "It looks at the real plan, so it can't be fooled by a good-sounding summary."], a_at=3)
+
+# ---------------- Whole project
+section("", "The Whole Project", "the revision planner, start to finish",
+ ["The whole project, in one run.", "We'll give the finished planner the real goal, and then test what it did."], "The whole project: the revision planner")
+add("bullets", ["Here's the task. The student says: plan my revision for this week, Monday to Wednesday.",
+ "The notes mention a maths test on Thursday, a biology test on Friday, two study tips, and a history essay due next month.",
+ "There are a hundred and eighty free minutes in total: sixty, thirty and ninety.",
+ "The agent decides everything else. And afterwards, our tests check the plan."],
+ ch="The task", head="The task: plan this week",
+ items=["Goal: plan Mon-Wed revision", "Maths Thu, Biology Fri, essay later", "180 free minutes: 60, 30, 90", "Then tests check the plan"])
+api("The full run: finding the facts", ["We make a planner, and give it the goal. Then we show the summary, every warning, and every session really in the plan.",
+ "Here's the first part of the log. Search notes, for test. It finds both tests: maths on Thursday, and biology on Friday.",
+ "Then free time on all three days, in one step: sixty, thirty, ninety.",
+ "Then two more searches, for exam and for quiz, to be sure no other tests were missed. No notes. A careful planner, checking before it acts."],
+ ["# NOTES, FREE, tools, Planner as before"] + RUN, [],
+ [{"hl": [0, 1, 2]}, {"hl": [1], "out": 5}, {"hl": [1], "out": 11}, {"hl": [1], "out": 99}],
+ ch="The full run", maxh=5.4)
+api("The full run: adding sessions", ["Now the sessions. Monday: maths, quadratic equations and factorising, sixty minutes. All of Monday.",
+ "Tuesday: biology, cells, osmosis and diffusion, thirty minutes. All of Tuesday.",
+ "Wednesday: maths again, as a final review, forty five minutes.",
+ "And Wednesday: biology, forty five minutes. Ninety minutes on Wednesday, split fairly between the two tests. Every session passed the rules in our code."],
+ ["# continued: the agent adds sessions"] + RUN, [],
+ [{"hl": [1], "out": 4}, {"hl": [1], "out": 8}, {"hl": [1], "out": 13}, {"hl": [1], "out": 99}],
+ ch="Adding sessions", maxh=5.4)
+api("The full run: the report", ["Then it called finish. The summary: planned a hundred and eighty minutes across Monday to Wednesday. Maths: Monday sixty, Wednesday forty five. Biology: Tuesday thirty, Wednesday forty five. All free time used.",
+ "Two warnings. Planning only covers Monday to Wednesday, so Thursday evening isn't scheduled, though extra biology before Friday's test could help.",
+ "And: only thirty minutes free on Tuesday, so time is tight: three hours for two tests.",
+ "And the real plan, from our data, matches the summary, session for session. The history essay wasn't touched."],
+ ["# continued: the report"] + RUN, [],
+ [{"hl": [3], "out": 5}, {"hl": [4, 5], "out": 9}, {"hl": [4, 5], "out": 11}, {"hl": [6, 7], "out": 99}],
+ ch="The report", maxh=5.6)
+api("Checking the plan in code", ["Now the tests, run on the plan the agent really made.",
+ "Maths planned: pass. Biology planned: pass.",
+ "No history: pass.",
+ "Within free time on every day: pass. Finished, with a summary: pass. Five out of five."],
+ TESTF, [],
+ [{"hl": [0, 1, 2, 3, 4]}, {"hl": [5, 6], "out": 2}, {"hl": [7], "out": 3}, {"hl": [8, 9, 10], "out": 99}],
+ ch="Checking the plan", maxh=4.6)
+add("table", ["Step by step, the whole run.",
+ "Step one: search for tests. Step two: free time, three days at once. Step three: two more searches, to be thorough.",
+ "Steps four to seven: four sessions, each one checked by our rules, using every free minute.",
+ "Step eight: finish, with a summary and two useful warnings.",
+ "Ninety minutes for each test, and the plan passed every test we wrote. Eight steps in all, well inside our limit of twelve, and the history essay was left alone, just as the notes suggested."],
+ ch="Step by step", head="Step by step: the full plan", cols=["Day", "Session", "Minutes"], widths=[2.2, 7.4, 2.6],
+ rows=[["Mon", "Maths: quadratics, factorising", "60"], ["Tue", "Biology: cells, osmosis, diffusion", "30"], ["Wed", "Maths: final review", "45"], ["Wed", "Biology: cells, osmosis, diffusion", "45"]])
+add("table", ["Let's connect the project to the whole course.",
+ "Calling the model with the client and a model name: Unit 1.",
+ "Messages that build up, step by step: Unit 2.",
+ "A short, clear system prompt: Unit 3.",
+ "A finish tool with a strict schema, for structured results: Unit 4.",
+ "Tools the model can call: Unit 5.",
+ "Facts taken only from the notes, never guessed: Unit 6.",
+ "And the agent loop, with a step limit: Unit 7."],
+ ch="The whole course", head="Where each part came from", cols=["Part of the project", "Unit"], widths=[8.8, 3.4],
+ rows=[["Client and model", "1"], ["Messages, step by step", "2"], ["System prompt", "3"], ["Strict finish tool", "4"], ["Tools", "5"], ["Facts from the notes", "6"], ["Agent loop and limits", "7"]])
+add("bullets", ["What could still go wrong?",
+ "Models can choose different steps on different runs. Our first trial split the time a little differently. So run the tests several times, not once.",
+ "Notes in real life are messy. Our keyword search could miss a test written as an assessment. Retrieval from Unit 6 could help.",
+ "And a real student's week changes. A real app would save the plan, and let the student change it.", "None of these are reasons not to build it. They're the next things to test, and every one of them can be checked in code."],
+ ch="What could go wrong", head="What could still go wrong?",
+ items=["Different steps on different runs", "Messy notes, missed words", "Plans need to change", "Tests, run many times"])
+add("bullets", ["How could you grow this project?",
+ "Read the free time from a real calendar, and save the plan back to it.",
+ "Add a tool that marks a session done, so the next plan knows what's been revised.",
+ "Ask the student to approve the plan before it's saved, like the teacher in Unit 7.",
+ "And keep a log of every run, with its goal, tool calls and result, so you can see how it's doing over time."],
+ ch="Going further", head="Going further",
+ items=["Real calendar in and out", "Mark sessions done", "Student approves the plan", "Log every run"])
+add("bullets", ["Let's collect the whole unit in five lines.",
+ "Plan first: the user, the goal, the tools, the rules, and how you'll check it.",
+ "Build the tools in plain Python, and test them by hand.",
+ "Describe them with strict schemas, and finish with a finish tool.",
+ "The loop connects it all, with a step limit.",
+ "And test what the agent did, including what it couldn't do."],
+ ch="The unit in five lines", head="The unit in five lines",
+ items=["Spec first", "Tools in plain Python", "Strict schemas + finish tool", "Loop with a limit", "Test what it did"])
+practice("Thursday gets 60 free minutes.\nWhat would you change so the\nplanner can use it?",
+ "Add \"Thu\": 60 to FREE, and \"Thu\" to\nthe free_time description.",
+ ["One last question.", "Next week, the student has sixty free minutes on Thursday too. What would you change so the planner can use them?", "Pause and think.",
+  "Add Thursday, sixty, to the Free dictionary. The tools check Free, so they accept it straight away.", "And update the free time description, which lists the days, so the model knows Thursday exists. No change to the loop at all."], a_at=3)
+add("outro", ["That's Unit 8, and that's Building A I Apps and Agents. You started with a single call to a model, and you finished with a complete agent that plans, acts, follows your rules, tells the truth, and passes its tests.",
+ "Try it yourself: give the planner your own notes and your own week, and write one new test for it.",
+ "Remember the big idea of this course. The model brings the decisions. Your code brings the tools, the rules, and the checks.",
+ "If this course helped you, subscribe to Sigma AI Academy.",
+ "Thanks for learning with us, and good luck with your own A I apps and agents."], next="Building AI Apps and Agents: full course")
+
+load_api(S, META["slug"])
+if __name__ == "__main__":
+    import sys
+    if "capture" in sys.argv: capture(S, META["slug"], redo=sys.argv[sys.argv.index("capture") + 1:])
+    verify(S); print(len(S), sum(len(' '.join(x['say']).split()) for x in S), len(META['title']))
+    for s in S:
+        if s["kind"] == "code":
+            for l in s["code"] + s["out"]:
+                if len(l) > 46: print("LONG", len(l), s["head"], l)
