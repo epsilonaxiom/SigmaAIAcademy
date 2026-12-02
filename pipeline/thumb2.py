@@ -90,11 +90,20 @@ def art_scale(d):      # balance scale
         d.chord([P(x - 95, y + 110), P(x + 95, y + 230)], 0, 180, fill=col)
     dot(d, 970, 180, 24, YE)
 
+CODE = {
+ "var": [[("name ", WH), ("= ", PK), ('"Ada"', GR)], [("age ", WH), ("= ", PK), ("16", YE)], [("print", CY), ("(name, age)", WH)]],
+ "loop": [[("for ", VI), ("i ", WH), ("in ", VI), ("range", CY), ("(3):", WH)], [("  if ", VI), ("i > 1:", WH)], [("    print", CY), ("(i)", WH)]],
+ "func": [[("def ", VI), ("add", YE), ("(a, b):", WH)], [("  return ", VI), ("a + b", WH)], [("add", YE), ("(2, 3)", WH)]],
+ "app": [[("reply ", WH), ("= ", PK), ("ask", YE), ("(", WH)], [('  "Hi, AI!"', GR)], [(")", WH)], [("print", CY), ("(reply)", WH)]],
+}
+def art_code_var(d): art_code(d, CODE["var"])
+def art_code_loop(d): art_code(d, CODE["loop"])
+def art_code_func(d): art_code(d, CODE["func"])
+def art_code_app(d): art_code(d, CODE["app"])
 def art_code(d, lines=None):   # code editor window
     box(d, 720, 150, 1230, 610, CY, fill=(14, 20, 44), w=8, r=28)
     for k, c in enumerate((PK, YE, GR)): dot(d, 760 + k * 40, 190, 12, c)
-    L = lines or [("def ", VI), ("learn", YE), ("(data):", WH)]
-    rows = [[("def ", VI), ("learn", YE), ("(data):", WH)], [("  for ", VI), ("x ", WH), ("in ", VI), ("data:", WH)], [("    w ", WH), ("-= ", PK), ("lr", CY), ("*g", WH)], [("  return ", VI), ("w", YE)]]
+    rows = lines or [[("def ", VI), ("learn", YE), ("(data):", WH)], [("  for ", VI), ("x ", WH), ("in ", VI), ("data:", WH)], [("    w ", WH), ("-= ", PK), ("lr", CY), ("*g", WH)], [("  return ", VI), ("w", YE)]]
     for r_, row in enumerate(rows):
         x = 760; y = 270 + r_ * 80
         for t, c in row:
@@ -118,14 +127,13 @@ def art_vectors(d):
     for (x, y), c in (((1150, 230), YE), ((1180, 470), CY), ((900, 170), PK)):
         line(d, [(760, 600), (x, y)], c, 14); dot(d, x, y, 22, c)
     d.arc([P(860, 470), P(1000, 610)], 300, 350, fill=WH, width=6 * S)
-def art_descent(d):   # loss curve with ball rolling down
-    pts = [(x, 600 - 0.0042 * (x - 1000) ** 2 * -1 - 0) for x in range(0)]
-    pts = [(x, 240 + 0.0037 * (x - 990) ** 2 * 1.0) for x in range(730, 1240, 10)]
-    pts = [(x, min(640, 610 - (380 - 0.0058 * (x - 990) ** 2))) for x in range(730, 1240, 10)]
-    line(d, pts, CY, 12)
-    for k, x in enumerate((780, 860, 930)):
-        y = min(640, 610 - (380 - 0.0058 * (x - 990) ** 2)) - 34; dot(d, x, y, 28 if k == 2 else 18, YE if k == 2 else (150, 140, 60))
-    dot(d, 990, 196, 14, GR); txt(d, 990, 150, "min", 40, GR)
+def art_descent(d):   # loss valley, ball rolling down to the minimum
+    yv = lambda x: 600 - min(400, 0.0058 * (x - 1000) ** 2)
+    line(d, [(x, yv(x)) for x in range(740, 1250, 8)], CY, 12)
+    for k, x in enumerate((770, 840, 900)):
+        dot(d, x, yv(x) - (32 if k == 2 else 22), 32 if k == 2 else 18, YE if k == 2 else (150, 140, 60))
+    line(d, [(935, yv(935) - 60), (975, yv(975) - 40)], YE, 8)
+    dot(d, 1000, 600, 14, GR); txt(d, 1000, 645, "min loss", 36, GR)
 def art_bell(d):
     pts = [(x, 600 - 400 * math.exp(-((x - 975) / 120) ** 2 / 2)) for x in range(730, 1230, 6)]
     d.polygon([P(*p) for p in pts] + [P(1224, 600), P(730, 600)], fill=(40, 60, 130))
@@ -141,9 +149,9 @@ def art_confusion(d):
         d.rounded_rectangle([P(x0, y0), P(x0 + 200, y0 + 200)], radius=24 * S, fill=c); txt(d, x0 + 100, y0 + 100, t, 80, BG, BLACK)
 def art_overfit(d):
     rnd = random.Random(5); xs = list(range(760, 1220, 46))
-    ys = [430 - 0.6 * (x - 760) * 0.4 + rnd.uniform(-60, 60) for x in xs]
+    ys = [560 - 0.55 * (x - 760) + rnd.uniform(-90, 90) for x in xs]
     line(d, [(x, y) for x, y in zip(xs, ys)], PK, 8)
-    line(d, [(740, 450), (1220, 330)], YE, 14)
+    line(d, [(740, 570), (1220, 310)], YE, 14)
     for x, y in zip(xs, ys): dot(d, x, y, 16, CY)
 def art_dtree(d):
     box(d, 880, 150, 1080, 230, YE, fill=(60, 55, 20), w=6, r=20); txt(d, 980, 190, "x < 3?", 40, YE)
@@ -178,8 +186,8 @@ def art_dial(d):     # temperature dial
     line(d, [(980, 420), (1110, 290)], YE, 14); dot(d, 980, 420, 30, YE)
     txt(d, 980, 530, "T = 0.7", 64, WH, BLACK)
 def art_loop(d):     # agent loop
-    d.arc([P(770, 170), P(1190, 590)], 200, 340, fill=CY, width=16 * S); d.arc([P(770, 170), P(1190, 590)], 20, 160, fill=VI, width=16 * S)
-    for (x, y), t, c in (((980, 170), "THINK", YE), ((1190, 380), "ACT", PK), ((980, 590), "OBSERVE", GR), ((770, 380), "", CY)):
+    d.arc([P(750, 170), P(1150, 590)], 200, 340, fill=CY, width=16 * S); d.arc([P(750, 170), P(1150, 590)], 20, 160, fill=VI, width=16 * S)
+    for (x, y), t, c in (((950, 170), "THINK", YE), ((1110, 380), "ACT", PK), ((950, 590), "OBSERVE", GR), ((750, 380), "", CY)):
         if t: d.rounded_rectangle([P(x - 120, y - 40), P(x + 120, y + 40)], radius=20 * S, fill=c); txt(d, x, y, t, 38, BG, BLACK)
 def art_docs(d):
     for k in range(3):
@@ -188,8 +196,8 @@ def art_docs(d):
     for r_ in range(6): line(d, [(840, 300 + r_ * 45), (1060, 300 + r_ * 45)], (150, 160, 200), 8)
     d.ellipse([P(1010, 360), P(1180, 530)], outline=YE, width=16 * S); line(d, [(1160, 510), (1230, 590)], YE, 22)
 def art_braces(d):
-    txt(d, 975, 390, "{ }", 300, YE, BLACK)
-    for k, (t, c) in enumerate((('"name"', CY), ('"score"', PK))): txt(d, 975, 330 + k * 90, t, 44, c)
+    txt(d, 790, 380, "{", 320, YE, BLACK); txt(d, 1170, 380, "}", 320, YE, BLACK)
+    for k, (t, c) in enumerate((('"name": "Ada"', CY), ('"score": 92', PK))): txt(d, 980, 330 + k * 90, t, 40, c)
 def art_tool(d):     # function call / wrench
     box(d, 730, 230, 1010, 520, CY, fill=(14, 40, 60), w=8, r=30); txt(d, 870, 375, "f(x)", 100, CY, BLACK)
     line(d, [(1020, 375), (1100, 375)], YE, 10)
