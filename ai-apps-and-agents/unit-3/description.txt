@@ -1,0 +1,84 @@
+Write prompts that give reliable results inside a program. In this unit you see, with real replies from Claude, how much the wording of a prompt changes what comes back. Turn a vague request into a specific one with an audience, a length and a format, add context and the reason behind a rule, and show the model examples so that it copies a pattern exactly. Then separate instructions from data with XML tags, which also protects your app from text that tries to give the model new orders, and ask for a fixed answer line that your code can read. Every lesson is followed by a step-by-step worked example with a results table, tips and a practice question, and the video ends with one complete program, a review analyzer that sorts customer reviews and counts the results. Every program shown was run against the real API, and the replies on screen are real replies.
+
+Course: Building AI Apps and Agents · Unit 3: Prompt Engineering for Apps
+Previous: Building AI Apps and Agents, Unit 2: Conversations and System Prompts
+Next: Building AI Apps and Agents, Unit 4: Structured Output: Data, Not Just Text
+
+0:00 Introduction
+0:50 Lesson 1: Clear and specific
+1:28 The checklist
+1:44 Where instructions go
+2:17 Worked example: vague versus specific
+2:27 The review
+2:43 The vague prompt
+3:07 The specific prompt
+3:34 Step by step
+3:57 Result and tips
+4:14 Common mistakes
+4:31 Your turn
+4:49 Lesson 2: Context and the reason why
+5:26 Useful context
+5:53 Worked example: a rule with a reason
+6:06 Without the reason
+6:26 With the reason
+6:52 Step by step
+7:09 Result and tips
+7:23 Common mistakes
+7:44 Your turn
+8:03 Lesson 3: Showing examples
+8:40 Choosing examples
+9:11 Worked example: labeling support tickets
+9:22 No examples
+9:57 Three examples
+10:26 Step by step
+10:44 Result and tips
+11:01 Common mistakes
+11:22 Your turn
+11:38 Lesson 4: Instructions vs data
+11:49 Two kinds of text
+12:23 Outside text
+12:55 Worked example: a review that gives orders
+13:06 No fence
+13:35 Inside tags
+13:55 Step by step
+14:22 Result and tips
+14:39 Common mistakes
+14:56 Your turn
+15:12 Lesson 5: A format your code can read
+15:23 Answer lines
+15:52 Marking the answer
+16:20 Worked example: a word problem with an answer line
+16:33 Reading the answer line
+17:02 Step by step
+17:20 Result and tips
+17:33 Common mistakes
+17:55 Your turn
+18:17 The whole unit: a review analyzer
+18:29 The task
+18:52 The review analyzer
+19:27 The review analyzer: a run
+20:16 Where each part came from
+20:39 Testing prompts
+21:05 Testing the labeler
+21:42 Step by step
+22:10 When a test fails
+22:41 Prompts are code
+23:10 Your turn
+23:34 Going further
+24:00 A prompt checklist
+24:31 The unit in five lines
+24:51 Your turn
+
+Building AI Apps and Agents, the complete course (8 units):
+• Unit 1: Your First AI App: Calling a Model
+• Unit 2: Conversations and System Prompts
+▶ Unit 3: Prompt Engineering for Apps  (you are here)
+• Unit 4: Structured Output: Data, Not Just Text
+• Unit 5: Tool Use: Letting the Model Call Functions
+• Unit 6: Retrieval: Answering from Your Documents
+• Unit 7: Building an Agent: The Agent Loop
+• Unit 8: A Complete AI Agent Project
+Follow the whole course in order in the "Building AI Apps and Agents (Full Course)" playlist.
+
+Sigma AI Academy teaches artificial intelligence from the ground up: what AI is, how machine learning and neural networks work, large language models, and how to build with AI.
+#AI #PromptEngineering #ClaudeAPI
