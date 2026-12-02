@@ -1,0 +1,2413 @@
+1
+00:00:00,000 --> 00:00:02,048
+Welcome to Sigma AI Academy.
+
+2
+00:00:02,498 --> 00:00:07,383
+This is Large Language Models, Unit 8: a
+complete language model project.
+
+3
+00:00:07,833 --> 00:00:12,542
+This is the last unit of the course. You
+already have every piece: tokens, the
+
+4
+00:00:12,542 --> 00:00:17,190
+transformer, training, sampling. Now
+you'll put them together, in the order a
+
+5
+00:00:17,190 --> 00:00:21,657
+real project follows, from a messy raw
+text to a tested model that writes.
+
+6
+00:00:22,107 --> 00:00:24,113
+First, the goal, the data and the measure.
+
+7
+00:00:24,563 --> 00:00:25,587
+Then a baseline.
+
+8
+00:00:26,037 --> 00:00:26,954
+Then the model.
+
+9
+00:00:27,404 --> 00:00:28,556
+Choosing how it writes.
+
+10
+00:00:29,006 --> 00:00:31,161
+And finally: test, inspect and use.
+
+11
+00:00:31,611 --> 00:00:35,557
+After each lesson, we work through an
+example together, step by step.
+
+12
+00:00:36,707 --> 00:00:38,606
+Here is the path of the whole project.
+
+13
+00:00:39,056 --> 00:00:41,744
+We start with raw text, and we clean and
+split it.
+
+14
+00:00:42,194 --> 00:00:45,501
+We build a simple baseline, so that we
+have a number to beat.
+
+15
+00:00:45,951 --> 00:00:49,215
+We train the real model, and choose
+between a few versions.
+
+16
+00:00:49,665 --> 00:00:51,777
+And we test it once, and put it to use.
+
+17
+00:00:52,227 --> 00:00:57,598
+Notice how little of this path is about
+the network itself. Most of a real project
+
+18
+00:00:57,598 --> 00:01:02,445
+is data, measurement and careful choices.
+That is what this unit is about.
+
+19
+00:01:03,595 --> 00:01:05,707
+Lesson 1. Goal, data and measure.
+
+20
+00:01:06,157 --> 00:01:10,950
+Before you train anything, decide what you
+want, look at your data, and decide how
+
+21
+00:01:10,950 --> 00:01:13,112
+you will know that the model is good.
+
+22
+00:01:14,262 --> 00:01:18,866
+Here is our goal. We have a text of short
+recipe lines, and we want a model that
+
+23
+00:01:18,866 --> 00:01:19,787
+writes new ones.
+
+24
+00:01:20,237 --> 00:01:23,928
+The lines must be correct. A soup is
+boiled. It is not baked.
+
+25
+00:01:24,378 --> 00:01:28,749
+They must be new. A model that only
+repeats its training text has learned
+
+26
+00:01:28,749 --> 00:01:29,647
+nothing useful.
+
+27
+00:01:30,097 --> 00:01:34,748
+And they must be varied. One good line,
+written a thousand times, is not a writer.
+
+28
+00:01:35,198 --> 00:01:39,567
+Three words, then: correct, new and
+varied. Each of them will become a number
+
+29
+00:01:39,567 --> 00:01:40,702
+that we can measure.
+
+30
+00:01:41,852 --> 00:01:46,111
+A real project starts with a file of text
+that somebody collected. To keep this
+
+31
+00:01:46,111 --> 00:01:50,370
+course self-contained, a small program
+will write our raw text instead. Here is
+
+32
+00:01:50,370 --> 00:01:54,790
+the little world it describes. Six dishes,
+and each one is cooked in one way. Soup
+
+33
+00:01:54,790 --> 00:01:58,833
+and stew are boiled. Cake and bread are
+baked. Salad and jelly are chilled.
+
+34
+00:01:59,283 --> 00:02:04,337
+Each dish has five ingredients. Notice
+that some are shared. Onions go into soup
+
+35
+00:02:04,337 --> 00:02:09,328
+and into stew. Sugar goes into cake and
+into jelly. So an ingredient alone does
+
+36
+00:02:09,328 --> 00:02:10,718
+not tell you the dish.
+
+37
+00:02:11,168 --> 00:02:13,813
+This line turns each string into a list of
+words.
+
+38
+00:02:14,263 --> 00:02:17,015
+And there are two verbs, and three ways to
+end a line.
+
+39
+00:02:18,165 --> 00:02:21,323
+The function messy writes one raw line. It
+picks a dish,
+
+40
+00:02:21,773 --> 00:02:25,037
+two different ingredients of that dish, a
+verb and an ending.
+
+41
+00:02:25,487 --> 00:02:30,572
+And it builds the line. For example: soup,
+mix peas and corn, boil well. The cooking
+
+42
+00:02:30,572 --> 00:02:32,207
+method comes from the dish.
+
+43
+00:02:32,657 --> 00:02:37,777
+Then it adds the kind of mess that real
+text has. One line in five starts with a
+
+44
+00:02:37,777 --> 00:02:38,737
+capital letter.
+
+45
+00:02:39,187 --> 00:02:41,725
+And one in ten has extra spaces around it.
+
+46
+00:02:42,875 --> 00:02:45,457
+Now the raw text. Six hundred messy lines,
+
+47
+00:02:45,907 --> 00:02:48,317
+with an empty line after every
+twenty-five,
+
+48
+00:02:48,767 --> 00:02:50,410
+joined into one long string.
+
+49
+00:02:50,860 --> 00:02:53,143
+It has about twenty-four thousand
+characters.
+
+50
+00:02:53,593 --> 00:02:58,651
+Always look at your raw data. Here are the
+first six lines. An empty line. A normal
+
+51
+00:02:58,651 --> 00:03:03,465
+line. Two lines with capital letters.
+Another normal line. And the last one has
+
+52
+00:03:03,465 --> 00:03:08,340
+spaces at both ends. From here on, we
+forget how the text was made. It is simply
+
+53
+00:03:08,340 --> 00:03:09,742
+the file we were given.
+
+54
+00:03:10,892 --> 00:03:15,812
+Let's work through an example. We'll clean
+the raw text, and split it into training,
+
+55
+00:03:15,812 --> 00:03:17,335
+validation and test lines.
+
+56
+00:03:17,785 --> 00:03:21,134
+And we'll write the function that checks
+whether one line is correct.
+
+57
+00:03:22,284 --> 00:03:27,250
+Cleaning. Split the raw text into lines.
+Strip the spaces from each one, and make
+
+58
+00:03:27,250 --> 00:03:28,108
+it lower case.
+
+59
+00:03:28,558 --> 00:03:29,859
+Drop the empty lines.
+
+60
+00:03:30,309 --> 00:03:31,867
+Six hundred lines are left.
+
+61
+00:03:32,317 --> 00:03:37,124
+Now the step that is easy to forget:
+remove the duplicates. A set keeps each
+
+62
+00:03:37,124 --> 00:03:37,757
+line once.
+
+63
+00:03:38,207 --> 00:03:42,457
+Four hundred and seven different lines.
+One hundred and ninety-three were repeats.
+
+64
+00:03:42,457 --> 00:03:46,864
+Why does that matter? Because we are about
+to split the lines into training and test.
+
+65
+00:03:46,864 --> 00:03:50,907
+If the same line lands in both, the test
+asks the model about something it has
+
+66
+00:03:50,907 --> 00:03:54,847
+already seen, and the score looks better
+than it is. That is called leakage.
+
+67
+00:03:55,997 --> 00:04:00,662
+Now the split. Shuffle the lines, with a
+fixed seed, so that the split is the same
+
+68
+00:04:00,662 --> 00:04:01,287
+every time.
+
+69
+00:04:01,737 --> 00:04:06,175
+Eighty percent will be for training, ten
+for validation, and ten for the test.
+
+70
+00:04:06,625 --> 00:04:07,926
+Cut the list in three.
+
+71
+00:04:08,376 --> 00:04:13,155
+Three hundred and twenty-five lines for
+training, forty-one for validation, and
+
+72
+00:04:13,155 --> 00:04:17,934
+forty-one for the test. We split whole
+lines, not characters, so no line is cut
+
+73
+00:04:17,934 --> 00:04:21,261
+in the middle, and no test line is in the
+training set.
+
+74
+00:04:22,411 --> 00:04:27,357
+Tokens. As in Unit 5, one token is one
+character. The vocabulary is every
+
+75
+00:04:27,357 --> 00:04:30,134
+character that appears in the clean text.
+
+76
+00:04:30,584 --> 00:04:33,763
+The dictionary stoi gives each character
+its id.
+
+77
+00:04:34,213 --> 00:04:39,697
+Encode joins a list of lines, with a new
+line after each, and returns the ids as a
+
+78
+00:04:39,697 --> 00:04:40,165
+tensor.
+
+79
+00:04:40,615 --> 00:04:41,980
+We encode the three parts.
+
+80
+00:04:42,430 --> 00:04:47,277
+Twenty-nine characters in the vocabulary.
+About thirteen thousand tokens for
+
+81
+00:04:47,277 --> 00:04:52,443
+training, and about sixteen hundred each
+for validation and test. That is a small
+
+82
+00:04:52,443 --> 00:04:54,803
+text. It will train in half a minute.
+
+83
+00:04:55,953 --> 00:05:00,712
+Now the measure. The loss will tell us how
+well a model predicts. But our goal was
+
+84
+00:05:00,712 --> 00:05:05,529
+correct lines, so we need a function that
+checks a line. This is where knowledge of
+
+85
+00:05:05,529 --> 00:05:10,171
+the subject goes into the project. Check
+removes the punctuation, and splits the
+
+86
+00:05:10,171 --> 00:05:11,100
+line into words.
+
+87
+00:05:11,550 --> 00:05:14,003
+A correct line has exactly seven words.
+
+88
+00:05:14,453 --> 00:05:19,162
+Give them names. Then rebuild the line
+from the words. If the result is not
+
+89
+00:05:19,162 --> 00:05:23,243
+identical to the line, or the dish is
+unknown, the form is wrong.
+
+90
+00:05:23,693 --> 00:05:25,975
+The verb and the ending must be known as
+well.
+
+91
+00:05:26,425 --> 00:05:29,497
+Now the rules. Both ingredients must
+belong to the dish.
+
+92
+00:05:29,947 --> 00:05:31,142
+They must be different.
+
+93
+00:05:31,592 --> 00:05:33,768
+And the method must be the method of the
+dish.
+
+94
+00:05:34,218 --> 00:05:39,276
+If all of that holds, the line is OK.
+Notice that check does not just say yes or
+
+95
+00:05:39,276 --> 00:05:43,647
+no. It names the kind of mistake. That
+will be very useful at the end.
+
+96
+00:05:44,797 --> 00:05:50,229
+Always test a measure before you trust it.
+Here are five lines. The first is correct.
+
+97
+00:05:50,229 --> 00:05:55,405
+The second uses peas twice. The third puts
+milk into a soup. The fourth bakes the
+
+98
+00:05:55,405 --> 00:05:58,408
+soup. And the last is not a recipe line at
+all.
+
+99
+00:05:58,858 --> 00:05:59,797
+Check each one.
+
+100
+00:06:00,247 --> 00:06:04,364
+OK. Twice. Ingredient. Method. Form.
+Exactly as expected.
+
+101
+00:06:04,814 --> 00:06:07,779
+And one more test: how many of our clean
+lines pass?
+
+102
+00:06:08,229 --> 00:06:11,856
+All four hundred and seven. So the data
+and the measure agree.
+
+103
+00:06:13,006 --> 00:06:13,987
+Step by step.
+
+104
+00:06:14,437 --> 00:06:19,152
+The raw text had six hundred lines, with
+capitals, spaces and empty lines.
+
+105
+00:06:19,602 --> 00:06:24,125
+After cleaning and removing duplicates,
+four hundred and seven different lines.
+
+106
+00:06:24,575 --> 00:06:28,756
+Split by line: three hundred and
+twenty-five, forty-one and forty-one.
+
+107
+00:06:29,206 --> 00:06:32,790
+And two measures: the loss, and the check
+function for correct lines.
+
+108
+00:06:33,940 --> 00:06:38,503
+The result: four hundred and seven clean
+lines, split into three hundred and
+
+109
+00:06:38,503 --> 00:06:40,724
+twenty-five, forty-one and forty-one.
+
+110
+00:06:41,174 --> 00:06:46,147
+A tip. Remove duplicates before you split.
+Otherwise the test set leaks into the
+
+111
+00:06:46,147 --> 00:06:46,955
+training set.
+
+112
+00:06:47,405 --> 00:06:52,010
+Another tip. Test your measure on a few
+lines that you wrote yourself, right and
+
+113
+00:06:52,010 --> 00:06:54,083
+wrong, before you use it on a model.
+
+114
+00:06:55,233 --> 00:06:56,555
+Three mistakes to avoid.
+
+115
+00:06:57,005 --> 00:07:00,184
+First, training before you have decided
+what success means.
+
+116
+00:07:00,634 --> 00:07:05,295
+Second, splitting first, and removing
+duplicates later. By then, the leak has
+
+117
+00:07:05,295 --> 00:07:05,839
+happened.
+
+118
+00:07:06,289 --> 00:07:11,464
+Third, trusting the loss alone. A low loss
+does not guarantee correct lines, as we'll
+
+119
+00:07:11,464 --> 00:07:11,708
+see.
+
+120
+00:07:12,858 --> 00:07:13,647
+Your turn.
+
+121
+00:07:14,097 --> 00:07:18,193
+The same line is in the training set and
+in the test set. What goes wrong?
+
+122
+00:07:18,643 --> 00:07:19,582
+Pause and think.
+
+123
+00:07:20,032 --> 00:07:21,525
+The test score is too good.
+
+124
+00:07:21,975 --> 00:07:26,754
+The model is tested on a line that it may
+simply have memorised. That is leakage.
+
+125
+00:07:27,904 --> 00:07:29,397
+Lesson 2. A baseline.
+
+126
+00:07:29,847 --> 00:07:34,548
+A baseline is the simplest model that
+could possibly work. Build it first, and
+
+127
+00:07:34,548 --> 00:07:37,079
+you'll know what your real model is worth.
+
+128
+00:07:38,229 --> 00:07:42,283
+Why build a simple model, when we already
+know how to build a GPT?
+
+129
+00:07:42,733 --> 00:07:47,519
+Because a number means nothing on its own.
+Is a loss of zero point three good?
+
+130
+00:07:47,519 --> 00:07:48,685
+Compared with what?
+
+131
+00:07:49,135 --> 00:07:53,988
+Because it tests the whole pipeline. If
+the data, the measure or the writing
+
+132
+00:07:53,988 --> 00:07:58,777
+function is broken, you find out in
+seconds, not after a long training run.
+
+133
+00:07:59,227 --> 00:08:03,174
+And because sometimes the simple model is
+good enough, and you are finished.
+
+134
+00:08:03,624 --> 00:08:08,705
+Our baseline is the bigram model from Unit
+1: predict the next character from the
+
+135
+00:08:08,705 --> 00:08:10,963
+current character only, by counting.
+
+136
+00:08:12,113 --> 00:08:17,069
+The bigram baseline. C is a table of
+counts, with one row and one column for
+
+137
+00:08:17,069 --> 00:08:22,417
+every character. We start every count at
+one, so that no probability is ever zero.
+
+138
+00:08:22,867 --> 00:08:27,176
+Walk through the training text, and count
+each pair: this character, then that one.
+
+139
+00:08:27,626 --> 00:08:32,687
+Divide each row by its sum. Now row x
+holds the probabilities of the next
+
+140
+00:08:32,687 --> 00:08:34,005
+character, after x.
+
+141
+00:08:34,455 --> 00:08:40,090
+Here is a neat trick. We wrap the table in
+a module with the same interface as our
+
+142
+00:08:40,090 --> 00:08:42,839
+GPT. It has a context length, T, of one.
+
+143
+00:08:43,289 --> 00:08:48,459
+And when it is given ids, it returns
+scores: the logs of the probabilities. So
+
+144
+00:08:48,459 --> 00:08:53,166
+every function that works with the GPT
+will work with the baseline too.
+
+145
+00:08:53,616 --> 00:08:58,501
+Make one, and measure its validation loss
+with the estimate function from Unit 5.
+
+146
+00:08:58,951 --> 00:09:04,513
+One point six five six. For comparison, a
+blind guess among twenty-nine characters
+
+147
+00:09:04,513 --> 00:09:09,533
+would give three point three seven. So
+counting pairs already helps a lot.
+
+148
+00:09:10,683 --> 00:09:15,197
+Now the writing. one_line writes a single
+line, with any model, at a given
+
+149
+00:09:15,197 --> 00:09:17,637
+temperature, and with an optional start.
+
+150
+00:09:18,087 --> 00:09:22,634
+The text begins with the new line
+character, and then the start. The loop
+
+151
+00:09:22,634 --> 00:09:26,621
+runs until the line is sixty characters
+long, as a safety limit.
+
+152
+00:09:27,071 --> 00:09:32,120
+Take the last T characters as the context,
+and ask the model for the scores of the
+
+153
+00:09:32,120 --> 00:09:33,044
+next character.
+
+154
+00:09:33,494 --> 00:09:38,166
+Divide by the temperature, apply softmax,
+and draw one character. That is
+
+155
+00:09:38,166 --> 00:09:40,342
+temperature sampling, from Unit 6.
+
+156
+00:09:40,792 --> 00:09:45,793
+If the model writes a new line, the line
+is finished. Otherwise, add the character
+
+157
+00:09:45,793 --> 00:09:46,403
+and go on.
+
+158
+00:09:46,853 --> 00:09:49,519
+Return the text, without the new line at
+its start.
+
+159
+00:09:49,969 --> 00:09:54,279
+And write simply calls one_line n times,
+and returns the list of lines.
+
+160
+00:09:55,429 --> 00:09:59,631
+Let's work through an example. We'll write
+two hundred lines with the baseline.
+
+161
+00:10:00,081 --> 00:10:04,305
+And we'll count how many are correct, how
+many are different, and how many are new.
+
+162
+00:10:05,455 --> 00:10:10,201
+Report turns our three goals into three
+numbers. Seen is the set of training
+
+163
+00:10:10,201 --> 00:10:10,575
+lines.
+
+164
+00:10:11,025 --> 00:10:15,985
+The function fixes the seed, so that every
+model is judged with the same random
+
+165
+00:10:15,985 --> 00:10:17,617
+draws, and writes n lines.
+
+166
+00:10:18,067 --> 00:10:19,923
+It keeps the lines that pass the check.
+
+167
+00:10:20,373 --> 00:10:23,317
+New are the correct lines that are not in
+the training set.
+
+168
+00:10:23,767 --> 00:10:28,213
+And it returns three numbers: how many
+lines are correct, how many of those are
+
+169
+00:10:28,213 --> 00:10:30,914
+different from each other, and how many
+are new.
+
+170
+00:10:31,364 --> 00:10:36,527
+Now the baseline. Zero, zero, zero. Not a
+single correct line in two hundred.
+
+171
+00:10:36,977 --> 00:10:38,214
+Let's look at three of them.
+
+172
+00:10:38,664 --> 00:10:43,334
+It has learned which letters like to
+follow each other, and nothing more. So
+
+173
+00:10:43,334 --> 00:10:48,435
+here is our starting point: a loss of one
+point six five six, and no correct lines.
+
+174
+00:10:49,585 --> 00:10:50,566
+Step by step.
+
+175
+00:10:51,016 --> 00:10:54,003
+The baseline predicts from one character
+of context.
+
+176
+00:10:54,453 --> 00:10:57,546
+Its validation loss is one point six five
+six.
+
+177
+00:10:57,996 --> 00:11:02,156
+And none of its two hundred lines is
+correct. This is the number to beat.
+
+178
+00:11:03,306 --> 00:11:08,381
+The result: a loss of one point six five
+six, and zero correct lines out of two
+
+179
+00:11:08,381 --> 00:11:08,895
+hundred.
+
+180
+00:11:09,345 --> 00:11:14,085
+A tip. Give every model the same
+interface. Then one write function and one
+
+181
+00:11:14,085 --> 00:11:16,044
+report function serve them all.
+
+182
+00:11:16,494 --> 00:11:21,049
+Another tip. Fix the seed when you compare
+models. Then a difference in the numbers
+
+183
+00:11:21,049 --> 00:11:23,299
+comes from the models, and not from luck.
+
+184
+00:11:24,449 --> 00:11:25,772
+Three mistakes to avoid.
+
+185
+00:11:26,222 --> 00:11:31,261
+First, skipping the baseline. Without it,
+you can't tell whether your model is good,
+
+186
+00:11:31,261 --> 00:11:33,241
+or whether the task is just easy.
+
+187
+00:11:33,691 --> 00:11:37,915
+Second, judging a writer by a single line.
+Write hundreds, and count.
+
+188
+00:11:38,365 --> 00:11:42,845
+Third, using a different measure for every
+model. Then nothing can be compared.
+
+189
+00:11:43,995 --> 00:11:44,784
+Your turn.
+
+190
+00:11:45,234 --> 00:11:50,503
+The baseline's loss is one point six five
+six, and a blind guess gives three point
+
+191
+00:11:50,503 --> 00:11:55,837
+three seven. Why is the baseline so much
+better, when it writes zero correct lines?
+
+192
+00:11:56,287 --> 00:11:57,225
+Pause and think.
+
+193
+00:11:57,675 --> 00:12:01,821
+It knows which letter tends to follow
+which, and that makes each single guess
+
+194
+00:12:01,821 --> 00:12:02,198
+better.
+
+195
+00:12:02,648 --> 00:12:07,614
+But a correct line needs dozens of good
+choices in a row, and a memory of the
+
+196
+00:12:07,614 --> 00:12:11,096
+dish. One character of context is not
+enough for that.
+
+197
+00:12:12,246 --> 00:12:13,611
+Lesson 3. The model.
+
+198
+00:12:14,061 --> 00:12:19,468
+Now we bring in the GPT. We'll train three
+versions, change one thing at a time, and
+
+199
+00:12:19,468 --> 00:12:21,464
+choose with the validation set.
+
+200
+00:12:22,614 --> 00:12:28,235
+The model is the GPT from Unit 5, with the
+same classes and the same fit function.
+
+201
+00:12:28,235 --> 00:12:33,857
+Nothing in that code has to change, and
+that is the point of writing general code.
+
+202
+00:12:34,307 --> 00:12:38,855
+What we can choose is its shape. First,
+the context length: how many characters
+
+203
+00:12:38,855 --> 00:12:40,237
+the model can look back.
+
+204
+00:12:40,687 --> 00:12:44,165
+Second, the width: the size of each vector
+inside the model.
+
+205
+00:12:44,615 --> 00:12:49,056
+We'll change one thing at a time. If you
+change two things at once, and the result
+
+206
+00:12:49,056 --> 00:12:51,548
+improves, you don't know which of them
+helped.
+
+207
+00:12:51,998 --> 00:12:56,966
+And every version is judged on the
+validation set, never on the test set. The
+
+208
+00:12:56,966 --> 00:12:59,934
+test set stays locked away until the very
+end.
+
+209
+00:13:01,084 --> 00:13:06,804
+Our first GPT has a context of sixteen
+characters. Width thirty-two, four heads,
+
+210
+00:13:06,804 --> 00:13:07,591
+two blocks.
+
+211
+00:13:08,041 --> 00:13:12,094
+Train it for two thousand five hundred
+steps, without printing the progress.
+
+212
+00:13:12,544 --> 00:13:18,339
+Its validation loss is zero point three
+five three. The baseline had one point six
+
+213
+00:13:18,339 --> 00:13:20,459
+five six. That is a huge step.
+
+214
+00:13:20,909 --> 00:13:21,847
+And the report.
+
+215
+00:13:22,297 --> 00:13:26,843
+Eighty-three correct lines out of two
+hundred. Far better than zero, but more
+
+216
+00:13:26,843 --> 00:13:29,145
+than half of the lines are still wrong.
+
+217
+00:13:29,595 --> 00:13:30,513
+Let's see why.
+
+218
+00:13:30,963 --> 00:13:35,594
+Look at the first line. It is broken, and
+the jelly is baked. And the second: salad,
+
+219
+00:13:35,594 --> 00:13:40,061
+mix butter and juice. Butter belongs to a
+cake, and juice to a jelly. By the time
+
+220
+00:13:40,061 --> 00:13:44,417
+the model chooses the ingredients and the
+method, the dish is more than sixteen
+
+221
+00:13:44,417 --> 00:13:47,560
+characters back. It can no longer see what
+it is cooking.
+
+222
+00:13:48,710 --> 00:13:53,026
+Let's work through an example. The longest
+line in our text has forty-three
+
+223
+00:13:53,026 --> 00:13:53,659
+characters.
+
+224
+00:13:54,109 --> 00:13:59,418
+So we'll train the same GPT with a context
+of forty-eight, which covers a whole line,
+
+225
+00:13:59,418 --> 00:14:00,168
+and compare.
+
+226
+00:14:01,318 --> 00:14:04,838
+The same model, with one change: the
+context is forty-eight.
+
+227
+00:14:05,288 --> 00:14:09,665
+Train it, and this time watch the
+progress. The columns are the step, the
+
+228
+00:14:09,665 --> 00:14:11,944
+training loss and the validation loss.
+
+229
+00:14:12,394 --> 00:14:17,501
+Both losses fall together, down to zero
+point two three one and zero point two
+
+230
+00:14:17,501 --> 00:14:21,887
+three four. They are almost equal, so the
+model is not overfitting.
+
+231
+00:14:22,337 --> 00:14:23,127
+The report.
+
+232
+00:14:23,577 --> 00:14:28,666
+One hundred and sixty correct lines out of
+two hundred. One hundred and thirty-seven
+
+233
+00:14:28,666 --> 00:14:33,817
+of them are different, and fifty-eight are
+new. One change, and the number of correct
+
+234
+00:14:33,817 --> 00:14:35,331
+lines has almost doubled.
+
+235
+00:14:35,781 --> 00:14:39,067
+Save the weights, so that we don't have to
+train this model again.
+
+236
+00:14:40,217 --> 00:14:44,748
+Can we do better with a bigger model?
+Change one thing again: the width goes
+
+237
+00:14:44,748 --> 00:14:49,340
+from thirty-two to sixty-four. That gives
+the model almost four times as many
+
+238
+00:14:49,340 --> 00:14:49,817
+weights.
+
+239
+00:14:50,267 --> 00:14:51,504
+Train it in the same way.
+
+240
+00:14:51,954 --> 00:14:56,629
+Look at the last line. The training loss
+is lower than before. But the validation
+
+241
+00:14:56,629 --> 00:15:01,131
+loss is not. It stopped falling after step
+fifteen hundred, and then went up a
+
+242
+00:15:01,131 --> 00:15:05,863
+little. The model has started to memorise
+the training lines. That is overfitting.
+
+243
+00:15:06,313 --> 00:15:07,103
+The report.
+
+244
+00:15:07,553 --> 00:15:12,081
+It does write a few more correct lines.
+But fewer of them are different, and fewer
+
+245
+00:15:12,081 --> 00:15:12,523
+are new.
+
+246
+00:15:13,673 --> 00:15:16,809
+Keep a record of every model you train.
+Here is ours.
+
+247
+00:15:17,259 --> 00:15:21,718
+The baseline: a loss of one point six five
+six, and no correct lines.
+
+248
+00:15:22,168 --> 00:15:27,833
+The GPT with a context of sixteen: zero
+point three five three, and eighty-three
+
+249
+00:15:27,833 --> 00:15:28,824
+correct lines.
+
+250
+00:15:29,274 --> 00:15:34,565
+With a context of forty-eight: zero point
+two three four, and one hundred and sixty.
+
+251
+00:15:35,015 --> 00:15:39,809
+And the wide model: zero point two three
+seven, and one hundred and seventy, with
+
+252
+00:15:39,809 --> 00:15:41,585
+almost four times the weights.
+
+253
+00:15:42,735 --> 00:15:47,974
+Which model do we keep? We choose the GPT
+with a context of forty-eight and a width
+
+254
+00:15:47,974 --> 00:15:48,858
+of thirty-two.
+
+255
+00:15:49,308 --> 00:15:51,185
+It has the lowest validation loss.
+
+256
+00:15:51,635 --> 00:15:56,133
+The wide model writes a few more correct
+lines at this temperature, but it has
+
+257
+00:15:56,133 --> 00:16:00,861
+begun to overfit, and it produces fewer
+new lines. And we'll deal with correctness
+
+258
+00:16:00,861 --> 00:16:03,283
+in the next lesson, in a much cheaper way.
+
+259
+00:16:03,733 --> 00:16:08,564
+When two models are this close, take the
+smaller one. It is faster, cheaper, and
+
+260
+00:16:08,564 --> 00:16:10,133
+has less room to memorise.
+
+261
+00:16:10,583 --> 00:16:15,490
+Notice that the longer context mattered
+far more than the extra weights. The right
+
+262
+00:16:15,490 --> 00:16:17,645
+shape for the data beats sheer size.
+
+263
+00:16:18,795 --> 00:16:24,147
+Our loss is zero point two three four. Is
+that good? Here, for once, we can work out
+
+264
+00:16:24,147 --> 00:16:29,117
+the best possible loss. Count the correct
+lines that exist. Six dishes. Twenty
+
+265
+00:16:29,117 --> 00:16:33,195
+ordered pairs of ingredients for each. Two
+verbs. Three endings.
+
+266
+00:16:33,645 --> 00:16:36,866
+And the average length of a line, with its
+new line character.
+
+267
+00:16:37,316 --> 00:16:41,668
+Seven hundred and twenty possible lines,
+of forty characters on average.
+
+268
+00:16:42,118 --> 00:16:46,949
+Even a perfect model can't know which of
+the seven hundred and twenty lines comes
+
+269
+00:16:46,949 --> 00:16:51,721
+next. The loss for that choice is the log
+of seven hundred and twenty. Spread it
+
+270
+00:16:51,721 --> 00:16:53,510
+over the characters of a line.
+
+271
+00:16:53,960 --> 00:16:58,856
+Zero point one six four. No model can do
+better on this text, because part of the
+
+272
+00:16:58,856 --> 00:17:03,692
+text is truly random. So the loss never
+reaches zero. We went from one point six
+
+273
+00:17:03,692 --> 00:17:08,708
+five six to zero point two three four, and
+the floor is at zero point one six four.
+
+274
+00:17:08,708 --> 00:17:10,643
+Most of the distance is covered.
+
+275
+00:17:11,793 --> 00:17:17,478
+The result: we keep the GPT with a context
+of forty-eight, with a validation loss of
+
+276
+00:17:17,478 --> 00:17:19,238
+zero point two three four.
+
+277
+00:17:19,688 --> 00:17:23,336
+A tip. Change one thing at a time, and
+write down every result.
+
+278
+00:17:23,786 --> 00:17:28,992
+Another tip. Remember that a language
+model's loss has a floor, and the floor is
+
+279
+00:17:28,992 --> 00:17:31,530
+not zero. Text is partly unpredictable.
+
+280
+00:17:32,680 --> 00:17:34,003
+Three mistakes to avoid.
+
+281
+00:17:34,453 --> 00:17:39,381
+First, choosing the model on the test set.
+Then the test is no longer a fair test.
+
+282
+00:17:39,831 --> 00:17:44,930
+Second, assuming that a bigger model is a
+better one. On small data, it mostly
+
+283
+00:17:44,930 --> 00:17:45,911
+memorises more.
+
+284
+00:17:46,361 --> 00:17:50,094
+Third, changing two things at once, and
+not knowing which one helped.
+
+285
+00:17:51,244 --> 00:17:52,033
+Your turn.
+
+286
+00:17:52,483 --> 00:17:57,338
+The training loss keeps falling, but the
+validation loss starts to rise. What is
+
+287
+00:17:57,338 --> 00:17:57,945
+happening?
+
+288
+00:17:58,395 --> 00:17:59,333
+Pause and think.
+
+289
+00:17:59,783 --> 00:18:00,658
+Overfitting.
+
+290
+00:18:01,108 --> 00:18:05,247
+The model is memorising the training text,
+instead of learning its rules.
+
+291
+00:18:06,397 --> 00:18:08,338
+Lesson 4. Choosing how it writes.
+
+292
+00:18:08,788 --> 00:18:13,325
+The model is trained. But how it writes
+still depends on the decoding. That is a
+
+293
+00:18:13,325 --> 00:18:15,764
+choice too, and we'll make it with
+numbers.
+
+294
+00:18:16,914 --> 00:18:22,187
+In Unit 6, you saw that the temperature
+changes the writing. A low temperature is
+
+295
+00:18:22,187 --> 00:18:27,069
+safe and repetitive. A high temperature is
+varied, and makes more mistakes.
+
+296
+00:18:27,519 --> 00:18:31,858
+So which one do we use? We don't choose by
+reading a few lines and going with a
+
+297
+00:18:31,858 --> 00:18:32,297
+feeling.
+
+298
+00:18:32,747 --> 00:18:36,983
+We write the rule down first. At least
+ninety percent of the lines must be
+
+299
+00:18:36,983 --> 00:18:37,441
+correct.
+
+300
+00:18:37,891 --> 00:18:41,965
+And among the settings that pass, we take
+the one with the most different lines.
+
+301
+00:18:42,415 --> 00:18:47,031
+Fixing the rule before you look at the
+numbers keeps you honest. Otherwise, it is
+
+302
+00:18:47,031 --> 00:18:50,565
+tempting to pick the rule that makes your
+favourite look best.
+
+303
+00:18:51,715 --> 00:18:56,067
+Let's work through an example. We'll try
+four temperatures on the chosen model.
+
+304
+00:18:56,517 --> 00:19:00,411
+And we'll apply the rule: at least ninety
+percent correct, and then the most
+
+305
+00:19:00,411 --> 00:19:01,231
+different lines.
+
+306
+00:19:02,381 --> 00:19:07,254
+One loop. For each temperature, print the
+report: correct lines, different lines and
+
+307
+00:19:07,254 --> 00:19:08,995
+new lines, out of two hundred.
+
+308
+00:19:09,445 --> 00:19:14,290
+At a temperature of one: one hundred and
+sixty correct. That is eighty percent, so
+
+309
+00:19:14,290 --> 00:19:15,354
+it fails the rule.
+
+310
+00:19:15,804 --> 00:19:20,409
+At zero point eight: one hundred and
+eighty correct, which is exactly ninety
+
+311
+00:19:20,409 --> 00:19:24,892
+percent. One hundred and thirty-eight
+different lines, and sixty new ones.
+
+312
+00:19:25,342 --> 00:19:30,077
+At zero point five: one hundred and
+ninety-five correct, but only one hundred
+
+313
+00:19:30,077 --> 00:19:31,614
+and twenty-one different.
+
+314
+00:19:32,064 --> 00:19:36,891
+And at zero point two: almost every line
+is correct, but only thirty-two are
+
+315
+00:19:36,891 --> 00:19:40,384
+different. The model keeps writing its
+favourite lines.
+
+316
+00:19:41,534 --> 00:19:42,515
+Step by step.
+
+317
+00:19:42,965 --> 00:19:46,549
+A temperature of one fails the rule, with
+eighty percent correct.
+
+318
+00:19:46,999 --> 00:19:49,837
+Zero point eight passes, with the most
+different lines.
+
+319
+00:19:50,287 --> 00:19:53,295
+Zero point five passes, with fewer
+different lines.
+
+320
+00:19:53,745 --> 00:19:58,615
+And zero point two passes, but with very
+little variety. So the rule picks zero
+
+321
+00:19:58,615 --> 00:19:59,355
+point eight.
+
+322
+00:20:00,505 --> 00:20:03,044
+The result: a temperature of zero point
+eight.
+
+323
+00:20:03,494 --> 00:20:08,107
+A tip. The decoding is part of the model
+that you ship. Choose it as carefully as
+
+324
+00:20:08,107 --> 00:20:09,873
+the weights, and write it down.
+
+325
+00:20:10,323 --> 00:20:15,148
+Another tip. Measure variety as well as
+correctness. On correctness alone, the
+
+326
+00:20:15,148 --> 00:20:19,603
+lowest temperature always wins, and you
+get a model that repeats itself.
+
+327
+00:20:20,753 --> 00:20:22,075
+Three mistakes to avoid.
+
+328
+00:20:22,525 --> 00:20:25,448
+First, choosing a temperature by reading
+five lines.
+
+329
+00:20:25,898 --> 00:20:28,778
+Second, choosing the rule after you have
+seen the numbers.
+
+330
+00:20:29,228 --> 00:20:34,575
+Third, tuning the temperature on the test
+set. The temperature is a choice, like the
+
+331
+00:20:34,575 --> 00:20:37,185
+context length. It belongs to validation.
+
+332
+00:20:38,335 --> 00:20:39,125
+Your turn.
+
+333
+00:20:39,575 --> 00:20:43,514
+If the rule only asked for the most
+correct lines, which temperature would
+
+334
+00:20:43,514 --> 00:20:45,484
+win, and what would be wrong with it?
+
+335
+00:20:45,934 --> 00:20:46,873
+Pause and think.
+
+336
+00:20:47,323 --> 00:20:51,611
+Zero point two would win, with one hundred
+and ninety-eight correct lines.
+
+337
+00:20:52,061 --> 00:20:56,327
+But only thirty-two of them are different.
+The model would repeat itself.
+
+338
+00:20:57,477 --> 00:20:59,589
+Lesson 5. Test, inspect, use.
+
+339
+00:21:00,039 --> 00:21:04,576
+The model is chosen, and so is the
+decoding. Now we finish the project
+
+340
+00:21:04,576 --> 00:21:05,159
+properly.
+
+341
+00:21:06,309 --> 00:21:07,995
+Four steps finish a project.
+
+342
+00:21:08,445 --> 00:21:12,967
+Test once. All the choices are made, so
+the test set can finally be opened.
+
+343
+00:21:13,417 --> 00:21:18,293
+Inspect the mistakes. A score tells you
+how often the model is wrong. Only the
+
+344
+00:21:18,293 --> 00:21:19,668
+mistakes tell you why.
+
+345
+00:21:20,118 --> 00:21:23,574
+Save the model, with everything that is
+needed to load it again.
+
+346
+00:21:24,024 --> 00:21:27,267
+And use it: wrap it in a function that
+does a real job.
+
+347
+00:21:28,417 --> 00:21:32,908
+Let's work through an example. We'll test
+the chosen model once, and sort its
+
+348
+00:21:32,908 --> 00:21:33,899
+mistakes by kind.
+
+349
+00:21:34,349 --> 00:21:37,827
+Then we'll save it, load it, and write a
+recipe for every dish.
+
+350
+00:21:38,977 --> 00:21:42,070
+The test. First the loss, on validation
+and on test.
+
+351
+00:21:42,520 --> 00:21:47,832
+Zero point two three four, and zero point
+two four eight. The test loss is a little
+
+352
+00:21:47,832 --> 00:21:52,568
+higher, which is normal, because we chose
+the model on the validation set.
+
+353
+00:21:53,018 --> 00:21:57,741
+Now a harder test. Take each of the
+forty-one test lines, which the model has
+
+354
+00:21:57,741 --> 00:21:58,415
+never seen.
+
+355
+00:21:58,865 --> 00:22:03,155
+Cut it after the ingredients, and let the
+model finish it, with a very low
+
+356
+00:22:03,155 --> 00:22:06,460
+temperature. It has to add the right
+method for the dish.
+
+357
+00:22:06,910 --> 00:22:08,297
+Count the correct results.
+
+358
+00:22:08,747 --> 00:22:10,240
+Forty-one out of forty-one.
+
+359
+00:22:10,690 --> 00:22:15,258
+Here is the last prompt, and what the
+model added. On lines it never saw, it
+
+360
+00:22:15,258 --> 00:22:20,067
+reads the dish at the start and cooks it
+the right way. It has learned the rule,
+
+361
+00:22:20,067 --> 00:22:20,909
+not the lines.
+
+362
+00:22:22,059 --> 00:22:25,429
+Now, inspect. Write one thousand lines at
+our temperature.
+
+363
+00:22:25,879 --> 00:22:30,869
+Check every one, and count the kinds of
+result. Counter is from Python's standard
+
+364
+00:22:30,869 --> 00:22:31,362
+library.
+
+365
+00:22:31,812 --> 00:22:33,540
+Print them, the most common first.
+
+366
+00:22:33,990 --> 00:22:39,164
+Eight hundred and seventy-two lines are O
+K. And look at the mistakes. The most
+
+367
+00:22:39,164 --> 00:22:44,403
+common one, by far, is twice: the same
+ingredient, used two times. The method is
+
+368
+00:22:44,403 --> 00:22:47,089
+wrong in a single line out of a thousand.
+
+369
+00:22:48,239 --> 00:22:52,986
+Numbers are not enough. Read some of the
+mistakes. For three kinds, print the first
+
+370
+00:22:52,986 --> 00:22:53,444
+example.
+
+371
+00:22:53,894 --> 00:22:57,201
+Twice: the same ingredient on both sides
+of the word and.
+
+372
+00:22:57,651 --> 00:23:00,083
+Ingredient: one that belongs to another
+dish.
+
+373
+00:23:00,533 --> 00:23:04,223
+And form: a line that is broken. This one
+starts in the middle.
+
+374
+00:23:05,373 --> 00:23:06,888
+What do the mistakes tell us?
+
+375
+00:23:07,338 --> 00:23:12,082
+The method is almost never wrong. The rule
+that links the dish to the method is
+
+376
+00:23:12,082 --> 00:23:16,766
+learned, even though the two are thirty
+characters apart. That is attention at
+
+377
+00:23:16,766 --> 00:23:17,066
+work.
+
+378
+00:23:17,516 --> 00:23:22,327
+The weak spot is the repeated ingredient.
+To avoid it, the model must notice what it
+
+379
+00:23:22,327 --> 00:23:26,851
+has just written, and then avoid it.
+Nothing in the training text ever shows it
+
+380
+00:23:26,851 --> 00:23:30,401
+a wrong line, so it has to work this out
+from what is missing.
+
+381
+00:23:30,851 --> 00:23:35,165
+Now we know where to work: more data,
+longer training, or a slightly lower
+
+382
+00:23:35,165 --> 00:23:35,865
+temperature.
+
+383
+00:23:36,315 --> 00:23:40,966
+Or the cheapest fix of all. We already
+have a function that recognises a bad
+
+384
+00:23:40,966 --> 00:23:45,739
+line. So let the program check each line,
+and write another one when the check
+
+385
+00:23:45,739 --> 00:23:46,107
+fails.
+
+386
+00:23:47,257 --> 00:23:52,441
+Save the model. The weights alone are not
+enough. To use the model later, we also
+
+387
+00:23:52,441 --> 00:23:56,089
+need the vocabulary, so we pack both into
+one dictionary,
+
+388
+00:23:56,539 --> 00:23:57,349
+and save it.
+
+389
+00:23:57,799 --> 00:24:02,151
+Now pretend that this is a new program, on
+another day. Load the package.
+
+390
+00:24:02,601 --> 00:24:07,273
+Build a network of the right shape. The
+vocabulary size comes from the package.
+
+391
+00:24:07,723 --> 00:24:08,939
+Load the weights into it.
+
+392
+00:24:09,389 --> 00:24:11,203
+And check that it is the same model.
+
+393
+00:24:11,653 --> 00:24:17,155
+A test loss of zero point two four eight,
+as before. Always run this check. A model
+
+394
+00:24:17,155 --> 00:24:20,271
+that can't be loaded correctly is not
+finished.
+
+395
+00:24:21,421 --> 00:24:26,249
+Finally, the function that a user would
+call. Cook takes the name of a dish. The
+
+396
+00:24:26,249 --> 00:24:28,120
+prompt is the dish and a colon.
+
+397
+00:24:28,570 --> 00:24:33,059
+It asks the model for one line that begins
+with the prompt, at our chosen
+
+398
+00:24:33,059 --> 00:24:33,797
+temperature.
+
+399
+00:24:34,247 --> 00:24:36,615
+If the line passes the check, it is
+returned.
+
+400
+00:24:37,065 --> 00:24:42,104
+If not, the function tries again, up to
+ten times. This is the check and retry
+
+401
+00:24:42,104 --> 00:24:47,596
+idea. Real systems do the same thing: they
+don't trust a model's output blindly, they
+
+402
+00:24:47,596 --> 00:24:48,371
+validate it.
+
+403
+00:24:48,821 --> 00:24:51,147
+One recipe for each of the six dishes.
+
+404
+00:24:51,597 --> 00:24:56,163
+Six lines, and every one of them is
+correct. The prompt chooses the dish, the
+
+405
+00:24:56,163 --> 00:24:59,127
+model writes, and the check guarantees the
+result.
+
+406
+00:25:00,277 --> 00:25:04,818
+One step is left: describe the model.
+Anyone who uses it should know these
+
+407
+00:25:04,818 --> 00:25:05,248
+things.
+
+408
+00:25:05,698 --> 00:25:10,503
+What it is: a character-level GPT, with
+twenty-eight thousand seven hundred and
+
+409
+00:25:10,503 --> 00:25:13,058
+one weights, and a context of forty-eight.
+
+410
+00:25:13,508 --> 00:25:17,220
+What it was trained on: three hundred and
+twenty-five recipe lines.
+
+411
+00:25:17,670 --> 00:25:22,800
+How good it is: a test loss of zero point
+two four eight, and eighty-seven percent
+
+412
+00:25:22,800 --> 00:25:25,990
+correct lines at a temperature of zero
+point eight.
+
+413
+00:25:26,440 --> 00:25:31,082
+And its limits. It knows six dishes, and
+only this one form of sentence. It
+
+414
+00:25:31,082 --> 00:25:36,034
+sometimes repeats an ingredient, so its
+output should be checked. An honest list
+
+415
+00:25:36,034 --> 00:25:38,387
+of limits is part of a finished model.
+
+416
+00:25:39,537 --> 00:25:40,518
+Step by step.
+
+417
+00:25:40,968 --> 00:25:45,384
+The test loss is zero point two four
+eight, close to the validation loss.
+
+418
+00:25:45,834 --> 00:25:50,826
+On test lines it never saw, the model
+added the right method forty-one times out
+
+419
+00:25:50,826 --> 00:25:51,637
+of forty-one.
+
+420
+00:25:52,087 --> 00:25:56,752
+Of one thousand written lines, eight
+hundred and seventy-two are correct, and
+
+421
+00:25:56,752 --> 00:25:59,297
+the main mistake is a repeated ingredient.
+
+422
+00:25:59,747 --> 00:26:04,313
+And with check and retry, every line that
+the cook function returned was correct.
+
+423
+00:26:05,463 --> 00:26:10,546
+The result: a test loss of zero point two
+four eight, forty-one out of forty-one,
+
+424
+00:26:10,546 --> 00:26:12,993
+and eighty-seven percent correct lines.
+
+425
+00:26:13,443 --> 00:26:17,219
+A tip. Sort the mistakes by kind, and then
+read some of each kind.
+
+426
+00:26:17,669 --> 00:26:22,417
+Another tip. Save the vocabulary with the
+weights. Without it, the weights are just
+
+427
+00:26:22,417 --> 00:26:22,875
+numbers.
+
+428
+00:26:24,025 --> 00:26:25,347
+Three mistakes to avoid.
+
+429
+00:26:25,797 --> 00:26:30,277
+First, testing again after every change.
+Then you are tuning on the test set.
+
+430
+00:26:30,727 --> 00:26:34,141
+Second, reporting a score, without ever
+looking at the mistakes.
+
+431
+00:26:34,591 --> 00:26:38,644
+Third, trusting a model's output without a
+check, when a check is possible.
+
+432
+00:26:39,794 --> 00:26:40,583
+Your turn.
+
+433
+00:26:41,033 --> 00:26:44,404
+Why is check and retry cheaper than
+training a better model?
+
+434
+00:26:44,854 --> 00:26:45,793
+Pause and think.
+
+435
+00:26:46,243 --> 00:26:48,461
+It needs no new data and no training.
+
+436
+00:26:48,911 --> 00:26:52,965
+The program only writes a few more lines,
+and keeps the ones that pass.
+
+437
+00:26:54,115 --> 00:26:55,288
+Putting it all together.
+
+438
+00:26:55,738 --> 00:27:00,824
+Here is the whole project as one program:
+from the raw text to a saved model that
+
+439
+00:27:00,824 --> 00:27:01,263
+writes.
+
+440
+00:27:02,413 --> 00:27:03,949
+The program has four parts.
+
+441
+00:27:04,399 --> 00:27:06,959
+Part one turns the raw text into tokens.
+
+442
+00:27:07,409 --> 00:27:08,924
+Part two trains the model.
+
+443
+00:27:09,374 --> 00:27:11,230
+Part three chooses the temperature.
+
+444
+00:27:11,680 --> 00:27:14,432
+Part four tests, saves and uses the model.
+
+445
+00:27:14,882 --> 00:27:19,077
+The classes, and the functions fit,
+estimate, check and write, are the ones
+
+446
+00:27:19,077 --> 00:27:21,090
+you have seen. We won't repeat them.
+
+447
+00:27:22,240 --> 00:27:27,392
+Part one. Clean the raw text: strip, lower
+case, drop empty lines, and remove
+
+448
+00:27:27,392 --> 00:27:28,128
+duplicates.
+
+449
+00:27:28,578 --> 00:27:31,522
+Then shuffle, and split the lines: eighty,
+ten, ten.
+
+450
+00:27:32,672 --> 00:27:35,787
+Still part one. Build the vocabulary from
+the text.
+
+451
+00:27:36,237 --> 00:27:37,602
+And encode the three parts.
+
+452
+00:27:38,052 --> 00:27:41,892
+Twenty-nine characters, and about thirteen
+thousand training tokens.
+
+453
+00:27:43,042 --> 00:27:48,191
+Part two. Fix the seed, and build the GPT
+that we chose: width thirty-two, four
+
+454
+00:27:48,191 --> 00:27:51,319
+heads, two blocks, and a context of
+forty-eight.
+
+455
+00:27:51,769 --> 00:27:54,201
+Train it for two thousand five hundred
+steps.
+
+456
+00:27:54,651 --> 00:27:56,315
+And measure the validation loss.
+
+457
+00:27:56,765 --> 00:28:01,587
+Zero point two three four. The same seed
+gives the same model as before.
+
+458
+00:28:02,737 --> 00:28:06,065
+Part three. Apply our rule in code. Start
+with no choice.
+
+459
+00:28:06,515 --> 00:28:08,349
+For each temperature, get the report.
+
+460
+00:28:08,799 --> 00:28:13,016
+If at least ninety percent of the two
+hundred lines are correct, and there are
+
+461
+00:28:13,016 --> 00:28:16,693
+more different lines than in the best
+setting so far, keep this one.
+
+462
+00:28:17,143 --> 00:28:18,017
+Print the winner.
+
+463
+00:28:18,467 --> 00:28:23,413
+Zero point eight, with one hundred and
+thirty-eight different lines. The rule we
+
+464
+00:28:23,413 --> 00:28:27,555
+wrote down is now a few lines of code, and
+anyone can run it again.
+
+465
+00:28:28,705 --> 00:28:30,113
+Part four. Test once.
+
+466
+00:28:30,563 --> 00:28:32,057
+Zero point two four eight.
+
+467
+00:28:32,507 --> 00:28:34,939
+Save the weights and the vocabulary
+together.
+
+468
+00:28:35,389 --> 00:28:40,084
+And use the model. Ask it for a cake,
+again and again, until a line passes the
+
+469
+00:28:40,084 --> 00:28:40,445
+check.
+
+470
+00:28:40,895 --> 00:28:43,391
+Print every attempt, with the result of
+its check.
+
+471
+00:28:43,841 --> 00:28:48,622
+The first attempt uses milk twice, and the
+check says so. The second does the same.
+
+472
+00:28:48,622 --> 00:28:53,288
+The third: cake, mix butter and sugar,
+bake slowly. OK. From a messy raw text to
+
+473
+00:28:53,288 --> 00:28:57,954
+a tested, saved model that writes, and a
+program that checks what it has written.
+
+474
+00:28:57,954 --> 00:29:00,374
+That is a complete language model project.
+
+475
+00:29:01,524 --> 00:29:03,871
+Look at the journey of this project in
+numbers.
+
+476
+00:29:04,321 --> 00:29:08,779
+The baseline: a loss of one point six five
+six, and no correct lines.
+
+477
+00:29:09,229 --> 00:29:14,563
+The first GPT, with a short context:
+eighty-three correct lines in two hundred.
+
+478
+00:29:15,013 --> 00:29:17,445
+A longer context: one hundred and sixty.
+
+479
+00:29:17,895 --> 00:29:20,220
+The right temperature: one hundred and
+eighty.
+
+480
+00:29:20,670 --> 00:29:25,738
+And with a check on the output: every line
+that is returned is correct. Each step was
+
+481
+00:29:25,738 --> 00:29:27,347
+a small, measured decision.
+
+482
+00:29:28,497 --> 00:29:30,375
+And look at where each piece came from.
+
+483
+00:29:30,825 --> 00:29:34,963
+Counting models and the loss: Units 1 and
+2, together with tokens.
+
+484
+00:29:35,413 --> 00:29:39,829
+A neural model, attention and the
+transformer block: Units 3 and 4.
+
+485
+00:29:40,279 --> 00:29:43,117
+The GPT and its training loop: Unit 5.
+
+486
+00:29:43,567 --> 00:29:45,636
+Sampling and temperature: Unit 6.
+
+487
+00:29:46,086 --> 00:29:51,256
+And prompts, and adapting a model: Unit 7.
+Today's cook function is a prompt. You
+
+488
+00:29:51,256 --> 00:29:53,937
+have used the whole course in one project.
+
+489
+00:29:55,087 --> 00:29:59,119
+What changes when the model is truly
+large? Less than you might think.
+
+490
+00:29:59,569 --> 00:30:04,772
+The tokens. Large models use pieces of
+words, built with byte pair encoding, as
+
+491
+00:30:04,772 --> 00:30:10,172
+in Unit 2, with a vocabulary of tens of
+thousands of tokens instead of twenty-nine
+
+492
+00:30:10,172 --> 00:30:10,897
+characters.
+
+493
+00:30:11,347 --> 00:30:16,462
+The size. Billions of weights, dozens of
+blocks, and a context of many thousands of
+
+494
+00:30:16,462 --> 00:30:16,893
+tokens.
+
+495
+00:30:17,343 --> 00:30:22,272
+The data and the computing. A large part
+of the written internet, and thousands of
+
+496
+00:30:22,272 --> 00:30:23,594
+processors, for weeks.
+
+497
+00:30:24,044 --> 00:30:29,483
+But the idea is the one you programmed.
+Predict the next token. Measure the loss.
+
+498
+00:30:29,483 --> 00:30:34,452
+Adjust the weights. Sample from the
+scores. A large language model is your
+
+499
+00:30:34,452 --> 00:30:36,332
+small GPT, grown very large.
+
+500
+00:30:37,482 --> 00:30:39,871
+Let's collect the whole course in four
+lines.
+
+501
+00:30:40,321 --> 00:30:45,339
+A language model predicts the next token,
+and it learns by lowering the loss of that
+
+502
+00:30:45,339 --> 00:30:45,996
+prediction.
+
+503
+00:30:46,446 --> 00:30:51,208
+A transformer uses attention, so that
+every token can look back at the tokens
+
+504
+00:30:51,208 --> 00:30:51,950
+that matter.
+
+505
+00:30:52,400 --> 00:30:56,837
+Writing is sampling: one token at a time,
+with choices such as temperature.
+
+506
+00:30:57,287 --> 00:31:01,973
+And a project is a chain of measured
+decisions: clean data, a baseline,
+
+507
+00:31:01,973 --> 00:31:05,735
+validation, one test, and an honest look
+at the mistakes.
+
+508
+00:31:06,885 --> 00:31:08,037
+One last question.
+
+509
+00:31:08,487 --> 00:31:13,258
+You want the model to know a seventh dish.
+Which parts of the project must you run
+
+510
+00:31:13,258 --> 00:31:13,607
+again?
+
+511
+00:31:14,057 --> 00:31:14,996
+Pause and think.
+
+512
+00:31:15,446 --> 00:31:19,649
+All of them. New text, cleaning, the
+split, training, the choices and the test.
+
+513
+00:31:20,099 --> 00:31:24,1000
+And the check function must learn the new
+dish too. That is why it pays to have the
+
+514
+00:31:24,1000 --> 00:31:26,712
+whole project in one program.
+
+515
+00:31:27,862 --> 00:31:32,691
+That's Unit 8, and that's Large Language
+Models. You started by counting pairs of
+
+516
+00:31:32,691 --> 00:31:37,758
+words, and you finished with a transformer
+that you built, trained, tested and put to
+
+517
+00:31:37,758 --> 00:31:38,593
+work yourself.
+
+518
+00:31:39,043 --> 00:31:42,627
+If this course helped you, subscribe to
+Sigma AI Academy.
+
+519
+00:31:43,077 --> 00:31:47,975
+In the next course, Building AI Apps and
+Agents, you'll use large models through
+
+520
+00:31:47,975 --> 00:31:51,119
+code, and build programs around them. See
+you there.
+

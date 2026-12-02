@@ -1,0 +1,91 @@
+Build a language model project from start to finish. In this last unit of the course you take a messy raw text of 600 short recipe lines and turn it into a tested, saved model that writes new recipes. Set the goal and the measure before training, clean the text, remove duplicates and split it into training, validation and test lines. Build a counting baseline, then train three GPT models and choose one on the validation set. Work out the best loss any model could reach, choose a temperature with a rule fixed in advance, test once, inspect the mistakes, and wrap the model in a function that checks its own output. Every lesson is followed by a step-by-step worked example with a results table, tips and a practice question, and the video ends with the whole project as one program. Every program shown has been run, and the output on screen is its real output.
+
+Course: Large Language Models · Unit 8: A Complete Language Model Project
+Previous: Large Language Models, Unit 7: Pretraining, Fine-Tuning and Prompts
+Next: Building AI Apps and Agents, Unit 1 (the next course)
+
+0:00 Introduction
+0:36 The path
+1:03 Lesson 1: Goal, data and measure
+1:14 The goal
+1:41 The world behind the text
+2:18 One messy line
+2:42 The raw text
+3:10 Worked example: clean, split and measure
+3:22 Clean the text
+3:55 Split the lines
+4:22 From lines to tokens
+4:55 The measure: check one line
+5:44 Try the checker
+6:13 Step by step
+6:33 Result and tips
+6:55 Common mistakes
+7:12 Your turn
+7:27 Lesson 2: A baseline
+7:38 Why a baseline?
+8:12 A counting baseline
+9:10 The write function
+9:55 Worked example: measure the baseline
+10:05 The report function
+10:49 Step by step
+11:03 Result and tips
+11:24 Common mistakes
+11:43 Your turn
+12:12 Lesson 3: The model
+12:22 The plan
+13:01 A short context
+13:48 Worked example: a longer context
+14:01 A context of 48
+14:40 A wider model
+15:13 Keep a record
+15:42 Which model?
+16:18 How low can the loss go?
+17:11 Result and tips
+17:32 Common mistakes
+17:51 Your turn
+18:06 Lesson 4: Choosing how it writes
+18:16 A rule first
+18:51 Worked example: choose the temperature
+19:02 Four temperatures
+19:41 Step by step
+20:00 Result and tips
+20:20 Common mistakes
+20:38 Your turn
+20:57 Lesson 5: Test, inspect, use
+21:28 Worked example: finish the recipe writer
+21:38 Test once
+22:22 Sort the mistakes
+22:48 Look at the mistakes
+23:05 What the mistakes tell us
+23:47 Save and load
+24:21 Use it: cook
+25:00 Describe the model
+25:39 Step by step
+26:05 Result and tips
+26:24 Common mistakes
+26:39 Your turn
+26:54 Putting it all together: the project in one program
+27:22 Part 1: clean and split
+27:32 Part 1: tokens
+27:43 Part 2: train
+28:02 Part 3: choose the temperature
+28:28 Part 4: test, save, use
+29:01 The journey
+29:28 Where it all came from
+29:55 At full scale
+30:37 The course in four lines
+31:06 Your turn
+
+Large Language Models, the complete course (8 units):
+• Unit 1: What Is a Language Model?
+• Unit 2: Tokens and Tokenization
+• Unit 3: A Neural Language Model
+• Unit 4: Self-Attention and the Transformer Block
+• Unit 5: Building a Small GPT
+• Unit 6: Generating Text: Sampling and Decoding
+• Unit 7: Pretraining, Fine-Tuning and Prompts
+▶ Unit 8: A Complete Language Model Project  (you are here)
+Follow the whole course in order in the "Large Language Models (Full Course)" playlist.
+
+Sigma AI Academy teaches artificial intelligence from the ground up: what AI is, how machine learning and neural networks work, large language models, and how to build with AI.
+#LLM #GPT #PyTorch
