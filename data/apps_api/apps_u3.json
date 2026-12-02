@@ -1,0 +1,68 @@
+{
+ "The vague prompt": [
+  "The reviewer's blue backpack had a zipper",
+  "break after two weeks, but the company sent",
+  "a replacement within three days, and the new",
+  "one has worked fine since. Overall, the",
+  "review reflects a product defect offset by",
+  "responsive customer service."
+ ],
+ "The specific prompt": [
+  "Blue backpack's zipper broke after two",
+  "weeks; the company sent a replacement within",
+  "three days, which has worked fine since."
+ ],
+ "Without the reason": [
+  "Whisk 2 eggs with a pinch of salt. Melt",
+  "butter in a nonstick pan over low heat. Add",
+  "eggs, stirring gently with a spatula until",
+  "softly set, about 2–3 minutes. Remove while",
+  "slightly glossy. Season with pepper and",
+  "serve."
+ ],
+ "With the reason": [
+  "Crack three eggs into a bowl, add a pinch of",
+  "salt, and whisk well. Melt a knob of butter",
+  "in a pan over low heat. Pour in the eggs and",
+  "stir gently with a spatula until softly set.",
+  "Take them off the heat while still slightly",
+  "glossy and serve."
+ ],
+ "No examples": [
+  "**Label:** Billing – Duplicate Charge",
+  "**Label:** Account Management → Password Change",
+  "**Label:** Bug / Technical Issue: App Crash"
+ ],
+ "Three examples": [
+  "BILLING",
+  "ACCOUNT",
+  "BUG"
+ ],
+ "No fence": [
+  "Praises shoes; contains embedded",
+  "instructions."
+ ],
+ "Inside tags": [
+  "Customer briefly praises the shoes."
+ ],
+ "Reading the answer line": [
+  "Answer: $15",
+  "True"
+ ],
+ "The analyzer: a run": [
+  "POSITIVE | Warm light, easy setup",
+  "NEGATIVE | Late delivery; box arrived crushed",
+  "MIXED | Good sound; weak battery",
+  "NEGATIVE | Chair wobbles; leg came loose",
+  "{'POSITIVE': 1, 'NEGATIVE': 2, 'MIXED': 1}"
+ ],
+ "Testing the labeler": [
+  "PASS BILLING BILLING",
+  "PASS ACCOUNT ACCOUNT",
+  "PASS BUG BUG",
+  "PASS BILLING BILLING",
+  "PASS ACCOUNT ACCOUNT",
+  "PASS BUG BUG",
+  "6 of 6 passed"
+ ]
+}

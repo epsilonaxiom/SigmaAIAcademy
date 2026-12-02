@@ -1,0 +1,71 @@
+{
+ "Two separate requests": [
+  "Nice to meet you, Sam!",
+  "I don't know your name because you haven't",
+  "shared it with me, but I'd be happy to use",
+  "it if you tell me."
+ ],
+ "The same two questions": [
+  "Nice to meet you, Sam!",
+  "Your name is Sam.",
+  "4"
+ ],
+ "What the history holds": [
+  "user | Hi! My name is Sam. Reply in o",
+  "assistant | Nice to meet you, Sam!",
+  "user | What is my name? One sentence.",
+  "assistant | Your name is Sam."
+ ],
+ "Three turns about volcanoes": [
+  "You: Give me one fact about volcanoes, in",
+  "one sentence.",
+  "AI: The word \"volcano\" comes from Vulcan,",
+  "the Roman god of fire.",
+  "You: Tell me one more, shorter.",
+  "AI: Volcanic eruptions can generate",
+  "lightning.",
+  "You: How many facts have you told me?",
+  "AI: Two: the origin of the word \"volcano\"",
+  "and that eruptions can generate lightning."
+ ],
+ "One question, two systems": [
+  "Gravity is an invisible pull that makes",
+  "things fall down to the ground and keeps us",
+  "from floating off into space.",
+  "Gravity is the universal attraction between",
+  "all mass and energy, which general",
+  "relativity describes as the curvature of",
+  "spacetime by mass-energy, determining how",
+  "objects move."
+ ],
+ "A geography-only app": [
+  "The capital of Canada is Ottawa, located in",
+  "the province of Ontario.",
+  "Sorry, I only cover geography. Want a quiz",
+  "question? Which country borders both France",
+  "and Spain?"
+ ],
+ "Whole history or window": [
+  "Your favorite color is green, and your cat's",
+  "name is Biscuit.",
+  "Your cat's name is Biscuit, but you haven't",
+  "told me your favorite color yet."
+ ],
+ "Facts in the system prompt": [
+  "Your favorite color is green, and your cat's",
+  "name is Biscuit."
+ ],
+ "The tutor: a session": [
+  "Student: How do I solve 3x + 5 = 20?",
+  "Tutor: Good question! First, what could you",
+  "do to both sides to get rid of the \"+ 5\"?",
+  "Student: Do I take away 5 first?",
+  "Tutor: Yes, exactly right! Subtract 5 from",
+  "both sides. What does the equation look like",
+  "after you do that?",
+  "Student: So 3x = 15, and x = 5?",
+  "Tutor: Yes, both steps are correct! Can you",
+  "check it? Put 5 back in for x. Does 3 times",
+  "5, plus 5, equal 20?"
+ ]
+}
