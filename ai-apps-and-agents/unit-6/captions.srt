@@ -1,0 +1,1948 @@
+1
+00:00:00,000 --> 00:00:02,048
+Welcome to Sigma AI Academy.
+
+2
+00:00:02,498 --> 00:00:06,018
+This is Building AI Apps and Agents, Unit
+6: retrieval.
+
+3
+00:00:06,468 --> 00:00:10,140
+A model has read a huge amount of text,
+but it has never read your school
+
+4
+00:00:10,140 --> 00:00:14,113
+handbook, your company's policies, or your
+own notes. And you can't paste every
+
+5
+00:00:14,113 --> 00:00:17,986
+document into every prompt. Retrieval
+solves this. Your program finds the few
+
+6
+00:00:17,986 --> 00:00:22,010
+passages that match a question, and hands
+only those to the model, which answers
+
+7
+00:00:22,010 --> 00:00:24,324
+from them, and says where each fact came
+from.
+
+8
+00:00:24,774 --> 00:00:27,035
+First, why the model needs your documents.
+
+9
+00:00:27,485 --> 00:00:30,003
+Then, how to split documents into
+passages.
+
+10
+00:00:30,453 --> 00:00:32,970
+How to find the passages that match a
+question.
+
+11
+00:00:33,420 --> 00:00:36,001
+How to write a grounded prompt, with
+citations.
+
+12
+00:00:36,451 --> 00:00:40,505
+And how to turn search into a tool, and
+check the citations in code.
+
+13
+00:00:40,955 --> 00:00:46,109
+After each lesson, we work through an
+example together, step by step. And every
+
+14
+00:00:46,109 --> 00:00:51,328
+program in this video was run against the
+real API, so the replies you see are
+
+15
+00:00:51,328 --> 00:00:52,176
+real replies.
+
+16
+00:00:53,326 --> 00:00:56,014
+Lesson 1. Why the model needs your
+documents.
+
+17
+00:00:56,464 --> 00:00:59,963
+Let's start by asking a question about one
+particular school.
+
+18
+00:01:01,113 --> 00:01:05,209
+A model learns from public text, up to the
+date its training stopped.
+
+19
+00:01:05,659 --> 00:01:10,803
+So it knows what libraries usually do. But
+it has never seen your school's own rules,
+
+20
+00:01:10,803 --> 00:01:14,555
+your shop's price list, or the notes from
+last week's meeting.
+
+21
+00:01:15,005 --> 00:01:19,584
+If you ask about them anyway, a careful
+model says it doesn't know. A careless
+
+22
+00:01:19,584 --> 00:01:23,282
+prompt can push it to guess something that
+merely sounds right.
+
+23
+00:01:23,732 --> 00:01:28,280
+Retrieval means: find the right text in
+your own documents, and put it in front of
+
+24
+00:01:28,280 --> 00:01:30,111
+the model, at the moment you ask.
+
+25
+00:01:31,261 --> 00:01:34,098
+Why not just paste every document into the
+prompt?
+
+26
+00:01:34,548 --> 00:01:39,502
+For a short handbook, that can work. But
+real collections are long: hundreds of
+
+27
+00:01:39,502 --> 00:01:41,823
+pages of policies, or years of notes.
+
+28
+00:01:42,273 --> 00:01:47,457
+Every token you send costs time and money,
+on every single question. And a model
+
+29
+00:01:47,457 --> 00:01:52,513
+answers best when the relevant passage
+isn't buried among thousands of others.
+
+30
+00:01:52,963 --> 00:01:57,809
+So we send only what matters for this
+question. That's the idea of retrieval:
+
+31
+00:01:57,809 --> 00:01:59,256
+search first, then ask.
+
+32
+00:02:00,406 --> 00:02:03,265
+Here is the whole pipeline, which we'll
+build in this unit.
+
+33
+00:02:03,715 --> 00:02:07,619
+One. Split your documents into short
+passages, each with an ID.
+
+34
+00:02:08,069 --> 00:02:12,101
+Two. When a question arrives, search the
+passages, and keep the best few.
+
+35
+00:02:12,551 --> 00:02:15,388
+Three. Put those passages in the prompt,
+with the question.
+
+36
+00:02:15,838 --> 00:02:19,507
+Four. The model answers from them, and
+cites the passage IDs.
+
+37
+00:02:20,657 --> 00:02:25,415
+Let's work through an example. A question
+about the rules of one particular school.
+
+38
+00:02:25,865 --> 00:02:28,169
+We give the model no documents at all.
+
+39
+00:02:29,319 --> 00:02:34,289
+text_of is our helper from earlier units.
+It joins the text blocks of a reply.
+
+40
+00:02:34,739 --> 00:02:38,387
+The question: how long can I borrow
+library books at my school?
+
+41
+00:02:38,837 --> 00:02:43,275
+We send it with a short system prompt:
+plain text, at most two sentences.
+
+42
+00:02:43,725 --> 00:02:48,169
+Here's the reply. I don't know your
+school's specific policy, but loan periods
+
+43
+00:02:48,169 --> 00:02:52,271
+are commonly two to three weeks, with
+renewals often allowed. Check your
+
+44
+00:02:52,271 --> 00:02:57,000
+library's website, your student handbook,
+or the due date on your receipt, or ask a
+
+45
+00:02:57,000 --> 00:02:57,570
+librarian.
+
+46
+00:02:58,720 --> 00:02:59,701
+Step by step.
+
+47
+00:03:00,151 --> 00:03:02,839
+The model understood the question
+perfectly well.
+
+48
+00:03:03,289 --> 00:03:07,672
+But it couldn't know this school's rule,
+because that rule is written in a document
+
+49
+00:03:07,672 --> 00:03:08,623
+it has never seen.
+
+50
+00:03:09,073 --> 00:03:13,679
+It didn't pretend, either. It gave a
+general range, clearly labelled as common
+
+51
+00:03:13,679 --> 00:03:18,344
+practice, and pointed to the student
+handbook. Which is exactly what's missing:
+
+52
+00:03:18,344 --> 00:03:20,529
+the right passage from that handbook.
+
+53
+00:03:21,679 --> 00:03:25,685
+The result: facts about your own
+organization must come from your own
+
+54
+00:03:25,685 --> 00:03:26,265
+documents.
+
+55
+00:03:26,715 --> 00:03:32,196
+A tip. Questions with my, our, or this,
+like my school or our policy, are often a
+
+56
+00:03:32,196 --> 00:03:33,819
+sign you need retrieval.
+
+57
+00:03:34,269 --> 00:03:39,353
+Another tip. Send only the passages that
+matter. It's cheaper, faster, and usually
+
+58
+00:03:39,353 --> 00:03:40,221
+more accurate.
+
+59
+00:03:41,371 --> 00:03:42,694
+Three mistakes to avoid.
+
+60
+00:03:43,144 --> 00:03:46,899
+First, expecting the model to know your
+private rules from training.
+
+61
+00:03:47,349 --> 00:03:52,159
+Second, pasting every document into every
+prompt. It works for a page or two, and
+
+62
+00:03:52,159 --> 00:03:53,109
+then it doesn't.
+
+63
+00:03:53,559 --> 00:03:57,431
+Third, prompts like: just give me a
+number. They push the model to guess,
+
+64
+00:03:57,431 --> 00:03:59,553
+instead of admitting what it can't know.
+
+65
+00:04:00,703 --> 00:04:01,493
+Your turn.
+
+66
+00:04:01,943 --> 00:04:07,223
+Which question needs retrieval? A: what is
+a library? Or B: what is our library's
+
+67
+00:04:07,223 --> 00:04:07,809
+late fee?
+
+68
+00:04:08,259 --> 00:04:09,198
+Pause and think.
+
+69
+00:04:09,648 --> 00:04:10,224
+B.
+
+70
+00:04:10,674 --> 00:04:15,920
+Our library's late fee is written in your
+own documents. What a library is, is
+
+71
+00:04:15,920 --> 00:04:18,610
+general knowledge the model already has.
+
+72
+00:04:19,760 --> 00:04:22,576
+Lesson 2. Splitting documents into
+passages.
+
+73
+00:04:23,026 --> 00:04:26,226
+Before you can search, you need pieces
+small enough to send.
+
+74
+00:04:27,376 --> 00:04:31,387
+We split each document into short
+passages, often called chunks.
+
+75
+00:04:31,837 --> 00:04:37,042
+Each passage should make sense on its own:
+one rule, one paragraph, or one section.
+
+76
+00:04:37,492 --> 00:04:42,406
+Each passage gets an ID, so the model can
+cite it, and so your code can look it up
+
+77
+00:04:42,406 --> 00:04:42,761
+again.
+
+78
+00:04:43,211 --> 00:04:48,358
+Too long, and you send text nobody needed.
+Too short, and a rule gets cut in half,
+
+79
+00:04:48,358 --> 00:04:49,739
+and loses its meaning.
+
+80
+00:04:50,889 --> 00:04:52,788
+There are a few common ways to split.
+
+81
+00:04:53,238 --> 00:04:56,993
+By sentence: simple, but a single sentence
+may lack context.
+
+82
+00:04:57,443 --> 00:05:02,777
+By paragraph or section: usually the best
+start, because writers already group one
+
+83
+00:05:02,777 --> 00:05:04,013
+idea per paragraph.
+
+84
+00:05:04,463 --> 00:05:09,220
+By size, with overlap: for long,
+unstructured text, take pieces of a few
+
+85
+00:05:09,220 --> 00:05:14,042
+hundred words, each overlapping the last a
+little, so no idea is cut off.
+
+86
+00:05:15,192 --> 00:05:20,190
+Let's work through an example. A tiny
+chunker, in plain Python, with no model at
+
+87
+00:05:20,190 --> 00:05:20,440
+all.
+
+88
+00:05:20,890 --> 00:05:24,175
+We'll split a short notice into one
+passage per sentence.
+
+89
+00:05:25,325 --> 00:05:30,623
+The text is a short notice. Lunch is at
+twelve ten. Bring a water bottle. Phones
+
+90
+00:05:30,623 --> 00:05:33,603
+stay in lockers. Phones may be used at
+lunch.
+
+91
+00:05:34,053 --> 00:05:39,029
+We split it at every full stop, strip the
+spaces, skip empty pieces, and put the
+
+92
+00:05:39,029 --> 00:05:39,962
+full stop back.
+
+93
+00:05:40,412 --> 00:05:44,785
+Then we print each passage with an ID: C
+one, C two, and so on.
+
+94
+00:05:45,235 --> 00:05:48,606
+Here's the output. Four passages, each
+with its own ID.
+
+95
+00:05:49,756 --> 00:05:50,737
+Step by step.
+
+96
+00:05:51,187 --> 00:05:54,771
+The split made four pieces. Each one is a
+complete sentence.
+
+97
+00:05:55,221 --> 00:06:00,156
+But look at passages three and four.
+Phones stay in lockers, and phones may be
+
+98
+00:06:00,156 --> 00:06:04,331
+used at lunch. Separately, each tells only
+half of the phone rule.
+
+99
+00:06:04,781 --> 00:06:09,440
+That's the risk of splitting too small. A
+paragraph-sized passage would keep the
+
+100
+00:06:09,440 --> 00:06:10,605
+whole rule together.
+
+101
+00:06:11,755 --> 00:06:16,574
+So for the rest of this unit, we'll use a
+small handbook, already split into eight
+
+102
+00:06:16,574 --> 00:06:17,984
+passages, one rule each.
+
+103
+00:06:18,434 --> 00:06:24,053
+DOCS is a dictionary from ID to text. 
+D1 is about lunch. D2 keeps the whole
+
+104
+00:06:24,053 --> 00:06:28,781
+phone rule together: in lockers during
+lessons, but allowed at lunch.
+
+105
+00:06:29,231 --> 00:06:35,186
+D3 is absences, D4 library books,
+D5 homework, D6 the science lab,
+
+106
+00:06:35,186 --> 00:06:38,447
+D7 lost property, and D8 school
+trips.
+
+107
+00:06:38,897 --> 00:06:43,863
+A real handbook might have hundreds of
+passages. The code that follows works the
+
+108
+00:06:43,863 --> 00:06:44,422
+same way.
+
+109
+00:06:45,572 --> 00:06:49,817
+The result: passages small enough to send,
+and complete enough to make sense.
+
+110
+00:06:50,267 --> 00:06:54,360
+A tip. Split along the structure the
+writer already made: headings and
+
+111
+00:06:54,360 --> 00:06:55,003
+paragraphs.
+
+112
+00:06:55,453 --> 00:06:59,653
+Another tip. Keep the ID, and the
+document name, with every passage, so
+
+113
+00:06:59,653 --> 00:07:01,811
+answers can point back to the source.
+
+114
+00:07:02,961 --> 00:07:04,283
+Three mistakes to avoid.
+
+115
+00:07:04,733 --> 00:07:07,827
+First, cutting a rule in half, as we just
+saw with the phones.
+
+116
+00:07:08,277 --> 00:07:12,330
+Second, passages so long that the one
+useful sentence is buried.
+
+117
+00:07:12,780 --> 00:07:17,531
+Third, losing the source. If you can't say
+where a passage came from, nobody can
+
+118
+00:07:17,531 --> 00:07:18,540
+check the answer.
+
+119
+00:07:19,690 --> 00:07:20,479
+Your turn.
+
+120
+00:07:20,929 --> 00:07:25,818
+A rule says: phones go in lockers. They
+may be used at lunch. Should that be one
+
+121
+00:07:25,818 --> 00:07:26,796
+passage, or two?
+
+122
+00:07:27,246 --> 00:07:28,185
+Pause and think.
+
+123
+00:07:28,635 --> 00:07:29,168
+One.
+
+124
+00:07:29,618 --> 00:07:34,336
+Both sentences are one rule. Split them,
+and each half could give a misleading
+
+125
+00:07:34,336 --> 00:07:34,759
+answer.
+
+126
+00:07:35,909 --> 00:07:38,213
+Lesson 3. Finding the right passages.
+
+127
+00:07:38,663 --> 00:07:41,586
+Now, given a question, which passages
+should we send?
+
+128
+00:07:42,736 --> 00:07:44,869
+The simplest search is keyword overlap.
+
+129
+00:07:45,319 --> 00:07:50,168
+Turn the question into a set of words, and
+drop little words like the, is and my,
+
+130
+00:07:50,168 --> 00:07:53,341
+which appear everywhere. These are called
+stop words.
+
+131
+00:07:53,791 --> 00:07:57,183
+For each passage, count how many question
+words it shares.
+
+132
+00:07:57,633 --> 00:08:02,710
+Sort by that score, and keep the top few.
+That's it. No model needed for this step.
+
+133
+00:08:03,860 --> 00:08:08,148
+Words turns any text into a set of
+lowercase words, using a regular
+
+134
+00:08:08,148 --> 00:08:10,388
+expression that keeps only letters.
+
+135
+00:08:10,838 --> 00:08:13,057
+Stop is our small set of stop words.
+
+136
+00:08:13,507 --> 00:08:16,792
+Search takes the question's words, minus
+the stop words.
+
+137
+00:08:17,242 --> 00:08:22,078
+For each passage, the score is the size of
+the overlap: the ampersand means set
+
+138
+00:08:22,078 --> 00:08:22,874
+intersection.
+
+139
+00:08:23,324 --> 00:08:29,053
+Then we sort, best first, and return up to
+k IDs, but only passages with a score
+
+140
+00:08:29,053 --> 00:08:29,831
+above zero.
+
+141
+00:08:30,981 --> 00:08:34,906
+Let's work through an example. Three
+questions, straight into our search
+
+142
+00:08:34,906 --> 00:08:35,397
+function.
+
+143
+00:08:35,847 --> 00:08:38,471
+Still no model. This is ordinary Python.
+
+144
+00:08:39,621 --> 00:08:41,114
+First: when is lunch served?
+
+145
+00:08:41,564 --> 00:08:43,591
+Second: can I use my phone at lunch?
+
+146
+00:08:44,041 --> 00:08:45,683
+Third: where is the swimming pool?
+
+147
+00:08:46,133 --> 00:08:51,077
+Here's the output. Lunch finds D1
+first, then D2, which also mentions
+
+148
+00:08:51,077 --> 00:08:56,219
+lunch. The phone question finds D2
+first, then D1. And the swimming pool
+
+149
+00:08:56,219 --> 00:08:58,592
+finds nothing at all: an empty list.
+
+150
+00:08:59,742 --> 00:09:01,641
+Step by step, with the shared words.
+
+151
+00:09:02,091 --> 00:09:05,376
+Lunch, served: D1 shares both. D2
+shares lunch.
+
+152
+00:09:05,826 --> 00:09:11,095
+Phone, use, lunch: D2 shares phone? Not
+quite. D2 says phones, with an s, and
+
+153
+00:09:11,095 --> 00:09:16,364
+used, with a d. It only matched on lunch,
+plus be, which is a stop word. So it tied
+
+154
+00:09:16,364 --> 00:09:18,839
+with D1, and won the tie on its ID.
+
+155
+00:09:19,289 --> 00:09:24,068
+Swimming, pool: no passage shares a word,
+so we return nothing, and that's honest.
+
+156
+00:09:25,218 --> 00:09:28,098
+That phone result shows the weakness of
+keyword search.
+
+157
+00:09:28,548 --> 00:09:32,921
+It matches exact words. Phone doesn't
+match phones, borrow doesn't match
+
+158
+00:09:32,921 --> 00:09:35,289
+borrowed, and ill doesn't match absent.
+
+159
+00:09:35,739 --> 00:09:40,854
+Simple fixes help: lowercase everything,
+trim endings like s and ed, and add
+
+160
+00:09:40,854 --> 00:09:43,142
+synonyms you know your users type.
+
+161
+00:09:43,592 --> 00:09:47,389
+The bigger fix is meaning-based search,
+which the next slide explains.
+
+162
+00:09:48,539 --> 00:09:53,961
+Search by meaning uses an embedding model.
+It turns each passage, and each question,
+
+163
+00:09:53,961 --> 00:09:56,091
+into a list of numbers, a vector.
+
+164
+00:09:56,541 --> 00:10:01,604
+Texts with similar meanings get vectors
+that point in similar directions. So ill
+
+165
+00:10:01,604 --> 00:10:05,907
+and absent end up close together, even
+though they share no letters.
+
+166
+00:10:06,357 --> 00:10:11,321
+You compute the passage vectors once, and
+store them. Each question needs just one
+
+167
+00:10:11,321 --> 00:10:13,439
+new vector, and a quick comparison.
+
+168
+00:10:13,889 --> 00:10:18,921
+Many apps combine both: keywords for exact
+names and numbers, and meaning for
+
+169
+00:10:18,921 --> 00:10:23,169
+everything else. The rest of the pipeline
+stays exactly the same.
+
+170
+00:10:24,319 --> 00:10:28,351
+How many passages should you send? That
+number is usually called k.
+
+171
+00:10:28,801 --> 00:10:33,601
+Too few, and the one passage that answers
+the question may be just below the cut.
+
+172
+00:10:34,051 --> 00:10:38,938
+Too many, and you pay for text nobody
+needed, and the right passage gets crowded
+
+173
+00:10:38,938 --> 00:10:39,854
+by near misses.
+
+174
+00:10:40,304 --> 00:10:45,523
+A good start is three to five short
+passages. Then test with real questions:
+
+175
+00:10:45,523 --> 00:10:50,605
+if the right passage is often found in
+sixth or seventh place, raise k, or
+
+176
+00:10:50,605 --> 00:10:51,909
+improve the search.
+
+177
+00:10:53,059 --> 00:10:56,302
+The result: a ranked list of the most
+promising passages.
+
+178
+00:10:56,752 --> 00:11:02,234
+A tip. If nothing matches, return nothing.
+Sending unrelated passages invites a
+
+179
+00:11:02,234 --> 00:11:03,344
+confused answer.
+
+180
+00:11:03,794 --> 00:11:08,795
+Another tip. Test search on its own,
+before any model is involved. If the right
+
+181
+00:11:08,795 --> 00:11:11,581
+passage isn't found, no prompt can fix
+that.
+
+182
+00:11:12,731 --> 00:11:14,053
+Three mistakes to avoid.
+
+183
+00:11:14,503 --> 00:11:19,239
+First, forgetting stop words. Then every
+passage with the word the looks relevant.
+
+184
+00:11:19,689 --> 00:11:22,527
+Second, sending too many passages, just in
+case.
+
+185
+00:11:22,977 --> 00:11:27,286
+Third, blaming the model, when really the
+search never found the right passage.
+
+186
+00:11:28,436 --> 00:11:29,225
+Your turn.
+
+187
+00:11:29,675 --> 00:11:34,486
+A student asks: can I renew a book? Which
+passage should search find? And would our
+
+188
+00:11:34,486 --> 00:11:35,819
+keyword search find it?
+
+189
+00:11:36,269 --> 00:11:37,208
+Pause and think.
+
+190
+00:11:37,658 --> 00:11:39,919
+It should find D4, the library rule.
+
+191
+00:11:40,369 --> 00:11:45,346
+But our search would miss it. D4 says
+renewed and books, and the question says
+
+192
+00:11:45,346 --> 00:11:48,988
+renew and book. Trimming endings like s
+and ed would fix it.
+
+193
+00:11:50,138 --> 00:11:52,933
+Lesson 4. Grounded answers, with
+citations.
+
+194
+00:11:53,383 --> 00:11:57,820
+Now we hand the passages to the model, and
+tell it exactly how to use them.
+
+195
+00:11:58,970 --> 00:12:00,783
+A grounded prompt has four parts.
+
+196
+00:12:01,233 --> 00:12:06,811
+The passages, each inside a doc tag with
+its ID. Tags, as in Unit 3, keep the
+
+197
+00:12:06,811 --> 00:12:10,172
+documents clearly apart from your
+instructions.
+
+198
+00:12:10,622 --> 00:12:15,767
+An instruction to answer only from those
+passages, and to cite the ID of every
+
+199
+00:12:15,767 --> 00:12:16,809
+passage it used.
+
+200
+00:12:17,259 --> 00:12:21,716
+And permission to say: I don't know.
+Without that, a model may fill the gap
+
+201
+00:12:21,716 --> 00:12:24,747
+from general knowledge, and it may sound
+confident.
+
+202
+00:12:25,897 --> 00:12:31,017
+The system prompt: answer only from the
+documents. Cite the doc ID in brackets,
+
+203
+00:12:31,017 --> 00:12:35,561
+like D3. If the answer isn't in the
+documents, say you don't know.
+
+204
+00:12:36,011 --> 00:12:37,589
+Answer first calls our search.
+
+205
+00:12:38,039 --> 00:12:42,093
+Then it wraps each passage in a doc tag,
+with its ID, one per line.
+
+206
+00:12:42,543 --> 00:12:45,764
+The prompt is the documents, a blank line,
+and the question.
+
+207
+00:12:46,214 --> 00:12:49,329
+And we send it, with the system prompt,
+and return the text.
+
+208
+00:12:50,479 --> 00:12:54,297
+Let's work through an example. Two
+questions through our answer function.
+
+209
+00:12:54,747 --> 00:12:56,881
+One the handbook covers, and one it
+doesn't.
+
+210
+00:12:58,031 --> 00:13:00,697
+The first question: how long can I borrow
+books?
+
+211
+00:13:01,147 --> 00:13:03,686
+The second: what colour is the school
+uniform?
+
+212
+00:13:04,136 --> 00:13:07,123
+For each one, we print the question and
+the wrapped answer.
+
+213
+00:13:07,573 --> 00:13:12,715
+First answer. You can borrow library books
+for two weeks, D4. You can renew them
+
+214
+00:13:12,715 --> 00:13:14,613
+once at the front desk, D4.
+
+215
+00:13:15,063 --> 00:13:19,599
+Second answer. I don't know, because
+neither document mentions the school
+
+216
+00:13:19,599 --> 00:13:24,197
+uniform or its colour. They only cover
+trip permission forms, D8, and
+
+217
+00:13:24,197 --> 00:13:25,751
+science lab hours, D6.
+
+218
+00:13:26,901 --> 00:13:27,882
+Step by step.
+
+219
+00:13:28,332 --> 00:13:33,837
+How long can I borrow books? Search sent
+only D4, on the word books. The answer
+
+220
+00:13:33,837 --> 00:13:38,081
+gave two weeks, renewable once, and cited
+D4 for both facts.
+
+221
+00:13:38,531 --> 00:13:43,604
+The uniform question matched D8 and 
+D6, but only through the word school. The
+
+222
+00:13:43,604 --> 00:13:48,258
+model read them, saw that neither was
+about uniforms, and said it didn't know.
+
+223
+00:13:48,258 --> 00:13:51,182
+It even told us which passages it had been
+given.
+
+224
+00:13:51,632 --> 00:13:56,816
+Both answers are useful. One gives the
+fact with its source. The other admits the
+
+225
+00:13:56,816 --> 00:13:59,568
+gap, instead of inventing a uniform
+colour.
+
+226
+00:14:00,718 --> 00:14:02,702
+Why do citations matter so much?
+
+227
+00:14:03,152 --> 00:14:06,608
+A reader can check any claim, by opening
+the passage it cites.
+
+228
+00:14:07,058 --> 00:14:12,082
+Your code can check them too, as we'll do
+at the end of this unit: every cited ID
+
+229
+00:14:12,082 --> 00:14:14,226
+must be one that was actually sent.
+
+230
+00:14:14,676 --> 00:14:19,393
+And when an answer is wrong, the citation
+tells you where to look: was the passage
+
+231
+00:14:19,393 --> 00:14:22,441
+wrong, was search wrong, or did the model
+misread it?
+
+232
+00:14:23,591 --> 00:14:27,197
+The result: answers tied to the exact
+passages they came from.
+
+233
+00:14:27,647 --> 00:14:32,223
+A tip. Put the documents first and the
+question last. Models handle long
+
+234
+00:14:32,223 --> 00:14:33,748
+documents best that way.
+
+235
+00:14:34,198 --> 00:14:38,571
+Another tip. Always give the model
+permission to say it doesn't know. It's
+
+236
+00:14:38,571 --> 00:14:41,643
+the single most important line in a
+grounded prompt.
+
+237
+00:14:42,793 --> 00:14:44,116
+Three mistakes to avoid.
+
+238
+00:14:44,566 --> 00:14:49,056
+First, pasting documents straight into
+your instructions, with no tags. A
+
+239
+00:14:49,056 --> 00:14:52,993
+document could even contain text that
+looks like an instruction.
+
+240
+00:14:53,443 --> 00:14:58,641
+Second, asking for sources, but not saying
+in what format. Then your code can't check
+
+241
+00:14:58,641 --> 00:14:58,947
+them.
+
+242
+00:14:59,397 --> 00:15:03,919
+Third, demanding an answer every time.
+That's how you get confident guesses.
+
+243
+00:15:05,069 --> 00:15:05,859
+Your turn.
+
+244
+00:15:06,309 --> 00:15:10,876
+Search found no passages at all for a
+question. Should you still call the model?
+
+245
+00:15:10,876 --> 00:15:12,474
+And what should the app say?
+
+246
+00:15:12,924 --> 00:15:13,863
+Pause and think.
+
+247
+00:15:14,313 --> 00:15:18,153
+You can skip the model call entirely,
+which saves time and money.
+
+248
+00:15:18,603 --> 00:15:23,510
+Your code can reply directly: the handbook
+doesn't seem to cover that, please ask the
+
+249
+00:15:23,510 --> 00:15:23,915
+office.
+
+250
+00:15:25,065 --> 00:15:26,985
+Lesson 5. Search as a tool.
+
+251
+00:15:27,435 --> 00:15:32,544
+So far, our code searched with the user's
+exact words. What if the model searched
+
+252
+00:15:32,544 --> 00:15:33,237
+for itself?
+
+253
+00:15:34,387 --> 00:15:38,843
+Our answer function searches once, with
+the user's own words. That's a problem
+
+254
+00:15:38,843 --> 00:15:41,129
+when the words don't match the document.
+
+255
+00:15:41,579 --> 00:15:45,931
+With tool use from Unit 5, we can give the
+model a search tool instead.
+
+256
+00:15:46,381 --> 00:15:51,214
+Then the model writes its own queries. It
+can rephrase, use the words a handbook
+
+257
+00:15:51,214 --> 00:15:54,658
+would use, or search twice for a question
+with two parts.
+
+258
+00:15:55,108 --> 00:16:00,424
+Our code still runs every search, and
+decides what text the model sees. This is
+
+259
+00:16:00,424 --> 00:16:02,511
+often called agentic retrieval.
+
+260
+00:16:03,661 --> 00:16:09,213
+search_handbook wraps our search, with k
+equals three. If nothing matches, it says
+
+261
+00:16:09,213 --> 00:16:12,599
+so. Otherwise it returns the passages in
+doc tags.
+
+262
+00:16:13,049 --> 00:16:18,039
+The tool description says it's a keyword
+search, and asks for short queries, and a
+
+263
+00:16:18,039 --> 00:16:22,543
+separate search for each topic. That tells
+the model how our search works.
+
+264
+00:16:22,993 --> 00:16:24,849
+One required input: query.
+
+265
+00:16:25,299 --> 00:16:30,440
+And the system prompt: use the handbook
+only, and cite doc IDs like D3.
+
+266
+00:16:31,590 --> 00:16:33,894
+The rest is the same code as Unit 5.
+
+267
+00:16:34,344 --> 00:16:38,871
+run_tool looks up the function by name,
+and returns its output, with an error
+
+268
+00:16:38,871 --> 00:16:39,165
+flag.
+
+269
+00:16:39,615 --> 00:16:44,248
+Ask loops: send the conversation with the
+tools, run any tool calls, send the
+
+270
+00:16:44,248 --> 00:16:48,639
+results back, and stop when the model has
+finished, or after five rounds.
+
+271
+00:16:49,089 --> 00:16:53,577
+And it prints a log line for every search,
+so we can see exactly what the model
+
+272
+00:16:53,577 --> 00:16:54,145
+looked up.
+
+273
+00:16:55,295 --> 00:16:59,733
+Let's work through an example. A worried
+student, with a question that has two
+
+274
+00:16:59,733 --> 00:17:00,074
+parts.
+
+275
+00:17:00,524 --> 00:17:03,489
+Notice that the word ill appears nowhere
+in our handbook.
+
+276
+00:17:04,639 --> 00:17:09,247
+The question: I was ill today, and my
+homework was due today. What should I do?
+
+277
+00:17:09,697 --> 00:17:11,831
+We call ask, and print the wrapped answer.
+
+278
+00:17:12,281 --> 00:17:16,820
+Here's the log. Six searches: late
+homework illness, absence missed work,
+
+279
+00:17:16,820 --> 00:17:22,106
+extension, sick note, absent, and medical.
+The model kept rephrasing, trying the kind
+
+280
+00:17:22,106 --> 00:17:23,971
+of words a handbook would use.
+
+281
+00:17:24,421 --> 00:17:28,354
+And the answer. Because you were absent
+today, a parent needs to email the school
+
+282
+00:17:28,354 --> 00:17:32,287
+office before nine, the same day, D3,
+so do that now if it hasn't been done.
+
+283
+00:17:32,287 --> 00:17:36,268
+Hand in your homework as soon as possible,
+because late work loses ten percent per
+
+284
+00:17:36,268 --> 00:17:40,153
+day, D5. And the handbook doesn't say
+anything about extensions, so ask your
+
+285
+00:17:40,153 --> 00:17:42,192
+teacher whether the penalty can be waived.
+
+286
+00:17:43,342 --> 00:17:44,323
+Step by step.
+
+287
+00:17:44,773 --> 00:17:49,450
+The first search, late homework illness,
+found D5, the homework rule, on the
+
+288
+00:17:49,450 --> 00:17:50,853
+words late and homework.
+
+289
+00:17:51,303 --> 00:17:55,740
+The word ill appears nowhere in the
+handbook. Absence missed work found
+
+290
+00:17:55,740 --> 00:18:00,802
+nothing, because our search needs exact
+words. Then the model tried absent, which
+
+291
+00:18:00,802 --> 00:18:02,802
+found D3, the absence rule.
+
+292
+00:18:03,252 --> 00:18:08,166
+Extension, sick note and medical found
+nothing. So the model combined D3 and
+
+293
+00:18:08,166 --> 00:18:13,018
+D5, and honestly said the handbook
+doesn't cover extensions. A single search
+
+294
+00:18:13,018 --> 00:18:17,204
+with the student's own words would have
+found only the homework rule.
+
+295
+00:18:18,354 --> 00:18:22,680
+The result: the model found passages that
+a single search with the user's words
+
+296
+00:18:22,680 --> 00:18:23,666
+would have missed.
+
+297
+00:18:24,116 --> 00:18:28,526
+A tip. Tell the model how your search
+works in the tool description, like
+
+298
+00:18:28,526 --> 00:18:30,580
+keyword search, use short queries.
+
+299
+00:18:31,030 --> 00:18:35,789
+Another tip. Log every query. The log
+shows how users phrase things, and which
+
+300
+00:18:35,789 --> 00:18:37,131
+searches find nothing.
+
+301
+00:18:38,281 --> 00:18:39,604
+Three mistakes to avoid.
+
+302
+00:18:40,054 --> 00:18:44,854
+First, a tool that returns everything.
+Return a few passages, not the whole
+
+303
+00:18:44,854 --> 00:18:45,430
+database.
+
+304
+00:18:45,880 --> 00:18:51,054
+Second, no limit on rounds. A model that
+keeps searching should eventually stop and
+
+305
+00:18:51,054 --> 00:18:51,491
+answer.
+
+306
+00:18:51,941 --> 00:18:56,442
+Third, trusting citations without checking
+them. That's our final program.
+
+307
+00:18:57,592 --> 00:18:58,381
+Your turn.
+
+308
+00:18:58,831 --> 00:19:02,881
+When would one fixed search, like our
+answer function, be better than a search
+
+309
+00:19:02,881 --> 00:19:03,141
+tool?
+
+310
+00:19:03,591 --> 00:19:04,529
+Pause and think.
+
+311
+00:19:04,979 --> 00:19:09,758
+When questions are simple and predictable,
+like a search box over product names.
+
+312
+00:19:10,208 --> 00:19:14,779
+One search and one model call is faster
+and cheaper than a loop with several
+
+313
+00:19:14,779 --> 00:19:15,200
+rounds.
+
+314
+00:19:16,350 --> 00:19:18,078
+The whole unit, in one program.
+
+315
+00:19:18,528 --> 00:19:22,624
+We'll finish with a handbook assistant
+whose citations are checked in code.
+
+316
+00:19:23,774 --> 00:19:28,173
+Here is the task. A school wants an
+assistant that answers questions about its
+
+317
+00:19:28,173 --> 00:19:28,681
+handbook.
+
+318
+00:19:29,131 --> 00:19:33,643
+It must answer only from the handbook,
+cite a passage for every answer, and say
+
+319
+00:19:33,643 --> 00:19:36,213
+so when the handbook doesn't cover
+something.
+
+320
+00:19:36,663 --> 00:19:41,704
+The model searches with a tool, as in
+lesson 5, and our search must handle word
+
+321
+00:19:41,704 --> 00:19:43,618
+endings like phone and phones.
+
+322
+00:19:44,068 --> 00:19:49,068
+And our code checks every answer: did it
+cite something, and does every cited ID
+
+323
+00:19:49,068 --> 00:19:49,871
+really exist?
+
+324
+00:19:51,021 --> 00:19:56,141
+Check finds every ID in square brackets,
+like D1, with a regular expression.
+
+325
+00:19:56,591 --> 00:20:00,431
+Bad is the set of cited IDs that don't
+exist in our handbook.
+
+326
+00:20:00,881 --> 00:20:06,427
+No citation at all gives one message. Bad
+IDs give another. Otherwise, ok.
+
+327
+00:20:06,877 --> 00:20:11,251
+Let's test it with three made-up replies,
+before any model is involved.
+
+328
+00:20:11,701 --> 00:20:17,962
+Here's the output. A real ID: ok. D9,
+which doesn't exist: bad. And a reply with
+
+329
+00:20:17,962 --> 00:20:20,319
+no citation at all: no citation.
+
+330
+00:20:21,469 --> 00:20:26,192
+Before the final run, a confession. When
+we first tested this assistant, one
+
+331
+00:20:26,192 --> 00:20:27,187
+question failed.
+
+332
+00:20:27,637 --> 00:20:32,337
+We asked: can I keep my phone during
+class? The model searched seven times:
+
+333
+00:20:32,337 --> 00:20:35,722
+phone class, cell phone, electronic
+devices, and more.
+
+334
+00:20:36,172 --> 00:20:40,746
+Every search came back empty. So it
+answered honestly: it couldn't find a
+
+335
+00:20:40,746 --> 00:20:45,132
+rule, and suggested asking a teacher. And
+our check said: no citation.
+
+336
+00:20:45,582 --> 00:20:50,763
+But the rule is right there, in D2. The
+problem was our search. The handbook says
+
+337
+00:20:50,763 --> 00:20:55,203
+phones, with an s, and our keyword search
+never matched phone to phones.
+
+338
+00:20:56,353 --> 00:21:01,921
+So we improve words. For each word, we
+check three endings: i n g, e d, and s.
+
+339
+00:21:02,371 --> 00:21:06,927
+If the word ends with one, and is long
+enough that something meaningful is left,
+
+340
+00:21:06,927 --> 00:21:09,091
+we trim the ending, and stop checking.
+
+341
+00:21:09,541 --> 00:21:11,333
+Then we add the trimmed word to the set.
+
+342
+00:21:11,783 --> 00:21:12,871
+Two quick tests.
+
+343
+00:21:13,321 --> 00:21:18,413
+Here's the output. Phones are used gives:
+are, phone, used. And I borrowed two books
+
+344
+00:21:18,413 --> 00:21:23,323
+gives: book, borrow, i, two. Used stays
+used, because trimming it would leave too
+
+345
+00:21:23,323 --> 00:21:27,081
+little. Now phone matches phones, and
+borrow matches borrowed.
+
+346
+00:21:28,231 --> 00:21:32,659
+Now the real run, with the improved
+search. The phone question that failed,
+
+347
+00:21:32,659 --> 00:21:35,079
+and a question the handbook can't answer.
+
+348
+00:21:35,529 --> 00:21:39,956
+Each goes through ask, then check, and we
+print the question, the check result, and
+
+349
+00:21:39,956 --> 00:21:40,969
+the wrapped answer.
+
+350
+00:21:41,419 --> 00:21:46,076
+First question. One search, phone class,
+which now matches phones. The check says
+
+351
+00:21:46,076 --> 00:21:50,561
+ok. The answer: no, you can't keep it with
+you during class. Phones have to be
+
+352
+00:21:50,561 --> 00:21:54,988
+switched off and left in your locker
+during lessons, D2. You're allowed to
+
+353
+00:21:54,988 --> 00:21:56,310
+use it at lunch, D2.
+
+354
+00:21:56,760 --> 00:22:00,834
+Second question. Six searches: head
+teacher, headteacher, principal, staff
+
+355
+00:22:00,834 --> 00:22:05,404
+contacts, leadership team, and head. All
+empty. The check says no citation. And the
+
+356
+00:22:05,404 --> 00:22:09,698
+answer says it couldn't find the head
+teacher's name in the handbook, and that
+
+357
+00:22:09,698 --> 00:22:12,781
+the school office or website should be
+able to tell you.
+
+358
+00:22:13,931 --> 00:22:14,913
+Step by step.
+
+359
+00:22:15,363 --> 00:22:20,593
+The phone question, which failed before,
+now needs just one search, because phone
+
+360
+00:22:20,593 --> 00:22:24,920
+matches phones. It cites D2, which
+exists, so the check says ok.
+
+361
+00:22:25,370 --> 00:22:30,393
+The head teacher question: six different
+searches, all empty, and an answer with no
+
+362
+00:22:30,393 --> 00:22:30,938
+citation.
+
+363
+00:22:31,388 --> 00:22:36,589
+And no citation, together with an honest I
+don't know, is exactly the right result.
+
+364
+00:22:36,589 --> 00:22:41,415
+The model didn't borrow a name from
+general knowledge. Your app can show that
+
+365
+00:22:41,415 --> 00:22:42,417
+answer as it is.
+
+366
+00:22:43,567 --> 00:22:45,658
+What should the app do with each check
+result?
+
+367
+00:22:46,108 --> 00:22:50,663
+Ok: show the answer, with the cited
+passages underneath, so the student can
+
+368
+00:22:50,663 --> 00:22:52,060
+read the original rule.
+
+369
+00:22:52,510 --> 00:22:58,078
+Bad ID: never show it as it is. Ask the
+model again, or fall back to a safe reply.
+
+370
+00:22:58,528 --> 00:23:03,627
+No citation: that's fine when the answer
+is I don't know. Otherwise, treat it like
+
+371
+00:23:03,627 --> 00:23:08,477
+a bad ID. And a stricter check could also
+confirm that each cited passage was
+
+372
+00:23:08,477 --> 00:23:11,648
+actually returned by a search in this
+conversation.
+
+373
+00:23:12,798 --> 00:23:14,953
+Let's connect the program to the lessons.
+
+374
+00:23:15,403 --> 00:23:19,093
+The handbook holds facts the model could
+never know: lesson 1.
+
+375
+00:23:19,543 --> 00:23:23,618
+It's split into passages, one rule each,
+with IDs: lesson 2.
+
+376
+00:23:24,068 --> 00:23:27,481
+Keyword search finds the best passages:
+lesson 3.
+
+377
+00:23:27,931 --> 00:23:32,241
+Doc tags, citations, and permission to say
+I don't know: lesson 4.
+
+378
+00:23:32,691 --> 00:23:37,917
+And the model searches with a tool, while
+our code checks its citations: lesson 5.
+
+379
+00:23:39,067 --> 00:23:41,755
+How do you test a retrieval app? In two
+layers.
+
+380
+00:23:42,205 --> 00:23:46,959
+First, test search alone. Write questions,
+each with the passage that should be
+
+381
+00:23:46,959 --> 00:23:51,592
+found, and check it's in the top few. No
+model needed, so it's fast and free.
+
+382
+00:23:52,042 --> 00:23:57,310
+Then test answers: questions the documents
+cover, questions they don't, and questions
+
+383
+00:23:57,310 --> 00:24:02,517
+with two parts. Check every citation, and
+that uncovered questions get I don't know.
+
+384
+00:24:02,967 --> 00:24:07,127
+Run both every time you change the
+passages, the search, or the prompt.
+
+385
+00:24:08,277 --> 00:24:09,919
+How could you grow this assistant?
+
+386
+00:24:10,369 --> 00:24:15,262
+Load the handbook from real files, split
+by heading, with the file name in each I
+
+387
+00:24:15,262 --> 00:24:15,383
+D.
+
+388
+00:24:15,833 --> 00:24:19,993
+Trim word endings, or add meaning-based
+search, so ill finds absent.
+
+389
+00:24:20,443 --> 00:24:22,725
+Show the cited passages under each answer.
+
+390
+00:24:23,175 --> 00:24:27,974
+And in the next unit, we'll take the loop
+you've been using, and turn it into a real
+
+391
+00:24:27,974 --> 00:24:31,858
+agent: one that plans, takes several
+steps, and works toward a goal.
+
+392
+00:24:33,008 --> 00:24:35,440
+Let's collect the whole unit in five
+lines.
+
+393
+00:24:35,890 --> 00:24:38,941
+Models don't know your documents, so bring
+the text to them.
+
+394
+00:24:39,391 --> 00:24:44,041
+Split documents into passages that make
+sense alone, each with an ID.
+
+395
+00:24:44,491 --> 00:24:48,353
+Search for the best few passages, and send
+nothing rather than junk.
+
+396
+00:24:48,803 --> 00:24:53,923
+Ground the prompt: doc tags, answer only
+from them, cite IDs, allow I don't know.
+
+397
+00:24:54,373 --> 00:24:58,661
+And let the model search with a tool,
+while your code checks every citation.
+
+398
+00:24:59,811 --> 00:25:00,963
+One last question.
+
+399
+00:25:01,413 --> 00:25:06,462
+Your assistant answers a lunch question,
+and cites D4. Our check says ok. Is
+
+400
+00:25:06,462 --> 00:25:07,535
+the answer right?
+
+401
+00:25:07,985 --> 00:25:08,924
+Pause and think.
+
+402
+00:25:09,374 --> 00:25:14,157
+Not necessarily. D4 exists, so the
+check passes, but it's about library
+
+403
+00:25:14,157 --> 00:25:15,241
+books, not lunch.
+
+404
+00:25:15,691 --> 00:25:20,131
+That's why a stricter check compares the
+citation with the passages actually
+
+405
+00:25:20,131 --> 00:25:24,629
+returned for this question, and why people
+should be able to read the source.
+
+406
+00:25:25,779 --> 00:25:30,483
+That's Unit 6. Your app can now answer
+from your own documents: split them into
+
+407
+00:25:30,483 --> 00:25:34,592
+passages, search for the right ones,
+ground the prompt, and check the
+
+408
+00:25:34,592 --> 00:25:35,187
+citations.
+
+409
+00:25:35,637 --> 00:25:40,516
+Try it yourself: add three rules from your
+own school or club to the handbook, and
+
+410
+00:25:40,516 --> 00:25:45,156
+ask questions about them. Then find a
+question that keyword search misses, and
+
+411
+00:25:45,156 --> 00:25:48,309
+fix it by trimming word endings, or adding
+a synonym.
+
+412
+00:25:48,759 --> 00:25:53,425
+And notice the pattern again. The model
+decides what to search for, and your code
+
+413
+00:25:53,425 --> 00:25:56,247
+decides what it can see, and checks what
+it says.
+
+414
+00:25:56,697 --> 00:26:00,388
+If this video helped you, subscribe to
+Sigma AI Academy.
+
+415
+00:26:00,838 --> 00:26:05,426
+In Unit 7, the agent loop: turning
+everything so far into an agent that
+
+416
+00:26:05,426 --> 00:26:09,755
+plans, takes several steps, and works
+toward a goal. See you there.
+
