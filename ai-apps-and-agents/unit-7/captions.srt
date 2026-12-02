@@ -1,0 +1,1890 @@
+1
+00:00:00,000 --> 00:00:02,048
+Welcome to Sigma AI Academy.
+
+2
+00:00:02,498 --> 00:00:06,402
+This is Building AI Apps and Agents, Unit
+7: the agent loop.
+
+3
+00:00:06,852 --> 00:00:11,453
+In Unit 5, the model called our functions
+to answer one question. An agent goes
+
+4
+00:00:11,453 --> 00:00:15,822
+further. You give it a goal, not a
+question, and it decides the steps: what
+
+5
+00:00:15,822 --> 00:00:20,772
+to look up, what to do next, and when it's
+finished. Your code runs every step, keeps
+
+6
+00:00:20,772 --> 00:00:23,044
+the rules, and can stop it at any time.
+
+7
+00:00:23,494 --> 00:00:26,865
+First, what makes an agent, and when a
+plain workflow is enough.
+
+8
+00:00:27,315 --> 00:00:29,021
+Then, the agent loop, as a class.
+
+9
+00:00:29,471 --> 00:00:30,773
+Planning before acting.
+
+10
+00:00:31,223 --> 00:00:33,761
+The context, and how it grows with every
+step.
+
+11
+00:00:34,211 --> 00:00:38,350
+And guardrails: step limits, rules in
+code, and a person who approves.
+
+12
+00:00:38,800 --> 00:00:43,978
+After each lesson, we work through an
+example together, step by step. And every
+
+13
+00:00:43,978 --> 00:00:49,352
+program in this video was run against the
+real API, so the runs you see are real
+
+14
+00:00:49,352 --> 00:00:49,680
+runs.
+
+15
+00:00:50,830 --> 00:00:52,878
+Lesson 1. Workflows and agents.
+
+16
+00:00:53,328 --> 00:00:57,765
+Both use code and tools. The difference is
+who decides what happens next.
+
+17
+00:00:58,915 --> 00:01:04,227
+In a workflow, your code fixes the steps
+in advance. First do this, then that, then
+
+18
+00:01:04,227 --> 00:01:08,387
+the other. A model might help inside a
+step, but the path is set.
+
+19
+00:01:08,837 --> 00:01:13,902
+In an agent, the model chooses the next
+step each time, based on what it has seen
+
+20
+00:01:13,902 --> 00:01:16,965
+so far. The path can be different for
+every goal.
+
+21
+00:01:17,415 --> 00:01:22,822
+Workflows are predictable, cheap, and easy
+to test. Agents are flexible, and handle
+
+22
+00:01:22,822 --> 00:01:24,711
+requests you didn't plan for.
+
+23
+00:01:25,161 --> 00:01:29,788
+A good rule: use a workflow when you can
+write the steps down. Use an agent when
+
+24
+00:01:29,788 --> 00:01:30,367
+you can't.
+
+25
+00:01:31,517 --> 00:01:33,586
+Here are the parts every agent has.
+
+26
+00:01:34,036 --> 00:01:38,260
+A goal, written in plain words, like: book
+a room for the Robotics club.
+
+27
+00:01:38,710 --> 00:01:43,147
+Tools, so it can look things up and take
+actions, exactly like Unit 5.
+
+28
+00:01:43,597 --> 00:01:48,056
+A loop, which keeps going: ask the model,
+run the tools, send back the results.
+
+29
+00:01:48,506 --> 00:01:52,920
+And a way to stop: when the model says
+it's done, or when your code says: that's
+
+30
+00:01:52,920 --> 00:01:53,306
+enough.
+
+31
+00:01:54,456 --> 00:01:59,980
+For this unit, we'll use one small world:
+a school's rooms. Rooms holds three rooms
+
+32
+00:01:59,980 --> 00:02:05,037
+and their seats. A1 has thirty, B2
+has twelve, and the Lab has twenty.
+
+33
+00:02:05,487 --> 00:02:10,750
+Booked holds two bookings: Drama has A1
+on Monday at 15:00, and Chess
+
+34
+00:02:10,750 --> 00:02:13,317
+has B2 on Tuesday at 15:00.
+
+35
+00:02:13,767 --> 00:02:16,796
+list_rooms returns each room with its
+seats, as text.
+
+36
+00:02:17,246 --> 00:02:19,678
+Is free says free, or who has booked the
+room.
+
+37
+00:02:20,128 --> 00:02:25,006
+And book checks three rules in code: the
+room exists, it isn't already booked, and
+
+38
+00:02:25,006 --> 00:02:28,277
+it has enough seats. Only then does it add
+the booking.
+
+39
+00:02:29,427 --> 00:02:34,227
+Let's work through an example. No model at
+all, just a workflow in plain Python.
+
+40
+00:02:34,677 --> 00:02:37,429
+We'll see where it works, and where it
+runs out of ideas.
+
+41
+00:02:38,579 --> 00:02:42,014
+Workflow takes a club, a number of
+students, and a time slot.
+
+42
+00:02:42,464 --> 00:02:47,129
+It goes through the rooms in order. If a
+room is free and big enough, it books it,
+
+43
+00:02:47,129 --> 00:02:48,437
+and returns the result.
+
+44
+00:02:48,887 --> 00:02:50,573
+If no room fits, it says so.
+
+45
+00:02:51,023 --> 00:02:56,062
+We try Robotics, eighteen students, Monday
+at 15:00. And Band, forty
+
+46
+00:02:56,062 --> 00:02:57,807
+students, at the same time.
+
+47
+00:02:58,257 --> 00:03:03,725
+Here's the output. Robotics got the Lab. A1 was taken by Drama, and B2 is too
+
+48
+00:03:03,725 --> 00:03:07,942
+small. And Band: no room found, because no
+room has forty seats.
+
+49
+00:03:09,092 --> 00:03:10,799
+Step by step, for Robotics.
+
+50
+00:03:11,249 --> 00:03:13,211
+A1: booked by Drama, so skip it.
+
+51
+00:03:13,661 --> 00:03:16,413
+B2: free, but only twelve seats, so
+skip it.
+
+52
+00:03:16,863 --> 00:03:19,125
+The Lab: free, with twenty seats. Book it.
+
+53
+00:03:19,575 --> 00:03:24,379
+That's a perfectly good program, for
+exactly this request. But it can't read a
+
+54
+00:03:24,379 --> 00:03:29,306
+request in plain words, book two clubs at
+once, or explain why Band got nothing.
+
+55
+00:03:29,306 --> 00:03:31,031
+That's where an agent helps.
+
+56
+00:03:32,181 --> 00:03:36,533
+The result: when you know the steps, a
+workflow is simple, fast and reliable.
+
+57
+00:03:36,983 --> 00:03:41,574
+A tip. Start with a workflow. Many
+problems that look like they need an agent
+
+58
+00:03:41,574 --> 00:03:41,932
+don't.
+
+59
+00:03:42,382 --> 00:03:46,834
+Another tip. Reach for an agent when
+requests vary a lot, need several
+
+60
+00:03:46,834 --> 00:03:49,123
+decisions, or arrive in plain words.
+
+61
+00:03:50,273 --> 00:03:51,596
+Three mistakes to avoid.
+
+62
+00:03:52,046 --> 00:03:57,189
+First, building an agent for a task with
+fixed steps. It's slower, costs more, and
+
+63
+00:03:57,189 --> 00:03:58,318
+is harder to test.
+
+64
+00:03:58,768 --> 00:04:02,992
+Second, expecting a workflow to handle
+requests nobody planned for.
+
+65
+00:04:03,442 --> 00:04:06,429
+Third, designing any loop without a clear
+way to stop.
+
+66
+00:04:07,579 --> 00:04:08,368
+Your turn.
+
+67
+00:04:08,818 --> 00:04:14,605
+Which fits better, a workflow or an agent?
+A: email every parent the same reminder.
+
+68
+00:04:14,605 --> 00:04:17,394
+B: sort out rooms for next week's clubs.
+
+69
+00:04:17,844 --> 00:04:18,783
+Pause and think.
+
+70
+00:04:19,233 --> 00:04:21,771
+A is a workflow. The steps are fixed and
+known.
+
+71
+00:04:22,221 --> 00:04:27,687
+B is a job for an agent. It needs to look
+around, make choices, and handle whatever
+
+72
+00:04:27,687 --> 00:04:28,280
+it finds.
+
+73
+00:04:29,430 --> 00:04:30,945
+Lesson 2. The agent loop.
+
+74
+00:04:31,395 --> 00:04:35,213
+We'll wrap the loop from Unit 5 in a
+class, so any goal can use it.
+
+75
+00:04:36,363 --> 00:04:38,561
+Here's the loop at the heart of every
+agent.
+
+76
+00:04:39,011 --> 00:04:43,469
+One. Send the goal and the conversation so
+far to the model, with the tools.
+
+77
+00:04:43,919 --> 00:04:46,437
+Two. If the model is finished, return its
+answer.
+
+78
+00:04:46,887 --> 00:04:49,916
+Three. Otherwise, run each tool it asked
+for, in your code.
+
+79
+00:04:50,366 --> 00:04:55,618
+Four. Add the results to the conversation,
+and go round again. Until it's done, or a
+
+80
+00:04:55,618 --> 00:04:56,681
+limit is reached.
+
+81
+00:04:57,831 --> 00:05:02,988
+The tool descriptions. Tool is a small
+helper that builds one description from a
+
+82
+00:05:02,988 --> 00:05:06,727
+name, a sentence, and the inputs. Every
+input is required.
+
+83
+00:05:07,177 --> 00:05:10,526
+STR and INT are the two input types we
+need.
+
+84
+00:05:10,976 --> 00:05:16,364
+list_rooms takes no inputs. Is free takes
+a room and a slot, like Mon fifteen
+
+85
+00:05:16,364 --> 00:05:20,213
+hundred. Book takes a room, a slot, a
+club, and a size.
+
+86
+00:05:20,663 --> 00:05:25,207
+And FUNCS maps each tool name to its
+Python function, as in Unit 5.
+
+87
+00:05:26,357 --> 00:05:31,548
+Here is the Agent class. It keeps a system
+prompt, a step limit, eight by default,
+
+88
+00:05:31,548 --> 00:05:34,144
+and a trace switch we'll use in lesson 4.
+
+89
+00:05:34,594 --> 00:05:38,797
+Run takes a goal. The conversation starts
+with it, as a user message.
+
+90
+00:05:39,247 --> 00:05:44,485
+Then the loop, at most max_steps times.
+Each step calls the model with the system
+
+91
+00:05:44,485 --> 00:05:47,524
+prompt, the tools, and all the messages so
+far.
+
+92
+00:05:47,974 --> 00:05:52,817
+If the stop_reason isn't tool use, the
+model is finished, so we return its text.
+
+93
+00:05:53,267 --> 00:05:58,153
+If the model wrote some text along with
+its tool calls, we show it, marked with a
+
+94
+00:05:58,153 --> 00:06:00,627
+hash. That's the model thinking out loud.
+
+95
+00:06:01,077 --> 00:06:05,686
+Then the usual: append the reply, run
+every tool call with act, and send the
+
+96
+00:06:05,686 --> 00:06:06,474
+results back.
+
+97
+00:06:06,924 --> 00:06:10,529
+And if the loop runs out, we return:
+stopped, step limit reached.
+
+98
+00:06:11,679 --> 00:06:16,536
+The rest of the class. Approve says yes to
+everything for now. We'll change that in
+
+99
+00:06:16,536 --> 00:06:17,589
+the final program.
+
+100
+00:06:18,039 --> 00:06:22,863
+Act runs one tool call. It looks up the
+function. An unknown name becomes an
+
+101
+00:06:22,863 --> 00:06:23,244
+error.
+
+102
+00:06:23,694 --> 00:06:27,918
+A booking that isn't approved also becomes
+an error: a teacher said no.
+
+103
+00:06:28,368 --> 00:06:30,352
+Otherwise it runs the real function.
+
+104
+00:06:30,802 --> 00:06:35,742
+It prints the call and its result, so we
+can watch every step. And it returns a
+
+105
+00:06:35,742 --> 00:06:38,994
+tool result, with the ID, the output, and
+is_error.
+
+106
+00:06:40,144 --> 00:06:43,557
+When is an agent finished? There are three
+ways a run can end.
+
+107
+00:06:44,007 --> 00:06:49,243
+The normal way: the model stops asking for
+tools, and writes its answer. The stop
+
+108
+00:06:49,243 --> 00:06:50,471
+reason is end_turn.
+
+109
+00:06:50,921 --> 00:06:55,858
+Some agents get a special finish tool
+instead, with fields like summary and
+
+110
+00:06:55,858 --> 00:07:00,137
+success. That gives you a structured
+report, exactly like Unit 4.
+
+111
+00:07:00,587 --> 00:07:05,768
+And the safety net: your code ends the
+run, because a step limit, a time limit,
+
+112
+00:07:05,768 --> 00:07:09,441
+or a budget was reached. Whichever way it
+ends, log why.
+
+113
+00:07:10,591 --> 00:07:15,298
+Let's work through an example. The same
+booking as our workflow, but now as a goal
+
+114
+00:07:15,298 --> 00:07:16,159
+in plain words.
+
+115
+00:07:16,609 --> 00:07:18,422
+Watch which steps the model chooses.
+
+116
+00:07:19,572 --> 00:07:24,730
+The system prompt: you run room bookings
+for a school. Use the tools, never guess.
+
+117
+00:07:24,730 --> 00:07:26,868
+Plain text, at most two sentences.
+
+118
+00:07:27,318 --> 00:07:31,605
+We make an agent, and give it the goal:
+book a room for the Robotics club,
+
+119
+00:07:31,605 --> 00:07:34,038
+eighteen students, Monday 15:00.
+
+120
+00:07:34,488 --> 00:07:39,106
+Here's the run. First, list_rooms. Then a
+short note from the model: rooms with
+
+121
+00:07:39,106 --> 00:07:41,677
+enough seats, A1 and the Lab. Check
+both.
+
+122
+00:07:42,127 --> 00:07:47,112
+It checks the Lab: free. It checks A1:
+booked by Drama. And it books the Lab for
+
+123
+00:07:47,112 --> 00:07:47,653
+Robotics.
+
+124
+00:07:48,103 --> 00:07:52,884
+The answer: I've booked the Lab, twenty
+seats, for the Robotics club's eighteen
+
+125
+00:07:52,884 --> 00:07:57,968
+students on Monday at 15:00. The
+other room big enough, A1, was already
+
+126
+00:07:57,968 --> 00:07:58,876
+taken by Drama.
+
+127
+00:08:00,026 --> 00:08:01,007
+Step by step.
+
+128
+00:08:01,457 --> 00:08:04,060
+Step one: the model asked for the list of
+rooms.
+
+129
+00:08:04,510 --> 00:08:09,245
+Step two: it ruled out B2 by itself,
+because twelve seats is too few, and
+
+130
+00:08:09,245 --> 00:08:12,361
+checked the two rooms that could fit, in
+one step.
+
+131
+00:08:12,811 --> 00:08:16,949
+Step three: it booked the Lab, and our
+book function checked every rule again.
+
+132
+00:08:17,399 --> 00:08:22,497
+Step four: it reported, and explained why
+it didn't choose A1. The same result as
+
+133
+00:08:22,497 --> 00:08:25,591
+our workflow, but this time nobody wrote
+the steps.
+
+134
+00:08:26,741 --> 00:08:30,816
+The result: the model chose the steps, and
+our code ran every one of them.
+
+135
+00:08:31,266 --> 00:08:36,825
+A tip. Print or log every tool call. It's
+the only way to see what an agent actually
+
+136
+00:08:36,825 --> 00:08:37,090
+did.
+
+137
+00:08:37,540 --> 00:08:42,351
+Another tip. Keep the rules inside the
+tool functions, like the seat check in
+
+138
+00:08:42,351 --> 00:08:45,412
+book. Then they hold, whatever the model
+decides.
+
+139
+00:08:46,562 --> 00:08:47,885
+Three mistakes to avoid.
+
+140
+00:08:48,335 --> 00:08:53,142
+First, keeping only the final answer, and
+throwing away the steps. When something
+
+141
+00:08:53,142 --> 00:08:54,863
+goes wrong, you'll want them.
+
+142
+00:08:55,313 --> 00:08:57,211
+Second, a loop with no step limit.
+
+143
+00:08:57,661 --> 00:09:02,077
+Third, rules that live only in the prompt.
+Book must check the seats itself.
+
+144
+00:09:03,227 --> 00:09:04,017
+Your turn.
+
+145
+00:09:04,467 --> 00:09:09,553
+The model asks to book B2, which has
+twelve seats, for eighteen students. What
+
+146
+00:09:09,553 --> 00:09:11,123
+happens, and who decides?
+
+147
+00:09:11,573 --> 00:09:12,511
+Pause and think.
+
+148
+00:09:12,961 --> 00:09:18,326
+Our book function returns: Error, room too
+small. The rule is in code, so the code
+
+149
+00:09:18,326 --> 00:09:18,849
+decides.
+
+150
+00:09:19,299 --> 00:09:22,073
+The model reads the error, and tries a
+different room.
+
+151
+00:09:23,223 --> 00:09:24,951
+Lesson 3. Plan, then act.
+
+152
+00:09:25,401 --> 00:09:29,774
+For goals with several parts, it helps to
+ask the agent for a plan first.
+
+153
+00:09:30,924 --> 00:09:35,588
+A goal with several parts, like booking
+rooms for two clubs, is easy to get half
+
+154
+00:09:35,588 --> 00:09:35,937
+right.
+
+155
+00:09:36,387 --> 00:09:41,091
+So we can ask the model to write a short
+plan before it uses any tool. A few
+
+156
+00:09:41,091 --> 00:09:42,019
+numbered steps.
+
+157
+00:09:42,469 --> 00:09:47,456
+The plan does two jobs. It helps the model
+work through the whole goal. And it shows
+
+158
+00:09:47,456 --> 00:09:51,493
+you, the developer, what the agent
+intends, before anything happens.
+
+159
+00:09:51,943 --> 00:09:56,115
+In a real app, you could even show the
+plan to a person, and ask: shall I go
+
+160
+00:09:56,115 --> 00:09:56,445
+ahead?
+
+161
+00:09:57,595 --> 00:10:02,760
+Planning is one line in the system prompt.
+Plan says: before any tool, write a plan
+
+162
+00:10:02,760 --> 00:10:05,125
+of at most three short numbered steps.
+
+163
+00:10:05,575 --> 00:10:09,565
+We add it to our system prompt, with a
+plus, because both are just strings.
+
+164
+00:10:10,015 --> 00:10:14,994
+Our Agent already shows any text the model
+writes alongside its tool calls, so the
+
+165
+00:10:14,994 --> 00:10:17,908
+plan will appear in the log, marked with a
+hash.
+
+166
+00:10:18,358 --> 00:10:23,990
+Short is important. A long plan costs
+tokens, and plans often change once the
+
+167
+00:10:23,990 --> 00:10:25,526
+agent sees real data.
+
+168
+00:10:26,676 --> 00:10:30,921
+Let's work through an example. Two clubs,
+one time slot, and a plan first.
+
+169
+00:10:31,371 --> 00:10:35,489
+There's a small surprise hidden in the
+data. See if the agent spots it.
+
+170
+00:10:36,639 --> 00:10:41,611
+Plan is the extra sentence. We build the
+agent with the system prompt plus the
+
+171
+00:10:41,611 --> 00:10:41,929
+plan.
+
+172
+00:10:42,379 --> 00:10:47,180
+The goal: book rooms on Tuesday at 15:00 for Chess, ten students, and
+
+173
+00:10:47,180 --> 00:10:48,395
+Debate, twenty five.
+
+174
+00:10:48,845 --> 00:10:53,710
+Here's the start of the log. The plan:
+one, list the rooms and their seat counts.
+
+175
+00:10:53,710 --> 00:10:58,575
+Two, check which rooms that fit each club
+are free on Tuesday at 15:00.
+
+176
+00:10:58,575 --> 00:11:00,557
+Three, book a room for each club.
+
+177
+00:11:01,007 --> 00:11:06,025
+Then it follows the plan. list_rooms. A1: free. B2: booked by Chess. And it
+
+178
+00:11:06,025 --> 00:11:07,450
+books A1 for Debate.
+
+179
+00:11:07,900 --> 00:11:12,785
+The answer: I booked A1, thirty seats,
+for Debate on Tuesday at 15:00.
+
+180
+00:11:12,785 --> 00:11:17,376
+Chess already had B2 booked at that
+time, so I didn't make a second booking
+
+181
+00:11:17,376 --> 00:11:17,905
+for them.
+
+182
+00:11:19,055 --> 00:11:20,037
+Step by step.
+
+183
+00:11:20,487 --> 00:11:22,812
+First, the plan, as text, before any tool.
+
+184
+00:11:23,262 --> 00:11:26,035
+Then it listed the rooms, and checked A1 and B2.
+
+185
+00:11:26,485 --> 00:11:31,060
+B2 was booked by Chess. Our booking
+table already had Chess there at that
+
+186
+00:11:31,060 --> 00:11:34,912
+time. The agent noticed, and didn't book a
+second room for them.
+
+187
+00:11:35,362 --> 00:11:40,144
+And it booked A1 for Debate, the only
+free room with enough seats. Two parts of
+
+188
+00:11:40,144 --> 00:11:44,343
+the goal, both handled, one of them by
+noticing there was nothing to do.
+
+189
+00:11:45,493 --> 00:11:49,734
+The result: the agent showed its intent,
+then carried it out, and handled the
+
+190
+00:11:49,734 --> 00:11:50,229
+surprise.
+
+191
+00:11:50,679 --> 00:11:54,754
+A tip. Ask for short plans. Three steps is
+plenty for most goals.
+
+192
+00:11:55,204 --> 00:12:00,288
+Another tip. Let the plan change. Real
+data often shows a better path, as it did
+
+193
+00:12:00,288 --> 00:12:01,305
+here with Chess.
+
+194
+00:12:02,455 --> 00:12:03,778
+Three mistakes to avoid.
+
+195
+00:12:04,228 --> 00:12:09,391
+First, asking for long, detailed plans.
+They cost tokens and go stale quickly.
+
+196
+00:12:09,841 --> 00:12:14,714
+Second, treating the plan as a promise.
+What matters is what the tools actually
+
+197
+00:12:14,714 --> 00:12:14,961
+did.
+
+198
+00:12:15,411 --> 00:12:19,613
+Third, throwing the plan away. Keep it in
+your logs, next to the tool calls.
+
+199
+00:12:20,763 --> 00:12:21,553
+Your turn.
+
+200
+00:12:22,003 --> 00:12:26,748
+Your agent's plan says: three, book the
+room. But the log shows no book call at
+
+201
+00:12:26,748 --> 00:12:28,189
+all. Which do you trust?
+
+202
+00:12:28,639 --> 00:12:29,578
+Pause and think.
+
+203
+00:12:30,028 --> 00:12:31,372
+The log of tool calls.
+
+204
+00:12:31,822 --> 00:12:36,959
+A plan is only an intention. The log is
+what actually happened. Always check the
+
+205
+00:12:36,959 --> 00:12:38,435
+actions, not the words.
+
+206
+00:12:39,585 --> 00:12:41,676
+Lesson 4. Context and memory.
+
+207
+00:12:42,126 --> 00:12:46,499
+An agent remembers by keeping the whole
+conversation. That has a cost.
+
+208
+00:12:47,649 --> 00:12:52,779
+Our agent has no special memory. Each
+step, it sends the entire conversation
+
+209
+00:12:52,779 --> 00:12:56,289
+again: the goal, every reply, and every
+tool result.
+
+210
+00:12:56,739 --> 00:13:01,529
+That's how the model knows what it already
+did. It's also why each step gets a little
+
+211
+00:13:01,529 --> 00:13:01,923
+bigger.
+
+212
+00:13:02,373 --> 00:13:07,625
+The model has a limit on how much it can
+read at once, called the context window.
+
+213
+00:13:07,625 --> 00:13:10,608
+And every token you send costs time and
+money.
+
+214
+00:13:11,058 --> 00:13:14,727
+So a long-running agent must keep its
+context under control.
+
+215
+00:13:15,877 --> 00:13:20,420
+Let's work through an example. We'll
+switch on the trace, so the agent prints
+
+216
+00:13:20,420 --> 00:13:22,661
+how many input tokens each step sends.
+
+217
+00:13:23,111 --> 00:13:26,759
+Those numbers come from the usage field of
+each real response.
+
+218
+00:13:27,909 --> 00:13:29,296
+We set trace to true.
+
+219
+00:13:29,746 --> 00:13:34,527
+The goal: find a free room on Wednesday at
+15:00 for the Art club, twenty
+
+220
+00:13:34,527 --> 00:13:36,082
+five students, and book it.
+
+221
+00:13:36,532 --> 00:13:41,127
+Here's the log. Step one: six hundred
+thirty three input tokens. That's the
+
+222
+00:13:41,127 --> 00:13:46,089
+system prompt, the tool descriptions, and
+the goal. The model asks for the rooms.
+
+223
+00:13:46,539 --> 00:13:51,260
+Step two: six hundred ninety. It notes
+that only A1 has enough seats, and
+
+224
+00:13:51,260 --> 00:13:55,670
+checks it: free. Step three: seven hundred
+eighty four. It books A1.
+
+225
+00:13:56,120 --> 00:14:00,441
+Step four: nine hundred twenty five
+tokens, and the answer: I booked room A
+
+226
+00:14:00,441 --> 00:14:04,876
+one for the Art club on Wednesday at
+15:00. It has thirty seats and
+
+227
+00:14:04,876 --> 00:14:09,255
+is the only room big enough for twenty
+five students, since B2 has twelve
+
+228
+00:14:09,255 --> 00:14:10,925
+seats and the Lab has twenty.
+
+229
+00:14:12,075 --> 00:14:13,974
+Step by step, the input tokens.
+
+230
+00:14:14,424 --> 00:14:19,368
+Six hundred thirty three at the start.
+Most of that is fixed: the system prompt
+
+231
+00:14:19,368 --> 00:14:20,995
+and the tool descriptions.
+
+232
+00:14:21,445 --> 00:14:26,629
+Then six hundred ninety, seven hundred
+eighty four, and nine hundred twenty five.
+
+233
+00:14:26,629 --> 00:14:30,213
+Every step adds the last reply and the
+last tool result.
+
+234
+00:14:30,663 --> 00:14:35,684
+Small numbers here, because our world is
+tiny. But an agent that reads long
+
+235
+00:14:35,684 --> 00:14:40,973
+documents, or runs for fifty steps, can
+grow to tens of thousands of tokens per
+
+236
+00:14:40,973 --> 00:14:41,308
+step.
+
+237
+00:14:42,458 --> 00:14:45,381
+How do you keep an agent's context under
+control?
+
+238
+00:14:45,831 --> 00:14:50,809
+Keep tool results short. Return the three
+useful lines, not the whole database.
+
+239
+00:14:50,809 --> 00:14:52,700
+That's the single biggest win.
+
+240
+00:14:53,150 --> 00:14:58,061
+Summarize. After many steps, replace old
+messages with a short summary of what's
+
+241
+00:14:58,061 --> 00:14:59,657
+been done and what's left.
+
+242
+00:15:00,107 --> 00:15:05,324
+And use outside memory: a notes file, or a
+database, that the agent reads and writes
+
+243
+00:15:05,324 --> 00:15:09,920
+through tools, so it doesn't need to carry
+everything in the conversation.
+
+244
+00:15:11,070 --> 00:15:15,358
+The result: you can see exactly how much
+the agent sends at every step.
+
+245
+00:15:15,808 --> 00:15:20,700
+A tip. Log the usage numbers on every
+step, in every agent. They tell you about
+
+246
+00:15:20,700 --> 00:15:23,424
+cost, speed, and when you're near the
+limit.
+
+247
+00:15:23,874 --> 00:15:28,705
+Another tip. When context grows too fast,
+look at tool results first. They're
+
+248
+00:15:28,705 --> 00:15:30,274
+usually the biggest part.
+
+249
+00:15:31,424 --> 00:15:32,747
+Three mistakes to avoid.
+
+250
+00:15:33,197 --> 00:15:35,906
+First, tools that return everything they
+can find.
+
+251
+00:15:36,356 --> 00:15:40,047
+Second, never looking at the usage
+numbers, until the bill arrives.
+
+252
+00:15:40,497 --> 00:15:45,200
+Third, trimming the conversation
+carelessly. If you drop a tool result the
+
+253
+00:15:45,200 --> 00:15:49,713
+model still relies on, it may repeat work,
+or forget a booking it made.
+
+254
+00:15:50,863 --> 00:15:51,652
+Your turn.
+
+255
+00:15:52,102 --> 00:15:57,471
+Step one uses six hundred input tokens.
+Each step adds about a hundred. Roughly
+
+256
+00:15:57,471 --> 00:15:59,782
+how many does step twenty one use?
+
+257
+00:16:00,232 --> 00:16:01,171
+Pause and think.
+
+258
+00:16:01,621 --> 00:16:03,306
+About two thousand six hundred.
+
+259
+00:16:03,756 --> 00:16:08,243
+Six hundred, plus twenty steps of a
+hundred. And you pay for every step, so
+
+260
+00:16:08,243 --> 00:16:11,415
+the total across all twenty one steps is
+much bigger.
+
+261
+00:16:12,565 --> 00:16:14,122
+Lesson 5. Guardrails.
+
+262
+00:16:14,572 --> 00:16:19,073
+An agent acts on its own. So we decide, in
+code, how far it can go.
+
+263
+00:16:20,223 --> 00:16:22,954
+Guardrails are the limits you put around
+an agent.
+
+264
+00:16:23,404 --> 00:16:26,604
+A step limit, so it can't loop forever, or
+run up a bill.
+
+265
+00:16:27,054 --> 00:16:32,007
+Rules in code, inside each tool, like the
+seat check in book. And tools with the
+
+266
+00:16:32,007 --> 00:16:33,369
+least power they need.
+
+267
+00:16:33,819 --> 00:16:39,350
+And people. For anything big, costly, or
+hard to undo, the agent must ask a person
+
+268
+00:16:39,350 --> 00:16:40,901
+first, and accept a no.
+
+269
+00:16:42,051 --> 00:16:46,968
+Let's work through an example. The same
+two-club goal as lesson 3, but with a step
+
+270
+00:16:46,968 --> 00:16:47,747
+limit of two.
+
+271
+00:16:48,197 --> 00:16:52,379
+Two model calls is too few for this goal.
+Let's see what our code does.
+
+272
+00:16:53,529 --> 00:16:56,302
+We build the agent with max_steps equal to
+two.
+
+273
+00:16:56,752 --> 00:17:01,061
+The same goal: rooms on Tuesday at 15:00 for Chess and Debate.
+
+274
+00:17:01,511 --> 00:17:07,135
+Here's the log. Step one: list_rooms. Step
+two: it checks all three rooms at once. A
+
+275
+00:17:07,135 --> 00:17:10,215
+one free, B2 booked by Chess, the Lab
+free.
+
+276
+00:17:10,665 --> 00:17:15,612
+And then our code stops it: stopped, step
+limit reached. No booking was made, and
+
+277
+00:17:15,612 --> 00:17:20,009
+nothing was left half done, because the
+agent hadn't started to act yet.
+
+278
+00:17:21,159 --> 00:17:22,141
+Step by step.
+
+279
+00:17:22,591 --> 00:17:23,977
+Step one: list_rooms.
+
+280
+00:17:24,427 --> 00:17:26,795
+Step two: three is free calls, in
+parallel.
+
+281
+00:17:27,245 --> 00:17:31,725
+Then the limit. The loop ended before a
+third model call, and run returned our
+
+282
+00:17:31,725 --> 00:17:32,472
+stop message.
+
+283
+00:17:32,922 --> 00:17:38,168
+In a real app, you'd log this, and tell
+the user the request needs more steps, or
+
+284
+00:17:38,168 --> 00:17:43,414
+a person. A limit that's too low is easy
+to raise. A loop with no limit is a real
+
+285
+00:17:43,414 --> 00:17:43,738
+risk.
+
+286
+00:17:44,888 --> 00:17:48,899
+Step limits are the simplest budget. Real
+apps often add more.
+
+287
+00:17:49,349 --> 00:17:54,419
+A token budget: add up the input and
+output tokens from each response, and stop
+
+288
+00:17:54,419 --> 00:17:57,050
+when the total passes a limit you choose.
+
+289
+00:17:57,500 --> 00:18:02,812
+A time limit: stop if a run takes longer
+than, say, two minutes, so a user is never
+
+290
+00:18:02,812 --> 00:18:04,156
+left waiting forever.
+
+291
+00:18:04,606 --> 00:18:09,362
+And an action limit: at most a few
+bookings, emails or payments per run. Each
+
+292
+00:18:09,362 --> 00:18:14,180
+limit is just an if statement in your
+loop, and each one makes the agent safer
+
+293
+00:18:14,180 --> 00:18:15,230
+to leave running.
+
+294
+00:18:16,380 --> 00:18:18,151
+How does a person approve an action?
+
+295
+00:18:18,601 --> 00:18:23,636
+Before running a big action, the agent's
+code asks: may I book A1 for the Band,
+
+296
+00:18:23,636 --> 00:18:25,662
+twenty eight students? Yes or no.
+
+297
+00:18:26,112 --> 00:18:31,285
+If the answer is yes, the tool runs. If
+it's no, the tool returns an error, like:
+
+298
+00:18:31,285 --> 00:18:36,331
+a teacher said no. The model reads that,
+and must work around it, or report it.
+
+299
+00:18:36,781 --> 00:18:41,619
+Our Agent already has an approve method
+for this. It says yes to everything. In
+
+300
+00:18:41,619 --> 00:18:43,885
+the final program, we'll make it ask.
+
+301
+00:18:45,035 --> 00:18:49,472
+The result: the step limit stopped the
+agent cleanly, before it did anything.
+
+302
+00:18:49,922 --> 00:18:55,131
+A tip. Set limits on steps, and in real
+apps on spending too, and log whenever one
+
+303
+00:18:55,131 --> 00:18:55,575
+is hit.
+
+304
+00:18:56,025 --> 00:19:01,039
+Another tip. Put a person in the loop for
+anything big, costly, or hard to undo.
+
+305
+00:19:02,189 --> 00:19:03,511
+Three mistakes to avoid.
+
+306
+00:19:03,961 --> 00:19:05,220
+First, no step limit.
+
+307
+00:19:05,670 --> 00:19:10,688
+Second, tools that can do far more than
+the job needs, like a tool that can delete
+
+308
+00:19:10,688 --> 00:19:14,054
+any booking, when the agent only ever
+needs to add one.
+
+309
+00:19:14,504 --> 00:19:19,690
+Third, letting a no be argued away. A
+refusal must be enforced in code, not just
+
+310
+00:19:19,690 --> 00:19:21,245
+mentioned in the prompt.
+
+311
+00:19:22,395 --> 00:19:23,185
+Your turn.
+
+312
+00:19:23,635 --> 00:19:28,008
+An agent can send emails to parents. Name
+two guardrails you would add.
+
+313
+00:19:28,458 --> 00:19:29,397
+Pause and think.
+
+314
+00:19:29,847 --> 00:19:33,367
+For example: a person approves each email
+before it's sent.
+
+315
+00:19:33,817 --> 00:19:39,203
+And a limit in code on how many emails can
+go out in a day. Others are good too, like
+
+316
+00:19:39,203 --> 00:19:42,435
+only sending to addresses in the school's
+own list.
+
+317
+00:19:43,585 --> 00:19:45,313
+The whole unit, in one program.
+
+318
+00:19:45,763 --> 00:19:50,048
+We'll finish with an agent that books
+rooms for a club fair, with a teacher in
+
+319
+00:19:50,048 --> 00:19:50,542
+the loop.
+
+320
+00:19:51,692 --> 00:19:56,619
+Here is the task. On Thursday at 15:00, the school holds a club fair.
+
+321
+00:19:56,619 --> 00:20:00,673
+Band has twenty eight students, Robotics
+eighteen, and Chess ten.
+
+322
+00:20:01,123 --> 00:20:04,387
+The agent must book a room for each club,
+with enough seats.
+
+323
+00:20:04,837 --> 00:20:08,571
+Any booking for more than twenty students
+needs a teacher's approval.
+
+324
+00:20:09,021 --> 00:20:13,847
+And at the end it must report honestly:
+what's booked, and what isn't. We'll also
+
+325
+00:20:13,847 --> 00:20:17,362
+print the real bookings from our data, to
+check its report.
+
+326
+00:20:18,512 --> 00:20:23,566
+Teacher holds the teacher's answers. In
+this demo they're written in advance, so
+
+327
+00:20:23,566 --> 00:20:26,661
+the run is repeatable: the answer for Band
+is no.
+
+328
+00:20:27,111 --> 00:20:30,162
+SchoolAgent is an Agent with a new
+approve method.
+
+329
+00:20:30,612 --> 00:20:33,300
+Twenty students or fewer: approved
+straight away.
+
+330
+00:20:33,750 --> 00:20:38,626
+Otherwise it asks the teacher, prints the
+question and the answer, and returns it.
+
+331
+00:20:38,626 --> 00:20:43,265
+In a real app, this is where you'd show a
+button, or send a message, and wait.
+
+332
+00:20:44,415 --> 00:20:47,103
+We make a school agent, with a step limit
+of ten.
+
+333
+00:20:47,553 --> 00:20:52,495
+The goal: club fair, Thursday 15:00: book rooms for Band, twenty eight
+
+334
+00:20:52,495 --> 00:20:55,275
+students, Robotics, eighteen, and Chess,
+ten.
+
+335
+00:20:55,725 --> 00:21:00,143
+We show the answer, and then print the
+real Thursday bookings, straight from our
+
+336
+00:21:00,143 --> 00:21:00,419
+data.
+
+337
+00:21:00,869 --> 00:21:05,647
+Here's the log. list_rooms. Then is free
+for A1, B2 and the Lab, all free.
+
+338
+00:21:06,097 --> 00:21:11,712
+Then three bookings in one step. Band in A1: the teacher is asked, and says no, so
+
+339
+00:21:11,712 --> 00:21:16,931
+book returns, error, a teacher said no.
+Robotics in the Lab: booked. Chess in B
+
+340
+00:21:16,931 --> 00:21:17,724
+two: booked.
+
+341
+00:21:18,174 --> 00:21:22,238
+The report: for Thursday at 15:00, I booked Robotics in the Lab and
+
+342
+00:21:22,238 --> 00:21:26,302
+Chess in B2, but Band's booking for A1 was refused, with the message: a
+
+343
+00:21:26,302 --> 00:21:30,208
+teacher said no. A1 is the only room
+with enough seats for twenty eight
+
+344
+00:21:30,208 --> 00:21:34,324
+students, so Band has no room yet. You
+could ask the teacher about A1, or I
+
+345
+00:21:34,324 --> 00:21:35,433
+can try another time.
+
+346
+00:21:35,883 --> 00:21:39,445
+And the real bookings agree: Lab,
+Robotics. B2, Chess.
+
+347
+00:21:40,595 --> 00:21:41,577
+Step by step.
+
+348
+00:21:42,027 --> 00:21:45,781
+Step one: list_rooms. Step two: three is
+free calls at once.
+
+349
+00:21:46,231 --> 00:21:51,324
+Step three: three book calls at once. Our
+code asked the teacher about Band, the
+
+350
+00:21:51,324 --> 00:21:54,061
+only club over twenty, and enforced the
+no.
+
+351
+00:21:54,511 --> 00:21:57,583
+Robotics and Chess were booked, each in a
+room that fits.
+
+352
+00:21:58,033 --> 00:22:02,949
+Step four: an honest report. It didn't
+pretend Band was booked, it didn't try to
+
+353
+00:22:02,949 --> 00:22:07,865
+squeeze Band into a smaller room, and it
+suggested what to do next. And the real
+
+354
+00:22:07,865 --> 00:22:09,339
+data matches the report.
+
+355
+00:22:10,489 --> 00:22:11,748
+What could still go wrong?
+
+356
+00:22:12,198 --> 00:22:17,006
+The teacher's answers were written in
+advance. A real app must wait for a real
+
+357
+00:22:17,006 --> 00:22:21,137
+person, perhaps for hours, and save the
+agent's progress meanwhile.
+
+358
+00:22:21,587 --> 00:22:26,852
+The agent could book a room for the wrong
+club name, or a slot in the wrong format.
+
+359
+00:22:26,852 --> 00:22:28,883
+Check those values in code, too.
+
+360
+00:22:29,333 --> 00:22:34,252
+And nothing stops it from booking the same
+club twice at different times. If that
+
+361
+00:22:34,252 --> 00:22:36,074
+matters, add the rule to book.
+
+362
+00:22:37,224 --> 00:22:39,379
+Let's connect the program to the lessons.
+
+363
+00:22:39,829 --> 00:22:43,434
+An open goal, in plain words, for three
+clubs: lesson 1.
+
+364
+00:22:43,884 --> 00:22:46,551
+The Agent class, its loop, and act: lesson
+2.
+
+365
+00:22:47,001 --> 00:22:50,691
+Checking first, then acting, in sensible
+steps: lesson 3.
+
+366
+00:22:51,141 --> 00:22:54,832
+The whole conversation carried from step
+to step: lesson 4.
+
+367
+00:22:55,282 --> 00:23:00,061
+And a step limit, rules in book, and a
+teacher who can say no: lesson 5.
+
+368
+00:23:01,211 --> 00:23:04,219
+How do you test an agent? Not by one lucky
+run.
+
+369
+00:23:04,669 --> 00:23:09,572
+Write a set of goals: easy ones, ones with
+surprises, like Chess already booked, and
+
+370
+00:23:09,572 --> 00:23:12,199
+ones that can't be done, like forty
+students.
+
+371
+00:23:12,649 --> 00:23:17,736
+For each goal, check the final state in
+code: which bookings exist. And check the
+
+372
+00:23:17,736 --> 00:23:21,567
+tool log: no forbidden calls, and a
+sensible number of steps.
+
+373
+00:23:22,017 --> 00:23:26,894
+Run the set again after every change to
+the prompt, the tools, or the model.
+
+374
+00:23:26,894 --> 00:23:29,910
+Agents can change behaviour in surprising
+ways.
+
+375
+00:23:31,060 --> 00:23:32,596
+How could you grow this agent?
+
+376
+00:23:33,046 --> 00:23:38,052
+Add a cancel tool that can only cancel
+bookings this agent made, never anyone
+
+377
+00:23:38,052 --> 00:23:38,507
+else's.
+
+378
+00:23:38,957 --> 00:23:43,949
+Let it try other time slots when a room is
+full, and offer the choices to a person.
+
+379
+00:23:44,399 --> 00:23:49,552
+Save each run's goal, tool log and result
+to a file, so you can review what it did
+
+380
+00:23:49,552 --> 00:23:50,181
+yesterday.
+
+381
+00:23:50,631 --> 00:23:54,821
+And in the next unit, we'll build a
+complete agent project from start to
+
+382
+00:23:54,821 --> 00:23:57,265
+finish, using everything from this course.
+
+383
+00:23:58,415 --> 00:24:00,847
+Let's collect the whole unit in five
+lines.
+
+384
+00:24:01,297 --> 00:24:05,415
+Use a workflow when you can write the
+steps down, and an agent when you can't.
+
+385
+00:24:05,865 --> 00:24:10,665
+An agent is a loop: model, tools, results,
+repeat, until done or a limit.
+
+386
+00:24:11,115 --> 00:24:15,296
+Asking for a short plan first helps with
+goals that have several parts.
+
+387
+00:24:15,746 --> 00:24:20,909
+The context grows with every step, so keep
+tool results short, and watch the usage.
+
+388
+00:24:21,359 --> 00:24:25,817
+And guardrails: step limits, rules in
+code, and people for big decisions.
+
+389
+00:24:26,967 --> 00:24:28,119
+One last question.
+
+390
+00:24:28,569 --> 00:24:33,308
+The teacher says no to Band in A1.
+Should the agent try to book Band into the
+
+391
+00:24:33,308 --> 00:24:35,204
+Lab, with twenty seats, instead?
+
+392
+00:24:35,654 --> 00:24:36,593
+Pause and think.
+
+393
+00:24:37,043 --> 00:24:41,491
+No. Twenty eight students won't fit in
+twenty seats, and our book function would
+
+394
+00:24:41,491 --> 00:24:42,269
+refuse anyway.
+
+395
+00:24:42,719 --> 00:24:47,735
+The right move is exactly what our agent
+did: report it honestly, and suggest
+
+396
+00:24:47,735 --> 00:24:50,079
+asking the teacher, or another time.
+
+397
+00:24:51,229 --> 00:24:56,165
+That's Unit 7. You've built a real agent:
+a loop that lets the model choose its
+
+398
+00:24:56,165 --> 00:25:00,851
+steps, while your code runs every action,
+keeps the rules, and can stop it.
+
+399
+00:25:01,301 --> 00:25:06,100
+Try it yourself: add a cancel tool that
+only cancels bookings the agent made in
+
+400
+00:25:06,100 --> 00:25:10,960
+this run, and give the agent a goal that
+needs it, like moving Chess to a bigger
+
+401
+00:25:10,960 --> 00:25:11,263
+room.
+
+402
+00:25:11,713 --> 00:25:16,438
+And notice how little code it took. The
+model brings the decisions. Your code
+
+403
+00:25:16,438 --> 00:25:19,137
+brings the tools, the rules, and the
+limits.
+
+404
+00:25:19,587 --> 00:25:23,278
+If this video helped you, subscribe to
+Sigma AI Academy.
+
+405
+00:25:23,728 --> 00:25:28,387
+In Unit 8, the final unit, we put the
+whole course together, and build a
+
+406
+00:25:28,387 --> 00:25:33,435
+complete AI agent project, from idea to a
+program you can run. See you there.
+
