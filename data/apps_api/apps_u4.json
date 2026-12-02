@@ -1,0 +1,43 @@
+{
+ "Just asking": [
+  "```json",
+  "{",
+  "  \"name\": \"Maya\",",
+  "  \"age\": 14,",
+  "  \"city\": \"Lisbon\"",
+  "}",
+  "```",
+  "json.loads failed"
+ ],
+ "With output_config": [
+  "{'name': 'Maya', 'age': 14, 'city': 'Lisbon'}",
+  "15"
+ ],
+ "Three messages": [
+  "Leo 13 Toronto",
+  "Aiko 15 Osaka",
+  "Sam 12 Leeds"
+ ],
+ "messages.parse": [
+  "Person Maya 14",
+  "15"
+ ],
+ "A list of books": [
+  "1998 Holes - Louis Sachar",
+  "2012 Wonder - R. J. Palacio",
+  "1993 The Giver - Lois Lowry"
+ ],
+ "Three tickets": [
+  "BILLING high | Customer charged twice this month",
+  "ACCOUNT low | User wants to change email address",
+  "BUG high | App crashes on every login"
+ ],
+ "The planner: a run": [
+  "Tue SCIENCE 45 Lab report",
+  "Wed MATH 30 Worksheet 4.2",
+  "Thu HISTORY 40 1 page on the Silk Road",
+  "Fri ENGLISH 25 Read chapter 3 of The Giver",
+  "Fri MATH 30 Quiz review sheet",
+  "{'Tue': 45, 'Wed': 30, 'Thu': 40, 'Fri': 55}"
+ ]
+}

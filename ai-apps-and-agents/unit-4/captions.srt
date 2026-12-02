@@ -1,0 +1,1854 @@
+1
+00:00:00,000 --> 00:00:02,048
+Welcome to Sigma AI Academy.
+
+2
+00:00:02,498 --> 00:00:06,573
+This is Building AI Apps and Agents, Unit
+4: structured output.
+
+3
+00:00:07,023 --> 00:00:11,388
+So far, the model has answered in text,
+and our code has printed it. Text is great
+
+4
+00:00:11,388 --> 00:00:15,700
+for people, but a program needs data: a
+name in one place, a number it can add, a
+
+5
+00:00:15,700 --> 00:00:20,013
+label it can compare. In Unit 3 we asked
+for fixed answer lines and split them by
+
+6
+00:00:20,013 --> 00:00:24,485
+hand. In this unit, the API itself does
+that work, and guarantees the shape of the
+
+7
+00:00:24,485 --> 00:00:24,857
+result.
+
+8
+00:00:25,307 --> 00:00:28,614
+First, JSON: the language of data between
+programs.
+
+9
+00:00:29,064 --> 00:00:32,157
+Then, why asking for JSON in a prompt
+isn't enough.
+
+10
+00:00:32,607 --> 00:00:35,978
+JSON schemas, which describe the exact
+shape you want.
+
+11
+00:00:36,428 --> 00:00:40,588
+Pydantic classes, which turn the reply
+straight into a Python object.
+
+12
+00:00:41,038 --> 00:00:44,899
+And fixed choices, lists and checks, so
+the data is safe to act on.
+
+13
+00:00:45,349 --> 00:00:50,503
+After each lesson, we work through an
+example together, step by step. And every
+
+14
+00:00:50,503 --> 00:00:55,723
+program in this video was run against the
+real API, so the replies you see are
+
+15
+00:00:55,723 --> 00:00:56,571
+real replies.
+
+16
+00:00:57,721 --> 00:00:59,214
+Lesson 1. JSON.
+
+17
+00:00:59,664 --> 00:01:04,720
+Before we ask the model for data, let's
+look at the format almost every program
+
+18
+00:01:04,720 --> 00:01:06,320
+uses to pass data around.
+
+19
+00:01:07,470 --> 00:01:12,651
+JSON stands for JavaScript Object
+Notation, but every language uses it,
+
+20
+00:01:12,651 --> 00:01:13,891
+including Python.
+
+21
+00:01:14,341 --> 00:01:20,004
+A JSON object is a set of keys and values
+inside curly braces, like a Python
+
+22
+00:01:20,004 --> 00:01:24,325
+dictionary. A JSON array is a list inside
+square brackets.
+
+23
+00:01:24,775 --> 00:01:29,720
+Values can be strings in double quotes,
+numbers, true or false, null, or more
+
+24
+00:01:29,720 --> 00:01:30,941
+objects and arrays.
+
+25
+00:01:31,391 --> 00:01:37,899
+Python's json module converts in both
+directions. json.loads turns JSON text
+
+26
+00:01:37,899 --> 00:01:43,593
+into Python data, and json.dumps turns
+Python data into JSON text.
+
+27
+00:01:44,743 --> 00:01:50,519
+Here's json.loads in action. Text
+holds a small JSON object, as a plain
+
+28
+00:01:50,519 --> 00:01:51,058
+string.
+
+29
+00:01:51,508 --> 00:01:56,649
+json.loads turns it into Python data.
+The type is dict, a dictionary.
+
+30
+00:01:57,099 --> 00:01:59,681
+So we can read a value by its key: Maya.
+
+31
+00:02:00,131 --> 00:02:05,391
+And the age is a real number, so we can do
+arithmetic with it. Fourteen plus one is
+
+32
+00:02:05,391 --> 00:02:08,749
+fifteen. That's the difference between
+text and data.
+
+33
+00:02:09,899 --> 00:02:11,990
+Here is how JSON maps to Python.
+
+34
+00:02:12,440 --> 00:02:13,827
+An object becomes a dict.
+
+35
+00:02:14,277 --> 00:02:15,599
+An array becomes a list.
+
+36
+00:02:16,049 --> 00:02:19,399
+A string stays a string, and numbers
+become int or float.
+
+37
+00:02:19,849 --> 00:02:24,376
+And true, false and null become True,
+False and None, with capital letters,
+
+38
+00:02:24,376 --> 00:02:25,161
+Python style.
+
+39
+00:02:26,311 --> 00:02:28,764
+Why does JSON matter so much for AI apps?
+
+40
+00:02:29,214 --> 00:02:34,072
+Almost every web service sends and
+receives JSON: weather services, maps,
+
+41
+00:02:34,072 --> 00:02:39,396
+payments, and the Claude API itself.
+When your app gets data from the model as
+
+42
+00:02:39,396 --> 00:02:42,590
+JSON, it can pass it straight on to any of
+them.
+
+43
+00:02:43,040 --> 00:02:47,584
+JSON is also easy to save in a file, and
+easy to read back later.
+
+44
+00:02:48,034 --> 00:02:52,951
+And it's easy for people to read, too. You
+can open it, look at it, and see at once
+
+45
+00:02:52,951 --> 00:02:54,669
+whether the data makes sense.
+
+46
+00:02:55,819 --> 00:03:00,661
+Let's work through an example. This JSON
+holds a list of pets and a true value.
+
+47
+00:03:01,111 --> 00:03:05,143
+We'll read from it, and then turn a
+dictionary back into JSON text.
+
+48
+00:03:06,293 --> 00:03:12,042
+Text holds an object with two keys. Pets
+is an array of two strings. And ok is
+
+49
+00:03:12,042 --> 00:03:14,400
+true, lower case, in JSON style.
+
+50
+00:03:14,850 --> 00:03:20,468
+After json.loads, pets is a Python
+list, so index one gives the second pet:
+
+51
+00:03:20,468 --> 00:03:20,823
+fish.
+
+52
+00:03:21,273 --> 00:03:24,217
+And ok became Python's True, with a
+capital T.
+
+53
+00:03:24,667 --> 00:03:29,921
+json.dumps goes the other way. It
+turns a dictionary into JSON text, with
+
+54
+00:03:29,921 --> 00:03:31,899
+double quotes around the key.
+
+55
+00:03:33,049 --> 00:03:34,031
+Step by step.
+
+56
+00:03:34,481 --> 00:03:37,809
+Pets, index one, is fish, because lists
+count from zero.
+
+57
+00:03:38,259 --> 00:03:40,477
+The JSON true became Python True.
+
+58
+00:03:40,927 --> 00:03:46,090
+And json.dumps wrote valid JSON text:
+score, nine point five.
+
+59
+00:03:47,240 --> 00:03:53,128
+The result: json.loads turns JSON text
+into dictionaries and lists that your code
+
+60
+00:03:53,128 --> 00:03:53,683
+can use.
+
+61
+00:03:54,133 --> 00:03:59,882
+A tip. JSON strings need double quotes.
+Single quotes are valid Python, but not
+
+62
+00:03:59,882 --> 00:04:00,682
+valid JSON.
+
+63
+00:04:01,132 --> 00:04:05,638
+Another tip. If a key might be missing,
+use .get(), with a default, instead of
+
+64
+00:04:05,638 --> 00:04:06,551
+square brackets.
+
+65
+00:04:07,701 --> 00:04:09,023
+Three mistakes to avoid.
+
+66
+00:04:09,473 --> 00:04:14,764
+First, single quotes inside JSON text.
+json.loads rejects them.
+
+67
+00:04:15,214 --> 00:04:21,014
+Second, writing True with a capital T
+inside JSON. In JSON, it's lower case
+
+68
+00:04:21,014 --> 00:04:21,401
+true.
+
+69
+00:04:21,851 --> 00:04:27,328
+Third, forgetting that json.loads can
+fail. If the text isn't valid JSON, it
+
+70
+00:04:27,328 --> 00:04:31,984
+raises an error. And that's exactly what
+happens in the next lesson.
+
+71
+00:04:33,134 --> 00:04:33,923
+Your turn.
+
+72
+00:04:34,373 --> 00:04:39,412
+What does this print? Data is json.loads of the array three, five, eight.
+
+73
+00:04:39,412 --> 00:04:41,179
+Then print the sum of data.
+
+74
+00:04:41,629 --> 00:04:42,567
+Pause and think.
+
+75
+00:04:43,017 --> 00:04:43,764
+Sixteen.
+
+76
+00:04:44,214 --> 00:04:49,633
+The JSON array became a real Python list
+of numbers, so sum works on it directly.
+
+77
+00:04:50,783 --> 00:04:53,428
+Lesson 2. Asking for JSON in the prompt.
+
+78
+00:04:53,878 --> 00:04:59,403
+The obvious idea is to just ask the model
+for JSON. Let's see what really happens.
+
+79
+00:05:00,553 --> 00:05:06,336
+A model writes text, one token at a time.
+When you ask for JSON in the prompt, it
+
+80
+00:05:06,336 --> 00:05:07,764
+usually writes JSON.
+
+81
+00:05:08,214 --> 00:05:13,172
+But usually isn't always. A chat model is
+trained to be helpful to people, and
+
+82
+00:05:13,172 --> 00:05:17,686
+people like JSON shown in a code block,
+with markdown fences around it.
+
+83
+00:05:18,136 --> 00:05:23,173
+It might also add a friendly sentence
+before the JSON, rename a key, or leave a
+
+84
+00:05:23,173 --> 00:05:23,811
+field out.
+
+85
+00:05:24,261 --> 00:05:29,765
+Any of these breaks a program that expects
+exactly one JSON object and nothing else.
+
+86
+00:05:30,915 --> 00:05:36,525
+Why not just ask more firmly? Many apps
+do: reply with only JSON, no code block,
+
+87
+00:05:36,525 --> 00:05:37,507
+no other text.
+
+88
+00:05:37,957 --> 00:05:43,282
+That raises the success rate, but it never
+reaches a guarantee. Over thousands of
+
+89
+00:05:43,282 --> 00:05:47,621
+requests, a small failure rate becomes
+real errors for real users.
+
+90
+00:05:48,071 --> 00:05:53,369
+And every model version behaves a little
+differently. A prompt that works today may
+
+91
+00:05:53,369 --> 00:05:56,433
+wrap its JSON tomorrow, after you switch
+models.
+
+92
+00:05:56,883 --> 00:06:01,631
+So for anything a program depends on, you
+want a guarantee from the system, not a
+
+93
+00:06:01,631 --> 00:06:02,921
+promise in the prompt.
+
+94
+00:06:04,071 --> 00:06:09,255
+Let's work through an example. We'll ask
+for a person's name, age and city as JSON.
+
+95
+00:06:09,705 --> 00:06:14,462
+Then we'll hand the reply straight to json.loads, the way a program would.
+
+96
+00:06:15,612 --> 00:06:21,280
+The setup is the same ask function as
+before. P asks: give me the name, age and
+
+97
+00:06:21,280 --> 00:06:26,087
+city of this person as JSON. Maya is
+fourteen, and lives in Lisbon.
+
+98
+00:06:26,537 --> 00:06:28,947
+We print the reply exactly as it came
+back.
+
+99
+00:06:29,397 --> 00:06:34,440
+Here it is. The information is right: name
+Maya, age fourteen, city Lisbon. But look
+
+100
+00:06:34,440 --> 00:06:38,882
+at the first and last lines: three
+backticks, and the word json. The model
+
+101
+00:06:38,882 --> 00:06:43,264
+wrapped its answer in a markdown code
+block, the way you would in a chat.
+
+102
+00:06:43,714 --> 00:06:49,209
+Then we try json.loads, inside try and
+except, so a failure doesn't crash the
+
+103
+00:06:49,209 --> 00:06:49,751
+program.
+
+104
+00:06:50,201 --> 00:06:52,569
+And the result: json.loads failed.
+
+105
+00:06:53,719 --> 00:06:54,701
+Step by step.
+
+106
+00:06:55,151 --> 00:06:59,076
+The model did give the right information:
+Maya, fourteen, Lisbon.
+
+107
+00:06:59,526 --> 00:07:04,384
+But it wrapped the JSON in markdown
+fences: three backticks and the word json
+
+108
+00:07:04,384 --> 00:07:06,971
+at the start, three backticks at the end.
+
+109
+00:07:07,421 --> 00:07:12,527
+To a person, that looks great. To json.loads, the very first character is a
+
+110
+00:07:12,527 --> 00:07:13,949
+backtick, so it fails.
+
+111
+00:07:14,399 --> 00:07:19,296
+You could strip the fences in code. But
+then the next reply might add a sentence
+
+112
+00:07:19,296 --> 00:07:21,866
+instead. You'd be chasing guesses forever.
+
+113
+00:07:23,016 --> 00:07:26,045
+The result: a prompt alone can't guarantee
+the format.
+
+114
+00:07:26,495 --> 00:07:31,850
+A tip. Whenever you parse model output,
+wrap json.loads in try and except.
+
+115
+00:07:32,300 --> 00:07:37,180
+Another tip, and the real fix: let the API enforce the shape. That's the next
+
+116
+00:07:37,180 --> 00:07:37,612
+lesson.
+
+117
+00:07:38,762 --> 00:07:40,085
+Three mistakes to avoid.
+
+118
+00:07:40,535 --> 00:07:46,156
+First, trusting a line like, reply only in
+JSON. It helps, but it's still a request,
+
+119
+00:07:46,156 --> 00:07:46,892
+not a rule.
+
+120
+00:07:47,342 --> 00:07:52,198
+Second, fixing each failure with string
+hacks, like cutting off backticks. Each
+
+121
+00:07:52,198 --> 00:07:53,550
+hack handles one case.
+
+122
+00:07:54,000 --> 00:07:59,477
+Third, testing with one input only. Format
+problems often show up on the tenth input,
+
+123
+00:07:59,477 --> 00:08:00,379
+not the first.
+
+124
+00:08:01,529 --> 00:08:02,318
+Your turn.
+
+125
+00:08:02,768 --> 00:08:08,784
+A reply says: Sure! And then the JSON, ok,
+true. What does json.loads do with it?
+
+126
+00:08:09,234 --> 00:08:10,173
+Pause and think.
+
+127
+00:08:10,623 --> 00:08:12,585
+It raises a JSONDecodeError.
+
+128
+00:08:13,035 --> 00:08:18,541
+The text starts with the word Sure, so it
+isn't valid JSON, even though valid JSON
+
+129
+00:08:18,541 --> 00:08:19,414
+is inside it.
+
+130
+00:08:20,564 --> 00:08:23,551
+Lesson 3. JSON schemas, and output_config.
+
+131
+00:08:24,001 --> 00:08:29,168
+The fix is to describe the shape you want
+in a precise, machine-readable way, and
+
+132
+00:08:29,168 --> 00:08:30,763
+let the API enforce it.
+
+133
+00:08:31,913 --> 00:08:37,417
+A JSON schema is itself JSON. It describes
+what valid data must look like.
+
+134
+00:08:37,867 --> 00:08:42,923
+Type says what kind of value: object,
+string, integer, number, boolean or array.
+
+135
+00:08:43,373 --> 00:08:48,508
+Properties lists the keys of an object,
+each with its own type. Required lists the
+
+136
+00:08:48,508 --> 00:08:50,136
+keys that must be present.
+
+137
+00:08:50,586 --> 00:08:55,825
+And additionalProperties, false, means no
+other keys are allowed. Structured output
+
+138
+00:08:55,825 --> 00:08:57,946
+needs this, so the shape is exact.
+
+139
+00:08:59,096 --> 00:09:01,187
+Here are the schema types you'll use most.
+
+140
+00:09:01,637 --> 00:09:04,005
+String for text, like a name or a title.
+
+141
+00:09:04,455 --> 00:09:08,913
+Integer for whole numbers, like an age,
+and number for decimals, like a price.
+
+142
+00:09:09,363 --> 00:09:10,878
+Boolean for true or false.
+
+143
+00:09:11,328 --> 00:09:16,203
+Array for a list, with items saying what
+type each element is. And object for a
+
+144
+00:09:16,203 --> 00:09:19,968
+group of named fields, which can be nested
+inside each other.
+
+145
+00:09:21,118 --> 00:09:24,745
+Here is a schema for a person, written as
+a Python dictionary.
+
+146
+00:09:25,195 --> 00:09:26,368
+The type is object.
+
+147
+00:09:26,818 --> 00:09:30,743
+Properties: name is a string, age is an
+integer, and city is a string.
+
+148
+00:09:31,193 --> 00:09:34,052
+All three are required, and no other keys
+are allowed.
+
+149
+00:09:34,502 --> 00:09:38,427
+When we print the property names, sorted,
+we get age, city and name.
+
+150
+00:09:39,577 --> 00:09:44,633
+Now the key step. The messages create call
+takes a parameter called output_config.
+
+151
+00:09:45,083 --> 00:09:49,713
+Inside it, format holds the type, json
+schema, and the schema itself.
+
+152
+00:09:50,163 --> 00:09:55,874
+With this set, the API constrains the
+model as it writes, so the reply can only
+
+153
+00:09:55,874 --> 00:10:01,586
+be valid JSON that matches your schema. No
+fences, no extra sentences, no missing
+
+154
+00:10:01,586 --> 00:10:01,939
+keys.
+
+155
+00:10:02,389 --> 00:10:08,241
+The JSON arrives as the text of the reply.
+You still call json.loads, but now it
+
+156
+00:10:08,241 --> 00:10:09,983
+can't fail on the format.
+
+157
+00:10:11,133 --> 00:10:14,419
+Let's work through an example. The same
+question about Maya.
+
+158
+00:10:14,869 --> 00:10:18,261
+This time, we pass the person schema
+through output_config.
+
+159
+00:10:19,411 --> 00:10:25,565
+Messages has only the plain sentence: Maya
+is fourteen, and lives in Lisbon. We don't
+
+160
+00:10:25,565 --> 00:10:26,579
+even say JSON.
+
+161
+00:10:27,029 --> 00:10:32,042
+output_config holds the format: type json
+schema, and our person schema.
+
+162
+00:10:32,492 --> 00:10:37,633
+Next finds the first text block in the
+reply, and json.loads parses it.
+
+163
+00:10:38,083 --> 00:10:43,720
+Here's the result: a dictionary with name
+Maya, age fourteen, and city Lisbon. No
+
+164
+00:10:43,720 --> 00:10:46,851
+fences, and json.loads worked first
+time.
+
+165
+00:10:47,301 --> 00:10:50,715
+And age is a real integer, so plus one
+gives fifteen.
+
+166
+00:10:51,865 --> 00:10:54,894
+Let's make it reusable. Extract takes any
+message.
+
+167
+00:10:55,344 --> 00:10:58,651
+It sends the message with the same output_config and schema.
+
+168
+00:10:59,101 --> 00:11:03,943
+Then it finds the text block, and returns
+the parsed dictionary. Every call gives
+
+169
+00:11:03,943 --> 00:11:04,839
+the same shape.
+
+170
+00:11:05,989 --> 00:11:11,084
+Now three messages, written three
+different ways. Hi, Leo here, thirteen,
+
+171
+00:11:11,084 --> 00:11:16,596
+from Toronto. Name: Aiko. Age: fifteen.
+City: Osaka. And: Sam, from Leeds, just
+
+172
+00:11:16,596 --> 00:11:17,573
+turned twelve.
+
+173
+00:11:18,023 --> 00:11:22,525
+For each message, extract returns a
+dictionary, and we print its three values.
+
+174
+00:11:22,975 --> 00:11:28,102
+Here are the results. Leo, thirteen,
+Toronto. Aiko, fifteen, Osaka. Sam,
+
+175
+00:11:28,102 --> 00:11:32,660
+twelve, Leeds. Even just turned twelve
+became the number twelve.
+
+176
+00:11:33,810 --> 00:11:34,791
+Step by step.
+
+177
+00:11:35,241 --> 00:11:37,353
+Three very different sentences went in.
+
+178
+00:11:37,803 --> 00:11:40,961
+Three dictionaries with exactly the same
+keys came out.
+
+179
+00:11:41,411 --> 00:11:46,253
+And every age is an integer, ready for a
+program to compare, sort or add.
+
+180
+00:11:47,403 --> 00:11:50,923
+The result: valid JSON in the exact shape,
+every time.
+
+181
+00:11:51,373 --> 00:11:56,152
+A tip. Always set additionalProperties to
+false, and list every key in required.
+
+182
+00:11:56,602 --> 00:12:01,579
+Another tip. Choose clear key names. The
+model reads them, so a key called age in
+
+183
+00:12:01,579 --> 00:12:03,791
+years is better than a key called x.
+
+184
+00:12:04,941 --> 00:12:06,264
+Three mistakes to avoid.
+
+185
+00:12:06,714 --> 00:12:08,954
+First, forgetting to list a key in
+required.
+
+186
+00:12:09,404 --> 00:12:14,578
+Second, also pasting a different JSON
+example into the prompt. If it disagrees
+
+187
+00:12:14,578 --> 00:12:17,297
+with the schema, you only confuse things.
+
+188
+00:12:17,747 --> 00:12:22,791
+Third, assuming the right shape means the
+right facts. The schema guarantees the
+
+189
+00:12:22,791 --> 00:12:26,195
+format, not the truth. We'll check values
+in lesson 5.
+
+190
+00:12:27,345 --> 00:12:28,135
+Your turn.
+
+191
+00:12:28,585 --> 00:12:33,598
+You want a new field, grade, as a whole
+number. What changes in the person schema?
+
+192
+00:12:34,048 --> 00:12:34,987
+Pause and think.
+
+193
+00:12:35,437 --> 00:12:37,741
+Add grade to properties, with type
+integer.
+
+194
+00:12:38,191 --> 00:12:42,479
+And add grade to the required list.
+Otherwise the model may leave it out.
+
+195
+00:12:43,629 --> 00:12:46,658
+Lesson 4. Pydantic, and messages.parse.
+
+196
+00:12:47,108 --> 00:12:51,417
+Writing schemas by hand works, but it's
+long. Python has a neater way.
+
+197
+00:12:52,567 --> 00:12:58,195
+Pydantic is a popular Python library for
+describing data with classes. The
+
+198
+00:12:58,195 --> 00:13:00,781
+Anthropic SDK already installs it.
+
+199
+00:13:01,231 --> 00:13:06,601
+You write a class that inherits from BaseModel, and give each field a name and a
+
+200
+00:13:06,601 --> 00:13:08,591
+type: name is str, age is int.
+
+201
+00:13:09,041 --> 00:13:14,209
+Pydantic can produce the JSON schema from
+the class for you, and check data against
+
+202
+00:13:14,209 --> 00:13:14,395
+it.
+
+203
+00:13:14,845 --> 00:13:20,345
+The SDK has a helper, client.messages.parse. You pass your class as output
+
+204
+00:13:20,345 --> 00:13:24,637
+format, and you get back a ready Python
+object, already checked.
+
+205
+00:13:25,787 --> 00:13:28,518
+Let's work through an example. One more
+time: Maya.
+
+206
+00:13:28,968 --> 00:13:31,251
+This time, the shape is a Pydantic class.
+
+207
+00:13:32,401 --> 00:13:37,313
+First, the class. Person inherits from
+BaseModel, with three fields: name is a
+
+208
+00:13:37,313 --> 00:13:41,851
+string, age is an integer, and city is a
+string. That's the whole schema.
+
+209
+00:13:42,301 --> 00:13:47,811
+Then we call messages.parse instead of
+create. The arguments are the same, plus
+
+210
+00:13:47,811 --> 00:13:52,392
+output_format equals Person. Notice: the
+class itself, not an object.
+
+211
+00:13:52,842 --> 00:13:55,615
+parsed_output is the result, already
+converted.
+
+212
+00:13:56,065 --> 00:14:00,375
+It prints: Person, Maya, fourteen. The
+type is our own class, Person.
+
+213
+00:14:00,825 --> 00:14:07,063
+And p.age is a real integer: fifteen.
+No json.loads, no dictionary keys in
+
+214
+00:14:07,063 --> 00:14:08,889
+quotes, just attributes.
+
+215
+00:14:10,039 --> 00:14:11,425
+Let's compare the two ways.
+
+216
+00:14:11,875 --> 00:14:16,834
+With create and output_config, you write
+the schema by hand, and you get text that
+
+217
+00:14:16,834 --> 00:14:18,467
+you load into a dictionary.
+
+218
+00:14:18,917 --> 00:14:23,415
+With parse and a Pydantic class, the
+schema comes from the class, and you get
+
+219
+00:14:23,415 --> 00:14:24,933
+an object with attributes.
+
+220
+00:14:25,383 --> 00:14:30,183
+Both use the same structured output
+feature underneath. Parse is simply less
+
+221
+00:14:30,183 --> 00:14:31,762
+code, and easier to read.
+
+222
+00:14:32,912 --> 00:14:35,131
+A few tips for designing good classes.
+
+223
+00:14:35,581 --> 00:14:40,645
+Use clear names with units. Minutes is
+better than time, and grams is better than
+
+224
+00:14:40,645 --> 00:14:44,583
+amount. The model reads the names, so they
+act as instructions.
+
+225
+00:14:45,033 --> 00:14:50,323
+Pick the most specific type. If a value is
+a whole number, use int, not str. Then
+
+226
+00:14:50,323 --> 00:14:52,543
+your code never has to convert it.
+
+227
+00:14:52,993 --> 00:14:58,293
+And keep classes small and flat where you
+can. One level of nesting, like a list of
+
+228
+00:14:58,293 --> 00:15:03,083
+books, is easy. Five levels deep is hard
+for everyone, including the model.
+
+229
+00:15:04,233 --> 00:15:08,700
+Let's work through a second example, with
+a list. A book club note names three
+
+230
+00:15:08,700 --> 00:15:10,761
+books, each written a different way.
+
+231
+00:15:11,211 --> 00:15:12,875
+We want a list of book objects.
+
+232
+00:15:14,025 --> 00:15:16,009
+Book has a title, an author and a year.
+
+233
+00:15:16,459 --> 00:15:21,153
+Shelf has one field, books, which is a
+list of Book. A class inside a class.
+
+234
+00:15:21,603 --> 00:15:26,545
+The note: for the club, Holes by Louis
+Sachar, nineteen ninety eight. Then
+
+235
+00:15:26,545 --> 00:15:31,954
+Wonder, R J Palacio, twenty twelve. And
+The Giver, nineteen ninety three, by Lois
+
+236
+00:15:31,954 --> 00:15:32,355
+Lowry.
+
+237
+00:15:32,805 --> 00:15:35,941
+We parse with output_format Shelf, and
+loop over the books.
+
+238
+00:15:36,391 --> 00:15:41,085
+Here they are. Nineteen ninety eight,
+Holes, Louis Sachar. Twenty twelve,
+
+239
+00:15:41,085 --> 00:15:45,329
+Wonder, R J Palacio. Nineteen ninety
+three, The Giver, Lois Lowry.
+
+240
+00:15:46,479 --> 00:15:47,461
+Step by step.
+
+241
+00:15:47,911 --> 00:15:52,735
+The note put the year in brackets, after a
+comma, and in the middle of a sentence.
+
+242
+00:15:52,735 --> 00:15:53,500
+Three styles.
+
+243
+00:15:53,950 --> 00:15:57,299
+The objects came out in one style: year,
+title, author.
+
+244
+00:15:57,749 --> 00:16:01,696
+And because year is an int, we could sort
+the books by year with one line.
+
+245
+00:16:02,846 --> 00:16:06,771
+The result: the model's answer arrives as
+real Python objects.
+
+246
+00:16:07,221 --> 00:16:11,552
+A tip. For lists of things, make a class
+for one thing, and a list of that class.
+
+247
+00:16:12,002 --> 00:16:17,027
+Another tip. In new code, prefer messages.parse with a class. It's shorter and
+
+248
+00:16:17,027 --> 00:16:18,253
+harder to get wrong.
+
+249
+00:16:19,403 --> 00:16:20,725
+Three mistakes to avoid.
+
+250
+00:16:21,175 --> 00:16:26,167
+First, passing Person with brackets. That
+tries to create an empty person, and
+
+251
+00:16:26,167 --> 00:16:28,023
+fails. Pass the class itself.
+
+252
+00:16:28,473 --> 00:16:33,515
+Second, forgetting to inherit from BaseModel. Then it's an ordinary class, and
+
+253
+00:16:33,515 --> 00:16:35,876
+the SDK can't build a schema from it.
+
+254
+00:16:36,326 --> 00:16:41,625
+Third, reading r.content and parsing
+it yourself. parsed_output has already
+
+255
+00:16:41,625 --> 00:16:42,833
+done that for you.
+
+256
+00:16:43,983 --> 00:16:44,772
+Your turn.
+
+257
+00:16:45,222 --> 00:16:50,074
+Write a Pydantic class, Movie, with a
+title, which is text, and a rating, which
+
+258
+00:16:50,074 --> 00:16:51,302
+is a decimal number.
+
+259
+00:16:51,752 --> 00:16:52,691
+Pause and think.
+
+260
+00:16:53,141 --> 00:16:55,935
+Class Movie, BaseModel. Title is str.
+
+261
+00:16:56,385 --> 00:17:00,844
+And rating is float, because it can have a
+decimal part, like four point five.
+
+262
+00:17:01,994 --> 00:17:04,298
+Lesson 5. Choices, lists, and checks.
+
+263
+00:17:04,748 --> 00:17:09,228
+The shape is guaranteed. Now let's make
+the values themselves easy to trust.
+
+264
+00:17:10,378 --> 00:17:15,618
+A string field can hold any text. But
+often you want one of a few fixed values,
+
+265
+00:17:15,618 --> 00:17:17,674
+like a team name or a priority.
+
+266
+00:17:18,124 --> 00:17:22,967
+In Pydantic, Literal from the typing
+module does this. Literal BILLING,
+
+267
+00:17:22,967 --> 00:17:28,151
+ACCOUNT, BUG means the value must be one
+of those three, exactly as written.
+
+268
+00:17:28,601 --> 00:17:34,286
+The schema then contains an enum, a list
+of allowed values, and the API enforces
+
+269
+00:17:34,286 --> 00:17:37,198
+it. No more Billing dash Duplicate Charge.
+
+270
+00:17:37,648 --> 00:17:42,213
+Some things a schema can't know, though:
+whether a number is sensible, or whether
+
+271
+00:17:42,213 --> 00:17:45,200
+the facts are true. Those checks belong in
+your code.
+
+272
+00:17:46,350 --> 00:17:51,392
+Let's work through an example. Remember
+the ticket labels from Unit 3? We needed
+
+273
+00:17:51,392 --> 00:17:53,219
+examples to get clean labels.
+
+274
+00:17:53,669 --> 00:17:56,165
+This time, Literal fields will guarantee
+them.
+
+275
+00:17:57,315 --> 00:18:00,985
+Ticket has three fields. Team must be
+BILLING, ACCOUNT or BUG.
+
+276
+00:18:01,435 --> 00:18:03,632
+Priority must be low, medium or high.
+
+277
+00:18:04,082 --> 00:18:05,597
+And summary is free text.
+
+278
+00:18:06,047 --> 00:18:10,606
+Triage sends the ticket with a short
+instruction, a summary of at most six
+
+279
+00:18:10,606 --> 00:18:12,639
+words, and parses it as a Ticket.
+
+280
+00:18:13,789 --> 00:18:18,975
+Three tickets: charged twice this month,
+how do I change my email address, and the
+
+281
+00:18:18,975 --> 00:18:20,999
+app crashes every time I log in.
+
+282
+00:18:21,449 --> 00:18:25,695
+For each one, we triage it and print the
+team, the priority, and the summary.
+
+283
+00:18:26,145 --> 00:18:30,922
+Here are the results. BILLING, high:
+customer charged twice this month.
+
+284
+00:18:30,922 --> 00:18:36,238
+ACCOUNT, low: user wants to change email
+address. And BUG, high: app crashes on
+
+285
+00:18:36,238 --> 00:18:37,046
+every login.
+
+286
+00:18:38,196 --> 00:18:39,177
+Step by step.
+
+287
+00:18:39,627 --> 00:18:44,363
+Every team is exactly one of our three
+values, in capitals, with nothing added.
+
+288
+00:18:44,813 --> 00:18:47,203
+Every priority is low, medium or high.
+
+289
+00:18:47,653 --> 00:18:52,664
+So our code can route a ticket with a
+simple if statement, or use the team as a
+
+290
+00:18:52,664 --> 00:18:54,885
+dictionary key. No cleaning needed.
+
+291
+00:18:56,035 --> 00:18:57,699
+Which checks still belong in code?
+
+292
+00:18:58,149 --> 00:19:03,261
+Sense checks on numbers. A schema says
+minutes is an integer, but it doesn't know
+
+293
+00:19:03,261 --> 00:19:07,237
+that minus five, or five thousand, makes
+no sense for homework.
+
+294
+00:19:07,687 --> 00:19:12,906
+The stop_reason. If the reply hit max_tokens, the output may be cut short. Check
+
+295
+00:19:12,906 --> 00:19:16,625
+that stop_reason is end_turn before you
+trust the result.
+
+296
+00:19:17,075 --> 00:19:22,293
+And anything that triggers a real action,
+like a refund or an email, deserves a
+
+297
+00:19:22,293 --> 00:19:24,670
+final check by code, or by a person.
+
+298
+00:19:25,820 --> 00:19:28,785
+The result: labels your code can route on
+directly.
+
+299
+00:19:29,235 --> 00:19:32,841
+A tip. Whenever a field has a fixed set of
+values, use Literal.
+
+300
+00:19:33,291 --> 00:19:38,421
+Another tip. Check number ranges and the
+stop_reason in code. The schema covers the
+
+301
+00:19:38,421 --> 00:19:40,523
+shape, your code covers the sense.
+
+302
+00:19:41,673 --> 00:19:42,995
+Three mistakes to avoid.
+
+303
+00:19:43,445 --> 00:19:47,093
+First, a free text field where a fixed set
+of values belongs.
+
+304
+00:19:47,543 --> 00:19:52,650
+Second, choices that overlap, like urgent
+and high. The model has to guess which one
+
+305
+00:19:52,650 --> 00:19:53,197
+you mean.
+
+306
+00:19:53,647 --> 00:19:58,180
+Third, acting on data without a sense
+check, like refunding an amount that's
+
+307
+00:19:58,180 --> 00:19:59,492
+larger than the order.
+
+308
+00:20:00,642 --> 00:20:01,431
+Your turn.
+
+309
+00:20:01,881 --> 00:20:06,873
+A field, size, must be S, M or L. How do
+you write it in a Pydantic class?
+
+310
+00:20:07,323 --> 00:20:08,262
+Pause and think.
+
+311
+00:20:08,712 --> 00:20:12,872
+Size, colon, Literal, with S, M and L
+inside square brackets.
+
+312
+00:20:13,322 --> 00:20:16,458
+And remember to import Literal from the
+typing module.
+
+313
+00:20:17,608 --> 00:20:19,336
+The whole unit, in one program.
+
+314
+00:20:19,786 --> 00:20:24,245
+We'll finish with a complete app that
+turns a teacher's message into a weekly
+
+315
+00:20:24,245 --> 00:20:25,055
+homework plan.
+
+316
+00:20:26,205 --> 00:20:30,746
+Here is the task. A teacher sends one
+long, friendly message with all the
+
+317
+00:20:30,746 --> 00:20:33,608
+homework for the week, in no particular
+order.
+
+318
+00:20:34,058 --> 00:20:38,808
+The app must find every task, with its
+subject, a short title, the day it's due,
+
+319
+00:20:38,808 --> 00:20:41,183
+and an estimate of the minutes it needs.
+
+320
+00:20:41,633 --> 00:20:46,406
+Then it sorts the tasks by day, checks
+that each estimate is sensible, and adds
+
+321
+00:20:46,406 --> 00:20:48,097
+up the minutes for each day.
+
+322
+00:20:48,547 --> 00:20:51,619
+So a student sees, at a glance, which
+evening will be busy.
+
+323
+00:20:52,769 --> 00:20:53,793
+Here's the planner.
+
+324
+00:20:54,243 --> 00:20:57,443
+Days lists the school days in order. We'll
+use it to sort.
+
+325
+00:20:57,893 --> 00:21:02,906
+Task is a class. Subject must be one of
+four subjects, title is text, due must be
+
+326
+00:21:02,906 --> 00:21:05,381
+a school day, and minutes is an integer.
+
+327
+00:21:05,831 --> 00:21:07,453
+Plan holds a list of tasks.
+
+328
+00:21:07,903 --> 00:21:12,998
+The plan function calls messages.parse. The system prompt says: list each
+
+329
+00:21:12,998 --> 00:21:17,895
+homework task, estimate minutes for a
+student aged thirteen, and treat the
+
+330
+00:21:17,895 --> 00:21:18,953
+message as data.
+
+331
+00:21:19,403 --> 00:21:21,387
+It returns the list of task objects.
+
+332
+00:21:22,537 --> 00:21:28,188
+Now the message. Hi class! Math: worksheet
+four point two for Wednesday. Read chapter
+
+333
+00:21:28,188 --> 00:21:33,640
+three of The Giver by Friday. Science lab
+report due Tuesday. History: one page on
+
+334
+00:21:33,640 --> 00:21:37,961
+the Silk Road for Thursday. Math quiz
+review sheet by Friday too.
+
+335
+00:21:38,411 --> 00:21:42,891
+We call plan, and sort the tasks by the
+position of their day in the days list.
+
+336
+00:21:43,341 --> 00:21:48,061
+For each task, we check that the minutes
+are between five and one hundred eighty.
+
+337
+00:21:48,061 --> 00:21:53,014
+If not, we print a CHECK line. Then we add
+the minutes to that day's total, and print
+
+338
+00:21:53,014 --> 00:21:53,539
+the task.
+
+339
+00:21:53,989 --> 00:21:59,272
+Here's the plan. Tuesday, science, forty
+five minutes, lab report. Wednesday, math,
+
+340
+00:21:59,272 --> 00:22:04,619
+thirty minutes, worksheet four point two.
+Thursday, history, forty minutes, one page
+
+341
+00:22:04,619 --> 00:22:05,701
+on the Silk Road.
+
+342
+00:22:06,151 --> 00:22:11,193
+And Friday has two tasks: English, twenty
+five minutes, read chapter three of The
+
+343
+00:22:11,193 --> 00:22:16,174
+Giver, and math, thirty minutes, quiz
+review sheet. Five tasks found, all sorted
+
+344
+00:22:16,174 --> 00:22:19,847
+by day, and no CHECK lines, so every
+estimate was in range.
+
+345
+00:22:20,297 --> 00:22:24,955
+And the totals: Tuesday forty five,
+Wednesday thirty, Thursday forty, and
+
+346
+00:22:24,955 --> 00:22:27,827
+Friday fifty five. Friday is the busiest
+day.
+
+347
+00:22:28,977 --> 00:22:33,079
+Before we connect the parts, let's think
+about what could still go wrong with this
+
+348
+00:22:33,079 --> 00:22:33,479
+planner.
+
+349
+00:22:33,929 --> 00:22:38,633
+The teacher might write: due next Monday.
+Monday isn't in the week we planned, so
+
+350
+00:22:38,633 --> 00:22:43,279
+the model has to choose one of the five
+days we allowed. A field for how sure it
+
+351
+00:22:43,279 --> 00:22:44,382
+is would help here.
+
+352
+00:22:44,832 --> 00:22:49,565
+A teacher might mention an optional task.
+Should it go in the plan? Our system
+
+353
+00:22:49,565 --> 00:22:53,813
+prompt doesn't say, so the model decides.
+Write it down in the prompt.
+
+354
+00:22:54,263 --> 00:22:58,411
+And a time estimate is only a guess.
+That's why the range check, and the
+
+355
+00:22:58,411 --> 00:23:00,599
+student's own judgement, still matter.
+
+356
+00:23:01,749 --> 00:23:03,904
+Let's connect the program to the lessons.
+
+357
+00:23:04,354 --> 00:23:09,069
+The tasks arrive as JSON, constrained by a
+schema: lessons 1 and 3.
+
+358
+00:23:09,519 --> 00:23:13,892
+Not a single line of parsing by hand,
+which we saw fail in lesson 2.
+
+359
+00:23:14,342 --> 00:23:19,654
+Task and Plan are Pydantic classes, read
+with messages.parse: lesson 4.
+
+360
+00:23:20,104 --> 00:23:25,117
+And Literal for the subject and the day,
+plus a range check on minutes: lesson 5.
+
+361
+00:23:26,267 --> 00:23:29,659
+When should you use each method from Unit
+3 and this unit?
+
+362
+00:23:30,109 --> 00:23:35,355
+A fixed answer line, like Answer colon, is
+fine for one simple value after some
+
+363
+00:23:35,355 --> 00:23:36,019
+reasoning.
+
+364
+00:23:36,469 --> 00:23:41,537
+A JSON schema with output_config is right
+when you need several fields, and want
+
+365
+00:23:41,537 --> 00:23:42,741
+plain dictionaries.
+
+366
+00:23:43,191 --> 00:23:48,287
+And messages.parse with a Pydantic
+class is the best choice for most Python
+
+367
+00:23:48,287 --> 00:23:51,191
+apps: objects with types, and the least
+code.
+
+368
+00:23:51,641 --> 00:23:54,542
+All three still need checks on the values
+that matter.
+
+369
+00:23:55,692 --> 00:23:59,852
+One more habit from Unit 3 applies here
+too: test your extractor.
+
+370
+00:24:00,302 --> 00:24:05,253
+Keep a few real messages, each with the
+result you expect: the tasks, the days,
+
+371
+00:24:05,253 --> 00:24:06,318
+and the subjects.
+
+372
+00:24:06,768 --> 00:24:11,651
+The shape is guaranteed now, so your tests
+can focus on what matters: did it find
+
+373
+00:24:11,651 --> 00:24:13,701
+every task, and is each day right?
+
+374
+00:24:14,151 --> 00:24:18,912
+Run the tests after each change to the
+classes or the system prompt, and keep
+
+375
+00:24:18,912 --> 00:24:20,829
+every message that once failed.
+
+376
+00:24:21,979 --> 00:24:23,451
+How could you grow this planner?
+
+377
+00:24:23,901 --> 00:24:28,588
+Add a field for how sure the model is
+about each due day, and flag the unsure
+
+378
+00:24:28,588 --> 00:24:28,893
+ones.
+
+379
+00:24:29,343 --> 00:24:34,975
+Save the plan to a JSON file with json.dump, so a calendar app can read it.
+
+380
+00:24:35,425 --> 00:24:38,219
+Warn when one day's total is more than two
+hours.
+
+381
+00:24:38,669 --> 00:24:42,952
+And in the next unit, the model will be
+able to call your own functions, for
+
+382
+00:24:42,952 --> 00:24:45,432
+example to look up the real school
+calendar.
+
+383
+00:24:46,582 --> 00:24:49,014
+Let's collect the whole unit in five
+lines.
+
+384
+00:24:49,464 --> 00:24:54,477
+JSON is how programs pass data: objects,
+arrays, and simple values.
+
+385
+00:24:54,927 --> 00:24:58,767
+Asking for JSON in a prompt is a request,
+and it can fail.
+
+386
+00:24:59,217 --> 00:25:03,761
+A JSON schema in output_config makes the
+API enforce the shape.
+
+387
+00:25:04,211 --> 00:25:08,286
+Pydantic classes and messages.parse
+give you Python objects.
+
+388
+00:25:08,736 --> 00:25:13,045
+And Literal fields, plus checks in code,
+make the values safe to act on.
+
+389
+00:25:14,195 --> 00:25:15,347
+One last question.
+
+390
+00:25:15,797 --> 00:25:21,109
+A recipe app needs a list of ingredients,
+each with a name and an amount in grams.
+
+391
+00:25:21,109 --> 00:25:22,923
+Sketch the Pydantic classes.
+
+392
+00:25:23,373 --> 00:25:24,311
+Pause and think.
+
+393
+00:25:24,761 --> 00:25:28,111
+A class Item, with name as str, and grams
+as int.
+
+394
+00:25:28,561 --> 00:25:34,294
+And a class Recipe with one field, items,
+which is a list of Item. Then pass Recipe
+
+395
+00:25:34,294 --> 00:25:35,814
+to messages.parse.
+
+396
+00:25:36,964 --> 00:25:42,212
+That's Unit 4. Your app can now get real
+data from the model: JSON in a guaranteed
+
+397
+00:25:42,212 --> 00:25:47,396
+shape, Python objects with fields, and
+fixed choices that your code can route on.
+
+398
+00:25:47,846 --> 00:25:52,416
+Try it yourself: give the homework planner
+a message from your own week, and see what
+
+399
+00:25:52,416 --> 00:25:53,222
+plan it builds.
+
+400
+00:25:53,672 --> 00:25:57,363
+If this video helped you, subscribe to
+Sigma AI Academy.
+
+401
+00:25:57,813 --> 00:26:02,832
+In Unit 5, tool use: letting the model
+call your own Python functions, to look
+
+402
+00:26:02,832 --> 00:26:05,535
+things up and take actions. See you there.
+

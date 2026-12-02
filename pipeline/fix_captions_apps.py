@@ -7,7 +7,11 @@ R = [(r"\bA\s+N\s+T\s+H\s+R\s+O\s+P\s+I\s+C\b", "ANTHROPIC"), (r"\bunderscore\s+
      (r"\b[Oo]s\s+dot\s+environ\b", "os.environ"), (r"\bOpus\s+five\s+point\s+five\b", "Opus 5.5"), (r"\bsafe\s+ask\b", "safe_ask"),
      (r"\bf\s+string\b", "f-string"), (r"\bstop\s+reason\b", "stop_reason"),
      (r"\bend\s+turn\b", "end_turn"), (r"\bfour\s+oh\s+four\b", "404"), (r"\bfour\s+oh\s+one\b", "401"), (r"\bfive\s+two\s+nine\b", "529"),
-     (r"\bauthentication\s+error\b", "AuthenticationError"), (r"\bnot\s+found\s+error\b", "NotFoundError")]
+     (r"\bauthentication\s+error\b", "AuthenticationError"), (r"\bnot\s+found\s+error\b", "NotFoundError"),
+     (r"\b[Jj]son\s+dot\s+(loads|dumps|dump|load)\b", r"json.\1"), (r"\b[Oo]utput\s+config\b", "output_config"), (r"\b[Oo]utput\s+format\b", "output_format"),
+     (r"\bclient\s+dot\s+messages\s+dot\s+parse\b", "client.messages.parse"), (r"\bmessages\s+dot\s+parse\b", "messages.parse"),
+     (r"\b[Pp]arsed\s+output\b", "parsed_output"), (r"\b[Aa]dditional\s+properties\b", "additionalProperties"), (r"\bBase\s+Model\b", "BaseModel"),
+     (r"\b([rp])\s+dot\s+(content|age)\b", r"\1.\2"), (r"\bJSON\s+decode\s+error\b", "JSONDecodeError"), (r"\bdot\s+get\b", ".get()")]
 p = sys.argv[1]; t = open(p).read(); n0 = t.count("-->")
 for a, b in R:
     t, n = re.subn(a, b, t)

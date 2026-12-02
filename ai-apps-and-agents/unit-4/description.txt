@@ -1,0 +1,79 @@
+Get data your program can use, not just text to read. In this unit you see, with real replies from Claude, why asking for JSON in a prompt is not enough: the reply can arrive wrapped in markdown, and json.loads fails. Learn how JSON maps to Python dictionaries and lists, describe the exact shape you want with a JSON schema, and pass it to the API with output_config, so the reply is guaranteed to be valid JSON in that shape. Then define the shape as a Pydantic class and let client.messages.parse hand you a ready Python object, and use fixed choices, lists and checks in code to make the data safe to act on. Every lesson is followed by a step-by-step worked example with a results table, tips and a practice question, and the video ends with one complete program, a homework planner that turns a teacher's message into a sorted weekly plan with totals. Every program shown was run against the real API, and the replies on screen are real replies.
+
+Course: Building AI Apps and Agents · Unit 4: Structured Output: Data, Not Just Text
+Previous: Building AI Apps and Agents, Unit 3: Prompt Engineering for Apps
+Next: Building AI Apps and Agents, Unit 5: Tool Use: Letting the Model Call Functions
+
+0:00 Introduction
+0:57 Lesson 1: JSON
+1:44 json.loads
+2:09 JSON and Python
+2:26 Why JSON
+2:55 Worked example: reading nested JSON
+3:06 A list and a flag
+3:33 Step by step
+3:47 Result and tips
+4:07 Common mistakes
+4:33 Your turn
+4:50 Lesson 2: Asking in the prompt
+5:30 Asking more firmly
+6:04 Worked example: asking nicely for JSON
+6:15 Just asking
+6:53 Step by step
+7:23 Result and tips
+7:38 Common mistakes
+8:01 Your turn
+8:20 Lesson 3: JSON schemas
+8:31 What a schema says
+8:59 Schema types
+9:21 A schema for a person
+9:39 output_config
+10:11 Worked example: the same question, enforced
+10:51 An extract function
+11:05 Three messages
+11:33 Step by step
+11:47 Result and tips
+12:04 Common mistakes
+12:27 Your turn
+12:43 Lesson 4: Pydantic classes
+13:25 Worked example: Maya, as an object
+14:10 create vs parse
+14:32 Designing classes
+15:04 Worked example: a list of books
+15:46 Step by step
+16:02 Result and tips
+16:19 Common mistakes
+16:43 Your turn
+17:01 Lesson 5: Choices and checks
+17:46 Worked example: triaging tickets
+17:57 Triaging tickets
+18:13 Three tickets
+18:38 Step by step
+18:56 Checks in code
+19:25 Result and tips
+19:41 Common mistakes
+20:00 Your turn
+20:17 The whole unit: a homework planner
+20:52 The homework planner
+21:22 The homework planner: a run
+22:28 What could go wrong
+23:01 Where each part came from
+23:26 Which method when
+23:55 Testing extractors
+24:21 Going further
+24:46 The unit in five lines
+25:14 Your turn
+
+Building AI Apps and Agents, the complete course (8 units):
+• Unit 1: Your First AI App: Calling a Model
+• Unit 2: Conversations and System Prompts
+• Unit 3: Prompt Engineering for Apps
+▶ Unit 4: Structured Output: Data, Not Just Text  (you are here)
+• Unit 5: Tool Use: Letting the Model Call Functions
+• Unit 6: Retrieval: Answering from Your Documents
+• Unit 7: Building an Agent: The Agent Loop
+• Unit 8: A Complete AI Agent Project
+Follow the whole course in order in the "Building AI Apps and Agents (Full Course)" playlist.
+
+Sigma AI Academy teaches artificial intelligence from the ground up: what AI is, how machine learning and neural networks work, large language models, and how to build with AI.
+#AI #ClaudeAPI #Python
