@@ -1,0 +1,4 @@
+Title: How Machines Learn the Rules by Themselves #shorts #machinelearning
+Related video: https://youtu.be/gs6bvRR36Wk
+Description: In normal programming a person writes the rules. In machine learning the computer studies examples and works out the rules itself. Full lesson: How AI Learns from Data (Intro to AI, Unit 4) https://youtu.be/gs6bvRR36Wk
+#machinelearning #ai #learnai
