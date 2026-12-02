@@ -1,0 +1,76 @@
+Start the Building AI Apps and Agents course here. An AI app is your own program that sends text to a large language model and uses the reply. In this unit you write your first one in Python with the Anthropic SDK and a real Claude model. Learn what happens on each request, set up the SDK and keep your API key out of your code, send your first message, and read the response: content blocks, thinking and text, the model name and the stop reason. See what max_tokens really limits, wrap everything in a reusable ask function, and handle the errors every real app meets. Every lesson is followed by a step-by-step worked example with a results table, tips and a practice question, and the video ends with one complete program, a study helper. Every program shown was run against the real API, and the replies on screen are real replies.
+
+Course: Building AI Apps and Agents · Unit 1: Your First AI App: Calling a Model
+Previous: Large Language Models, Unit 8: A Complete Language Model Project
+Next: Building AI Apps and Agents, Unit 2: Conversations and System Prompts
+
+0:00 Introduction
+0:50 Lesson 1: What an AI app is
+1:00 Your code and the model
+1:39 One request, start to finish
+2:14 Why use an API
+2:49 Four words to know
+3:32 Choosing a model
+4:17 Worked example: what goes into a request
+4:30 Step by step
+5:08 Result and tips
+5:30 Common mistakes
+5:57 Your turn
+6:17 Lesson 2: Setting up
+7:07 Install and store the key
+7:35 Why an environment variable
+8:04 Worked example: checking the setup
+8:46 Creating the client
+9:15 Step by step
+9:39 Result and tips
+9:52 Common mistakes
+10:16 Your turn
+10:36 Lesson 3: Your first request
+11:10 Worked example: a first message
+11:22 The first request
+12:10 Same question, new answer
+12:54 Step by step
+13:19 Result and tips
+13:41 Common mistakes
+14:01 Your turn
+14:21 Lesson 4: Reading the response
+15:03 Tokens and cost
+15:42 Worked example: looking inside a response
+15:54 What came back
+16:32 When max_tokens is too small
+17:06 Step by step
+17:29 Result and tips
+17:49 Common mistakes
+18:12 Your turn
+18:29 Lesson 5: A reusable ask() function
+19:12 The ask function
+19:36 Worked example: ask() in a loop, and a failure
+20:26 Catching an error
+20:59 Built-in retries
+21:33 A safe version
+22:03 Step by step
+22:26 Result and tips
+22:44 Common mistakes
+23:05 Your turn
+23:34 The whole unit: a study helper
+23:46 The task
+24:14 The study helper
+24:52 The study helper: the output
+25:28 Where each part came from
+25:49 Going further
+26:13 The unit in four lines
+26:39 Your turn
+
+Building AI Apps and Agents, the complete course (8 units):
+▶ Unit 1: Your First AI App: Calling a Model  (you are here)
+• Unit 2: Conversations and System Prompts
+• Unit 3: Prompt Engineering for Apps
+• Unit 4: Structured Output: Data, Not Just Text
+• Unit 5: Tool Use: Letting the Model Call Functions
+• Unit 6: Retrieval: Answering from Your Documents
+• Unit 7: Building an Agent: The Agent Loop
+• Unit 8: A Complete AI Agent Project
+Follow the whole course in order in the "Building AI Apps and Agents (Full Course)" playlist.
+
+Sigma AI Academy teaches artificial intelligence from the ground up: what AI is, how machine learning and neural networks work, large language models, and how to build with AI.
+#AI #ClaudeAPI #Python

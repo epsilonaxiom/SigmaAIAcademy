@@ -1,0 +1,1993 @@
+1
+00:00:00,000 --> 00:00:02,048
+Welcome to Sigma AI Academy.
+
+2
+00:00:02,498 --> 00:00:06,615
+This is Building AI Apps and Agents, Unit
+1: your first AI app.
+
+3
+00:00:07,065 --> 00:00:10,314
+In the last course, you built a small
+language model yourself, and you saw how
+
+4
+00:00:10,314 --> 00:00:13,687
+it predicts one token at a time. Large
+models work the same way, but they are far
+
+5
+00:00:13,687 --> 00:00:17,060
+too big to train on a laptop. So in this
+course you'll use them the way real apps
+
+6
+00:00:17,060 --> 00:00:20,267
+do: by calling a large model over the
+internet, from your own Python code. By
+
+7
+00:00:20,267 --> 00:00:23,432
+the end of the course, you'll build
+agents: programs where the model decides
+
+8
+00:00:23,432 --> 00:00:25,348
+which of your functions to call, step by
+step.
+
+9
+00:00:25,798 --> 00:00:27,803
+We start today with what an AI app is.
+
+10
+00:00:28,253 --> 00:00:31,048
+Then setting up: the SDK, and your API
+key.
+
+11
+00:00:31,498 --> 00:00:32,671
+Your first request.
+
+12
+00:00:33,121 --> 00:00:34,316
+Reading the response.
+
+13
+00:00:34,766 --> 00:00:37,497
+And a reusable ask function, with error
+handling.
+
+14
+00:00:37,947 --> 00:00:43,101
+After each lesson, we work through an
+example together, step by step. And every
+
+15
+00:00:43,101 --> 00:00:48,320
+program in this video was run against the
+real API, so the replies you see are
+
+16
+00:00:48,320 --> 00:00:49,168
+real replies.
+
+17
+00:00:50,318 --> 00:00:52,131
+Lesson 1. What an AI app is.
+
+18
+00:00:52,581 --> 00:00:57,096
+Before we write any code, let's get a
+clear picture of what actually happens
+
+19
+00:00:57,096 --> 00:00:59,472
+when an app uses a large language model.
+
+20
+00:01:00,622 --> 00:01:05,953
+An AI app is an ordinary program that, at
+some point, sends text to a large language
+
+21
+00:01:05,953 --> 00:01:08,963
+model, and does something useful with the
+reply.
+
+22
+00:01:09,413 --> 00:01:14,554
+The model does not live inside your
+program. It runs on a provider's servers,
+
+23
+00:01:14,554 --> 00:01:17,157
+on hardware far larger than any laptop.
+
+24
+00:01:17,607 --> 00:01:22,974
+Your program reaches it through an API,
+an application programming interface. That
+
+25
+00:01:22,974 --> 00:01:28,276
+is simply a fixed way for one program to
+send a request to another program, and get
+
+26
+00:01:28,276 --> 00:01:29,298
+a response back.
+
+27
+00:01:29,748 --> 00:01:34,740
+So your code stays in charge. It decides
+what to ask, when to ask, and what to do
+
+28
+00:01:34,740 --> 00:01:38,623
+with the answer. The model only ever sees
+the text you send it.
+
+29
+00:01:39,773 --> 00:01:41,906
+Here is one request, from start to finish.
+
+30
+00:01:42,356 --> 00:01:47,134
+Your program builds a request: which model
+to use, a limit on the length of the
+
+31
+00:01:47,134 --> 00:01:48,585
+reply, and the messages.
+
+32
+00:01:49,035 --> 00:01:53,728
+The request travels over the internet to
+the API, together with your key, which
+
+33
+00:01:53,728 --> 00:01:54,945
+proves who is asking.
+
+34
+00:01:55,395 --> 00:02:00,055
+On the server, the model reads the
+messages, and writes its reply one token
+
+35
+00:02:00,055 --> 00:02:03,907
+at a time, exactly the loop you programmed
+in the last course.
+
+36
+00:02:04,357 --> 00:02:09,435
+The response comes back to your program,
+which reads the text and uses it. Then the
+
+37
+00:02:09,435 --> 00:02:13,167
+connection is done. The model keeps no
+memory of the request.
+
+38
+00:02:14,317 --> 00:02:17,773
+Why would you build on someone else's
+model, instead of your own?
+
+39
+00:02:18,223 --> 00:02:23,401
+Because training a large model takes
+enormous amounts of text, and thousands of
+
+40
+00:02:23,401 --> 00:02:27,269
+processors running for weeks. Almost no
+app team does that.
+
+41
+00:02:27,719 --> 00:02:32,811
+With an API, any program can use a
+strong model with a few lines of code. You
+
+42
+00:02:32,811 --> 00:02:36,807
+pay a small amount for each piece of text,
+measured in tokens.
+
+43
+00:02:37,257 --> 00:02:41,359
+And your skill moves somewhere new.
+Instead of training the model, you design
+
+44
+00:02:41,359 --> 00:02:45,675
+what it is asked, you check what it gives
+back, and you connect it to the rest of
+
+45
+00:02:45,675 --> 00:02:48,179
+your program. That is what this course
+teaches.
+
+46
+00:02:49,329 --> 00:02:54,054
+In this course, we use Claude models from
+Anthropic, through the official Python
+
+47
+00:02:54,054 --> 00:02:56,476
+library. Here are four words you'll need.
+
+48
+00:02:56,926 --> 00:03:01,427
+The API is the service that receives
+requests and returns responses.
+
+49
+00:03:01,877 --> 00:03:07,037
+The SDK, or software development kit, is
+a Python library that builds those
+
+50
+00:03:07,037 --> 00:03:11,392
+requests for you, so you never write the
+raw web request by hand.
+
+51
+00:03:11,842 --> 00:03:17,112
+The model is the specific language model
+that answers. Each model has a name, and
+
+52
+00:03:17,112 --> 00:03:21,015
+in this course we'll mostly use Claude
+Opus 5.5.
+
+53
+00:03:21,465 --> 00:03:26,585
+And the API key is a secret string that
+identifies your account. Every request
+
+54
+00:03:26,585 --> 00:03:31,385
+carries it, and every request is billed to
+it. So treat it like a password.
+
+55
+00:03:32,535 --> 00:03:37,102
+Which model should an app use? Model
+families come in sizes, and the choice is
+
+56
+00:03:37,102 --> 00:03:37,805
+a trade off.
+
+57
+00:03:38,255 --> 00:03:43,157
+The largest models, such as Claude Opus,
+are the strongest. They handle hard
+
+58
+00:03:43,157 --> 00:03:46,447
+reasoning, long documents and careful
+writing best.
+
+59
+00:03:46,897 --> 00:03:52,004
+Middle sized models, such as Claude
+Sonnet, are fast and strong, a good choice
+
+60
+00:03:52,004 --> 00:03:53,510
+for most everyday work.
+
+61
+00:03:53,960 --> 00:03:59,409
+The smallest models, such as Claude Haiku,
+are the fastest and cheapest. They suit
+
+62
+00:03:59,409 --> 00:04:03,197
+simple jobs done many times, like sorting
+short messages.
+
+63
+00:04:03,647 --> 00:04:08,648
+In this course we use Claude Opus 5.5 for every example. In your own
+
+64
+00:04:08,648 --> 00:04:13,586
+apps, start with a strong model, check
+that the results are good, and only then
+
+65
+00:04:13,586 --> 00:04:16,149
+try a smaller one to save time and money.
+
+66
+00:04:17,299 --> 00:04:22,657
+Let's work through an example, on paper
+first. A homework helper app must explain
+
+67
+00:04:22,657 --> 00:04:24,509
+photosynthesis to a student.
+
+68
+00:04:24,959 --> 00:04:29,222
+We'll list everything the request needs,
+and then what the app must do with the
+
+69
+00:04:29,222 --> 00:04:29,546
+reply.
+
+70
+00:04:30,696 --> 00:04:31,677
+Step by step.
+
+71
+00:04:32,127 --> 00:04:37,061
+First, the model. We choose which model
+answers. A larger model is stronger. A
+
+72
+00:04:37,061 --> 00:04:39,402
+smaller one is faster and costs less.
+
+73
+00:04:39,852 --> 00:04:44,691
+Second, the length limit, called max_tokens. It caps how much the model may
+
+74
+00:04:44,691 --> 00:04:47,852
+write, and therefore how much one reply
+can cost.
+
+75
+00:04:48,302 --> 00:04:53,787
+Third, the messages: the conversation so
+far. Here it is just one message, from the
+
+76
+00:04:53,787 --> 00:04:57,753
+user: explain photosynthesis in two
+sentences for a student.
+
+77
+00:04:58,203 --> 00:05:03,033
+And fourth, after the response arrives,
+the app takes the text out, and shows it
+
+78
+00:05:03,033 --> 00:05:07,440
+on the screen. Four parts. Every request
+in this course is built on them.
+
+79
+00:05:08,590 --> 00:05:13,161
+The result: a request has a model, a
+length limit and messages, and the app
+
+80
+00:05:13,161 --> 00:05:14,990
+uses the text that comes back.
+
+81
+00:05:15,440 --> 00:05:20,299
+A tip. The model only sees what you send.
+If the student's name or the homework
+
+82
+00:05:20,299 --> 00:05:23,867
+question isn't in the messages, the model
+doesn't know it.
+
+83
+00:05:24,317 --> 00:05:29,046
+Another tip. Each request costs a little
+money, so an app should ask only for what
+
+84
+00:05:29,046 --> 00:05:29,565
+it needs.
+
+85
+00:05:30,715 --> 00:05:32,037
+Three mistakes to avoid.
+
+86
+00:05:32,487 --> 00:05:37,197
+First, thinking the model runs on your
+computer. It runs on the provider's
+
+87
+00:05:37,197 --> 00:05:40,253
+servers. Your code only sends and receives
+text.
+
+88
+00:05:40,703 --> 00:05:46,034
+Second, expecting the model to remember
+your last request. Each request stands
+
+89
+00:05:46,034 --> 00:05:50,409
+alone. In Unit 2, we'll see how apps hold
+a conversation anyway.
+
+90
+00:05:50,859 --> 00:05:56,152
+Third, sending far more text than the task
+needs. Every token you send is read, and
+
+91
+00:05:56,152 --> 00:05:56,726
+paid for.
+
+92
+00:05:57,876 --> 00:05:58,665
+Your turn.
+
+93
+00:05:59,115 --> 00:06:04,297
+An app summarizes news articles. Which of
+these lives on your side: the model, the
+
+94
+00:06:04,297 --> 00:06:05,814
+article, or the summary?
+
+95
+00:06:06,264 --> 00:06:07,203
+Pause and think.
+
+96
+00:06:07,653 --> 00:06:12,147
+The article and the summary live in your
+program. You send the article, and you
+
+97
+00:06:12,147 --> 00:06:13,285
+receive the summary.
+
+98
+00:06:13,735 --> 00:06:16,423
+The model itself runs on the provider's
+servers.
+
+99
+00:06:17,573 --> 00:06:18,917
+Lesson 2. Setting up.
+
+100
+00:06:19,367 --> 00:06:24,555
+Two things are needed before the first
+request: the SDK, and an API key,
+
+101
+00:06:24,555 --> 00:06:25,511
+stored safely.
+
+102
+00:06:26,661 --> 00:06:32,666
+First, install the SDK. In a terminal,
+run pip install anthropic. That is the
+
+103
+00:06:32,666 --> 00:06:34,490
+official Python library.
+
+104
+00:06:34,940 --> 00:06:39,996
+Second, get an API key. You create one
+in the Claude developer console, after
+
+105
+00:06:39,996 --> 00:06:43,900
+signing up. The key is shown once, so copy
+it somewhere safe.
+
+106
+00:06:44,350 --> 00:06:49,297
+Third, and this is the important part:
+never type the key into your code. Code
+
+107
+00:06:49,297 --> 00:06:53,673
+gets shared, uploaded and shown on screen.
+A key inside it will leak.
+
+108
+00:06:54,123 --> 00:06:59,890
+Instead, store the key in an environment
+variable, named ANTHROPIC
+
+109
+00:06:59,890 --> 00:07:06,048
+_API_KEY. The SDK looks for that name automatically.
+
+110
+00:07:07,198 --> 00:07:10,291
+Here are the commands, typed in a
+terminal, not in Python.
+
+111
+00:07:10,741 --> 00:07:12,853
+The first line installs the library.
+
+112
+00:07:13,303 --> 00:07:18,179
+The second line stores the key in an
+environment variable, for this terminal
+
+113
+00:07:18,179 --> 00:07:21,901
+session. On Windows, the command is set
+instead of export.
+
+114
+00:07:22,351 --> 00:07:27,157
+Notice that the key on screen is a
+placeholder. Your real key goes there, in
+
+115
+00:07:27,157 --> 00:07:32,342
+your own terminal, and nowhere else. On a
+server or in the cloud, you set the same
+
+116
+00:07:32,342 --> 00:07:34,745
+variable in the settings, as a secret.
+
+117
+00:07:35,895 --> 00:07:38,541
+What does an environment variable actually
+do?
+
+118
+00:07:38,991 --> 00:07:44,198
+It is a named value that belongs to the
+running program's environment, not to the
+
+119
+00:07:44,198 --> 00:07:48,505
+code. The operating system hands it to
+your program when it starts.
+
+120
+00:07:48,955 --> 00:07:53,538
+So the same code runs on your laptop with
+your key, and on a server with the
+
+121
+00:07:53,538 --> 00:07:56,251
+server's key, without changing a single
+line.
+
+122
+00:07:56,701 --> 00:08:01,522
+And if you share your code with a friend,
+or upload it, the key does not go with it.
+
+123
+00:08:01,522 --> 00:08:03,187
+That is exactly what we want.
+
+124
+00:08:04,337 --> 00:08:08,571
+Let's work through an example. Before
+calling the model, we'll check from Python
+
+125
+00:08:08,571 --> 00:08:09,841
+that the setup is right.
+
+126
+00:08:10,291 --> 00:08:12,936
+And we'll do it without ever printing the
+key itself.
+
+127
+00:08:14,086 --> 00:08:19,639
+Import the os module. os.environ is a
+dictionary of all the environment
+
+128
+00:08:19,639 --> 00:08:20,379
+variables.
+
+129
+00:08:20,829 --> 00:08:25,416
+We ask only whether the name is in it. The
+answer is true: the variable is set.
+
+130
+00:08:25,866 --> 00:08:30,751
+Next, we import the SDK and print its
+version, to confirm it is installed.
+
+131
+00:08:31,201 --> 00:08:35,532
+Two point sixteen point zero. Your version
+may be newer, and that's fine.
+
+132
+00:08:35,982 --> 00:08:40,415
+Notice what we did not do. We never
+printed the value of the key. A key
+
+133
+00:08:40,415 --> 00:08:45,347
+printed on screen, in a log, or in a
+video, has to be thrown away and replaced.
+
+134
+00:08:46,497 --> 00:08:51,361
+Now we create the client. The client is
+the object that sends all our requests.
+
+135
+00:08:51,811 --> 00:08:56,812
+Anthropic, with no arguments, reads the
+key from the environment variable by
+
+136
+00:08:56,812 --> 00:08:57,273
+itself.
+
+137
+00:08:57,723 --> 00:09:03,066
+We also keep the model name in a variable
+called MODEL. If we want a different model
+
+138
+00:09:03,066 --> 00:09:04,720
+later, we change one line.
+
+139
+00:09:05,170 --> 00:09:10,330
+Printing the type of the client confirms
+that it was created. Nothing has been sent
+
+140
+00:09:10,330 --> 00:09:13,874
+yet. Creating a client is free. Only
+requests are billed.
+
+141
+00:09:15,024 --> 00:09:16,005
+Step by step.
+
+142
+00:09:16,455 --> 00:09:19,485
+Install the library, with pip install
+anthropic.
+
+143
+00:09:19,935 --> 00:09:26,470
+Store the key in the environment variable,
+ANTHROPIC_API
+
+144
+00:09:26,470 --> 00:09:27,913
+_KEY.
+
+145
+00:09:28,363 --> 00:09:32,033
+Check that the variable is set, by
+printing only true or false.
+
+146
+00:09:32,483 --> 00:09:37,370
+And create the client, which finds the key
+by itself. Now we are ready to send a
+
+147
+00:09:37,370 --> 00:09:37,859
+request.
+
+148
+00:09:39,009 --> 00:09:41,910
+The result: a client that finds the key by
+itself.
+
+149
+00:09:42,360 --> 00:09:46,456
+A tip. When you check a key, print only
+true or false. Never the key.
+
+150
+00:09:46,906 --> 00:09:51,386
+Another tip. Keep the model name in one
+variable, at the top of your program.
+
+151
+00:09:52,536 --> 00:09:53,859
+Three mistakes to avoid.
+
+152
+00:09:54,309 --> 00:09:59,066
+First, pasting the key into the code, even
+just to test. That is how keys leak.
+
+153
+00:09:59,516 --> 00:10:04,628
+Second, uploading a file that holds the
+key, for example to a public code
+
+154
+00:10:04,628 --> 00:10:08,199
+repository. Automated bots search for
+exactly that.
+
+155
+00:10:08,649 --> 00:10:13,573
+Third, printing the key to see if it is
+right. If a key is ever exposed, delete it
+
+156
+00:10:13,573 --> 00:10:15,795
+in the console, and create a new one.
+
+157
+00:10:16,945 --> 00:10:17,735
+Your turn.
+
+158
+00:10:18,185 --> 00:10:22,632
+Your friend asks for your AI app's code.
+What do you send, and what do you tell
+
+159
+00:10:22,632 --> 00:10:23,689
+them about the key?
+
+160
+00:10:24,139 --> 00:10:25,077
+Pause and think.
+
+161
+00:10:25,527 --> 00:10:27,447
+You send the code, and only the code.
+
+162
+00:10:27,897 --> 00:10:32,482
+Your friend creates their own key, and
+stores it in their own environment
+
+163
+00:10:32,482 --> 00:10:35,748
+variable. The code works for both of you,
+unchanged.
+
+164
+00:10:36,898 --> 00:10:38,733
+Lesson 3. Your first request.
+
+165
+00:10:39,183 --> 00:10:43,044
+Everything is ready. Let's send a real
+message to a real model.
+
+166
+00:10:44,194 --> 00:10:49,005
+Every request in this course goes through
+one method: client dot messages dot
+
+167
+00:10:49,005 --> 00:10:49,442
+create.
+
+168
+00:10:49,892 --> 00:10:54,159
+It needs three arguments. Model: the name
+of the model that should answer.
+
+169
+00:10:54,609 --> 00:10:58,833
+max_tokens: the most tokens the model may
+produce for this reply.
+
+170
+00:10:59,283 --> 00:11:04,348
+And messages: a list of messages. Each
+message is a dictionary with a role and
+
+171
+00:11:04,348 --> 00:11:09,608
+some content. The role user means: this
+text comes from the person using the app.
+
+172
+00:11:10,758 --> 00:11:15,862
+Let's work through an example. We'll send
+one message to Claude Opus five point
+
+173
+00:11:15,862 --> 00:11:19,803
+five, asking it to greet a new student in
+one short sentence.
+
+174
+00:11:20,253 --> 00:11:21,597
+Then we'll print the reply.
+
+175
+00:11:22,747 --> 00:11:24,326
+Here is the complete program.
+
+176
+00:11:24,776 --> 00:11:29,810
+We import the SDK, and textwrap, a
+standard module that wraps long lines of
+
+177
+00:11:29,810 --> 00:11:31,837
+text so they fit on the screen.
+
+178
+00:11:32,287 --> 00:11:33,503
+We create the client.
+
+179
+00:11:33,953 --> 00:11:39,251
+Then the request. The model is Claude Opus 5.5. max_tokens is one
+
+180
+00:11:39,251 --> 00:11:41,591
+thousand, plenty for one sentence.
+
+181
+00:11:42,041 --> 00:11:47,079
+Messages is a list with one message. The
+role is user, and the content is our
+
+182
+00:11:47,079 --> 00:11:47,865
+instruction.
+
+183
+00:11:48,315 --> 00:11:53,307
+The reply comes back as a list of blocks.
+We go through them, and print only the
+
+184
+00:11:53,307 --> 00:11:56,677
+blocks of type text. We'll see why in the
+next lesson.
+
+185
+00:11:57,127 --> 00:12:01,889
+And here is the reply: Welcome! We're so
+glad you're here, and we can't wait to get
+
+186
+00:12:01,889 --> 00:12:06,707
+to know you! One short, friendly sentence,
+exactly as we asked. You have just called
+
+187
+00:12:06,707 --> 00:12:09,117
+a large language model from your own code.
+
+188
+00:12:10,267 --> 00:12:13,936
+Let's run the same request again, three
+times in a row, with a loop.
+
+189
+00:12:14,386 --> 00:12:19,415
+Look at the three replies. Zero: welcome
+aboard! We're so glad you're here. One:
+
+190
+00:12:19,415 --> 00:12:24,633
+the same words, but the exclamation mark
+has moved to the end. Two: the same as the
+
+191
+00:12:24,633 --> 00:12:25,010
+first.
+
+192
+00:12:25,460 --> 00:12:29,559
+The wording can change from run to run.
+Here the changes are tiny, because a
+
+193
+00:12:29,559 --> 00:12:33,927
+short, precise instruction leaves little
+room. With an open question, the replies
+
+194
+00:12:33,927 --> 00:12:38,295
+differ much more. That is not a bug. Just
+like the sampling you programmed in the
+
+195
+00:12:38,295 --> 00:12:42,610
+last course, the model picks among likely
+tokens, so its text varies from run to
+
+196
+00:12:42,610 --> 00:12:42,825
+run.
+
+197
+00:12:43,275 --> 00:12:48,479
+So your app must never depend on the exact
+words of a reply. It should depend on what
+
+198
+00:12:48,479 --> 00:12:53,193
+the reply means, and in later units we'll
+learn to ask for replies in a fixed
+
+199
+00:12:53,193 --> 00:12:53,622
+format.
+
+200
+00:12:54,772 --> 00:12:55,753
+Step by step.
+
+201
+00:12:56,203 --> 00:12:59,681
+We created the client, which read the key
+from the environment.
+
+202
+00:13:00,131 --> 00:13:04,867
+We called messages.create, with a
+model, a limit and one user message.
+
+203
+00:13:05,317 --> 00:13:10,701
+The model wrote its reply on the server,
+and the SDK turned the response into a
+
+204
+00:13:10,701 --> 00:13:11,631
+Python object.
+
+205
+00:13:12,081 --> 00:13:17,059
+We printed only the text blocks. And when
+we asked again, the words changed, but the
+
+206
+00:13:17,059 --> 00:13:18,481
+meaning stayed the same.
+
+207
+00:13:19,631 --> 00:13:24,645
+The result: a real reply from a large
+model, in about fifteen lines of Python.
+
+208
+00:13:25,095 --> 00:13:29,807
+A tip. The same request gives new wording
+each time. Build your app around the
+
+209
+00:13:29,807 --> 00:13:31,559
+meaning, not the exact words.
+
+210
+00:13:32,009 --> 00:13:36,634
+Another tip. Say exactly what you want,
+including the length. In one short
+
+211
+00:13:36,634 --> 00:13:40,009
+sentence is a much better instruction
+than, say hello.
+
+212
+00:13:41,159 --> 00:13:42,481
+Three mistakes to avoid.
+
+213
+00:13:42,931 --> 00:13:47,765
+First, using a role that doesn't exist,
+such as human. The roles are user and
+
+214
+00:13:47,765 --> 00:13:48,393
+assistant.
+
+215
+00:13:48,843 --> 00:13:53,625
+Second, forgetting max_tokens. It is
+required, and the request fails without
+
+216
+00:13:53,625 --> 00:13:53,813
+it.
+
+217
+00:13:54,263 --> 00:13:59,373
+Third, expecting the same reply twice.
+Even for the same request, the text will
+
+218
+00:13:59,373 --> 00:14:00,343
+usually differ.
+
+219
+00:14:01,493 --> 00:14:02,283
+Your turn.
+
+220
+00:14:02,733 --> 00:14:07,961
+Change the first program so that it asks
+for a haiku about rain. Which line has to
+
+221
+00:14:07,961 --> 00:14:08,407
+change?
+
+222
+00:14:08,857 --> 00:14:09,796
+Pause and think.
+
+223
+00:14:10,246 --> 00:14:11,910
+Only the content of the message.
+
+224
+00:14:12,360 --> 00:14:17,336
+The client, the model, the limit and the
+printing all stay the same. That is the
+
+225
+00:14:17,336 --> 00:14:20,445
+shape of every request: only what you ask
+changes.
+
+226
+00:14:21,595 --> 00:14:23,558
+Lesson 4. Reading the response.
+
+227
+00:14:24,008 --> 00:14:28,481
+The response is more than a string of
+text. Let's open it up, and see what's
+
+228
+00:14:28,481 --> 00:14:28,893
+inside.
+
+229
+00:14:30,043 --> 00:14:34,374
+The response object has several fields.
+Here are the ones you'll use most.
+
+230
+00:14:34,824 --> 00:14:40,102
+Content is a list of blocks. A text block
+holds words for your user. Some models
+
+231
+00:14:40,102 --> 00:14:45,447
+also return a thinking block first: the
+model reasons before it answers, and that
+
+232
+00:14:45,447 --> 00:14:47,624
+block is not meant for your user.
+
+233
+00:14:48,074 --> 00:14:50,527
+Model tells you which model actually
+answered.
+
+234
+00:14:50,977 --> 00:14:55,613
+Stop reason tells you why the model
+stopped writing. End turn means it
+
+235
+00:14:55,613 --> 00:15:00,977
+finished naturally. max_tokens means it
+ran into your limit, and the reply may be
+
+236
+00:15:00,977 --> 00:15:02,433
+cut off or even empty.
+
+237
+00:15:03,583 --> 00:15:07,914
+Tokens are also how an API measures
+cost, so it's worth a closer look.
+
+238
+00:15:08,364 --> 00:15:13,727
+As you saw in the last course, a token is
+a piece of text, often a part of a word. A
+
+239
+00:15:13,727 --> 00:15:17,111
+typical English word is a little more than
+one token.
+
+240
+00:15:17,561 --> 00:15:22,285
+Each request is billed twice: for the
+tokens you send, which is everything in
+
+241
+00:15:22,285 --> 00:15:25,475
+the messages, and for the tokens the model
+produces.
+
+242
+00:15:25,925 --> 00:15:31,163
+The tokens the model produces include its
+thinking, even though your user never sees
+
+243
+00:15:31,163 --> 00:15:35,589
+it. And produced tokens cost several times
+more than the ones you send.
+
+244
+00:15:36,039 --> 00:15:41,053
+So short, precise instructions save money
+twice: there is less to read, and less to
+
+245
+00:15:41,053 --> 00:15:41,415
+write.
+
+246
+00:15:42,565 --> 00:15:46,171
+Let's work through an example. We'll ask
+for three primary colors.
+
+247
+00:15:46,621 --> 00:15:51,227
+And this time, instead of just the text,
+we'll print the model, the stop_reason,
+
+248
+00:15:51,227 --> 00:15:53,703
+and the type of every block in the
+content.
+
+249
+00:15:54,853 --> 00:16:00,101
+Here is the request. The question is: name
+three primary colors, in plain text, in
+
+250
+00:16:00,101 --> 00:16:00,933
+one sentence.
+
+251
+00:16:01,383 --> 00:16:05,987
+First, the model that answered: Claude
+Opus 5.5, the one we asked
+
+252
+00:16:05,987 --> 00:16:06,226
+for.
+
+253
+00:16:06,676 --> 00:16:10,239
+Then the stop_reason: end_turn. The model
+finished on its own.
+
+254
+00:16:10,689 --> 00:16:15,427
+And the types of the content blocks: a
+thinking block, and then a text block. The
+
+255
+00:16:15,427 --> 00:16:20,106
+model reasoned first, and then answered.
+The thinking block is not meant for our
+
+256
+00:16:20,106 --> 00:16:23,382
+user. That is exactly why we print only
+the text blocks.
+
+257
+00:16:23,832 --> 00:16:28,649
+And finally the text itself: the three
+traditional primary colors are red,
+
+258
+00:16:28,649 --> 00:16:31,448
+yellow, and blue. One sentence, plain
+text.
+
+259
+00:16:32,598 --> 00:16:37,698
+Now let's see what max_tokens really
+limits. Same kind of question, but max
+
+260
+00:16:37,698 --> 00:16:39,126
+tokens is only forty.
+
+261
+00:16:39,576 --> 00:16:44,312
+We print the stop_reason, the block types,
+and how many characters of text came back.
+
+262
+00:16:44,762 --> 00:16:48,303
+The stop_reason is max_tokens. The model
+hit our limit.
+
+263
+00:16:48,753 --> 00:16:52,551
+The blocks: only a thinking block. And the
+text: zero characters.
+
+264
+00:16:53,001 --> 00:16:58,046
+The model spent all forty tokens thinking,
+and never got to write a single word of
+
+265
+00:16:58,046 --> 00:17:03,153
+the answer. max_tokens counts everything
+the model produces. If our app showed this
+
+266
+00:17:03,153 --> 00:17:05,737
+reply, the user would see an empty screen.
+
+267
+00:17:06,887 --> 00:17:09,767
+Step by step: the two responses side by
+side.
+
+268
+00:17:10,217 --> 00:17:14,142
+With max_tokens at one thousand, the stop_reason was end_turn.
+
+269
+00:17:14,592 --> 00:17:17,664
+The content held a thinking block, and
+then a text block.
+
+270
+00:17:18,114 --> 00:17:22,018
+With max_tokens at forty, the stop_reason
+was max_tokens.
+
+271
+00:17:22,468 --> 00:17:27,244
+And there was no text at all. The limit
+counts every token the model produces, its
+
+272
+00:17:27,244 --> 00:17:28,292
+thinking included.
+
+273
+00:17:29,442 --> 00:17:33,858
+The result: the stop_reason tells you
+whether a reply is complete. Check it.
+
+274
+00:17:34,308 --> 00:17:39,151
+A tip. Print only the text blocks. Never
+assume that the first block is the text.
+
+275
+00:17:39,601 --> 00:17:44,557
+Another tip. Leave max_tokens generous,
+and control the length of the answer in
+
+276
+00:17:44,557 --> 00:17:48,070
+your instruction instead, for example, in
+two sentences.
+
+277
+00:17:49,220 --> 00:17:50,543
+Three mistakes to avoid.
+
+278
+00:17:50,993 --> 00:17:56,192
+First, reading content, index zero, dot
+text, blindly. When the first block is a
+
+279
+00:17:56,192 --> 00:17:58,011
+thinking block, that breaks.
+
+280
+00:17:58,461 --> 00:18:02,621
+Second, ignoring the stop_reason, and
+showing a reply that was cut off.
+
+281
+00:18:03,071 --> 00:18:08,006
+Third, setting max_tokens very low to save
+money. The model may spend the whole
+
+282
+00:18:08,006 --> 00:18:10,879
+budget thinking, and you get no answer at
+all.
+
+283
+00:18:12,029 --> 00:18:12,819
+Your turn.
+
+284
+00:18:13,269 --> 00:18:17,813
+A reply comes back with the stop_reason,
+max_tokens. What should your app do?
+
+285
+00:18:18,263 --> 00:18:19,201
+Pause and think.
+
+286
+00:18:19,651 --> 00:18:23,342
+Treat the reply as incomplete. Don't show
+it as if it were finished.
+
+287
+00:18:23,792 --> 00:18:28,357
+Raise max_tokens, or ask for a shorter
+answer, and send the request again.
+
+288
+00:18:29,507 --> 00:18:31,939
+Lesson 5. A reusable ask function.
+
+289
+00:18:32,389 --> 00:18:37,426
+Writing the whole request every time is
+tiring. Let's put it in one function, and
+
+290
+00:18:37,426 --> 00:18:38,235
+make it safe.
+
+291
+00:18:39,385 --> 00:18:44,651
+Real apps call the model from many places.
+So we wrap the request in one function,
+
+292
+00:18:44,651 --> 00:18:45,358
+called ask.
+
+293
+00:18:45,808 --> 00:18:50,830
+It takes a question, and returns the reply
+as a plain string. The rest of the program
+
+294
+00:18:50,830 --> 00:18:52,720
+never has to think about blocks.
+
+295
+00:18:53,170 --> 00:18:58,236
+But calls over the internet can fail. The
+key can be wrong. You can send too many
+
+296
+00:18:58,236 --> 00:19:02,301
+requests too fast, and get a rate limit.
+The connection can drop.
+
+297
+00:19:02,751 --> 00:19:07,532
+The SDK turns each of these into a
+Python exception, with its own name, so
+
+298
+00:19:07,532 --> 00:19:11,433
+your app can catch it, and react sensibly
+instead of crashing.
+
+299
+00:19:12,583 --> 00:19:13,501
+Here is ask.
+
+300
+00:19:13,951 --> 00:19:18,777
+It takes a question, and an optional max_tokens, with a generous default of one
+
+301
+00:19:18,777 --> 00:19:19,327
+thousand.
+
+302
+00:19:19,777 --> 00:19:24,691
+Inside, it makes the same request as
+before, with the question as the one user
+
+303
+00:19:24,691 --> 00:19:25,195
+message.
+
+304
+00:19:25,645 --> 00:19:30,232
+Then it collects the text of every text
+block, and joins them into one string.
+
+305
+00:19:30,682 --> 00:19:35,461
+Nothing is sent yet: this only defines the
+function. We'll use it in a moment.
+
+306
+00:19:36,611 --> 00:19:41,282
+Let's work through an example. We'll use
+ask to explain three words, each in a few
+
+307
+00:19:41,282 --> 00:19:41,624
+words.
+
+308
+00:19:42,074 --> 00:19:45,274
+Then we'll make a request fail on purpose,
+and catch the error.
+
+309
+00:19:46,424 --> 00:19:49,091
+The words are: algorithm, dataset, and
+prompt.
+
+310
+00:19:49,541 --> 00:19:54,713
+For each word, we build a question with an
+f-string, and ask for an explanation in at
+
+311
+00:19:54,713 --> 00:19:56,538
+most ten words, in plain text.
+
+312
+00:19:56,988 --> 00:20:00,784
+Here are the answers. Algorithm: a finite
+sequence of precise steps for solving a
+
+313
+00:20:00,784 --> 00:20:04,627
+problem. Dataset: a structured collection
+of related data, organized for analysis.
+
+314
+00:20:04,627 --> 00:20:08,517
+Prompt: an instruction or cue that brings
+out a response. And then: also, punctual.
+
+315
+00:20:08,517 --> 00:20:12,079
+Prompt has two meanings in English, and
+our question never said which one we
+
+316
+00:20:12,079 --> 00:20:15,313
+meant, so the model covered both. It can
+only work with what we send.
+
+317
+00:20:15,763 --> 00:20:20,818
+Three requests, and each one took a single
+line of code. That is the point of ask.
+
+318
+00:20:20,818 --> 00:20:25,257
+And the lesson about prompt is worth
+keeping: say exactly what you mean.
+
+319
+00:20:26,407 --> 00:20:31,675
+Now let's make a request fail on purpose.
+We create a second client, with a key that
+
+320
+00:20:31,675 --> 00:20:32,679
+is clearly fake.
+
+321
+00:20:33,129 --> 00:20:34,878
+We call the model inside try.
+
+322
+00:20:35,328 --> 00:20:40,128
+The server rejects the key, and the SDK
+raises an AuthenticationError.
+
+323
+00:20:40,578 --> 00:20:45,357
+We catch it, and print a friendly message
+instead of crashing: check your API key.
+
+324
+00:20:45,807 --> 00:20:50,941
+The second test uses our real client, but
+a model name that doesn't exist. That
+
+325
+00:20:50,941 --> 00:20:56,206
+raises a NotFoundError, with the status
+code, 404. Again, we catch it,
+
+326
+00:20:56,206 --> 00:20:58,351
+and print just its name and code.
+
+327
+00:20:59,501 --> 00:21:04,574
+Before we make it safe, one important
+detail. The SDK already retries some
+
+328
+00:21:04,574 --> 00:21:05,709
+failures for you.
+
+329
+00:21:06,159 --> 00:21:11,348
+If the connection drops, or the server is
+busy, or you hit a rate limit, it waits a
+
+330
+00:21:11,348 --> 00:21:16,100
+moment and tries again, twice by default,
+waiting a little longer each time.
+
+331
+00:21:16,550 --> 00:21:20,838
+Only when those retries fail too does it
+raise the exception to your code.
+
+332
+00:21:21,288 --> 00:21:26,154
+Other errors, like a wrong key or a bad
+model name, are not retried at all,
+
+333
+00:21:26,154 --> 00:21:31,539
+because trying again would give the same
+answer. Those mean your code or your setup
+
+334
+00:21:31,539 --> 00:21:32,317
+must change.
+
+335
+00:21:33,467 --> 00:21:38,182
+In a real app, we put the error handling
+into a second function, called safe_ask.
+
+336
+00:21:38,632 --> 00:21:42,195
+It tries ask. If the key is wrong, it
+returns a clear message.
+
+337
+00:21:42,645 --> 00:21:47,963
+If there were too many requests, it says
+to wait. The SDK already retries a few
+
+338
+00:21:47,963 --> 00:21:50,261
+times by itself before it gives up.
+
+339
+00:21:50,711 --> 00:21:52,588
+If the network is down, it says so.
+
+340
+00:21:53,038 --> 00:21:58,162
+And APIStatusError catches every other
+error that the server reports, with its
+
+341
+00:21:58,162 --> 00:22:02,723
+code. The order matters: the specific
+errors first, the general one last.
+
+342
+00:22:03,873 --> 00:22:04,855
+Step by step.
+
+343
+00:22:05,305 --> 00:22:08,121
+Ask builds the request, and returns only
+the text.
+
+344
+00:22:08,571 --> 00:22:12,581
+In the loop, three questions became three
+requests, with one line each.
+
+345
+00:22:13,031 --> 00:22:18,268
+A fake key raised an AuthenticationError,
+and a wrong model name raised a not found
+
+346
+00:22:18,268 --> 00:22:18,642
+error.
+
+347
+00:22:19,092 --> 00:22:24,131
+And safe_ask catches the common errors,
+specific ones first, and turns each into a
+
+348
+00:22:24,131 --> 00:22:25,791
+clear message for the user.
+
+349
+00:22:26,941 --> 00:22:31,890
+The result: two small functions, ask and
+safe_ask, that you can reuse in any app.
+
+350
+00:22:32,340 --> 00:22:37,375
+A tip. Catch the specific errors first,
+and the general APIStatusError last.
+
+351
+00:22:37,825 --> 00:22:42,619
+Another tip. Show users a clear message
+they can act on. Never show them a raw
+
+352
+00:22:42,619 --> 00:22:42,987
+error.
+
+353
+00:22:44,137 --> 00:22:45,460
+Three mistakes to avoid.
+
+354
+00:22:45,910 --> 00:22:51,030
+First, a bare except, with no error name.
+It also hides your own bugs, such as a
+
+355
+00:22:51,030 --> 00:22:52,566
+typo in a variable name.
+
+356
+00:22:53,016 --> 00:22:58,083
+Second, retrying forever in a loop. If the
+key is wrong, no number of retries will
+
+357
+00:22:58,083 --> 00:22:58,392
+help.
+
+358
+00:22:58,842 --> 00:23:03,846
+Third, showing raw errors to users. They
+can contain details that are meant only
+
+359
+00:23:03,846 --> 00:23:04,346
+for you.
+
+360
+00:23:05,496 --> 00:23:06,285
+Your turn.
+
+361
+00:23:06,735 --> 00:23:11,761
+Your app shows a user: API error 529. Whose fault is it: the user's,
+
+362
+00:23:11,761 --> 00:23:13,519
+the code's, or the server's?
+
+363
+00:23:13,969 --> 00:23:14,908
+Pause and think.
+
+364
+00:23:15,358 --> 00:23:20,612
+The server's. Status codes in the five
+hundreds mean the problem is on the server
+
+365
+00:23:20,612 --> 00:23:23,401
+side. Five two nine means it is
+overloaded.
+
+366
+00:23:23,851 --> 00:23:28,942
+The right reaction is to wait, and try
+again later. Codes in the four hundreds,
+
+367
+00:23:28,942 --> 00:23:33,067
+like 401 or 404, point to
+your request instead.
+
+368
+00:23:34,217 --> 00:23:35,945
+The whole unit, in one program.
+
+369
+00:23:36,395 --> 00:23:41,305
+We'll finish with a complete app that uses
+everything from this unit: the client, a
+
+370
+00:23:41,305 --> 00:23:45,269
+request, reading the response, the stop_reason, and error handling.
+
+371
+00:23:46,419 --> 00:23:51,062
+Here is the task. A student types in
+topics they need to revise. For each
+
+372
+00:23:51,062 --> 00:23:53,289
+topic, our app prints a study card.
+
+373
+00:23:53,739 --> 00:23:58,523
+A study card has two parts: a short
+explanation that a fifteen year old can
+
+374
+00:23:58,523 --> 00:24:00,437
+follow, and one quiz question.
+
+375
+00:24:00,887 --> 00:24:05,472
+The app must check the stop_reason, so
+that it never shows a cut-off reply as
+
+376
+00:24:05,472 --> 00:24:06,007
+complete.
+
+377
+00:24:06,457 --> 00:24:11,638
+And it must never crash because of an APIError. It shows a short message instead,
+
+378
+00:24:11,638 --> 00:24:13,796
+and carries on with the next topic.
+
+379
+00:24:14,946 --> 00:24:17,655
+Here is the complete program, about thirty
+lines.
+
+380
+00:24:18,105 --> 00:24:21,305
+At the top: the client, and the model
+name, in one place.
+
+381
+00:24:21,755 --> 00:24:27,245
+Ask sends one request. If the stop_reason
+is max_tokens, it returns a clear note
+
+382
+00:24:27,245 --> 00:24:31,569
+instead of a cut-off reply. Otherwise it
+joins the text blocks.
+
+383
+00:24:32,019 --> 00:24:37,453
+Study card builds the instruction. Notice
+how precise it is: who the reader is, the
+
+384
+00:24:37,453 --> 00:24:41,512
+word limit, plain text, and an exact
+format for the quiz line.
+
+385
+00:24:41,962 --> 00:24:47,555
+Any APIError is caught. APIError is
+the parent of all the SDK's errors, so
+
+386
+00:24:47,555 --> 00:24:51,306
+one except covers them all, and the
+program carries on.
+
+387
+00:24:52,456 --> 00:24:56,940
+The main loop goes through the topics,
+prints a heading for each, and wraps every
+
+388
+00:24:56,940 --> 00:24:58,877
+line of the card to fit the screen.
+
+389
+00:24:59,327 --> 00:25:03,669
+Here is the output. Gravity: the pull
+between objects with mass. More mass means
+
+390
+00:25:03,669 --> 00:25:08,282
+a stronger pull, and so does being closer.
+Quiz: why does a dropped apple fall toward
+
+391
+00:25:08,282 --> 00:25:12,406
+Earth? Photosynthesis: plants use
+sunlight, water and carbon dioxide to make
+
+392
+00:25:12,406 --> 00:25:16,476
+their own food, and release oxygen. Quiz:
+what gas do plants release during
+
+393
+00:25:16,476 --> 00:25:17,290
+photosynthesis?
+
+394
+00:25:17,740 --> 00:25:22,813
+Two topics, two complete study cards. Each
+explanation is short, and each quiz
+
+395
+00:25:22,813 --> 00:25:27,105
+question is on its own line, starting with
+quiz, just as we asked.
+
+396
+00:25:28,255 --> 00:25:30,410
+Let's connect the program to the lessons.
+
+397
+00:25:30,860 --> 00:25:33,975
+The client, and the key from the
+environment: lesson 2.
+
+398
+00:25:34,425 --> 00:25:39,481
+Messages dot create, with a model, a limit
+and a user message: lesson 3.
+
+399
+00:25:39,931 --> 00:25:43,429
+Text blocks only, and the stop_reason
+check: lesson 4.
+
+400
+00:25:43,879 --> 00:25:48,679
+And ask, plus the caught APIError:
+lesson 5. One unit, one working app.
+
+401
+00:25:49,829 --> 00:25:51,109
+How could you grow this app?
+
+402
+00:25:51,559 --> 00:25:56,197
+Read the topics from a file, or from the
+keyboard with input, instead of a fixed
+
+403
+00:25:56,197 --> 00:25:56,487
+list.
+
+404
+00:25:56,937 --> 00:26:00,649
+Save the study cards to a text file, so
+the student can print them.
+
+405
+00:26:01,099 --> 00:26:05,238
+Ask for the quiz answer too, and let the
+student type an answer and check it.
+
+406
+00:26:05,688 --> 00:26:10,093
+And in the next unit, you'll make the
+cards remember the conversation, so the
+
+407
+00:26:10,093 --> 00:26:12,152
+student can ask follow-up questions.
+
+408
+00:26:13,302 --> 00:26:15,670
+Let's collect the whole unit in four
+lines.
+
+409
+00:26:16,120 --> 00:26:21,512
+An AI app is your program, sending text
+to a model through an API, and using the
+
+410
+00:26:21,512 --> 00:26:21,901
+reply.
+
+411
+00:26:22,351 --> 00:26:25,765
+Keep the key in an environment variable.
+Never in the code.
+
+412
+00:26:26,215 --> 00:26:31,658
+Messages dot create needs a model, max_tokens and messages. Print only the text
+
+413
+00:26:31,658 --> 00:26:34,001
+blocks, and check the stop_reason.
+
+414
+00:26:34,451 --> 00:26:38,761
+And wrap requests in one function, and
+catch errors, specific ones first.
+
+415
+00:26:39,911 --> 00:26:41,063
+One last question.
+
+416
+00:26:41,513 --> 00:26:46,608
+Your app must turn five hundred customer
+emails into one-line summaries. How many
+
+417
+00:26:46,608 --> 00:26:50,131
+requests does it make, and what must it
+check each time?
+
+418
+00:26:50,581 --> 00:26:51,520
+Pause and think.
+
+419
+00:26:51,970 --> 00:26:55,149
+Five hundred requests, one per email, each
+through ask.
+
+420
+00:26:55,599 --> 00:27:00,504
+And for each one, check the stop_reason,
+and catch errors, so that one failed email
+
+421
+00:27:00,504 --> 00:27:03,577
+doesn't stop the other four hundred and
+ninety-nine.
+
+422
+00:27:04,727 --> 00:27:09,650
+That's Unit 1. You called a large model
+from your own code, read its response, and
+
+423
+00:27:09,650 --> 00:27:12,471
+built a small app that handles errors
+properly.
+
+424
+00:27:12,921 --> 00:27:16,612
+If this video helped you, subscribe to
+Sigma AI Academy.
+
+425
+00:27:17,062 --> 00:27:21,974
+In Unit 2, you'll give your app a memory:
+conversations with several turns, and
+
+426
+00:27:21,974 --> 00:27:25,766
+system prompts that set how the model
+behaves. See you there.
+

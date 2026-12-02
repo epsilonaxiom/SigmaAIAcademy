@@ -1,0 +1,54 @@
+{
+ "The first request": [
+  "Welcome! We're so glad you're here, and we",
+  "can't wait to get to know you!"
+ ],
+ "Same question, new answer": [
+  "0 Welcome aboard! We're so glad you're here.",
+  "1 Welcome aboard, we're so glad you're here!",
+  "2 Welcome aboard! We're so glad you're here."
+ ],
+ "What came back": [
+  "claude-opus-5-5",
+  "end_turn",
+  "['thinking', 'text']",
+  "The three traditional primary colors are",
+  "red, yellow, and blue."
+ ],
+ "When max_tokens is too small": [
+  "max_tokens",
+  "['thinking']",
+  "0"
+ ],
+ "Three words, one function": [
+  "algorithm:",
+  "A finite sequence of precise steps for",
+  "solving a problem.",
+  "dataset:",
+  "A structured collection of related data,",
+  "organized for analysis.",
+  "prompt:",
+  "An instruction or cue that elicits a",
+  "response; also, punctual."
+ ],
+ "Catching an error": [
+  "Check your API key.",
+  "NotFoundError 404"
+ ],
+ "The study helper: the output": [
+  "== GRAVITY ==",
+  "Gravity is the pull between objects with",
+  "mass. More mass means stronger pull, and",
+  "closer means stronger too. It keeps us on",
+  "Earth.",
+  "Quiz: Why does a dropped apple fall toward",
+  "Earth?",
+  "== PHOTOSYNTHESIS ==",
+  "Plants use sunlight, water, and carbon",
+  "dioxide to make their own food (glucose),",
+  "releasing oxygen as a byproduct. It happens",
+  "mainly in chloroplasts inside leaves.",
+  "Quiz: What gas do plants release during",
+  "photosynthesis?"
+ ]
+}
