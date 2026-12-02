@@ -89,6 +89,123 @@ def art_scale(d):      # balance scale
         line(d, [(x, y), (x - 70, y + 170)], (180, 190, 220), 5); line(d, [(x, y), (x + 70, y + 170)], (180, 190, 220), 5)
         d.chord([P(x - 95, y + 110), P(x + 95, y + 230)], 0, 180, fill=col)
     dot(d, 970, 180, 24, YE)
+
+def art_code(d, lines=None):   # code editor window
+    box(d, 720, 150, 1230, 610, CY, fill=(14, 20, 44), w=8, r=28)
+    for k, c in enumerate((PK, YE, GR)): dot(d, 760 + k * 40, 190, 12, c)
+    L = lines or [("def ", VI), ("learn", YE), ("(data):", WH)]
+    rows = [[("def ", VI), ("learn", YE), ("(data):", WH)], [("  for ", VI), ("x ", WH), ("in ", VI), ("data:", WH)], [("    w ", WH), ("-= ", PK), ("lr", CY), ("*g", WH)], [("  return ", VI), ("w", YE)]]
+    for r_, row in enumerate(rows):
+        x = 760; y = 270 + r_ * 80
+        for t, c in row:
+            d.text(P(x, y), t, font=font("Inter-Bold.otf", 46), fill=c, anchor="lm"); x += d.textlength(t, font=font("Inter-Bold.otf", 46)) / S
+def art_table(d):    # data table
+    box(d, 720, 170, 1230, 600, CY, fill=(14, 20, 44), w=8, r=20)
+    for c in range(1, 4): line(d, [(720 + c * 127, 170), (720 + c * 127, 600)], (70, 80, 130), 4)
+    for r_ in range(1, 6): line(d, [(720, 170 + r_ * 72), (1230, 170 + r_ * 72)], (70, 80, 130), 4)
+    d.rectangle([P(724, 174), P(1226, 240)], fill=(40, 60, 120))
+    for r_ in range(6):
+        for c in range(4):
+            col = [CY, YE, PK, GR][c] if r_ else WH
+            d.rounded_rectangle([P(745 + c * 127, 192 + r_ * 72), P(745 + c * 127 + (80 if r_ else 70), 218 + r_ * 72)], radius=8 * S, fill=col)
+def art_matrix(d):
+    txt(d, 735, 380, "[", 330, WH, "Inter-Thin.otf"); txt(d, 1215, 380, "]", 330, WH, "Inter-Thin.otf")
+    vals = [["2", "0", "1"], ["1", "3", "0"], ["0", "1", "4"]]
+    for r_ in range(3):
+        for c in range(3): txt(d, 840 + c * 130, 250 + r_ * 130, vals[r_][c], 90, YE if r_ == c else CY, BLACK)
+def art_vectors(d):
+    line(d, [(760, 600), (1220, 600)], (120, 130, 170), 5); line(d, [(760, 600), (760, 150)], (120, 130, 170), 5)
+    for (x, y), c in (((1150, 230), YE), ((1180, 470), CY), ((900, 170), PK)):
+        line(d, [(760, 600), (x, y)], c, 14); dot(d, x, y, 22, c)
+    d.arc([P(860, 470), P(1000, 610)], 300, 350, fill=WH, width=6 * S)
+def art_descent(d):   # loss curve with ball rolling down
+    pts = [(x, 600 - 0.0042 * (x - 1000) ** 2 * -1 - 0) for x in range(0)]
+    pts = [(x, 240 + 0.0037 * (x - 990) ** 2 * 1.0) for x in range(730, 1240, 10)]
+    pts = [(x, min(640, 610 - (380 - 0.0058 * (x - 990) ** 2))) for x in range(730, 1240, 10)]
+    line(d, pts, CY, 12)
+    for k, x in enumerate((780, 860, 930)):
+        y = min(640, 610 - (380 - 0.0058 * (x - 990) ** 2)) - 34; dot(d, x, y, 28 if k == 2 else 18, YE if k == 2 else (150, 140, 60))
+    dot(d, 990, 196, 14, GR); txt(d, 990, 150, "min", 40, GR)
+def art_bell(d):
+    pts = [(x, 600 - 400 * math.exp(-((x - 975) / 120) ** 2 / 2)) for x in range(730, 1230, 6)]
+    d.polygon([P(*p) for p in pts] + [P(1224, 600), P(730, 600)], fill=(40, 60, 130))
+    line(d, pts, YE, 12); line(d, [(720, 604), (1230, 604)], WH, 6); line(d, [(975, 600), (975, 200)], PK, 6)
+def art_sigmoid(d):
+    pts = [(x, 600 - 380 / (1 + math.exp(-(x - 975) / 45))) for x in range(730, 1230, 6)]
+    line(d, [(720, 410), (1230, 410)], (90, 100, 140), 4); line(d, [(975, 160), (975, 640)], (90, 100, 140), 4)
+    line(d, pts, YE, 14); txt(d, 1110, 560, "σ(z)", 70, CY, BLACK)
+def art_confusion(d):
+    cells = [(GR, "TP"), (PK, "FP"), (PK, "FN"), (GR, "TN")]
+    for k, (c, t) in enumerate(cells):
+        x0 = 760 + (k % 2) * 220; y0 = 180 + (k // 2) * 220
+        d.rounded_rectangle([P(x0, y0), P(x0 + 200, y0 + 200)], radius=24 * S, fill=c); txt(d, x0 + 100, y0 + 100, t, 80, BG, BLACK)
+def art_overfit(d):
+    rnd = random.Random(5); xs = list(range(760, 1220, 46))
+    ys = [430 - 0.6 * (x - 760) * 0.4 + rnd.uniform(-60, 60) for x in xs]
+    line(d, [(x, y) for x, y in zip(xs, ys)], PK, 8)
+    line(d, [(740, 450), (1220, 330)], YE, 14)
+    for x, y in zip(xs, ys): dot(d, x, y, 16, CY)
+def art_dtree(d):
+    box(d, 880, 150, 1080, 230, YE, fill=(60, 55, 20), w=6, r=20); txt(d, 980, 190, "x < 3?", 40, YE)
+    for x0, c, t in ((740, CY, "yes"), (1020, PK, "no")):
+        line(d, [(980, 230), (x0 + 100, 330)], WH, 6); box(d, x0, 330, x0 + 200, 410, c, fill=(20, 40, 70), w=6, r=20)
+    for k, x in enumerate((760, 900, 1040, 1180)):
+        line(d, [(840 + 280 * (k // 2), 410), (x, 520)], (150, 160, 200), 5); dot(d, x, 550, 32, [GR, PK, CY, YE][k])
+def art_clusters(d):
+    rnd = random.Random(7)
+    for (cx, cy), c in (((850, 280), CY), ((1120, 300), PK), ((990, 520), YE)):
+        for _ in range(14): dot(d, cx + rnd.gauss(0, 45), cy + rnd.gauss(0, 40), 14, c)
+        d.ellipse([P(cx - 110, cy - 100), P(cx + 110, cy + 100)], outline=c, width=5 * S)
+def art_kernel(d):
+    for r_ in range(6):
+        for c in range(6):
+            v = random.Random(r_ * 6 + c).random(); col = tuple(int(30 + 120 * v) for _ in range(3))
+            d.rectangle([P(740 + c * 60, 170 + r_ * 60), P(740 + c * 60 + 56, 170 + r_ * 60 + 56)], fill=col)
+    d.rectangle([P(800, 230), P(976, 406)], outline=YE, width=10 * S)
+    line(d, [(976, 318), (1110, 318)], YE, 8); box(d, 1110, 260, 1226, 376, CY, fill=(20, 60, 90), w=8, r=10)
+def art_attention(d):
+    words = ["the", "cat", "sat", "down"]
+    for i, w in enumerate(words):
+        box(d, 740 + i * 125, 170, 850 + i * 125, 240, CY, fill=(14, 40, 60), w=5, r=16); txt(d, 795 + i * 125, 205, w, 34, WH)
+        box(d, 740 + i * 125, 520, 850 + i * 125, 590, VI, fill=(40, 30, 80), w=5, r=16); txt(d, 795 + i * 125, 555, w, 34, WH)
+    for i in range(4):
+        for j in range(4):
+            w_ = 12 if (i, j) in ((2, 1), (1, 1), (3, 2)) else 3
+            line(d, [(795 + i * 125, 520), (795 + j * 125, 240)], YE if w_ > 5 else (90, 100, 150), w_)
+def art_dial(d):     # temperature dial
+    d.arc([P(760, 200), P(1200, 640)], 180, 360, fill=CY, width=26 * S)
+    d.arc([P(760, 200), P(1200, 640)], 300, 360, fill=PK, width=26 * S)
+    line(d, [(980, 420), (1110, 290)], YE, 14); dot(d, 980, 420, 30, YE)
+    txt(d, 980, 530, "T = 0.7", 64, WH, BLACK)
+def art_loop(d):     # agent loop
+    d.arc([P(770, 170), P(1190, 590)], 200, 340, fill=CY, width=16 * S); d.arc([P(770, 170), P(1190, 590)], 20, 160, fill=VI, width=16 * S)
+    for (x, y), t, c in (((980, 170), "THINK", YE), ((1190, 380), "ACT", PK), ((980, 590), "OBSERVE", GR), ((770, 380), "", CY)):
+        if t: d.rounded_rectangle([P(x - 120, y - 40), P(x + 120, y + 40)], radius=20 * S, fill=c); txt(d, x, y, t, 38, BG, BLACK)
+def art_docs(d):
+    for k in range(3):
+        x0 = 740 + k * 40; y0 = 170 + k * 40
+        box(d, x0, y0, x0 + 280, y0 + 360, WH, fill=(20, 28, 60), w=6, r=18)
+    for r_ in range(6): line(d, [(840, 300 + r_ * 45), (1060, 300 + r_ * 45)], (150, 160, 200), 8)
+    d.ellipse([P(1010, 360), P(1180, 530)], outline=YE, width=16 * S); line(d, [(1160, 510), (1230, 590)], YE, 22)
+def art_braces(d):
+    txt(d, 975, 390, "{ }", 300, YE, BLACK)
+    for k, (t, c) in enumerate((('"name"', CY), ('"score"', PK))): txt(d, 975, 330 + k * 90, t, 44, c)
+def art_tool(d):     # function call / wrench
+    box(d, 730, 230, 1010, 520, CY, fill=(14, 40, 60), w=8, r=30); txt(d, 870, 375, "f(x)", 100, CY, BLACK)
+    line(d, [(1020, 375), (1100, 375)], YE, 10)
+    dot(d, 1160, 375, 70, YE); txt(d, 1160, 375, "✓", 80, BG, "Inter-Black.otf") if False else txt(d, 1160, 378, "OK", 50, BG, BLACK)
+def art_trophy(d):   # complete project
+    d.chord([P(830, 140), P(1130, 460)], 0, 180, fill=YE)
+    d.rectangle([P(830, 140), P(1130, 300)], fill=YE)
+    line(d, [(980, 460), (980, 540)], YE, 30); d.rounded_rectangle([P(880, 540), P(1080, 600)], radius=12 * S, fill=YE)
+    d.arc([P(760, 180), P(880, 340)], 90, 270, fill=YE, width=16 * S); d.arc([P(1080, 180), P(1200, 340)], 270, 90, fill=YE, width=16 * S)
+    txt(d, 980, 310, "✓", 140, BG, "Inter-Black.otf")
+def art_gpt(d):      # transformer stack
+    for k in range(4):
+        y0 = 520 - k * 100; box(d, 780, y0, 1180, y0 + 76, [CY, VI, PK, YE][k], fill=(20, 28, 60), w=8, r=20)
+        txt(d, 980, y0 + 38, ["embed", "attention", "attention", "next token"][k], 38, WH)
+    line(d, [(980, 200), (980, 140)], YE, 10); txt(d, 980, 120, "GPT", 50, YE, BLACK)
+
 ART = {k[4:]: v for k, v in globals().items() if k.startswith("art_")}
 
 def make(spec, out):

@@ -294,6 +294,39 @@ class Deck(Scene):
                 nn.move_to([0, s.get("note_y", -3.0), 0])
                 an += ([FadeOut(note)] if note else []) + [FadeIn(nn)]; note = nn
             if an: self.play(*an, run_time=0.5)
+    def k_pixels(self, s):
+        """images: [{px: 2D list of values 0..1 (or 0..vmax), label?}] drawn as grey pixel grids.
+        Grouped in rows of s['per_row'] (default all); revealed one group per entry of s['at'] (or evenly).
+        groups: optional list of index lists to reveal together; note: optional caption under the grid."""
+        self.head(s)
+        vmax = s.get("vmax", 1.0); cell = s.get("cell", 0.16); per = s.get("per_row", len(s["images"]))
+        tiles = []
+        for im in s["images"]:
+            px = np.array(im["px"], dtype=float) / vmax; nr, nc = px.shape
+            g = VGroup()
+            for i in range(nr):
+                for j in range(nc):
+                    v = float(min(1, max(0, px[i, j])))
+                    c = interpolate_color(ManimColor("#0a1020"), ManimColor(INK), v)
+                    g.add(Square(cell, stroke_width=0, fill_color=c, fill_opacity=1).move_to([j * cell, -i * cell, 0]))
+            fr = SurroundingRectangle(g, buff=0.03, color=MUTED, stroke_width=1.5)
+            t = VGroup(fr, g)
+            if im.get("label"): t.add(txt(im["label"], s.get("lsc", 0.38), im.get("lc", MUTED)).next_to(fr, DOWN, buff=0.14))
+            tiles.append(t)
+        rows = VGroup(*[VGroup(*tiles[k:k + per]).arrange(RIGHT, buff=s.get("gap", 0.35), aligned_edge=UP) for k in range(0, len(tiles), per)])
+        rows.arrange(DOWN, buff=s.get("vgap", 0.4), aligned_edge=LEFT)
+        allg = VGroup(rows)
+        if s.get("note"):
+            nn = para(s["note"], 0.5, ON, 64)
+            for l in nn: l.set_x(0)
+            allg.add(nn.next_to(rows, DOWN, buff=0.4))
+        self.place(allg, 12.4, s.get("maxh", 5.4), s.get("y", -0.5), cap=s.get("cap", 1.3))
+        groups = s.get("groups") or [[k] for k in range(len(tiles))]
+        items = [VGroup(*[tiles[k] for k in grp]) for grp in groups]
+        if s.get("note"):
+            items.append(allg[-1])
+            if "at" in s: s = dict(s, at=list(s["at"]) + [s.get("note_at", s["at"][-1] + 1)])
+        self.reveal(s, items)
     def k_timeline(self, s):
         self.head(s)
         pts = s["points"]; n = len(pts)

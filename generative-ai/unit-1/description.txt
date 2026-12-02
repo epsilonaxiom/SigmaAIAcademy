@@ -1,0 +1,82 @@
+What does it mean for a computer to create something new? In this first unit of the Generative AI course you learn the one idea behind every image, audio and video generator: learn how the data is spread out, then draw new samples from what you learned. You build three image generators yourself in Python, on a real dataset of handwritten digits: the average digit, a model of independent pixels, and a Gaussian model in which pixels work together. Then you measure them with three questions that every generator must answer: is the output recognisable, is it realistic, and is it new? Every lesson is followed by a step-by-step worked example with a results table, tips and a practice question, and the video ends with one complete program that builds and judges all three generators. Every program shown has been run, and the output on screen is its real output.
+
+Course: Generative AI: Images, Audio and Video · Unit 1: What Is Generative AI?
+Previous: Building AI Apps and Agents, Unit 8: A Complete AI Agent Project
+Next: Generative AI, Unit 2: Autoencoders: Compress and Rebuild
+
+0:00 Introduction
+0:37 What you need
+1:13 Lesson 1: What generative AI is
+1:24 Two kinds of model
+2:01 The one idea
+2:41 What a distribution is
+3:24 Load the digits
+3:52 One digit, as numbers
+4:16 Ten real digits
+4:38 Worked example: a first look at the data
+4:50 Split and count
+5:25 Step by step
+5:48 Result and tips
+6:11 Common mistakes
+6:32 Your turn
+6:48 Lesson 2: The simplest generators
+7:00 Generator 1: the average
+7:32 The ten averages
+7:55 Adding randomness
+8:35 Generator 2: independent pixels
+9:13 Worked example: five new threes
+9:23 Five independent threes
+9:57 Step by step
+10:18 Result and tips
+10:41 Common mistakes
+10:57 Your turn
+11:11 Lesson 3: Pixels that work together
+11:22 Do pixels move together?
+12:06 The Gaussian model
+12:58 Generator 3: the Gaussian
+13:31 Worked example: threes from the Gaussian
+14:14 All ten digits
+14:32 Step by step
+15:01 Result and tips
+15:23 Common mistakes
+15:46 Your turn
+16:06 Lesson 4: Judging a generator
+16:16 Three questions
+16:50 Measure 1: recognisable
+17:25 Measure 2: realistic
+17:58 Measure 3: new
+18:30 Worked example: judge all three generators
+19:35 Step by step
+20:09 Result and tips
+20:32 Common mistakes
+20:53 Your turn
+21:11 Lesson 5: In the real world
+21:21 Where it is used
+21:46 Ours and theirs
+22:18 Questions it raises
+22:55 The course map
+23:30 Your turn
+23:45 Putting it all together: the complete program
+24:10 Part 1: data
+24:25 Part 2: the generators
+24:47 Part 3: the judge
+24:57 Part 3: detective and distance
+25:07 Part 4: score
+25:26 Part 4: choose
+25:54 Reading the winner
+26:35 The unit in one table
+26:58 Your turn
+
+Generative AI: Images, Audio and Video, the complete course (8 units):
+▶ Unit 1: What Is Generative AI?  (you are here)
+• Unit 2: Autoencoders: Compress and Rebuild
+• Unit 3: Variational Autoencoders: Sampling New Images
+• Unit 4: Diffusion Models: From Noise to Images
+• Unit 5: Guided Generation: Labels and Prompts
+• Unit 6: Generating Audio
+• Unit 7: Generating Video
+• Unit 8: A Complete Generative AI Project
+Follow the whole course in order in the "Generative AI: Images, Audio and Video (Full Course)" playlist.
+
+Sigma AI Academy teaches artificial intelligence from the ground up: what AI is, how machine learning and neural networks work, large language models, and how to build with AI.
+#GenerativeAI #AI #Python
