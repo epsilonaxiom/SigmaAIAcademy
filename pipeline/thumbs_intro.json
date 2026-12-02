@@ -1,0 +1,10 @@
+[
+ {"l1":"WHAT IS","l2":"AI, REALLY?","chip":"INTRO TO AI · 1","art":"question","sub":"for complete beginners"},
+ {"l1":"HOW AI","l2":"SEARCHES","chip":"INTRO TO AI · 2","art":"tree","sub":"BFS · DFS · A* · Minimax"},
+ {"l1":"HOW AI","l2":"REASONS","chip":"INTRO TO AI · 3","art":"bayes","sub":"logic and Bayes' rule"},
+ {"l1":"HOW AI","l2":"LEARNS","chip":"INTRO TO AI · 4","art":"scatter","sub":"machine learning, simply"},
+ {"l1":"NEURAL","l2":"NETWORKS","chip":"INTRO TO AI · 5","art":"network","sub":"finally explained simply"},
+ {"l1":"HOW LLMs","l2":"WORK","chip":"INTRO TO AI · 6","art":"chat","sub":"tokens · embeddings · transformers"},
+ {"l1":"HOW AI","l2":"MAKES ART","chip":"INTRO TO AI · 7","art":"noise","sub":"generative AI explained"},
+ {"l1":"AI'S BIG","l2":"RISKS","chip":"INTRO TO AI · 8","art":"scale","sub":"bias · deepfakes · jobs"}
+]
