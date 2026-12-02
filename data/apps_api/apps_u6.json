@@ -1,0 +1,60 @@
+{
+ "No documents": [
+  "I don't know your school's specific policy,",
+  "but loan periods are commonly 2 to 3 weeks",
+  "with renewals often allowed. Check your",
+  "library's website, your student handbook, or",
+  "the due date on your receipt, or ask a",
+  "librarian."
+ ],
+ "Grounded answers": [
+  "Q: How long can I borrow books?",
+  "You can borrow library books for two weeks",
+  "[D4]. You can renew them once at the front",
+  "desk [D4].",
+  "Q: What colour is the school uniform?",
+  "I don't know, because neither document",
+  "mentions the school uniform or its colour.",
+  "They only cover trip permission forms [D8]",
+  "and science lab hours [D6]."
+ ],
+ "The model searches": [
+  "> search: late homework illness",
+  "> search: absence missed work",
+  "> search: extension",
+  "> search: sick note",
+  "> search: absent",
+  "> search: medical",
+  "Because you were absent today, a parent",
+  "needs to email the school office before 9:00",
+  "the same day [D3], so do that now if it",
+  "hasn't been done, and hand in your homework",
+  "as soon as possible because late work loses",
+  "10 percent per day [D5]. The handbook",
+  "doesn't say anything about extensions or",
+  "illness excusing late homework, so ask your",
+  "teacher directly whether the penalty can be",
+  "waived."
+ ],
+ "The handbook assistant": [
+  "> search: phone class",
+  "Q: Can I keep my phone during class? | ok",
+  "No, you can't keep it with you during class:",
+  "phones have to be switched off and left in",
+  "your locker during lessons [D2]. You're",
+  "allowed to use it at lunch [D2].",
+  "> search: head teacher",
+  "> search: headteacher",
+  "> search: principal",
+  "> search: staff contacts",
+  "> search: leadership team",
+  "> search: head",
+  "Q: Who is the head teacher? | no citation",
+  "I couldn't find the head teacher's name in",
+  "the handbook: searches for \"head teacher,\"",
+  "\"headteacher,\" \"principal,\" \"head,\"",
+  "\"leadership team\" and \"staff contacts\" all",
+  "came back empty. The school office or",
+  "website should be able to tell you."
+ ]
+}

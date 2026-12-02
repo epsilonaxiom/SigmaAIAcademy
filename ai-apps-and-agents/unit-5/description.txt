@@ -1,0 +1,78 @@
+Let the model use your code. A language model can't see your data or today's stock, but it can ask your program to run a function and use the result. In this unit you see, with real replies from Claude, the whole tool use cycle: describe a tool with a name, a description and an input schema, read the tool_use block the model sends back, run your own Python function, and return a tool_result so the model can answer. Then give the model several tools and let it choose, handle several calls and several rounds, report errors with is_error, and keep actions safe with checks and human approval. Every lesson is followed by a step-by-step worked example with a results table, tips and a practice question, and the video ends with one complete program, a school library assistant that searches the catalog and reserves an available book. Every program shown was run against the real API, and the replies on screen are real replies.
+
+Course: Building AI Apps and Agents · Unit 5: Tool Use: Letting the Model Call Functions
+Previous: Building AI Apps and Agents, Unit 4: Structured Output: Data, Not Just Text
+Next: Building AI Apps and Agents, Unit 6: Retrieval: Answering from Your Documents
+
+0:00 Introduction
+0:50 Lesson 1: Why models need tools
+1:29 The cycle
+1:49 Kinds of tools
+2:16 Worked example: a question with no tool
+2:27 No tools
+2:55 Step by step
+3:08 Result and tips
+3:23 Common mistakes
+3:45 Your turn
+4:04 Lesson 2: Describing a tool
+4:35 The function
+4:54 The tool description
+5:17 Good descriptions
+5:44 Strict tool use
+6:14 Worked example: the model asks for a tool
+6:41 Step by step
+7:00 Result and tips
+7:17 Common mistakes
+7:34 Your turn
+7:52 Lesson 3: The round trip
+8:29 The messages
+8:56 Worked example: notebooks in stock
+9:44 Step by step
+10:04 What tools return
+10:36 Result and tips
+10:54 Common mistakes
+11:15 Your turn
+11:33 Lesson 4: Several tools and rounds
+12:15 A second tool
+12:32 Running any tool
+12:54 The ask loop
+13:28 Parallel or sequential
+13:55 Worked example: notebooks and a ruler
+14:06 Two tools at work
+14:41 Step by step
+15:06 Result and tips
+15:24 Common mistakes
+15:38 Your turn
+15:54 Lesson 5: Errors and safety
+16:28 Worked example: an item the shop doesn't sell
+17:04 Step by step
+17:30 Safe actions
+17:59 Human approval
+18:26 Logging
+18:51 Result and tips
+19:09 Common mistakes
+19:25 Your turn
+19:41 The whole unit: a library assistant
+20:15 The library assistant
+20:43 The library assistant: tools
+21:14 The library assistant: a run
+21:58 What could go wrong
+22:31 Where each part came from
+22:58 Testing tools
+23:30 Going further
+23:56 The unit in five lines
+24:21 Your turn
+
+Building AI Apps and Agents, the complete course (8 units):
+• Unit 1: Your First AI App: Calling a Model
+• Unit 2: Conversations and System Prompts
+• Unit 3: Prompt Engineering for Apps
+• Unit 4: Structured Output: Data, Not Just Text
+▶ Unit 5: Tool Use: Letting the Model Call Functions  (you are here)
+• Unit 6: Retrieval: Answering from Your Documents
+• Unit 7: Building an Agent: The Agent Loop
+• Unit 8: A Complete AI Agent Project
+Follow the whole course in order in the "Building AI Apps and Agents (Full Course)" playlist.
+
+Sigma AI Academy teaches artificial intelligence from the ground up: what AI is, how machine learning and neural networks work, large language models, and how to build with AI.
+#AI #ClaudeAPI #AIAgents

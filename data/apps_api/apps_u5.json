@@ -1,0 +1,51 @@
+{
+ "No tools": [
+  "I don't have access to your school shop's",
+  "inventory, so I can't tell you how many",
+  "notebooks are in stock. The shop staff or",
+  "your school office should be able to give",
+  "you a current count."
+ ],
+ "Asking with a tool": [
+  "tool_use",
+  "get_stock {'item': 'notebook'}"
+ ],
+ "The full round trip": [
+  "end_turn",
+  "The school shop has 8 notebooks in stock",
+  "right now."
+ ],
+ "Two tools at work": [
+  "> get_stock {'item': 'notebook'}",
+  "> get_stock {'item': 'ruler'}",
+  "> get_price {'item': 'notebook'}",
+  "> get_price {'item': 'ruler'}",
+  "No, you can't get the full order: the shop",
+  "has only 8 notebooks at $2.25 each ($18.00",
+  "for all 8) and no rulers in stock. If",
+  "everything had been available, 10 notebooks",
+  "plus a $1.20 ruler would have cost $23.70."
+ ],
+ "A tool error": [
+  "> get_stock {'item': 'glue stick'}",
+  "> get_price {'item': 'glue stick'}",
+  "> get_stock {'item': 'glue'}",
+  "> get_price {'item': 'glue'}",
+  "I couldn't find glue sticks in the school",
+  "shop's system, and searching for plain",
+  "\"glue\" found nothing either, so it looks",
+  "like the shop doesn't sell them. It's worth",
+  "asking at the shop in case they're listed",
+  "under another name."
+ ],
+ "The library: a run": [
+  "> search_books {'topic': 'volcanoes'}",
+  "> reserve {'book_id': 2, 'student': 'Leo'}",
+  "Leo, I reserved a copy of \"Fire Mountains\"",
+  "for you, and it's about volcanoes, so it",
+  "should help with your science project. I",
+  "didn't pick \"Volcano Science\" because it has",
+  "no copies available right now.",
+  "[('Leo', 'Fire Mountains')]"
+ ]
+}

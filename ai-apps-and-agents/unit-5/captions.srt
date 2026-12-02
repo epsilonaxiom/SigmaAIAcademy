@@ -1,0 +1,1919 @@
+1
+00:00:00,000 --> 00:00:02,048
+Welcome to Sigma AI Academy.
+
+2
+00:00:02,498 --> 00:00:06,018
+This is Building AI Apps and Agents, Unit
+5: tool use.
+
+3
+00:00:06,468 --> 00:00:10,550
+A language model knows a lot, but it only
+knows what was in its training data and in
+
+4
+00:00:10,550 --> 00:00:14,341
+your prompt. It can't see your shop's
+stock, your school's library, or today's
+
+5
+00:00:14,341 --> 00:00:18,082
+weather. Tool use changes that. You
+describe functions to the model, and when
+
+6
+00:00:18,082 --> 00:00:22,019
+it needs one, it asks your program to run
+it. Your code stays in control, and the
+
+7
+00:00:22,019 --> 00:00:23,428
+model gets real, fresh facts.
+
+8
+00:00:23,878 --> 00:00:25,585
+First, why a model needs tools.
+
+9
+00:00:26,035 --> 00:00:27,549
+Then, how to describe a tool.
+
+10
+00:00:27,999 --> 00:00:30,581
+The full round trip: tool use, then tool
+result.
+
+11
+00:00:31,031 --> 00:00:33,868
+Several tools, several calls, and several
+rounds.
+
+12
+00:00:34,318 --> 00:00:37,561
+And errors and safety, because tools can
+do real things.
+
+13
+00:00:38,011 --> 00:00:43,165
+After each lesson, we work through an
+example together, step by step. And every
+
+14
+00:00:43,165 --> 00:00:48,384
+program in this video was run against the
+real API, so the replies you see are
+
+15
+00:00:48,384 --> 00:00:49,232
+real replies.
+
+16
+00:00:50,382 --> 00:00:52,451
+Lesson 1. Why models need tools.
+
+17
+00:00:52,901 --> 00:00:56,827
+Let's start with a question the model
+simply can't answer on its own.
+
+18
+00:00:57,977 --> 00:01:02,662
+A model's knowledge comes from training,
+which stopped at some date. It has never
+
+19
+00:01:02,662 --> 00:01:03,993
+seen your private data.
+
+20
+00:01:04,443 --> 00:01:09,264
+So it can't know live facts, like stock
+levels, prices, or the time right now.
+
+21
+00:01:09,714 --> 00:01:15,375
+It also can't take actions. It can't save
+a file, send a message, or reserve a book.
+
+22
+00:01:15,375 --> 00:01:16,925
+It can only write text.
+
+23
+00:01:17,375 --> 00:01:22,517
+Tools solve both problems. A tool is a
+function in your program that the model is
+
+24
+00:01:22,517 --> 00:01:27,787
+allowed to ask for. The model decides when
+it needs it, and your code actually runs
+
+25
+00:01:27,787 --> 00:01:27,977
+it.
+
+26
+00:01:29,127 --> 00:01:31,943
+Here is the whole cycle, which we'll build
+in this unit.
+
+27
+00:01:32,393 --> 00:01:36,063
+One. You send a question, together with
+descriptions of your tools.
+
+28
+00:01:36,513 --> 00:01:41,059
+Two. The model replies with a tool use
+request: the name of a tool, and its
+
+29
+00:01:41,059 --> 00:01:41,483
+inputs.
+
+30
+00:01:41,933 --> 00:01:44,045
+Three. Your code runs the real function.
+
+31
+00:01:44,495 --> 00:01:48,421
+Four. You send the result back, and the
+model writes the final answer.
+
+32
+00:01:49,571 --> 00:01:52,749
+What kinds of tools do apps use? Three big
+families.
+
+33
+00:01:53,199 --> 00:01:58,203
+Lookup tools read data: stock levels, a
+student's timetable, a product page, the
+
+34
+00:01:58,203 --> 00:01:58,703
+weather.
+
+35
+00:01:59,153 --> 00:02:04,503
+Calculation tools do exact work that a
+model might get slightly wrong: big sums,
+
+36
+00:02:04,503 --> 00:02:06,108
+dates, unit conversions.
+
+37
+00:02:06,558 --> 00:02:11,566
+And action tools change something: reserve
+a book, add a calendar event, send a
+
+38
+00:02:11,566 --> 00:02:15,369
+message. These need the most care, as
+we'll see in lesson 5.
+
+39
+00:02:16,519 --> 00:02:20,891
+Let's work through an example. We'll ask
+about the school shop's stock, without
+
+40
+00:02:20,891 --> 00:02:22,385
+giving the model any tools.
+
+41
+00:02:22,835 --> 00:02:26,249
+Watch what an honest model does when it
+doesn't have the data.
+
+42
+00:02:27,399 --> 00:02:33,212
+Text of is a small helper that joins the
+text blocks of a reply. And SYS asks for
+
+43
+00:02:33,212 --> 00:02:35,868
+plain text, in at most two sentences.
+
+44
+00:02:36,318 --> 00:02:40,563
+The question: how many notebooks does our
+school shop have in stock right now?
+
+45
+00:02:41,013 --> 00:02:42,443
+We send it with no tools.
+
+46
+00:02:42,893 --> 00:02:47,427
+Here's the reply. I don't have access to
+your school shop's inventory, so I can't
+
+47
+00:02:47,427 --> 00:02:51,792
+tell you how many notebooks are in stock.
+The shop staff or your school office
+
+48
+00:02:51,792 --> 00:02:54,199
+should be able to give you a current
+count.
+
+49
+00:02:55,349 --> 00:02:56,331
+Step by step.
+
+50
+00:02:56,781 --> 00:02:58,445
+The model knew what we were asking.
+
+51
+00:02:58,895 --> 00:03:03,524
+But it had no way to see the shop's data,
+and it said so, instead of inventing a
+
+52
+00:03:03,524 --> 00:03:03,929
+number.
+
+53
+00:03:04,379 --> 00:03:07,793
+That's good behavior. And it's exactly the
+gap a tool fills.
+
+54
+00:03:08,943 --> 00:03:11,929
+The result: some facts can only come from
+your program.
+
+55
+00:03:12,379 --> 00:03:16,859
+A tip. Use a tool whenever the answer
+depends on live or private data.
+
+56
+00:03:17,309 --> 00:03:22,045
+Another tip. Use a tool whenever the app
+must do something, not just say something.
+
+57
+00:03:23,195 --> 00:03:24,518
+Three mistakes to avoid.
+
+58
+00:03:24,968 --> 00:03:29,593
+First, pasting all your data into every
+prompt. It's slow and costly, and it
+
+59
+00:03:29,593 --> 00:03:32,392
+doesn't scale. Tools fetch just what's
+needed.
+
+60
+00:03:32,842 --> 00:03:36,405
+Second, expecting the model to know live
+facts from training.
+
+61
+00:03:36,855 --> 00:03:42,039
+Third, thinking the model runs your code.
+It never does. It only asks. Your program
+
+62
+00:03:42,039 --> 00:03:44,663
+decides whether, and how, to run anything.
+
+63
+00:03:45,813 --> 00:03:46,602
+Your turn.
+
+64
+00:03:47,052 --> 00:03:51,905
+Which one needs a tool? A: explain
+photosynthesis. Or B: today's lunch menu
+
+65
+00:03:51,905 --> 00:03:52,876
+at your school.
+
+66
+00:03:53,326 --> 00:03:54,265
+Pause and think.
+
+67
+00:03:54,715 --> 00:03:55,291
+B.
+
+68
+00:03:55,741 --> 00:04:01,307
+Today's menu is live, local data that the
+model has never seen. Photosynthesis is
+
+69
+00:04:01,307 --> 00:04:03,506
+general knowledge from training.
+
+70
+00:04:04,656 --> 00:04:06,491
+Lesson 2. Describing a tool.
+
+71
+00:04:06,941 --> 00:04:11,463
+The model can't read your Python code. It
+only sees the description you give it.
+
+72
+00:04:12,613 --> 00:04:14,491
+A tool description has three parts.
+
+73
+00:04:14,941 --> 00:04:18,141
+A name, which your code will use to find
+the right function.
+
+74
+00:04:18,591 --> 00:04:23,699
+A description, in plain words: what the
+tool does, and when to use it. This is the
+
+75
+00:04:23,699 --> 00:04:27,188
+most important part, because it's how the
+model decides.
+
+76
+00:04:27,638 --> 00:04:33,277
+And an input schema. That's a JSON schema,
+exactly like Unit 4, describing the inputs
+
+77
+00:04:33,277 --> 00:04:34,273
+the tool needs.
+
+78
+00:04:35,423 --> 00:04:40,595
+First, the real function. Stock is a small
+dictionary: one hundred twenty pencils,
+
+79
+00:04:40,595 --> 00:04:42,676
+eight notebooks, and zero rulers.
+
+80
+00:04:43,126 --> 00:04:48,373
+get_stock looks up an item. If the item
+isn't there, it returns an error message.
+
+81
+00:04:48,373 --> 00:04:53,426
+Otherwise it returns the number, as a
+string, because tool results are sent as
+
+82
+00:04:53,426 --> 00:04:53,750
+text.
+
+83
+00:04:54,900 --> 00:04:58,420
+And here is its description for the model.
+The name is get_stock.
+
+84
+00:04:58,870 --> 00:05:02,966
+The description says: how many of an item
+the school shop has in stock.
+
+85
+00:05:03,416 --> 00:05:08,821
+The input schema says the tool takes an
+object, with one property, item, a string.
+
+86
+00:05:08,821 --> 00:05:13,765
+Its own description adds: a singular noun,
+so the model sends notebook, not
+
+87
+00:05:13,765 --> 00:05:14,424
+notebooks.
+
+88
+00:05:14,874 --> 00:05:16,175
+And item is required.
+
+89
+00:05:17,325 --> 00:05:21,165
+What makes a good tool description? Think
+about how the model chooses.
+
+90
+00:05:21,615 --> 00:05:26,328
+It reads the user's request, then every
+tool's description, and asks itself: does
+
+91
+00:05:26,328 --> 00:05:27,375
+one of these help?
+
+92
+00:05:27,825 --> 00:05:32,461
+So say clearly what the tool returns, and
+when it is the right one to use,
+
+93
+00:05:32,461 --> 00:05:34,716
+especially if two tools sound alike.
+
+94
+00:05:35,166 --> 00:05:40,497
+And keep each tool focused on one job. Two
+small, clear tools are easier to choose
+
+95
+00:05:40,497 --> 00:05:43,358
+between than one big tool with many
+options.
+
+96
+00:05:44,508 --> 00:05:48,092
+One more option, connected to Unit 4:
+strict tool use.
+
+97
+00:05:48,542 --> 00:05:53,821
+If you add strict, true, to a tool, the API guarantees that the inputs the model
+
+98
+00:05:53,821 --> 00:05:58,908
+sends match your input schema exactly. The
+right keys, the right types, nothing
+
+99
+00:05:58,908 --> 00:05:59,294
+extra.
+
+100
+00:05:59,744 --> 00:06:04,342
+For that, the schema must set additionalProperties to false, just like the
+
+101
+00:06:04,342 --> 00:06:06,549
+structured output schemas in Unit 4.
+
+102
+00:06:06,999 --> 00:06:11,692
+It's a good habit for any tool where a
+wrong type could cause trouble, like an
+
+103
+00:06:11,692 --> 00:06:13,677
+integer ID that arrives as text.
+
+104
+00:06:14,827 --> 00:06:19,409
+Let's work through an example. The same
+question, but now the model knows about
+
+105
+00:06:19,409 --> 00:06:19,989
+get_stock.
+
+106
+00:06:20,439 --> 00:06:22,402
+We'll look at exactly what comes back.
+
+107
+00:06:23,552 --> 00:06:26,347
+We pass tools equals a list with our stock
+tool.
+
+108
+00:06:26,797 --> 00:06:28,418
+Then we print the stop_reason.
+
+109
+00:06:28,868 --> 00:06:33,826
+And for each block in the reply, if it's a
+tool use block, we print its name and its
+
+110
+00:06:33,826 --> 00:06:34,180
+input.
+
+111
+00:06:34,630 --> 00:06:37,425
+Here's the result. The stop_reason is tool
+use.
+
+112
+00:06:37,875 --> 00:06:40,392
+And the request: get_stock, with item
+notebook.
+
+113
+00:06:41,542 --> 00:06:42,523
+Step by step.
+
+114
+00:06:42,973 --> 00:06:47,816
+The stop_reason is tool use. That means:
+I'm not finished, I need a tool first.
+
+115
+00:06:48,266 --> 00:06:50,677
+The tool use block names the tool, get_stock.
+
+116
+00:06:51,127 --> 00:06:55,095
+And the input is item, notebook. Singular,
+as our description asked.
+
+117
+00:06:55,545 --> 00:06:59,257
+Notice what didn't happen: nothing ran
+yet. The model only asked.
+
+118
+00:07:00,407 --> 00:07:04,439
+The result: the model asks for a tool,
+with inputs that match the schema.
+
+119
+00:07:04,889 --> 00:07:09,434
+A tip. Write each description as if for a
+new colleague: what the tool does, and
+
+120
+00:07:09,434 --> 00:07:10,286
+when to use it.
+
+121
+00:07:10,736 --> 00:07:15,896
+Another tip. Describe each input too, with
+a format or an example, like singular
+
+122
+00:07:15,896 --> 00:07:16,219
+noun.
+
+123
+00:07:17,369 --> 00:07:18,691
+Three mistakes to avoid.
+
+124
+00:07:19,141 --> 00:07:23,280
+First, vague names, like tool one. The
+name is part of the description.
+
+125
+00:07:23,730 --> 00:07:27,741
+Second, descriptions that say what a tool
+is, but not when to use it.
+
+126
+00:07:28,191 --> 00:07:33,055
+Third, forgetting required. Then the model
+may call the tool with no inputs at all.
+
+127
+00:07:34,205 --> 00:07:34,994
+Your turn.
+
+128
+00:07:35,444 --> 00:07:39,799
+You want a tool that returns today's
+weather for a city. What would you put in
+
+129
+00:07:39,799 --> 00:07:40,692
+its description?
+
+130
+00:07:41,142 --> 00:07:42,081
+Pause and think.
+
+131
+00:07:42,531 --> 00:07:47,252
+Name: get weather. Description: today's
+weather for a city, use it when the user
+
+132
+00:07:47,252 --> 00:07:48,845
+asks about current weather.
+
+133
+00:07:49,295 --> 00:07:51,557
+And one required input, city, a string.
+
+134
+00:07:52,707 --> 00:07:54,328
+Lesson 3. The round trip.
+
+135
+00:07:54,778 --> 00:07:59,113
+Now let's finish the cycle: run the
+function, send the result back, and get
+
+136
+00:07:59,113 --> 00:07:59,749
+the answer.
+
+137
+00:08:00,899 --> 00:08:05,381
+To finish the cycle, you send a second
+request. It contains the whole
+
+138
+00:08:05,381 --> 00:08:06,680
+conversation so far.
+
+139
+00:08:07,130 --> 00:08:11,701
+First the user's question. Then the
+assistant's reply, exactly as it came
+
+140
+00:08:11,701 --> 00:08:13,893
+back, including its tool use block.
+
+141
+00:08:14,343 --> 00:08:19,603
+Then a new user message containing a tool
+result block. It has the tool_use_id,
+
+142
+00:08:19,603 --> 00:08:24,732
+which links the result to the request, and
+the content, the function's output.
+
+143
+00:08:25,182 --> 00:08:27,870
+The model reads the result, and writes its
+answer.
+
+144
+00:08:29,020 --> 00:08:33,116
+Here's what the conversation looks like by
+the end, message by message.
+
+145
+00:08:33,566 --> 00:08:36,062
+First, the user's question, as plain text.
+
+146
+00:08:36,512 --> 00:08:41,892
+Second, the assistant's reply, which holds
+the tool use block, with its ID, name and
+
+147
+00:08:41,892 --> 00:08:42,272
+input.
+
+148
+00:08:42,722 --> 00:08:48,388
+Third, a user message again. But this one
+holds a tool result block, not text typed
+
+149
+00:08:48,388 --> 00:08:49,207
+by a person.
+
+150
+00:08:49,657 --> 00:08:54,575
+So tool results travel in user messages,
+because they come from your side of the
+
+151
+00:08:54,575 --> 00:08:55,375
+conversation.
+
+152
+00:08:56,525 --> 00:09:00,493
+Let's work through an example. The
+complete round trip, in one program.
+
+153
+00:09:00,943 --> 00:09:04,463
+Two requests to the model, and one
+function call in between.
+
+154
+00:09:05,613 --> 00:09:10,797
+Msgs starts with the question. The first
+request sends it, with the stock tool.
+
+155
+00:09:11,247 --> 00:09:15,727
+We append the assistant's reply to msgs,
+exactly as it came back.
+
+156
+00:09:16,177 --> 00:09:20,443
+For each tool use block, we call our real
+get_stock function with the item.
+
+157
+00:09:20,893 --> 00:09:24,349
+And we build a tool result, with the same
+ID, and the output.
+
+158
+00:09:24,799 --> 00:09:27,146
+The results go back as a new user message.
+
+159
+00:09:27,596 --> 00:09:30,305
+Then the second request, with the whole
+conversation.
+
+160
+00:09:30,755 --> 00:09:35,282
+Here's the result. The second reply has
+stop_reason end_turn. The model is
+
+161
+00:09:35,282 --> 00:09:35,833
+finished.
+
+162
+00:09:36,283 --> 00:09:40,955
+And the answer: the school shop has eight
+notebooks in stock right now. That number
+
+163
+00:09:40,955 --> 00:09:43,600
+came from our dictionary, through our
+function.
+
+164
+00:09:44,750 --> 00:09:47,481
+Step by step. Two requests, one function
+call.
+
+165
+00:09:47,931 --> 00:09:52,578
+Request one: the question went in, and a
+tool use request came out: get_stock,
+
+166
+00:09:52,578 --> 00:09:53,115
+notebook.
+
+167
+00:09:53,565 --> 00:09:55,911
+Our code ran get_stock, which returned
+eight.
+
+168
+00:09:56,361 --> 00:10:01,393
+Request two: the conversation plus the
+tool result went in, and the final answer
+
+169
+00:10:01,393 --> 00:10:03,657
+came out, with stop_reason end_turn.
+
+170
+00:10:04,807 --> 00:10:07,538
+A detail worth knowing: what should a tool
+return?
+
+171
+00:10:07,988 --> 00:10:13,660
+Tool results are sent as text. A number, a
+short sentence, or JSON text for anything
+
+172
+00:10:13,660 --> 00:10:16,159
+with structure, like a list of books.
+
+173
+00:10:16,609 --> 00:10:21,679
+Keep results small and focused. Return the
+three matching books, not the whole
+
+174
+00:10:21,679 --> 00:10:26,230
+catalog. Everything you return is read by
+the model, and costs tokens.
+
+175
+00:10:26,680 --> 00:10:31,703
+And make results clear on their own. Eight
+is fine for a stock count. For anything
+
+176
+00:10:31,703 --> 00:10:35,256
+complex, label the values, so the model
+can't mix them up.
+
+177
+00:10:36,406 --> 00:10:39,947
+The result: an answer based on real data
+from your program.
+
+178
+00:10:40,397 --> 00:10:45,371
+A tip. Always copy the tool_use_id into
+the tool result. That's how the model
+
+179
+00:10:45,371 --> 00:10:46,200
+matches them.
+
+180
+00:10:46,650 --> 00:10:51,447
+Another tip. Send the assistant's reply
+back unchanged, including any thinking
+
+181
+00:10:51,447 --> 00:10:53,477
+blocks. Don't rebuild or trim it.
+
+182
+00:10:54,627 --> 00:10:55,949
+Three mistakes to avoid.
+
+183
+00:10:56,399 --> 00:11:01,679
+First, sending the tool result without the
+assistant message that requested it. The A
+
+184
+00:11:01,679 --> 00:11:02,735
+P I rejects that.
+
+185
+00:11:03,185 --> 00:11:05,916
+Second, a missing or mismatched tool_use_id.
+
+186
+00:11:06,366 --> 00:11:10,895
+Third, leaving out the tools on the second
+request. The model needs them to
+
+187
+00:11:10,895 --> 00:11:13,854
+understand the conversation, and to ask
+for more.
+
+188
+00:11:15,004 --> 00:11:15,793
+Your turn.
+
+189
+00:11:16,243 --> 00:11:21,244
+You sent a tool result, and the next reply
+has stop_reason tool use, again. What does
+
+190
+00:11:21,244 --> 00:11:21,833
+that mean?
+
+191
+00:11:22,283 --> 00:11:23,221
+Pause and think.
+
+192
+00:11:23,671 --> 00:11:26,722
+The model needs another tool call before
+it can answer.
+
+193
+00:11:27,172 --> 00:11:32,042
+So you run that one too, and send another
+result. That's the idea behind the next
+
+194
+00:11:32,042 --> 00:11:32,463
+lesson.
+
+195
+00:11:33,613 --> 00:11:36,450
+Lesson 4. Several tools, and several
+rounds.
+
+196
+00:11:36,900 --> 00:11:41,401
+Real apps have more than one tool, and
+some questions need more than one step.
+
+197
+00:11:42,551 --> 00:11:47,209
+You can pass a list of many tools. The
+model reads every description, and picks
+
+198
+00:11:47,209 --> 00:11:48,034
+what it needs.
+
+199
+00:11:48,484 --> 00:11:53,929
+In one reply it may ask for several tool
+calls at once. You run them all, and send
+
+200
+00:11:53,929 --> 00:11:57,316
+all the results back together, in one user
+message.
+
+201
+00:11:57,766 --> 00:12:02,481
+Sometimes it needs a second round, because
+the first results raise a new question.
+
+202
+00:12:02,931 --> 00:12:08,219
+So instead of exactly two requests, your
+code repeats: send, run the tools, send
+
+203
+00:12:08,219 --> 00:12:13,574
+the results, until the stop_reason is no
+longer tool use. With a limit on rounds,
+
+204
+00:12:13,574 --> 00:12:14,301
+for safety.
+
+205
+00:12:15,451 --> 00:12:19,634
+Here's a second tool. Price is a
+dictionary of prices, and get_price
+
+206
+00:12:19,634 --> 00:12:22,833
+returns the price as dollars and cents, or
+an error.
+
+207
+00:12:23,283 --> 00:12:28,377
+The tool description is shorter, because
+it's simple: price of one item, with one
+
+208
+00:12:28,377 --> 00:12:29,320
+required input.
+
+209
+00:12:29,770 --> 00:12:31,562
+And tools is now a list of both.
+
+210
+00:12:32,712 --> 00:12:35,635
+Funcs maps each tool name to its Python
+function.
+
+211
+00:12:36,085 --> 00:12:40,991
+run_tool takes a tool use block. If the
+name is unknown, it returns an error.
+
+212
+00:12:41,441 --> 00:12:46,335
+Otherwise it calls the function with the
+inputs, using two stars to pass them as
+
+213
+00:12:46,335 --> 00:12:47,436
+keyword arguments.
+
+214
+00:12:47,886 --> 00:12:52,394
+It returns the output, and whether it's an
+error, which is true when the text starts
+
+215
+00:12:52,394 --> 00:12:52,985
+with Error.
+
+216
+00:12:54,135 --> 00:12:56,737
+And here's ask, which handles any number
+of rounds.
+
+217
+00:12:57,187 --> 00:12:58,830
+It loops at most five times.
+
+218
+00:12:59,280 --> 00:13:04,426
+Each time, it sends the conversation with
+all the tools. If the stop_reason isn't
+
+219
+00:13:04,426 --> 00:13:07,920
+tool use, the model is finished, so we
+return its text.
+
+220
+00:13:08,370 --> 00:13:13,407
+Otherwise, we append the reply, run every
+tool use block, and print a log line for
+
+221
+00:13:13,407 --> 00:13:15,005
+each one, so we can watch.
+
+222
+00:13:15,455 --> 00:13:18,463
+Each result carries the ID, the output,
+and is_error.
+
+223
+00:13:18,913 --> 00:13:23,030
+All results go back in one user message,
+and the loop goes round again.
+
+224
+00:13:23,480 --> 00:13:27,064
+If five rounds aren't enough, we stop,
+rather than looping forever.
+
+225
+00:13:28,214 --> 00:13:29,771
+Notice two different patterns.
+
+226
+00:13:30,221 --> 00:13:34,838
+Parallel calls: when the model already
+knows everything it needs to ask, it
+
+227
+00:13:34,838 --> 00:13:39,331
+requests several tools in one reply.
+That's fast, because it's one round.
+
+228
+00:13:39,781 --> 00:13:44,592
+Sequential calls: when one answer decides
+the next question, the model must wait.
+
+229
+00:13:44,592 --> 00:13:48,037
+First search for a book, then reserve the
+one that's free.
+
+230
+00:13:48,487 --> 00:13:53,215
+Our ask loop handles both patterns, so you
+don't need to know in advance which one
+
+231
+00:13:53,215 --> 00:13:54,311
+the model will use.
+
+232
+00:13:55,461 --> 00:14:00,490
+Let's work through an example. A question
+that needs both tools: stock, and price,
+
+233
+00:14:00,490 --> 00:14:01,349
+for two items.
+
+234
+00:14:01,799 --> 00:14:05,191
+The log lines will show us exactly what
+the model asked for.
+
+235
+00:14:06,341 --> 00:14:11,022
+The question: I need ten notebooks and a
+ruler. Can I get them, and what would it
+
+236
+00:14:11,022 --> 00:14:11,311
+cost?
+
+237
+00:14:11,761 --> 00:14:13,895
+We call ask, and print the wrapped answer.
+
+238
+00:14:14,345 --> 00:14:19,279
+First, the log. Four calls, all in one
+reply: get_stock for notebook, get_stock
+
+239
+00:14:19,279 --> 00:14:22,963
+for ruler, get_price for notebook, and get_price for ruler.
+
+240
+00:14:23,413 --> 00:14:27,621
+And the answer. No, you can't get the full
+order: the shop has only eight notebooks,
+
+241
+00:14:27,621 --> 00:14:31,679
+at two dollars twenty five each, eighteen
+dollars for all eight, and no rulers in
+
+242
+00:14:31,679 --> 00:14:35,636
+stock. If everything had been available,
+the whole order would have cost twenty
+
+243
+00:14:35,636 --> 00:14:39,844
+three dollars seventy. Every number there
+came from our tools, and the model did the
+
+244
+00:14:39,844 --> 00:14:40,395
+arithmetic.
+
+245
+00:14:41,545 --> 00:14:42,526
+Step by step.
+
+246
+00:14:42,976 --> 00:14:48,430
+In its first reply, the model asked for
+four tool calls at once: the stock and the
+
+247
+00:14:48,430 --> 00:14:49,760
+price of both items.
+
+248
+00:14:50,210 --> 00:14:53,730
+Our loop ran all four, and sent the four
+results back together.
+
+249
+00:14:54,180 --> 00:14:59,223
+Then the model combined the four results:
+only eight notebooks, no rulers, and the
+
+250
+00:14:59,223 --> 00:15:04,020
+prices to work out both totals. One round
+was enough, because it could ask for
+
+251
+00:15:04,020 --> 00:15:05,188
+everything at once.
+
+252
+00:15:06,338 --> 00:15:10,050
+The result: the model plans which tools it
+needs, and asks for them.
+
+253
+00:15:10,500 --> 00:15:15,428
+A tip. When a reply has several tool
+calls, send all the results together, in
+
+254
+00:15:15,428 --> 00:15:16,516
+one user message.
+
+255
+00:15:16,966 --> 00:15:21,773
+Another tip. Always cap the number of
+rounds, so a confused conversation can't
+
+256
+00:15:21,773 --> 00:15:23,622
+run forever, or run up a bill.
+
+257
+00:15:24,772 --> 00:15:26,095
+Three mistakes to avoid.
+
+258
+00:15:26,545 --> 00:15:30,683
+First, handling only the first tool use
+block, and ignoring the others.
+
+259
+00:15:31,133 --> 00:15:35,699
+Second, sending each result in its own
+user message. Put them all in one.
+
+260
+00:15:36,149 --> 00:15:37,621
+Third, a loop with no limit.
+
+261
+00:15:38,771 --> 00:15:39,560
+Your turn.
+
+262
+00:15:40,010 --> 00:15:44,959
+A reply has three tool use blocks. How
+many user messages do you send back?
+
+263
+00:15:45,409 --> 00:15:46,348
+Pause and think.
+
+264
+00:15:46,798 --> 00:15:47,331
+One.
+
+265
+00:15:47,781 --> 00:15:52,965
+A single user message containing all three
+tool results, each with its own ID.
+
+266
+00:15:54,115 --> 00:15:56,121
+Lesson 5. Errors, and safety.
+
+267
+00:15:56,571 --> 00:16:01,489
+Tools connect the model to the real world.
+So they need to fail politely, and act
+
+268
+00:16:01,489 --> 00:16:02,096
+carefully.
+
+269
+00:16:03,246 --> 00:16:08,430
+Tools fail. An item doesn't exist, a
+service is down, an input makes no sense.
+
+270
+00:16:08,880 --> 00:16:13,619
+Don't crash, and don't hide it. Send a
+tool result with is_error set to true, and
+
+271
+00:16:13,619 --> 00:16:14,555
+a clear message.
+
+272
+00:16:15,005 --> 00:16:19,607
+The model reads the error, and can try
+something else, or explain the problem to
+
+273
+00:16:19,607 --> 00:16:20,125
+the user.
+
+274
+00:16:20,575 --> 00:16:24,880
+And because the inputs come from the
+model, check them in your function, the
+
+275
+00:16:24,880 --> 00:16:27,316
+same way you'd check input typed by a
+user.
+
+276
+00:16:28,466 --> 00:16:32,647
+Let's work through an example. Glue sticks
+aren't in our shop's data at all.
+
+277
+00:16:33,097 --> 00:16:35,145
+Let's see what the model does with the
+error.
+
+278
+00:16:36,295 --> 00:16:38,855
+The question: do you sell glue sticks? How
+much?
+
+279
+00:16:39,305 --> 00:16:43,953
+Here's the log. First, get_stock and get_price for glue stick. Both returned
+
+280
+00:16:43,953 --> 00:16:48,783
+errors. So, in a second round, the model
+tried again with a simpler name: glue.
+
+281
+00:16:48,783 --> 00:16:49,823
+Those failed too.
+
+282
+00:16:50,273 --> 00:16:54,343
+And the answer. I couldn't find glue
+sticks in the school shop's system, and
+
+283
+00:16:54,343 --> 00:16:58,627
+searching for plain glue found nothing
+either, so it looks like the shop doesn't
+
+284
+00:16:58,627 --> 00:17:03,073
+sell them. It's worth asking at the shop
+in case they're listed under another name.
+
+285
+00:17:04,223 --> 00:17:05,204
+Step by step.
+
+286
+00:17:05,654 --> 00:17:10,357
+In round one, the model asked for the
+stock and price of glue stick. Our
+
+287
+00:17:10,357 --> 00:17:14,081
+functions returned Error: no such item,
+marked as errors.
+
+288
+00:17:14,531 --> 00:17:17,965
+In round two, it tried the simpler name
+glue. Two more errors.
+
+289
+00:17:18,415 --> 00:17:23,470
+The model adapted. It tried a simpler name
+in a second round. And when that failed
+
+290
+00:17:23,470 --> 00:17:28,710
+too, it didn't invent a price. It told the
+user honestly, and suggested asking at the
+
+291
+00:17:28,710 --> 00:17:29,018
+shop.
+
+292
+00:17:30,168 --> 00:17:34,243
+Tools that take actions need more care
+than tools that read data.
+
+293
+00:17:34,693 --> 00:17:39,968
+Give each tool the least power it needs. A
+reserve tool should reserve one book, not
+
+294
+00:17:39,968 --> 00:17:41,413
+edit the whole catalog.
+
+295
+00:17:41,863 --> 00:17:46,921
+Check the rules in code, inside the
+function. Our reserve function will refuse
+
+296
+00:17:46,921 --> 00:17:49,969
+a book with no copies, whatever the model
+asks.
+
+297
+00:17:50,419 --> 00:17:55,654
+And for anything costly or hard to undo,
+like paying, deleting, or sending a
+
+298
+00:17:55,654 --> 00:17:58,547
+message, ask a person to approve it first.
+
+299
+00:17:59,697 --> 00:18:02,065
+How does human approval work in practice?
+
+300
+00:18:02,515 --> 00:18:07,609
+The action tool doesn't act straight away.
+It shows the person exactly what will
+
+301
+00:18:07,609 --> 00:18:10,793
+happen: reserve Fire Mountains for Leo.
+Yes or no?
+
+302
+00:18:11,243 --> 00:18:16,403
+If the person says yes, the function goes
+ahead. If not, it returns a result like:
+
+303
+00:18:16,403 --> 00:18:17,536
+the user declined.
+
+304
+00:18:17,986 --> 00:18:22,993
+The model reads that, and tells the user
+what happened. The person always has the
+
+305
+00:18:22,993 --> 00:18:25,218
+final word on anything that matters.
+
+306
+00:18:26,368 --> 00:18:28,181
+Finally, log every tool call.
+
+307
+00:18:28,631 --> 00:18:33,687
+Our ask loop printed a line for each call.
+In a real app, write the same thing to a
+
+308
+00:18:33,687 --> 00:18:37,890
+log file: the time, the tool name, the
+inputs, and whether it worked.
+
+309
+00:18:38,340 --> 00:18:42,838
+When something goes wrong, the log tells
+you whether the model asked for the wrong
+
+310
+00:18:42,838 --> 00:18:45,252
+thing, or your function did the wrong
+thing.
+
+311
+00:18:45,702 --> 00:18:50,246
+And for action tools, the log is a record
+of everything your app actually did.
+
+312
+00:18:51,396 --> 00:18:55,151
+The result: failures that the model can
+understand, and work around.
+
+313
+00:18:55,601 --> 00:19:00,827
+A tip. Make error messages clear, like no
+such item, so the model can explain them.
+
+314
+00:19:01,277 --> 00:19:06,224
+Another tip. Put important rules in code,
+inside the tool. A prompt can be argued
+
+315
+00:19:06,224 --> 00:19:07,933
+with. An if statement can't.
+
+316
+00:19:09,083 --> 00:19:10,406
+Three mistakes to avoid.
+
+317
+00:19:10,856 --> 00:19:15,163
+First, letting an exception escape and
+crash the app, instead of returning an
+
+318
+00:19:15,163 --> 00:19:15,891
+error result.
+
+319
+00:19:16,341 --> 00:19:21,556
+Second, trusting tool inputs blindly. They
+came from a model, which read text from a
+
+320
+00:19:21,556 --> 00:19:21,866
+user.
+
+321
+00:19:22,316 --> 00:19:24,449
+Third, a tool with more power than it
+needs.
+
+322
+00:19:25,599 --> 00:19:26,389
+Your turn.
+
+323
+00:19:26,839 --> 00:19:30,636
+A tool deletes a student's account. What
+safety step should you add?
+
+324
+00:19:31,086 --> 00:19:32,025
+Pause and think.
+
+325
+00:19:32,475 --> 00:19:34,736
+Ask a person to confirm before it runs.
+
+326
+00:19:35,186 --> 00:19:39,813
+And check in code that the account ID is
+valid, and that the user is allowed to
+
+327
+00:19:39,813 --> 00:19:40,391
+delete it.
+
+328
+00:19:41,541 --> 00:19:43,269
+The whole unit, in one program.
+
+329
+00:19:43,719 --> 00:19:48,413
+We'll finish with a library assistant that
+can search the catalog and reserve a book.
+
+330
+00:19:49,563 --> 00:19:54,333
+Here is the task. A school library wants
+an assistant that students can ask in
+
+331
+00:19:54,333 --> 00:19:55,067
+plain words.
+
+332
+00:19:55,517 --> 00:20:01,000
+It has two tools. search_books finds books
+on a topic, with how many copies are free.
+
+333
+00:20:01,000 --> 00:20:03,581
+Reserve reserves one copy for a student.
+
+334
+00:20:04,031 --> 00:20:08,906
+The reserve function must refuse a book
+with no free copies, whatever the model
+
+335
+00:20:08,906 --> 00:20:09,215
+asks.
+
+336
+00:20:09,665 --> 00:20:14,123
+And the program shows every tool call, and
+the final list of reservations.
+
+337
+00:20:15,273 --> 00:20:20,334
+Here's the data. Three books. Volcano
+Science has zero copies free. Fire
+
+338
+00:20:20,334 --> 00:20:23,145
+Mountains has two. Ocean Giants has one.
+
+339
+00:20:23,595 --> 00:20:28,865
+search_books returns the books whose topic
+contains the search word, as JSON text.
+
+340
+00:20:29,315 --> 00:20:34,495
+Reserve finds the book by its ID. If it
+doesn't exist, or has no copies, it
+
+341
+00:20:34,495 --> 00:20:37,357
+returns an error. That rule lives in code.
+
+342
+00:20:37,807 --> 00:20:42,053
+Otherwise it takes one copy, records the
+reservation, and confirms.
+
+343
+00:20:43,203 --> 00:20:48,949
+Now the tool descriptions. search_books:
+find library books on a topic, returning
+
+344
+00:20:48,949 --> 00:20:52,141
+the ID, title, and copies. One input,
+topic.
+
+345
+00:20:52,591 --> 00:20:57,627
+Reserve: reserve one copy of a book for a
+student, only for books with copies
+
+346
+00:20:57,627 --> 00:21:02,533
+greater than zero. Two inputs: book ID,
+an integer, and student, a string.
+
+347
+00:21:02,983 --> 00:21:08,536
+Funcs maps the names to the functions, and
+the system prompt says the assistant helps
+
+348
+00:21:08,536 --> 00:21:13,436
+students at a school library. run_tool and
+ask are the same as in lesson 4.
+
+349
+00:21:14,586 --> 00:21:19,913
+The request: I'm Leo. I need a book about
+volcanoes for my science project. Please
+
+350
+00:21:19,913 --> 00:21:21,797
+reserve one that's available.
+
+351
+00:21:22,247 --> 00:21:25,084
+We print the answer, and then the list of
+reservations.
+
+352
+00:21:25,534 --> 00:21:30,790
+Here's the log. First, search_books, with
+topic volcanoes. Then, in a second round,
+
+353
+00:21:30,790 --> 00:21:33,577
+reserve, with book ID two, for student
+Leo.
+
+354
+00:21:34,027 --> 00:21:38,678
+The answer. Leo, I reserved a copy of Fire
+Mountains for you, and it's about
+
+355
+00:21:38,678 --> 00:21:43,391
+volcanoes, so it should help with your
+science project. I didn't pick Volcano
+
+356
+00:21:43,391 --> 00:21:46,635
+Science because it has no copies available
+right now.
+
+357
+00:21:47,085 --> 00:21:52,313
+And the reservations list really changed:
+Leo, Fire Mountains. The model read the
+
+358
+00:21:52,313 --> 00:21:57,218
+search results, skipped the book with no
+copies, and reserved the right one.
+
+359
+00:21:58,368 --> 00:22:01,099
+Before we connect the parts, what could
+still go wrong?
+
+360
+00:22:01,549 --> 00:22:06,627
+A student might ask to reserve every
+volcano book for a whole class. Should one
+
+361
+00:22:06,627 --> 00:22:11,255
+student hold many copies? Our function
+doesn't say. Add a limit in code.
+
+362
+00:22:11,705 --> 00:22:16,540
+Someone might claim to be another student.
+A real app would know who is signed in,
+
+363
+00:22:16,540 --> 00:22:20,196
+and pass that name to the tool, instead of
+trusting the model.
+
+364
+00:22:20,646 --> 00:22:25,874
+And search only matches topics. A student
+asking for lava or eruptions finds
+
+365
+00:22:25,874 --> 00:22:30,139
+nothing. Better search is exactly what the
+next unit is about.
+
+366
+00:22:31,289 --> 00:22:33,444
+Let's connect the program to the lessons.
+
+367
+00:22:33,894 --> 00:22:38,033
+The model needs live library data it could
+never know: lesson 1.
+
+368
+00:22:38,483 --> 00:22:42,643
+Each tool has a name, a description and an
+input schema: lesson 2.
+
+369
+00:22:43,093 --> 00:22:47,082
+Tool use, then tool result, with matching
+IDs: lesson 3.
+
+370
+00:22:47,532 --> 00:22:51,735
+Two tools, chosen by the model over more
+than one round: lesson 4.
+
+371
+00:22:52,185 --> 00:22:57,795
+And reserve enforces the copies rule in
+code, with errors reported back: lesson 5.
+
+372
+00:22:58,945 --> 00:23:01,847
+One more habit, from Units 3 and 4: test
+it.
+
+373
+00:23:02,297 --> 00:23:07,583
+Test each tool function on its own first,
+with normal inputs and bad ones. That's
+
+374
+00:23:07,583 --> 00:23:11,107
+ordinary Python testing, and it needs no
+model at all.
+
+375
+00:23:11,557 --> 00:23:16,665
+Then test whole conversations: a normal
+request, a book with no copies, a topic
+
+376
+00:23:16,665 --> 00:23:19,963
+with no books, and a request that breaks
+the rules.
+
+377
+00:23:20,413 --> 00:23:25,621
+For each one, check the log of tool calls,
+not just the final answer. The log shows
+
+378
+00:23:25,621 --> 00:23:29,010
+whether the model used the tools the way
+you intended.
+
+379
+00:23:30,160 --> 00:23:31,803
+How could you grow this assistant?
+
+380
+00:23:32,253 --> 00:23:36,690
+Add a tool that cancels a reservation, but
+only for the student who made it.
+
+381
+00:23:37,140 --> 00:23:41,814
+Ask the student to confirm before
+reserving, by returning a question instead
+
+382
+00:23:41,814 --> 00:23:42,921
+of acting at once.
+
+383
+00:23:43,371 --> 00:23:47,425
+Read the catalog from a real file or
+database instead of a list.
+
+384
+00:23:47,875 --> 00:23:52,797
+And in the next unit, retrieval: letting
+the model answer from your own documents,
+
+385
+00:23:52,797 --> 00:23:54,957
+like the library's rules and guides.
+
+386
+00:23:56,107 --> 00:23:58,539
+Let's collect the whole unit in five
+lines.
+
+387
+00:23:58,989 --> 00:24:02,979
+Tools give the model live data and the
+power to act, through your code.
+
+388
+00:24:03,429 --> 00:24:06,693
+Each tool has a name, a description, and
+an input schema.
+
+389
+00:24:07,143 --> 00:24:12,202
+The model asks with tool use. Your code
+runs the function and returns a tool
+
+390
+00:24:12,202 --> 00:24:12,668
+result.
+
+391
+00:24:13,118 --> 00:24:16,425
+Loop until the stop_reason isn't tool use,
+with a limit.
+
+392
+00:24:16,875 --> 00:24:20,139
+And report errors, check inputs, and keep
+the rules in code.
+
+393
+00:24:21,289 --> 00:24:22,441
+One last question.
+
+394
+00:24:22,891 --> 00:24:27,463
+A homework app should add tasks to a
+student's calendar. Which tools would you
+
+395
+00:24:27,463 --> 00:24:30,336
+give it, and what rule would you enforce
+in code?
+
+396
+00:24:30,786 --> 00:24:31,725
+Pause and think.
+
+397
+00:24:32,175 --> 00:24:36,793
+For example: list events, to see what's
+already planned, and add event, to add a
+
+398
+00:24:36,793 --> 00:24:37,081
+task.
+
+399
+00:24:37,531 --> 00:24:42,393
+And add event checks in code that the date
+is valid and in the future, before it adds
+
+400
+00:24:42,393 --> 00:24:42,907
+anything.
+
+401
+00:24:44,057 --> 00:24:48,836
+That's Unit 5. Your app can now let the
+model call your own functions: describe
+
+402
+00:24:48,836 --> 00:24:53,554
+tools, run them on request, send the
+results back, and keep every action under
+
+403
+00:24:53,554 --> 00:24:54,340
+your control.
+
+404
+00:24:54,790 --> 00:24:59,473
+Try it yourself: add a third tool to the
+school shop, like one that lists every
+
+405
+00:24:59,473 --> 00:25:04,216
+item in stock, and see when the model
+chooses it. Then ask a question that needs
+
+406
+00:25:04,216 --> 00:25:08,187
+all three tools, and watch the log to see
+how many rounds it takes.
+
+407
+00:25:08,637 --> 00:25:13,426
+And notice what you've built. A program
+where the model decides what to look up,
+
+408
+00:25:13,426 --> 00:25:18,155
+and your code decides what is allowed.
+That split, the model plans and the code
+
+409
+00:25:18,155 --> 00:25:20,669
+controls, is the heart of every AI agent.
+
+410
+00:25:21,119 --> 00:25:24,810
+If this video helped you, subscribe to
+Sigma AI Academy.
+
+411
+00:25:25,260 --> 00:25:30,383
+In Unit 6, retrieval: answering questions
+from your own documents, by finding the
+
+412
+00:25:30,383 --> 00:25:34,177
+right passages and handing them to the
+model. See you there.
+

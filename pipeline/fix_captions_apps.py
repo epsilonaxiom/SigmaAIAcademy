@@ -11,7 +11,9 @@ R = [(r"\bA\s+N\s+T\s+H\s+R\s+O\s+P\s+I\s+C\b", "ANTHROPIC"), (r"\bunderscore\s+
      (r"\b[Jj]son\s+dot\s+(loads|dumps|dump|load)\b", r"json.\1"), (r"\b[Oo]utput\s+config\b", "output_config"), (r"\b[Oo]utput\s+format\b", "output_format"),
      (r"\bclient\s+dot\s+messages\s+dot\s+parse\b", "client.messages.parse"), (r"\bmessages\s+dot\s+parse\b", "messages.parse"),
      (r"\b[Pp]arsed\s+output\b", "parsed_output"), (r"\b[Aa]dditional\s+properties\b", "additionalProperties"), (r"\bBase\s+Model\b", "BaseModel"),
-     (r"\b([rp])\s+dot\s+(content|age)\b", r"\1.\2"), (r"\bJSON\s+decode\s+error\b", "JSONDecodeError"), (r"\bdot\s+get\b", ".get()")]
+     (r"\b([rp])\s+dot\s+(content|age)\b", r"\1.\2"), (r"\bJSON\s+decode\s+error\b", "JSONDecodeError"), (r"\bdot\s+get\b", ".get()"),
+     (r"\btool\s+use\s+I\s+Ds?\b", "tool_use_id"), (r"\bI\s+D(s?)\b", r"ID\1"), (r"\bis\s+error\b", "is_error"),
+     (r"\b[Gg]et\s+(stock|price)\b", r"get_\1"), (r"\b[Ss]earch\s+books\b", "search_books"), (r"\b[Rr]un\s+tool\b", "run_tool")]
 p = sys.argv[1]; t = open(p).read(); n0 = t.count("-->")
 for a, b in R:
     t, n = re.subn(a, b, t)
