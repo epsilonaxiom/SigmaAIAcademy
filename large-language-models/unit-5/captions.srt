@@ -1,0 +1,2074 @@
+1
+00:00:00,000 --> 00:00:02,048
+Welcome to Sigma AI Academy.
+
+2
+00:00:02,498 --> 00:00:07,021
+This is Large Language Models, Unit 5:
+building a small GPT.
+
+3
+00:00:07,471 --> 00:00:12,218
+You have every part now: tokens,
+embeddings, attention, and the transformer
+
+4
+00:00:12,218 --> 00:00:17,028
+block. In this unit, you'll put them
+together into a complete GPT, train it,
+
+5
+00:00:17,028 --> 00:00:18,991
+and watch your own model write.
+
+6
+00:00:19,441 --> 00:00:21,510
+First, from one block to a GPT.
+
+7
+00:00:21,960 --> 00:00:24,477
+Then the data: tokens, a split, and
+batches.
+
+8
+00:00:24,927 --> 00:00:25,973
+Training the model.
+
+9
+00:00:26,423 --> 00:00:27,319
+Letting it write.
+
+10
+00:00:27,769 --> 00:00:30,158
+And what changes when a GPT grows.
+
+11
+00:00:30,608 --> 00:00:34,555
+After each lesson, we work through an
+example together, step by step.
+
+12
+00:00:35,705 --> 00:00:38,243
+Lesson 1. From one block to a GPT.
+
+13
+00:00:38,693 --> 00:00:43,559
+In Unit 4, our model had a single
+transformer block. A GPT is the same
+
+14
+00:00:43,559 --> 00:00:47,312
+design, with the blocks stacked one on top
+of another.
+
+15
+00:00:48,462 --> 00:00:53,305
+What does the name mean? G P T stands for
+generative pretrained transformer.
+
+16
+00:00:53,755 --> 00:00:57,019
+Generative: it produces text, one token at
+a time.
+
+17
+00:00:57,469 --> 00:01:03,153
+Pretrained: it is first trained on a large
+amount of general text, before it is used
+
+18
+00:01:03,153 --> 00:01:06,130
+for anything specific. Unit 7 is about
+that.
+
+19
+00:01:06,580 --> 00:01:09,375
+Transformer: it is built from transformer
+blocks.
+
+20
+00:01:09,825 --> 00:01:14,719
+And inside, it does exactly what our
+models have done since Unit 1: it predicts
+
+21
+00:01:14,719 --> 00:01:15,649
+the next token.
+
+22
+00:01:16,799 --> 00:01:18,377
+Here is the whole architecture.
+
+23
+00:01:18,827 --> 00:01:23,521
+Token embeddings, plus position
+embeddings. That is the input of Unit 4.
+
+24
+00:01:23,971 --> 00:01:28,688
+Then a stack of blocks. Each block reads
+the vectors, and adds its own notes to
+
+25
+00:01:28,688 --> 00:01:33,584
+them. Early blocks tend to pick up simple
+patterns, and later blocks build on what
+
+26
+00:01:33,584 --> 00:01:34,957
+the earlier ones found.
+
+27
+00:01:35,407 --> 00:01:38,394
+After the last block, one more layer
+normalization.
+
+28
+00:01:38,844 --> 00:01:42,940
+And the output layer, with a score for
+every token in the vocabulary.
+
+29
+00:01:44,090 --> 00:01:47,375
+Why more than one block? Think of what a
+single block can do.
+
+30
+00:01:47,825 --> 00:01:52,113
+In one block, a token gathers information
+from the other tokens, once.
+
+31
+00:01:52,563 --> 00:01:57,461
+With a second block, it gathers again. And
+this time, the other tokens already carry
+
+32
+00:01:57,461 --> 00:02:01,950
+what they gathered in the first round. So
+information can travel in two hops.
+
+33
+00:02:02,400 --> 00:02:07,128
+For example, the first block might let
+each letter find out which word it is part
+
+34
+00:02:07,128 --> 00:02:11,331
+of. The second might let the end of a
+sentence find the character at its
+
+35
+00:02:11,331 --> 00:02:11,915
+beginning.
+
+36
+00:02:12,365 --> 00:02:17,711
+Every added block allows one more round of
+gather, then think. Depth is what lets
+
+37
+00:02:17,711 --> 00:02:21,474
+large models combine many separate facts
+into one answer.
+
+38
+00:02:22,624 --> 00:02:25,269
+A GPT is described by five numbers.
+
+39
+00:02:25,719 --> 00:02:28,706
+The vocabulary size: how many tokens it
+knows.
+
+40
+00:02:29,156 --> 00:02:32,207
+The embedding size: how many numbers each
+vector has.
+
+41
+00:02:32,657 --> 00:02:34,257
+The number of heads in each block.
+
+42
+00:02:34,707 --> 00:02:36,904
+The number of blocks, also called layers.
+
+43
+00:02:37,354 --> 00:02:42,110
+And the context length: how many tokens it
+can look at. Our model will be tiny. For
+
+44
+00:02:42,110 --> 00:02:46,866
+comparison, here is the smallest model of
+the G P T 2 family, from two thousand and
+
+45
+00:02:46,866 --> 00:02:51,450
+nineteen: twelve layers, vectors of seven
+hundred and sixty-eight numbers, and a
+
+46
+00:02:51,450 --> 00:02:54,143
+context of one thousand and twenty-four
+tokens.
+
+47
+00:02:55,293 --> 00:03:00,975
+Here is the model. Its five numbers are V,
+d, heads, layers, and T. The Head and the
+
+48
+00:03:00,975 --> 00:03:04,019
+Block are the classes from Unit 4,
+unchanged.
+
+49
+00:03:04,469 --> 00:03:08,501
+We keep T, the context length, because
+we'll need it when the model writes.
+
+50
+00:03:08,951 --> 00:03:10,252
+The two embedding tables.
+
+51
+00:03:10,702 --> 00:03:15,300
+A list of blocks, wrapped in Sequential,
+so the output of each one goes into the
+
+52
+00:03:15,300 --> 00:03:15,587
+next.
+
+53
+00:03:16,037 --> 00:03:19,045
+The final layer normalization, and the
+output layer.
+
+54
+00:03:19,495 --> 00:03:22,397
+In forward: add the token and position
+embeddings.
+
+55
+00:03:22,847 --> 00:03:25,236
+Send them through all the blocks, and
+normalize.
+
+56
+00:03:25,686 --> 00:03:30,981
+And return the scores. Compare this with
+the model of Unit 4. Only two things are
+
+57
+00:03:30,981 --> 00:03:33,857
+new: the stack, and the final
+normalization.
+
+58
+00:03:35,007 --> 00:03:39,793
+Let's work through an example. We'll
+create a GPT with twenty-five tokens,
+
+59
+00:03:39,793 --> 00:03:45,225
+vectors of thirty-two numbers, four heads,
+two blocks, and a context of forty-eight.
+
+60
+00:03:45,675 --> 00:03:47,894
+Then we'll count its weights, part by
+part.
+
+61
+00:03:49,044 --> 00:03:50,068
+Create the model.
+
+62
+00:03:50,518 --> 00:03:55,790
+Give it a batch of four sequences of
+forty-eight token ids. Here they are just
+
+63
+00:03:55,790 --> 00:03:56,534
+random ids.
+
+64
+00:03:56,984 --> 00:04:01,760
+Out come four, by forty-eight, by
+twenty-five scores: for every position of
+
+65
+00:04:01,760 --> 00:04:05,517
+every sequence, a score for each of the
+twenty-five tokens.
+
+66
+00:04:05,967 --> 00:04:09,935
+The model has twenty-eight thousand, four
+hundred and forty-one weights.
+
+67
+00:04:10,385 --> 00:04:14,668
+And here is where they are. The two
+embedding tables: eight hundred, and one
+
+68
+00:04:14,668 --> 00:04:19,119
+thousand five hundred and thirty-six. The
+two blocks: twenty-five thousand, two
+
+69
+00:04:19,119 --> 00:04:23,683
+hundred and sixteen. The output layer:
+eight hundred and twenty-five. Almost nine
+
+70
+00:04:23,683 --> 00:04:25,937
+tenths of the weights are in the blocks.
+
+71
+00:04:27,087 --> 00:04:28,069
+Step by step.
+
+72
+00:04:28,519 --> 00:04:32,359
+Token embeddings: twenty-five rows of
+thirty-two. Eight hundred.
+
+73
+00:04:32,809 --> 00:04:37,944
+Position embeddings: forty-eight rows of
+thirty-two. One thousand five hundred and
+
+74
+00:04:37,944 --> 00:04:38,633
+thirty-six.
+
+75
+00:04:39,083 --> 00:04:42,603
+Two blocks, with twelve thousand six
+hundred and eight weights each.
+
+76
+00:04:43,053 --> 00:04:45,271
+The final normalization: sixty-four.
+
+77
+00:04:45,721 --> 00:04:50,164
+And the output layer: eight hundred and
+twenty-five. Together, twenty-eight
+
+78
+00:04:50,164 --> 00:04:52,356
+thousand, four hundred and forty-one.
+
+79
+00:04:53,506 --> 00:04:57,938
+The result: twenty-eight thousand, four
+hundred and forty-one weights, and most of
+
+80
+00:04:57,938 --> 00:04:59,181
+them are in the blocks.
+
+81
+00:04:59,631 --> 00:05:05,435
+A tip. A whole GPT is five numbers and one
+class. Changing its size means changing
+
+82
+00:05:05,435 --> 00:05:07,417
+those numbers, not the code.
+
+83
+00:05:07,867 --> 00:05:12,497
+Another tip. Before you train anything,
+check the shape of the output: batch,
+
+84
+00:05:12,497 --> 00:05:13,819
+positions, vocabulary.
+
+85
+00:05:14,969 --> 00:05:16,292
+Three mistakes to avoid.
+
+86
+00:05:16,742 --> 00:05:21,712
+First, forgetting the final normalization.
+The model still runs, but it trains less
+
+87
+00:05:21,712 --> 00:05:22,011
+well.
+
+88
+00:05:22,461 --> 00:05:27,226
+Second, putting the same block object into
+the stack several times. Then all the
+
+89
+00:05:27,226 --> 00:05:31,037
+layers share one set of weights. Each
+layer must be a new block.
+
+90
+00:05:31,487 --> 00:05:36,710
+Third, confusing layers with heads. Heads
+work side by side, inside one block.
+
+91
+00:05:36,710 --> 00:05:38,719
+Layers work one after another.
+
+92
+00:05:39,869 --> 00:05:40,659
+Your turn.
+
+93
+00:05:41,109 --> 00:05:45,806
+You change the model from two blocks to
+four, and nothing else. Roughly how many
+
+94
+00:05:45,806 --> 00:05:47,274
+weights does it have now?
+
+95
+00:05:47,724 --> 00:05:48,663
+Pause and think.
+
+96
+00:05:49,113 --> 00:05:51,481
+About fifty-three thousand, seven hundred.
+
+97
+00:05:51,931 --> 00:05:56,236
+Two more blocks add twice twelve thousand
+six hundred and eight, which is
+
+98
+00:05:56,236 --> 00:05:58,949
+twenty-five thousand, two hundred and
+sixteen.
+
+99
+00:06:00,099 --> 00:06:01,422
+Lesson 2. The data.
+
+100
+00:06:01,872 --> 00:06:06,995
+A model needs a text to learn from. Ours
+has to be small enough to train in under a
+
+101
+00:06:06,995 --> 00:06:09,957
+minute, and still rich enough to be
+interesting.
+
+102
+00:06:11,107 --> 00:06:15,246
+We'll write the text with a small program.
+Each sentence has four parts.
+
+103
+00:06:15,696 --> 00:06:20,492
+Who: one of six characters. And notice
+that each one belongs to a place: the cat
+
+104
+00:06:20,492 --> 00:06:25,288
+and the dog to the garden, the bird and
+the fox to the forest, my sister and the
+
+105
+00:06:25,288 --> 00:06:26,427
+king to the market.
+
+106
+00:06:26,877 --> 00:06:28,242
+Does: one of five verbs.
+
+107
+00:06:28,692 --> 00:06:30,036
+What: one of six things.
+
+108
+00:06:31,186 --> 00:06:35,133
+The function sentence picks a character, a
+verb and a thing, at random.
+
+109
+00:06:35,583 --> 00:06:37,311
+Then the word in, or the word near.
+
+110
+00:06:37,761 --> 00:06:41,003
+And it always ends with the place that
+belongs to the character.
+
+111
+00:06:41,453 --> 00:06:46,581
+So there is a rule hidden in the text. The
+last word of a sentence depends on its
+
+112
+00:06:46,581 --> 00:06:51,329
+first words, about forty characters
+earlier. To follow it, the model has to
+
+113
+00:06:51,329 --> 00:06:53,165
+carry information a long way.
+
+114
+00:06:53,615 --> 00:06:56,901
+Four hundred sentences, one on each line,
+form our text.
+
+115
+00:06:58,051 --> 00:06:59,053
+Let's look at it.
+
+116
+00:06:59,503 --> 00:07:03,109
+The first sentence: the fox wants a red
+ball near the forest.
+
+117
+00:07:03,559 --> 00:07:06,780
+The second: my sister wants a green door
+near the market.
+
+118
+00:07:07,230 --> 00:07:09,982
+The text has almost seventeen thousand
+characters.
+
+119
+00:07:10,432 --> 00:07:15,189
+Among the four hundred lines, two hundred
+and twenty-eight are different. The rule
+
+120
+00:07:15,189 --> 00:07:19,946
+allows three hundred and sixty different
+sentences, so more than a hundred correct
+
+121
+00:07:19,946 --> 00:07:23,659
+sentences never appear in the text. Keep
+that in mind for later.
+
+122
+00:07:24,809 --> 00:07:29,827
+Our tokens are characters, as in the first
+tokenizer of Unit 2. That keeps the
+
+123
+00:07:29,827 --> 00:07:34,846
+vocabulary tiny, and it makes the task
+harder in an interesting way: the model
+
+124
+00:07:34,846 --> 00:07:36,841
+must learn to spell every word.
+
+125
+00:07:37,291 --> 00:07:42,439
+The vocabulary has twenty-five characters:
+the letters we use, the space, the full
+
+126
+00:07:42,439 --> 00:07:43,883
+stop, and the new line.
+
+127
+00:07:44,333 --> 00:07:47,255
+The whole text becomes one long tensor of
+ids.
+
+128
+00:07:47,705 --> 00:07:52,375
+Then we split it. The first nine tenths
+are the training set. The last tenth is
+
+129
+00:07:52,375 --> 00:07:57,340
+the validation set, which the model never
+trains on. You know this idea from Machine
+
+130
+00:07:57,340 --> 00:08:02,069
+Learning Foundations. It is how we'll see
+whether the model has learned, or only
+
+131
+00:08:02,069 --> 00:08:02,660
+memorized.
+
+132
+00:08:03,110 --> 00:08:07,300
+Fifteen thousand characters for training,
+and about seventeen hundred for
+
+133
+00:08:07,300 --> 00:08:07,931
+validation.
+
+134
+00:08:08,381 --> 00:08:10,771
+And decode turns ids back into text.
+
+135
+00:08:11,921 --> 00:08:17,402
+In Unit 4, we gave the model every window
+of the text in every step. With a longer
+
+136
+00:08:17,402 --> 00:08:18,939
+text, that is too slow.
+
+137
+00:08:19,389 --> 00:08:24,389
+Instead, each step uses a mini-batch: a
+small random sample of windows. You met
+
+138
+00:08:24,389 --> 00:08:26,984
+mini-batches in the Deep Learning course.
+
+139
+00:08:27,434 --> 00:08:31,039
+We pick thirty-two random starting points
+in the training text.
+
+140
+00:08:31,489 --> 00:08:34,967
+From each, we cut a window of T tokens.
+That is the input.
+
+141
+00:08:35,417 --> 00:08:40,258
+And the same window, moved along by one,
+is the target. Thirty-two windows of
+
+142
+00:08:40,258 --> 00:08:45,350
+forty-eight tokens give more than fifteen
+hundred predictions to learn from, in a
+
+143
+00:08:45,350 --> 00:08:46,105
+single step.
+
+144
+00:08:47,255 --> 00:08:50,945
+Let's work through an example. We'll write
+the function that makes a batch.
+
+145
+00:08:51,395 --> 00:08:55,951
+Then we'll draw a small batch of four
+windows of eight characters, and read one
+
+146
+00:08:55,951 --> 00:08:57,219
+input with its target.
+
+147
+00:08:58,369 --> 00:09:03,738
+The helper, windows, takes a list of
+starting points, idx. For each one, it
+
+148
+00:09:03,738 --> 00:09:05,132
+cuts T tokens for x.
+
+149
+00:09:05,582 --> 00:09:08,910
+And the T tokens that begin one place
+later, for y.
+
+150
+00:09:09,360 --> 00:09:12,240
+Stack turns the list of windows into one
+tensor.
+
+151
+00:09:12,690 --> 00:09:16,381
+get_batch draws B random starting points,
+and calls the helper.
+
+152
+00:09:16,831 --> 00:09:20,415
+A batch of four windows of eight: both
+tensors are four by eight.
+
+153
+00:09:20,865 --> 00:09:24,022
+The first input is the text: the king.
+Eight characters.
+
+154
+00:09:24,472 --> 00:09:29,546
+And its target is: h, e, space, king,
+space. The same text, moved along by one
+
+155
+00:09:29,546 --> 00:09:34,750
+character. For the first position, the
+model sees t, and must predict h. For the
+
+156
+00:09:34,750 --> 00:09:38,979
+last, it sees, the king, and must predict
+the space that follows.
+
+157
+00:09:40,129 --> 00:09:41,110
+Step by step.
+
+158
+00:09:41,560 --> 00:09:45,595
+The text: almost seventeen thousand
+characters, and a vocabulary of
+
+159
+00:09:45,595 --> 00:09:46,317
+twenty-five.
+
+160
+00:09:46,767 --> 00:09:49,882
+Nine tenths for training, one tenth for
+validation.
+
+161
+00:09:50,332 --> 00:09:52,785
+A batch: B random windows of T tokens.
+
+162
+00:09:53,235 --> 00:09:55,817
+And the targets are the inputs, shifted by
+one.
+
+163
+00:09:56,967 --> 00:10:00,295
+The result: text goes in, and batches of
+ids come out.
+
+164
+00:10:00,745 --> 00:10:05,383
+A tip. Keep the validation text out of
+training completely. It is your honest
+
+165
+00:10:05,383 --> 00:10:05,865
+measure.
+
+166
+00:10:06,315 --> 00:10:10,880
+Another tip. Random windows start
+anywhere, even in the middle of a word.
+
+167
+00:10:10,880 --> 00:10:14,507
+That is fine. The model learns to continue
+from any point.
+
+168
+00:10:15,657 --> 00:10:16,979
+Three mistakes to avoid.
+
+169
+00:10:17,429 --> 00:10:20,565
+First, drawing training batches from the
+validation set.
+
+170
+00:10:21,015 --> 00:10:26,592
+Second, targets that are not shifted by
+exactly one. Shifted by zero, the model
+
+171
+00:10:26,592 --> 00:10:30,615
+learns to copy. Shifted by two, it learns
+the wrong task.
+
+172
+00:10:31,065 --> 00:10:36,021
+Third, building the vocabulary from only a
+part of the text. A character that is
+
+173
+00:10:36,021 --> 00:10:38,127
+missing will cause an error later.
+
+174
+00:10:39,277 --> 00:10:40,066
+Your turn.
+
+175
+00:10:40,516 --> 00:10:45,400
+The training text has fifteen thousand,
+one hundred and forty-three tokens, and T
+
+176
+00:10:45,400 --> 00:10:49,561
+is forty-eight. How many different windows
+can get_batch choose from?
+
+177
+00:10:50,011 --> 00:10:50,950
+Pause and think.
+
+178
+00:10:51,400 --> 00:10:53,192
+Fifteen thousand and ninety-five.
+
+179
+00:10:53,642 --> 00:10:58,122
+One for each starting point that leaves
+room for a full window and its target.
+
+180
+00:10:59,272 --> 00:11:00,659
+Lesson 3. Training.
+
+181
+00:11:01,109 --> 00:11:06,173
+The training loop is the one you have used
+since the Deep Learning course. We add one
+
+182
+00:11:06,173 --> 00:11:10,879
+thing: a careful measurement of the loss,
+on text the model has not trained on.
+
+183
+00:11:12,029 --> 00:11:13,992
+Each step of training does four things.
+
+184
+00:11:14,442 --> 00:11:16,682
+Draw a random batch from the training
+text.
+
+185
+00:11:17,132 --> 00:11:21,228
+Run the model, and compute the
+cross-entropy loss over every position.
+
+186
+00:11:21,678 --> 00:11:26,644
+Backpropagate, and let the optimizer
+adjust the weights. We use AdamW, the
+
+187
+00:11:26,644 --> 00:11:29,955
+version of Adam that is standard for
+transformers.
+
+188
+00:11:30,405 --> 00:11:34,975
+And every few hundred steps, we stop to
+measure: the loss on the training text,
+
+189
+00:11:34,975 --> 00:11:39,661
+and the loss on the validation text. If
+the two stay close, the model is learning
+
+190
+00:11:39,661 --> 00:11:43,942
+the patterns of the language. If the
+training loss keeps falling while the
+
+191
+00:11:43,942 --> 00:11:46,256
+validation loss rises, it is memorizing.
+
+192
+00:11:47,406 --> 00:11:51,374
+The function estimate measures the loss of
+a model on a piece of text.
+
+193
+00:11:51,824 --> 00:11:56,583
+no_grad tells PyTorch that we're only
+measuring, not training, so it can skip
+
+194
+00:11:56,583 --> 00:11:58,437
+the bookkeeping for gradients.
+
+195
+00:11:58,887 --> 00:12:03,821
+It cuts the text into windows that sit
+side by side, with no randomness. So the
+
+196
+00:12:03,821 --> 00:12:08,381
+measurement is the same every time, and
+two measurements can be compared.
+
+197
+00:12:08,831 --> 00:12:12,009
+Then it runs the model on all of them, and
+returns the loss.
+
+198
+00:12:12,459 --> 00:12:17,398
+The loss of a single training batch jumps
+around from step to step. This number is
+
+199
+00:12:17,398 --> 00:12:18,241
+much steadier.
+
+200
+00:12:19,391 --> 00:12:21,332
+And here is fit, the training function.
+
+201
+00:12:21,782 --> 00:12:27,243
+The optimizer: AdamW, with a learning
+rate of zero point zero zero three.
+
+202
+00:12:27,693 --> 00:12:30,381
+In each step: draw a batch of thirty-two
+windows.
+
+203
+00:12:30,831 --> 00:12:32,495
+Compute the scores, and the loss.
+
+204
+00:12:32,945 --> 00:12:35,527
+Clear the gradients, backpropagate, and
+update.
+
+205
+00:12:35,977 --> 00:12:40,044
+And every five hundred steps, print the
+step, the training loss, and the
+
+206
+00:12:40,044 --> 00:12:40,947
+validation loss.
+
+207
+00:12:42,097 --> 00:12:46,880
+Let's work through an example. We'll train
+our GPT for two thousand five hundred
+
+208
+00:12:46,880 --> 00:12:47,239
+steps.
+
+209
+00:12:47,689 --> 00:12:51,616
+We'll read the training loss and the
+validation loss, and save the trained
+
+210
+00:12:51,616 --> 00:12:52,041
+weights.
+
+211
+00:12:53,191 --> 00:12:57,848
+Create the model, and train it. On an
+ordinary laptop, without a graphics card,
+
+212
+00:12:57,848 --> 00:12:59,676
+this takes well under a minute.
+
+213
+00:13:00,126 --> 00:13:04,731
+Before training, both losses are about
+three point three. Pure guessing among
+
+214
+00:13:04,731 --> 00:13:07,721
+twenty-five characters would give three
+point two.
+
+215
+00:13:08,171 --> 00:13:13,194
+After five hundred steps, the loss has
+dropped to about zero point two three. The
+
+216
+00:13:13,194 --> 00:13:15,488
+model has learned to spell the words.
+
+217
+00:13:15,938 --> 00:13:20,505
+Then progress is slow. The last part of
+the loss is the hard part: the hidden
+
+218
+00:13:20,505 --> 00:13:20,802
+rule.
+
+219
+00:13:21,252 --> 00:13:26,547
+At the end, the training loss is zero
+point two zero, and the validation loss is
+
+220
+00:13:26,547 --> 00:13:31,577
+zero point two one. They are close
+together, so the model is not memorizing.
+
+221
+00:13:32,027 --> 00:13:36,841
+Save the weights to a file, as you learned
+in the Deep Learning course. Now we can
+
+222
+00:13:36,841 --> 00:13:40,774
+load the trained model whenever we need
+it, without training again.
+
+223
+00:13:41,924 --> 00:13:46,660
+Is zero point two one a good loss? We can
+work out the best possible value.
+
+224
+00:13:47,110 --> 00:13:51,822
+Much of this text is predictable. Once a
+word has begun, the rest of its letters
+
+225
+00:13:51,822 --> 00:13:52,529
+are certain.
+
+226
+00:13:52,979 --> 00:13:58,291
+The real choices are few: which character,
+which verb, which thing, and in or near.
+
+227
+00:13:58,291 --> 00:14:01,491
+Three hundred and sixty possible sentences
+in all.
+
+228
+00:14:01,941 --> 00:14:07,377
+A perfect model would be unsure only at
+those choices. Spread over the forty or so
+
+229
+00:14:07,377 --> 00:14:12,415
+characters of a sentence, that comes to a
+loss of about zero point one four.
+
+230
+00:14:12,865 --> 00:14:16,871
+So our model is close to the limit, but
+not at it. It has learned nearly
+
+231
+00:14:16,871 --> 00:14:19,820
+everything. We'll see what is missing when
+it writes.
+
+232
+00:14:20,970 --> 00:14:21,951
+Step by step.
+
+233
+00:14:22,401 --> 00:14:24,279
+Guessing: a loss of three point two.
+
+234
+00:14:24,729 --> 00:14:26,649
+Before training: three point three.
+
+235
+00:14:27,099 --> 00:14:30,043
+After five hundred steps: zero point two
+three.
+
+236
+00:14:30,493 --> 00:14:35,816
+After two thousand five hundred steps:
+zero point two zero on the training text,
+
+237
+00:14:35,816 --> 00:14:38,877
+and zero point two one on the validation
+text.
+
+238
+00:14:39,327 --> 00:14:42,420
+And the best possible: about zero point
+one four.
+
+239
+00:14:43,570 --> 00:14:49,251
+The result: a loss of zero point two zero,
+and zero point two one, with no sign of
+
+240
+00:14:49,251 --> 00:14:50,013
+memorizing.
+
+241
+00:14:50,463 --> 00:14:55,213
+A tip. Always watch both losses. The
+training loss alone can't tell you whether
+
+242
+00:14:55,213 --> 00:14:58,100
+the model has learned the language, or the
+text.
+
+243
+00:14:58,550 --> 00:15:03,333
+Another tip. Save the weights after
+training. Training is the expensive part.
+
+244
+00:15:03,333 --> 00:15:04,886
+Using the model is cheap.
+
+245
+00:15:06,036 --> 00:15:07,359
+Three mistakes to avoid.
+
+246
+00:15:07,809 --> 00:15:12,054
+First, judging progress by the loss of a
+single batch. It is too noisy.
+
+247
+00:15:12,504 --> 00:15:14,957
+Second, measuring only on the training
+text.
+
+248
+00:15:15,407 --> 00:15:20,389
+Third, stopping at the first slow stretch.
+Here, the model learned spelling in a few
+
+249
+00:15:20,389 --> 00:15:23,770
+hundred steps, and needed two thousand
+more for the rule.
+
+250
+00:15:24,920 --> 00:15:25,709
+Your turn.
+
+251
+00:15:26,159 --> 00:15:31,553
+After training, the training loss is zero
+point zero five, and the validation loss
+
+252
+00:15:31,553 --> 00:15:34,053
+is zero point nine. What has happened?
+
+253
+00:15:34,503 --> 00:15:35,441
+Pause and think.
+
+254
+00:15:35,891 --> 00:15:38,174
+The model has memorized its training text.
+
+255
+00:15:38,624 --> 00:15:43,448
+It does poorly on text that it hasn't
+seen. That is overfitting, and it calls
+
+256
+00:15:43,448 --> 00:15:45,579
+for more data, or a smaller model.
+
+257
+00:15:46,729 --> 00:15:48,734
+Lesson 4. Letting the model write.
+
+258
+00:15:49,184 --> 00:15:54,522
+Now the moment we've been working toward.
+Our GPT will write text of its own, one
+
+259
+00:15:54,522 --> 00:15:55,840
+character at a time.
+
+260
+00:15:56,990 --> 00:16:00,275
+Writing is the loop from Unit 1, and it
+has not changed.
+
+261
+00:16:00,725 --> 00:16:02,496
+Give the model the text so far.
+
+262
+00:16:02,946 --> 00:16:06,935
+Take the scores of the last position, and
+turn them into probabilities.
+
+263
+00:16:07,385 --> 00:16:08,857
+Draw one token from them.
+
+264
+00:16:09,307 --> 00:16:14,413
+Add it to the text, and go around again. A
+model that writes like this, feeding on
+
+265
+00:16:14,413 --> 00:16:16,966
+its own output, is called autoregressive.
+
+266
+00:16:18,116 --> 00:16:23,158
+Here is generate. Start is the text to
+begin with, and n is the number of tokens
+
+267
+00:16:23,158 --> 00:16:23,599
+to add.
+
+268
+00:16:24,049 --> 00:16:27,739
+Turn the start into a batch that holds one
+sequence of ids.
+
+269
+00:16:28,189 --> 00:16:33,453
+In each round, give the model the last T
+tokens. That is all it can look at. If the
+
+270
+00:16:33,453 --> 00:16:37,448
+text is longer than the context, the
+oldest tokens are dropped.
+
+271
+00:16:37,898 --> 00:16:39,775
+Take the scores of the last position.
+
+272
+00:16:40,225 --> 00:16:42,039
+Softmax, and draw one token.
+
+273
+00:16:42,489 --> 00:16:44,579
+Cat joins it to the end of the sequence.
+
+274
+00:16:45,029 --> 00:16:47,376
+And at the end, decode the ids into text.
+
+275
+00:16:48,526 --> 00:16:53,285
+First, a model that has not been trained.
+Start with the word, the, and ask for
+
+276
+00:16:53,285 --> 00:16:54,670
+thirty more characters.
+
+277
+00:16:55,120 --> 00:16:57,872
+Nonsense. Random letters, with no words at
+all.
+
+278
+00:16:58,322 --> 00:17:01,735
+Now load the trained weights, and ask
+again, for more characters.
+
+279
+00:17:02,185 --> 00:17:07,234
+Real sentences. The dog sees a red ball in
+the garden. A bird finds a toy boat near
+
+280
+00:17:07,234 --> 00:17:11,857
+the forest. Every word is spelled
+correctly, and look at the places: the dog
+
+281
+00:17:11,857 --> 00:17:17,028
+is in the garden, and the bird is near the
+forest. The model has picked up the hidden
+
+282
+00:17:17,028 --> 00:17:17,332
+rule.
+
+283
+00:17:17,782 --> 00:17:22,500
+The third line shows a slip. It wrote fog,
+instead of fox, and after that wrong
+
+284
+00:17:22,500 --> 00:17:26,978
+letter it lost its way for a few
+characters, before it recovered. Keep this
+
+285
+00:17:26,978 --> 00:17:31,696
+line in mind. The last sentence is simply
+cut off, because we asked for a fixed
+
+286
+00:17:31,696 --> 00:17:32,950
+number of characters.
+
+287
+00:17:34,100 --> 00:17:38,473
+Let's work through an example. We'll let
+the model write two thousand characters.
+
+288
+00:17:38,923 --> 00:17:43,233
+Then we'll count its sentences. How many
+are correct? And how many are new:
+
+289
+00:17:43,233 --> 00:17:45,302
+correct, but never seen in the text?
+
+290
+00:17:46,452 --> 00:17:50,864
+First, build the set of all correct
+sentences: every character, verb and
+
+291
+00:17:50,864 --> 00:17:55,583
+thing, with in or near, and the right
+place. Three hundred and sixty of them.
+
+292
+00:17:56,033 --> 00:17:59,830
+Let the model write two thousand
+characters, starting from a new line.
+
+293
+00:18:00,280 --> 00:18:04,385
+Split the result into lines, and drop the
+first and the last, which may be
+
+294
+00:18:04,385 --> 00:18:04,995
+incomplete.
+
+295
+00:18:05,445 --> 00:18:07,237
+It wrote forty-seven sentences.
+
+296
+00:18:07,687 --> 00:18:10,524
+Thirty-eight of them are correct: about
+four out of five.
+
+297
+00:18:10,974 --> 00:18:15,410
+And fifteen are correct and new. They
+follow every rule, with the right place
+
+298
+00:18:15,410 --> 00:18:20,192
+for the character, and they never appeared
+in the text. The model didn't copy them.
+
+299
+00:18:20,192 --> 00:18:21,171
+It composed them.
+
+300
+00:18:22,321 --> 00:18:25,095
+Why are some sentences wrong? There are
+two reasons.
+
+301
+00:18:25,545 --> 00:18:30,617
+The first is the model. Its loss is not at
+the limit, so now and then it gives a real
+
+302
+00:18:30,617 --> 00:18:33,481
+chance to a wrong letter, or to the wrong
+place.
+
+303
+00:18:33,931 --> 00:18:38,836
+The second is the way we choose. We draw
+at random from the probabilities. So even
+
+304
+00:18:38,836 --> 00:18:43,741
+a letter with a chance of one in a hundred
+is picked, one time in a hundred. And a
+
+305
+00:18:43,741 --> 00:18:46,133
+sentence has more than forty characters.
+
+306
+00:18:46,583 --> 00:18:51,527
+One unlucky draw is enough to spoil a
+sentence, because the model then has to
+
+307
+00:18:51,527 --> 00:18:53,453
+continue from its own mistake.
+
+308
+00:18:53,903 --> 00:18:58,936
+This second problem has a cure. We can
+change how the next token is chosen. That
+
+309
+00:18:58,936 --> 00:19:01,327
+is the whole subject of the next unit.
+
+310
+00:19:02,477 --> 00:19:03,458
+Step by step.
+
+311
+00:19:03,908 --> 00:19:05,380
+Forty-seven sentences.
+
+312
+00:19:05,830 --> 00:19:08,027
+Thirty-eight are correct, about four in
+five.
+
+313
+00:19:08,477 --> 00:19:09,736
+Fifteen of those are new.
+
+314
+00:19:10,186 --> 00:19:13,685
+And nine contain a mistake: a wrong
+letter, or the wrong place.
+
+315
+00:19:14,835 --> 00:19:19,480
+The result: thirty-eight of forty-seven
+sentences are correct, and fifteen of them
+
+316
+00:19:19,480 --> 00:19:19,933
+are new.
+
+317
+00:19:20,383 --> 00:19:25,204
+A tip. A sentence that is correct, and was
+never in the training text, shows that the
+
+318
+00:19:25,204 --> 00:19:27,530
+model learned the pattern, not the lines.
+
+319
+00:19:27,980 --> 00:19:33,390
+Another tip. Read many samples, not one. A
+single lucky or unlucky sample tells you
+
+320
+00:19:33,390 --> 00:19:33,847
+little.
+
+321
+00:19:34,997 --> 00:19:36,319
+Three mistakes to avoid.
+
+322
+00:19:36,769 --> 00:19:41,953
+First, feeding the model more than T
+tokens. Always cut the text to the last T.
+
+323
+00:19:42,403 --> 00:19:47,177
+Second, using the scores of the wrong
+position. The next token comes from the
+
+324
+00:19:47,177 --> 00:19:48,355
+last position only.
+
+325
+00:19:48,805 --> 00:19:51,280
+Third, judging a model by a single sample.
+
+326
+00:19:52,430 --> 00:19:53,219
+Your turn.
+
+327
+00:19:53,669 --> 00:19:58,747
+The context is forty-eight tokens. The
+model has already written two hundred. How
+
+328
+00:19:58,747 --> 00:20:01,819
+many of them does it look at, for the next
+token?
+
+329
+00:20:02,269 --> 00:20:03,207
+Pause and think.
+
+330
+00:20:03,657 --> 00:20:04,767
+The last forty-eight.
+
+331
+00:20:05,217 --> 00:20:10,264
+Everything older is out of sight. That is
+why the context length matters so much, as
+
+332
+00:20:10,264 --> 00:20:11,105
+we'll see now.
+
+333
+00:20:12,255 --> 00:20:14,388
+Lesson 5. Growing a GPT.
+
+334
+00:20:14,838 --> 00:20:20,031
+Our model has two blocks and a context of
+forty-eight characters. What happens when
+
+335
+00:20:20,031 --> 00:20:25,161
+those numbers change? Let's test one of
+them, and then look at the path to a model
+
+336
+00:20:25,161 --> 00:20:25,974
+of real size.
+
+337
+00:20:27,124 --> 00:20:32,150
+Let's work through an example, as an
+experiment. We'll train the same GPT, with
+
+338
+00:20:32,150 --> 00:20:34,377
+a context of only eight characters.
+
+339
+00:20:34,827 --> 00:20:38,454
+Then we'll compare its loss, and its
+sentences, with our first model.
+
+340
+00:20:39,604 --> 00:20:44,651
+Create the model again, with one change: T
+is eight instead of forty-eight. Train it
+
+341
+00:20:44,651 --> 00:20:48,436
+for the same two thousand five hundred
+steps, without printing.
+
+342
+00:20:48,886 --> 00:20:54,372
+Its validation loss is zero point four
+two: twice as high as the zero point two
+
+343
+00:20:54,372 --> 00:20:55,969
+one of our first model.
+
+344
+00:20:56,419 --> 00:20:59,384
+Now count its sentences, in exactly the
+same way.
+
+345
+00:20:59,834 --> 00:21:04,961
+It wrote forty-nine sentences, and only
+fourteen are correct. The first model had
+
+346
+00:21:04,961 --> 00:21:07,557
+thirty-eight correct, out of forty-seven.
+
+347
+00:21:08,007 --> 00:21:09,969
+What goes wrong? Let's read some of them.
+
+348
+00:21:11,119 --> 00:21:12,805
+Here are five of its sentences.
+
+349
+00:21:13,255 --> 00:21:18,077
+The fox paints a green door in the market.
+The spelling is perfect. But the fox
+
+350
+00:21:18,077 --> 00:21:19,420
+belongs to the forest.
+
+351
+00:21:19,870 --> 00:21:25,092
+The dog, near the garden: correct. The
+fox, near the market: wrong. The fox, near
+
+352
+00:21:25,092 --> 00:21:28,638
+the forest: correct. My sister, near the
+forest: wrong.
+
+353
+00:21:29,088 --> 00:21:33,883
+The place is a guess. With three places to
+choose from, it is right about one time in
+
+354
+00:21:33,883 --> 00:21:38,283
+three. And you can see why. When this
+model reaches the end of a sentence, the
+
+355
+00:21:38,283 --> 00:21:43,021
+character at its start is forty characters
+back, and it can only see eight. The rule
+
+356
+00:21:43,021 --> 00:21:44,149
+is outside its view.
+
+357
+00:21:45,299 --> 00:21:46,281
+Step by step.
+
+358
+00:21:46,731 --> 00:21:51,339
+The validation loss: zero point two one,
+against zero point four two.
+
+359
+00:21:51,789 --> 00:21:55,930
+Correct sentences: thirty-eight of
+forty-seven, against fourteen of
+
+360
+00:21:55,930 --> 00:21:56,610
+forty-nine.
+
+361
+00:21:57,060 --> 00:22:02,372
+Same blocks, same training, same text. The
+only difference is how far the model can
+
+362
+00:22:02,372 --> 00:22:02,628
+see.
+
+363
+00:22:03,778 --> 00:22:07,981
+So how do we get from our model to a large
+one? Every number grows.
+
+364
+00:22:08,431 --> 00:22:13,824
+Tokens: we used twenty-five characters.
+Real models use a vocabulary of tens of
+
+365
+00:22:13,824 --> 00:22:19,012
+thousands of word pieces, from a tokenizer
+like the one you built in Unit 2.
+
+366
+00:22:19,462 --> 00:22:24,415
+Size: we have two blocks and vectors of
+thirty-two numbers. Large models have
+
+367
+00:22:24,415 --> 00:22:27,889
+dozens of blocks, and vectors of thousands
+of numbers.
+
+368
+00:22:28,339 --> 00:22:32,264
+Context: forty-eight characters, against
+many thousands of tokens.
+
+369
+00:22:32,714 --> 00:22:35,039
+Weights: twenty-eight thousand, against
+billions.
+
+370
+00:22:35,489 --> 00:22:39,688
+Data: seventeen thousand characters,
+against a large part of the public
+
+371
+00:22:39,688 --> 00:22:41,463
+internet, and books, and code.
+
+372
+00:22:41,913 --> 00:22:47,065
+And the training takes weeks on thousands
+of specialized chips, instead of a minute
+
+373
+00:22:47,065 --> 00:22:52,217
+on a laptop. But the class you wrote today
+is, in its essentials, the same program.
+
+374
+00:22:53,367 --> 00:22:59,105
+A few more ingredients appear in real GPT
+code. None of them changes the idea.
+
+375
+00:22:59,555 --> 00:23:03,630
+Dropout, which you know from the Deep
+Learning course, to reduce overfitting.
+
+376
+00:23:04,080 --> 00:23:07,643
+A learning rate that warms up at the
+start, and then slowly falls.
+
+377
+00:23:08,093 --> 00:23:12,838
+Attention for all the heads computed in
+one step, instead of in a loop, to make it
+
+378
+00:23:12,838 --> 00:23:13,127
+fast.
+
+379
+00:23:13,577 --> 00:23:18,121
+And graphics cards, which do the matrix
+multiplications many times faster.
+
+380
+00:23:18,571 --> 00:23:23,205
+When you read the code of a real model,
+look for the parts you know: embeddings,
+
+381
+00:23:23,205 --> 00:23:27,318
+blocks, a final normalization, an output
+layer. They will all be there.
+
+382
+00:23:28,468 --> 00:23:32,713
+The result: with a context of eight, the
+model spells well, and breaks the rule.
+
+383
+00:23:33,163 --> 00:23:38,278
+A tip. The context limits what a model can
+learn. A rule that reaches further back
+
+384
+00:23:38,278 --> 00:23:40,523
+than the context is invisible to it.
+
+385
+00:23:40,973 --> 00:23:45,549
+Another tip. When you experiment, change
+one number at a time, and keep everything
+
+386
+00:23:45,549 --> 00:23:48,675
+else the same. Then you know what caused
+the difference.
+
+387
+00:23:49,825 --> 00:23:51,147
+Three mistakes to avoid.
+
+388
+00:23:51,597 --> 00:23:56,041
+First, comparing two models that were
+trained in different ways, and blaming the
+
+389
+00:23:56,041 --> 00:23:57,485
+result on the wrong cause.
+
+390
+00:23:57,935 --> 00:24:03,272
+Second, expecting size alone to make up
+for too little data. A large model on a
+
+391
+00:24:03,272 --> 00:24:05,637
+small text will simply memorize it.
+
+392
+00:24:06,087 --> 00:24:11,500
+Third, thinking that a large model is a
+different idea. It is this idea, at a much
+
+393
+00:24:11,500 --> 00:24:12,359
+larger scale.
+
+394
+00:24:13,509 --> 00:24:14,298
+Your turn.
+
+395
+00:24:14,748 --> 00:24:20,395
+A text has a rule that links each sentence
+to the sentence before it. Sentences are
+
+396
+00:24:20,395 --> 00:24:24,817
+about forty-five tokens long. Is a context
+of forty-eight enough?
+
+397
+00:24:25,267 --> 00:24:26,206
+Pause and think.
+
+398
+00:24:26,656 --> 00:24:27,253
+No.
+
+399
+00:24:27,703 --> 00:24:32,761
+To use the rule, the model has to see the
+previous sentence as well as the current
+
+400
+00:24:32,761 --> 00:24:35,661
+one. It needs a context of about ninety
+tokens.
+
+401
+00:24:36,811 --> 00:24:38,581
+Now let's put Unit 5 together.
+
+402
+00:24:39,031 --> 00:24:43,959
+Here is the complete GPT program, from the
+text to the writing, in four parts.
+
+403
+00:24:45,109 --> 00:24:46,133
+Here is the plan.
+
+404
+00:24:46,583 --> 00:24:49,293
+The data: text, tokens, the split, and
+batches.
+
+405
+00:24:49,743 --> 00:24:53,945
+The model: the head and the block from
+Unit 4, and the GPT class.
+
+406
+00:24:54,395 --> 00:24:55,953
+Training, with the two losses.
+
+407
+00:24:56,403 --> 00:24:57,256
+And writing.
+
+408
+00:24:58,406 --> 00:25:02,353
+Part one: the data. The text itself is the
+one from lesson 2.
+
+409
+00:25:02,803 --> 00:25:07,709
+Characters become ids, and the ids are
+split into training and validation.
+
+410
+00:25:08,159 --> 00:25:10,079
+Windows cuts inputs and targets.
+
+411
+00:25:10,529 --> 00:25:12,876
+And get_batch picks random starting
+points.
+
+412
+00:25:14,026 --> 00:25:18,165
+Part two: the model. The head and the
+block are the classes from Unit 4.
+
+413
+00:25:18,615 --> 00:25:23,863
+The GPT adds the embeddings, the stack of
+blocks, the final normalization, and the
+
+414
+00:25:23,863 --> 00:25:24,695
+output layer.
+
+415
+00:25:25,145 --> 00:25:27,427
+And its forward pass runs them in that
+order.
+
+416
+00:25:28,577 --> 00:25:33,686
+Part three: training. Fit and estimate are
+the functions from lesson 3. Create the
+
+417
+00:25:33,686 --> 00:25:34,060
+model.
+
+418
+00:25:34,510 --> 00:25:35,257
+Train it.
+
+419
+00:25:35,707 --> 00:25:40,832
+And save it. The losses are the ones we
+saw before: zero point two zero for
+
+420
+00:25:40,832 --> 00:25:44,112
+training, and zero point two one for
+validation.
+
+421
+00:25:45,262 --> 00:25:50,289
+Part four: writing. With generate, from
+lesson 4, we start two sentences, and let
+
+422
+00:25:50,289 --> 00:25:54,819
+the model finish each one. We keep only
+the first line of what it writes.
+
+423
+00:25:55,269 --> 00:25:57,659
+My sister likes a toy boat near the
+market.
+
+424
+00:25:58,109 --> 00:26:03,375
+A bird sees a toy boat in the forest. Two
+sentences, started by us and finished by
+
+425
+00:26:03,375 --> 00:26:08,770
+the model, each with the right place. That
+is a complete GPT, in about a hundred and
+
+426
+00:26:08,770 --> 00:26:10,247
+twenty lines of Python.
+
+427
+00:26:11,397 --> 00:26:13,467
+Let's collect the unit in four lines.
+
+428
+00:26:13,917 --> 00:26:19,089
+A GPT is embeddings, a stack of
+transformer blocks, a final normalization,
+
+429
+00:26:19,089 --> 00:26:20,487
+and an output layer.
+
+430
+00:26:20,937 --> 00:26:25,604
+It is trained on random windows of text,
+to predict the next token at every
+
+431
+00:26:25,604 --> 00:26:26,164
+position.
+
+432
+00:26:26,614 --> 00:26:31,363
+The validation loss tells you whether it
+has learned the language, or memorized the
+
+433
+00:26:31,363 --> 00:26:31,649
+text.
+
+434
+00:26:32,099 --> 00:26:35,661
+And it writes by predicting one token,
+adding it, and repeating.
+
+435
+00:26:36,811 --> 00:26:37,963
+One last question.
+
+436
+00:26:38,413 --> 00:26:43,243
+Your GPT writes correct words, but the
+places at the end of its sentences are
+
+437
+00:26:43,243 --> 00:26:46,755
+random. Which of its five numbers would
+you raise first?
+
+438
+00:26:47,205 --> 00:26:48,143
+Pause and think.
+
+439
+00:26:48,593 --> 00:26:49,724
+The context length.
+
+440
+00:26:50,174 --> 00:26:54,563
+The words are right, so the model has
+learned what is near. The link to the
+
+441
+00:26:54,563 --> 00:26:59,070
+start of the sentence is missing, and that
+is a matter of how far it can see.
+
+442
+00:27:00,220 --> 00:27:04,956
+That's Unit 5. You've built a complete
+GPT, trained it, and read what it wrote.
+
+443
+00:27:05,406 --> 00:27:08,286
+If this helped, subscribe to Sigma AI
+Academy.
+
+444
+00:27:08,736 --> 00:27:13,681
+Next, Unit 6: generating text. You'll
+learn temperature, top k and top p, the
+
+445
+00:27:13,681 --> 00:27:18,882
+settings that decide how a model chooses
+its next token, and you'll make your GPT
+
+446
+00:27:18,882 --> 00:27:21,387
+write better without training it again.
+
