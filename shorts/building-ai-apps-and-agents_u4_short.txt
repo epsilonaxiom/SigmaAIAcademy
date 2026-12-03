@@ -1,0 +1,4 @@
+Title: Turn AI Output into Python Data with json.loads #shorts
+Related video: https://youtu.be/zQ7PV2gSamU
+Description: Turn AI Output into Python Data with json.loads. Watch the full lesson, with worked examples and code: Get Clean JSON from AI: Structured Output and Pydantic | AI Apps and Agents Unit 4 https://youtu.be/zQ7PV2gSamU
+#shorts #aiagents #python #sigmaaiacademy

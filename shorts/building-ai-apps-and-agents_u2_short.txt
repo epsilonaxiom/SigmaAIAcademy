@@ -1,0 +1,4 @@
+Title: Why Chatbots Forget Without History #shorts
+Related video: https://youtu.be/WFK_HR62P4M
+Description: Why Chatbots Forget Without History. Watch the full lesson, with worked examples and code: Build a Chatbot in Python: Conversations and System Prompts | AI Apps and Agents Unit 2 https://youtu.be/WFK_HR62P4M
+#shorts #aiagents #python #sigmaaiacademy

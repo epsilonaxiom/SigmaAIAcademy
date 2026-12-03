@@ -1,0 +1,4 @@
+Title: Why RAG Beats Pasting All Your Documents #shorts
+Related video: https://youtu.be/vqV3lZ6w4aM
+Description: Why RAG Beats Pasting All Your Documents. Watch the full lesson, with worked examples and code: Chat with Your Own Documents: Retrieval (RAG) in Python | AI Apps and Agents Unit 6 https://youtu.be/vqV3lZ6w4aM
+#shorts #aiagents #python #sigmaaiacademy

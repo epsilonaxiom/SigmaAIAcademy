@@ -1,0 +1,4 @@
+Title: How AI Tool Use Works: The Cycle #shorts
+Related video: https://youtu.be/vdyAjY3NkFM
+Description: How AI Tool Use Works: The Cycle. Watch the full lesson, with worked examples and code: Let AI Call Your Python Functions: Tool Use Explained | AI Apps and Agents Unit 5 https://youtu.be/vdyAjY3NkFM
+#shorts #aiagents #python #sigmaaiacademy

@@ -653,7 +653,9 @@
   "src": "/tmp/ai/apps_src/unit-1",
   "course": "AI Apps and Agents",
   "hook": "HOW AI APPS|WORK",
-  "title": "How an AI App Talks to the Model"
+  "title": "How an AI App Talks to the Model",
+  "a": 60.37,
+  "b": 115.29
  },
  {
   "folder": "building-ai-apps-and-agents",
@@ -665,7 +667,9 @@
   "src": "/tmp/ai/apps_src/unit-2",
   "course": "AI Apps and Agents",
   "hook": "AI HAS NO|MEMORY?",
-  "title": "Why Chatbots Forget Without History"
+  "title": "Why Chatbots Forget Without History",
+  "a": 122.48,
+  "b": 180.27
  },
  {
   "folder": "building-ai-apps-and-agents",
@@ -677,7 +681,9 @@
   "src": "/tmp/ai/apps_src/unit-3",
   "course": "AI Apps and Agents",
   "hook": "PROMPT|CHECKLIST",
-  "title": "A Prompt Checklist That Works"
+  "title": "A Prompt Checklist That Works",
+  "a": 88.09,
+  "b": 136.27
  },
  {
   "folder": "building-ai-apps-and-agents",
@@ -689,7 +695,9 @@
   "src": "/tmp/ai/apps_src/unit-4",
   "course": "AI Apps and Agents",
   "hook": "AI TEXT TO|PYTHON DATA",
-  "title": "Turn AI Output into Python Data with json.loads"
+  "title": "Turn AI Output into Python Data with json.loads",
+  "a": 104.49,
+  "b": 149.11
  },
  {
   "folder": "building-ai-apps-and-agents",
@@ -701,7 +709,9 @@
   "src": "/tmp/ai/apps_src/unit-5",
   "course": "AI Apps and Agents",
   "hook": "THE TOOL|USE CYCLE",
-  "title": "How AI Tool Use Works: The Cycle"
+  "title": "How AI Tool Use Works: The Cycle",
+  "a": 88.88,
+  "b": 135.72
  },
  {
   "folder": "building-ai-apps-and-agents",
@@ -713,7 +723,9 @@
   "src": "/tmp/ai/apps_src/unit-6",
   "course": "AI Apps and Agents",
   "hook": "WHY NOT PASTE|EVERYTHING?",
-  "title": "Why RAG Beats Pasting All Your Documents"
+  "title": "Why RAG Beats Pasting All Your Documents",
+  "a": 91.01,
+  "b": 139.86
  },
  {
   "folder": "building-ai-apps-and-agents",
@@ -725,7 +737,9 @@
   "src": "/tmp/ai/apps_src/unit-7",
   "course": "AI Apps and Agents",
   "hook": "PARTS OF AN|AI AGENT",
-  "title": "The Parts of an AI Agent"
+  "title": "The Parts of an AI Agent",
+  "a": 91.27,
+  "b": 148.63
  },
  {
   "folder": "building-ai-apps-and-agents",

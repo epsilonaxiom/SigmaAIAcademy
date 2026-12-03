@@ -1,0 +1,4 @@
+Title: How an AI App Talks to the Model #shorts
+Related video: https://youtu.be/S9nS-vvOZLg
+Description: How an AI App Talks to the Model. Watch the full lesson, with worked examples and code: Build Your First AI App in Python with the Claude API | AI Apps and Agents Unit 1 https://youtu.be/S9nS-vvOZLg
+#shorts #aiagents #python #sigmaaiacademy

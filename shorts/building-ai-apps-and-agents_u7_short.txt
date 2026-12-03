@@ -1,0 +1,4 @@
+Title: The Parts of an AI Agent #shorts
+Related video: https://youtu.be/XI3RMXrPERo
+Description: The Parts of an AI Agent. Watch the full lesson, with worked examples and code: Build Your First AI Agent: The Agent Loop in Python | AI Apps and Agents Unit 7 https://youtu.be/XI3RMXrPERo
+#shorts #aiagents #python #sigmaaiacademy
