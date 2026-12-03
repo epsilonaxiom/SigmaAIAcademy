@@ -5,65 +5,65 @@ Previous: Generative AI, Unit 1: What Is Generative AI?
 Next: Generative AI, Unit 3: Variational Autoencoders: Sampling New Images
 
 0:00 What you'll build
-0:30 Introduction
-0:55 Lesson 1: Compress and rebuild
-1:32 Why copy an image?
-2:11 PCA and autoencoders
-2:52 Where autoencoders are used
-3:42 The data, from 0 to 1
-4:14 Worked example: the PCA baseline
-4:28 PCA: squeeze and rebuild
-5:03 Step by step
-5:24 Result and tips
-5:47 Your turn
-6:06 Lesson 2: Build an autoencoder
-6:49 The make function
-7:24 Following the shapes
-7:46 Two PyTorch details
-8:16 Worked example: count the weights
-9:01 Check in code
-9:17 Result and tips
-9:40 Your turn
-9:54 Lesson 3: Train it
-10:04 The training loop
-10:31 The train function
-10:56 Training, step by step
-11:23 Why the whole set?
-11:52 The error function
-12:08 Worked example: beat the baseline
-12:45 Step by step
-13:11 Real and rebuilt
-13:29 Result and tips
-13:54 Common mistakes
-14:14 Your turn
-14:35 Lesson 4: How big is the code?
-15:13 Try four code sizes
-15:41 Seeing the code size
-15:57 Worked example: choose a code size with a rule
-16:10 PCA at every size
-16:27 Step by step
-17:07 Result and tips
-17:29 Your turn
-17:45 Lesson 5: New images from codes
-18:23 Walk from a 3 to an 8
-18:45 The walk
-19:05 Random codes
-19:34 Draw random codes
-19:55 Ten random digits
-20:09 Worked example: how real are random codes?
-20:19 Judge the random digits
-20:48 Islands and sea
-21:19 What confidence misses
-21:47 Step by step
-22:15 Your turn
-22:33 Putting it all together: the complete program
-22:44 The plan
-22:59 Part 1: data
-23:14 Part 2: build and train
-23:29 Part 3: test against PCA
-23:52 Part 4: generate and judge
-24:14 The unit in one table
-24:44 Your turn
+0:31 Introduction
+0:59 Lesson 1: Compress and rebuild
+1:37 Why copy an image?
+2:16 PCA and autoencoders
+2:57 Where autoencoders are used
+3:48 The data, from 0 to 1
+4:19 Worked example: the PCA baseline
+4:34 PCA: squeeze and rebuild
+5:09 Step by step
+5:30 Result and tips
+5:54 Your turn
+6:13 Lesson 2: Build an autoencoder
+6:56 The make function
+7:31 Following the shapes
+7:54 Two PyTorch details
+8:26 Worked example: count the weights
+9:11 Check in code
+9:27 Result and tips
+9:50 Your turn
+10:05 Lesson 3: Train it
+10:15 The training loop
+10:42 The train function
+11:07 Training, step by step
+11:34 Why the whole set?
+12:04 The error function
+12:20 Worked example: beat the baseline
+12:57 Step by step
+13:24 Real and rebuilt
+13:41 Result and tips
+14:08 Common mistakes
+14:27 Your turn
+14:49 Lesson 4: How big is the code?
+15:26 Try four code sizes
+15:55 Seeing the code size
+16:11 Worked example: choose a code size with a rule
+16:25 PCA at every size
+16:42 Step by step
+17:22 Result and tips
+17:44 Your turn
+18:00 Lesson 5: New images from codes
+18:39 Walk from a 3 to an 8
+19:02 The walk
+19:22 Random codes
+19:50 Draw random codes
+20:11 Ten random digits
+20:26 Worked example: how real are random codes?
+20:37 Judge the random digits
+21:05 Islands and sea
+21:37 What confidence misses
+22:05 Step by step
+22:33 Your turn
+22:51 Putting it all together: the complete program
+23:02 The plan
+23:18 Part 1: data
+23:32 Part 2: build and train
+23:48 Part 3: test against PCA
+24:11 Part 4: generate and judge
+24:34 The unit in one table
+25:04 Your turn
 
 Generative AI: Images, Audio and Video, the complete course (8 units):
 • Unit 1: What Is Generative AI?

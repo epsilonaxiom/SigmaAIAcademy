@@ -18,1787 +18,1787 @@ numbers. Cleaner shapes, much closer to
 real handwriting.
 
 5
-00:00:18,031 --> 00:00:22,842
+00:00:18,031 --> 00:00:22,855
 The change that makes the difference is
 small: a few lines of code, and one new
 
 6
-00:00:22,842 --> 00:00:27,897
+00:00:22,855 --> 00:00:27,924
 term in the loss. It's the idea behind the
 variational autoencoder, one of the most
 
 7
-00:00:27,897 --> 00:00:32,891
+00:00:27,924 --> 00:00:32,932
 important generators ever invented, and it
 still sits inside many of today's image
 
 8
-00:00:32,891 --> 00:00:33,561
+00:00:32,932 --> 00:00:33,604
 generators.
 
 9
-00:00:34,011 --> 00:00:34,993
+00:00:34,054 --> 00:00:35,035
 Let's build it.
 
 10
-00:00:36,143 --> 00:00:38,191
+00:00:36,185 --> 00:00:38,233
 Welcome to Sigma AI Academy.
 
 11
-00:00:38,641 --> 00:00:44,379
+00:00:38,683 --> 00:00:44,422
 This is Generative AI, Unit 3: variational
 autoencoders, sampling new images.
 
 12
-00:00:44,829 --> 00:00:47,133
+00:00:44,872 --> 00:00:47,197
 First, the idea: from points to clouds.
 
 13
-00:00:47,583 --> 00:00:50,933
-Then building a variational autoencoder in
-PyTorch.
+00:00:47,647 --> 00:00:51,167
+Then you'll build a variational
+autoencoder in PyTorch.
 
 14
-00:00:51,383 --> 00:00:52,769
-Its loss, with two parts.
+00:00:51,617 --> 00:00:54,028
+Next comes its loss, which has two parts.
 
 15
-00:00:53,219 --> 00:00:55,289
-Sampling new digits, and measuring them.
+00:00:54,478 --> 00:00:57,207
+Then you'll sample new digits, and measure
+them.
 
 16
-00:00:55,739 --> 00:00:58,085
-And the balance between the two parts of
-the loss.
+00:00:57,657 --> 00:01:00,942
+And finally, the balance between the two
+parts of the loss.
 
 17
-00:00:58,535 --> 00:01:02,482
+00:01:01,392 --> 00:01:05,508
 After each lesson, we work through an
 example together, step by step.
 
 18
-00:01:03,632 --> 00:01:05,701
+00:01:06,659 --> 00:01:08,729
 Lesson 1. From points to clouds.
 
 19
-00:01:06,151 --> 00:01:11,320
+00:01:09,179 --> 00:01:14,346
 A variational autoencoder, or VAE, changes
 what the encoder outputs, and what the
 
 20
-00:01:11,320 --> 00:01:13,298
+00:01:14,346 --> 00:01:16,325
 codes are trained to look like.
 
 21
-00:01:14,448 --> 00:01:16,368
+00:01:17,475 --> 00:01:19,501
 Remember the problem from Unit 2.
 
 22
-00:01:16,818 --> 00:01:21,993
+00:01:19,952 --> 00:01:25,126
 The codes of real digits formed scattered
 islands. Nothing in the training kept them
 
 23
-00:01:21,993 --> 00:01:22,301
+00:01:25,126 --> 00:01:25,435
 tidy.
 
 24
-00:01:22,751 --> 00:01:27,756
+00:01:25,885 --> 00:01:30,941
 So when we drew random codes, many landed
 in the empty sea between islands, and the
 
 25
-00:01:27,756 --> 00:01:29,023
+00:01:30,941 --> 00:01:32,220
 decoder drew smudges.
 
 26
-00:01:29,473 --> 00:01:34,693
+00:01:32,671 --> 00:01:37,891
 To sample freely, we need two things. The
 codes must fill one known region, with no
 
 27
-00:01:34,693 --> 00:01:39,158
+00:01:37,891 --> 00:01:42,356
 gaps. And every point in that region must
 decode to something sensible.
 
 28
-00:01:40,308 --> 00:01:42,164
+00:01:43,506 --> 00:01:45,362
 The VAE makes two changes.
 
 29
-00:01:42,614 --> 00:01:47,836
+00:01:45,812 --> 00:01:51,034
 First, the encoder no longer gives one
 point. It gives a small cloud: a mean, the
 
 30
-00:01:47,836 --> 00:01:52,736
+00:01:51,034 --> 00:01:55,934
 centre of the cloud, and a spread, how
 wide it is. The code is then drawn at
 
 31
-00:01:52,736 --> 00:01:54,219
+00:01:55,934 --> 00:01:57,416
 random from that cloud.
 
 32
-00:01:54,669 --> 00:01:59,711
+00:01:57,867 --> 00:02:02,909
 So during training, the decoder sees many
 nearby codes for each image, and learns
 
 33
-00:01:59,711 --> 00:02:04,504
+00:02:02,909 --> 00:02:07,702
 that the whole neighbourhood means that
 digit. No more single points with sea
 
 34
-00:02:04,504 --> 00:02:05,251
+00:02:07,702 --> 00:02:08,448
 around them.
 
 35
-00:02:05,701 --> 00:02:10,638
+00:02:08,898 --> 00:02:13,844
 Second, a new part of the loss pulls every
 cloud towards one standard bell curve,
 
 36
-00:02:10,638 --> 00:02:15,392
+00:02:13,844 --> 00:02:18,606
 centred at zero with a spread of one. Then
 all the clouds overlap in one known
 
 37
-00:02:15,392 --> 00:02:18,501
+00:02:18,606 --> 00:02:21,719
 region, and that's exactly where we'll
 sample from.
 
 38
-00:02:19,651 --> 00:02:21,464
+00:02:22,869 --> 00:02:24,704
 Here's the VAE from end to end.
 
 39
-00:02:21,914 --> 00:02:23,407
+00:02:25,154 --> 00:02:26,819
 The encoder reads the image,
 
 40
-00:02:23,857 --> 00:02:26,759
+00:02:27,268 --> 00:02:30,469
 and outputs a mean and a spread for each
 code number.
 
 41
-00:02:27,209 --> 00:02:29,449
+00:02:30,919 --> 00:02:33,329
 A code is drawn at random from that cloud.
 
 42
-00:02:29,899 --> 00:02:32,309
+00:02:33,779 --> 00:02:36,381
 The decoder rebuilds the image from that
 code.
 
 43
-00:02:32,759 --> 00:02:37,671
+00:02:36,832 --> 00:02:41,743
 And after training, we skip the encoder
 entirely: draw a code from the standard
 
 44
-00:02:37,671 --> 00:02:40,717
+00:02:41,743 --> 00:02:44,788
 bell curve, and decode it into a brand-new
 image.
 
 45
-00:02:41,867 --> 00:02:44,811
+00:02:45,939 --> 00:02:49,053
 There's one technical snag, and it has a
 famous fix.
 
 46
-00:02:45,261 --> 00:02:50,107
+00:02:49,504 --> 00:02:54,349
 Training needs gradients to flow back
 through every step. But you can't take the
 
 47
-00:02:50,107 --> 00:02:51,682
+00:02:54,349 --> 00:02:55,924
 gradient of a random draw.
 
 48
-00:02:52,132 --> 00:02:56,662
+00:02:56,375 --> 00:03:00,940
 The fix is called the reparameterization
 trick. Instead of drawing the code
 
 49
-00:02:56,662 --> 00:03:01,433
+00:03:00,940 --> 00:03:05,748
 directly from the cloud, draw a plain
 random number, epsilon, from the standard
 
 50
-00:03:01,433 --> 00:03:06,084
+00:03:05,748 --> 00:03:10,433
 bell curve. Then compute the code as the
 mean, plus the spread times epsilon.
 
 51
-00:03:06,534 --> 00:03:11,423
+00:03:10,883 --> 00:03:15,773
 The randomness now sits off to the side,
 in epsilon. The mean and the spread are
 
 52
-00:03:11,423 --> 00:03:16,006
+00:03:15,773 --> 00:03:20,356
 ordinary numbers in a formula, so the
 gradients flow straight through them.
 
 53
-00:03:17,156 --> 00:03:21,561
+00:03:21,505 --> 00:03:25,925
 Let's work through an example. One code
 number, with a mean of one, and a
 
 54
-00:03:21,561 --> 00:03:23,129
+00:03:25,925 --> 00:03:27,500
 log-variance of minus two.
 
 55
-00:03:23,579 --> 00:03:28,733
+00:03:27,951 --> 00:03:33,103
 Why log-variance? Because a network can
 output any number, positive or negative,
 
 56
-00:03:28,733 --> 00:03:33,371
+00:03:33,103 --> 00:03:37,743
 but a spread must be positive. Storing its
 logarithm takes care of that.
 
 57
-00:03:34,521 --> 00:03:36,740
+00:03:38,892 --> 00:03:41,303
 The mean and the log-variance, as tensors.
 
 58
-00:03:37,190 --> 00:03:41,712
+00:03:41,752 --> 00:03:46,476
 The spread: e to the power of half the
 log-variance. Half, because the variance
 
 59
-00:03:41,712 --> 00:03:42,971
+00:03:46,476 --> 00:03:47,791
 is the spread squared.
 
 60
-00:03:43,421 --> 00:03:47,261
+00:03:48,240 --> 00:03:52,123
 Fix a seed, and draw three epsilons from
 the standard bell curve.
 
 61
-00:03:47,711 --> 00:03:50,805
+00:03:52,572 --> 00:03:55,794
 Then the codes: the mean plus the spread
 times epsilon.
 
 62
-00:03:51,255 --> 00:03:52,215
+00:03:56,244 --> 00:03:57,226
 Print the spread.
 
 63
-00:03:52,665 --> 00:03:55,139
+00:03:57,675 --> 00:04:00,150
 Zero point three seven. A narrow cloud.
 
 64
-00:03:55,589 --> 00:03:56,699
+00:04:00,600 --> 00:04:01,773
 And the three codes.
 
 65
-00:03:57,149 --> 00:04:01,903
+00:04:02,224 --> 00:04:07,191
 All close to one, the mean, each a little
 different. That's one image, giving three
 
 66
-00:04:01,903 --> 00:04:03,335
+00:04:07,191 --> 00:04:08,688
 slightly different codes.
 
 67
-00:04:04,485 --> 00:04:05,467
+00:04:09,838 --> 00:04:10,819
 Step by step.
 
 68
-00:04:05,917 --> 00:04:11,290
+00:04:11,268 --> 00:04:16,642
 The log-variance is minus two, so the
 variance is e to the minus two, about zero
 
 69
-00:04:11,290 --> 00:04:12,701
+00:04:16,642 --> 00:04:18,053
 point one three five.
 
 70
-00:04:13,151 --> 00:04:17,972
+00:04:18,502 --> 00:04:23,389
 The spread is the square root of that: e
 to the minus one, zero point three seven.
 
 71
-00:04:18,422 --> 00:04:23,837
+00:04:23,839 --> 00:04:29,253
 The three epsilons came out as about one
 point five four, minus zero point two
 
 72
-00:04:23,837 --> 00:04:26,337
+00:04:29,253 --> 00:04:31,752
 nine, and minus two point one eight.
 
 73
-00:04:26,787 --> 00:04:32,238
+00:04:32,202 --> 00:04:37,654
 Times zero point three seven, plus one:
 one point five seven, zero point eight
 
 74
-00:04:32,238 --> 00:04:38,179
+00:04:37,654 --> 00:04:43,596
 nine, and zero point two. The last epsilon
 was unusually far out, so that code landed
 
 75
-00:04:38,179 --> 00:04:39,437
+00:04:43,596 --> 00:04:44,853
 far from the mean.
 
 76
-00:04:40,587 --> 00:04:45,170
+00:04:46,004 --> 00:04:50,760
 The result: a spread of zero point three
 seven, and three codes scattered around
 
 77
-00:04:45,170 --> 00:04:45,686
+00:04:50,760 --> 00:04:51,294
 the mean.
 
 78
-00:04:46,136 --> 00:04:51,437
+00:04:51,745 --> 00:04:57,044
 A tip. Networks output the log-variance,
 never the spread directly. Any number is a
 
 79
-00:04:51,437 --> 00:04:56,035
+00:04:57,044 --> 00:05:01,642
 valid log-variance, and the exponential
 turns it into a positive spread.
 
 80
-00:04:56,485 --> 00:05:00,990
+00:05:02,092 --> 00:05:06,849
 And remember where the randomness lives:
 only in epsilon. That's what makes the
 
 81
-00:05:00,990 --> 00:05:02,245
+00:05:06,849 --> 00:05:08,173
 whole thing trainable.
 
 82
-00:05:03,395 --> 00:05:04,184
+00:05:09,322 --> 00:05:10,113
 Your turn.
 
 83
-00:05:04,634 --> 00:05:09,261
+00:05:10,562 --> 00:05:15,190
 A cloud has a mean of zero and a
 log-variance of zero. What is its spread,
 
 84
-00:05:09,261 --> 00:05:11,887
+00:05:15,190 --> 00:05:17,815
 and where have you seen this cloud before?
 
 85
-00:05:12,337 --> 00:05:13,276
+00:05:18,265 --> 00:05:19,204
 Pause and think.
 
 86
-00:05:13,726 --> 00:05:15,966
+00:05:19,654 --> 00:05:22,043
 The spread is e to the zero, which is one.
 
 87
-00:05:16,416 --> 00:05:21,219
+00:05:22,493 --> 00:05:27,296
 It's the standard bell curve itself:
 exactly the target that the VAE pulls
 
 88
-00:05:21,219 --> 00:05:22,517
+00:05:27,296 --> 00:05:28,594
 every cloud towards.
 
 89
-00:05:23,667 --> 00:05:25,758
+00:05:29,745 --> 00:05:31,942
 Here's an everyday picture of the idea.
 
 90
-00:05:26,208 --> 00:05:31,668
+00:05:32,392 --> 00:05:37,851
 Imagine a library where every book has an
 exact shelf position. Ask for a position
 
 91
-00:05:31,668 --> 00:05:36,661
+00:05:37,851 --> 00:05:42,846
 between two books, and you find an empty
 gap. That's the plain autoencoder.
 
 92
-00:05:37,111 --> 00:05:42,076
+00:05:43,296 --> 00:05:48,325
 Now imagine every book is described by a
 small area of the shelves instead, and the
 
 93
-00:05:42,076 --> 00:05:46,802
+00:05:48,325 --> 00:05:53,111
 librarian is told to keep all the areas
 packed into one aisle. Any spot in that
 
 94
-00:05:46,802 --> 00:05:51,408
+00:05:53,111 --> 00:05:57,775
 aisle is close to some book, and in
 between two books you find something that
 
 95
-00:05:51,408 --> 00:05:52,066
+00:05:57,775 --> 00:05:58,442
 mixes them.
 
 96
-00:05:52,516 --> 00:05:57,432
+00:05:58,892 --> 00:06:03,861
 That aisle is the standard bell curve. The
 areas are the clouds. And packing them
 
 97
-00:05:57,432 --> 00:06:00,345
+00:06:03,861 --> 00:06:06,806
 together is the job of the new term in the
 loss.
 
 98
-00:06:01,495 --> 00:06:03,181
+00:06:07,957 --> 00:06:09,642
 Lesson 2. Build a VAE.
 
 99
-00:06:03,631 --> 00:06:08,860
+00:06:10,092 --> 00:06:15,322
 In PyTorch, a VAE is a small class: a
 shared body, two heads for the mean and
 
 100
-00:06:08,860 --> 00:06:11,033
+00:06:15,322 --> 00:06:17,495
 the log-variance, and a decoder.
 
 101
-00:06:12,183 --> 00:06:16,691
+00:06:18,644 --> 00:06:23,329
 Here's the class. It's an nn.Module,
 like the networks in the Deep Learning
 
 102
-00:06:16,691 --> 00:06:17,090
+00:06:23,329 --> 00:06:23,743
 course.
 
 103
-00:06:17,540 --> 00:06:22,570
+00:06:24,193 --> 00:06:29,224
 The body: a linear layer from sixty-four
 to thirty-two, and a ReLU. Both heads
 
 104
-00:06:22,570 --> 00:06:23,151
+00:06:29,224 --> 00:06:29,805
 share it.
 
 105
-00:06:23,601 --> 00:06:28,724
+00:06:30,255 --> 00:06:35,377
 Two heads on top of the body. One gives
 the mean of each code number, the other
 
 106
-00:06:28,724 --> 00:06:31,771
+00:06:35,377 --> 00:06:38,424
 gives its log-variance. Each outputs k
 numbers.
 
 107
-00:06:32,221 --> 00:06:37,512
+00:06:38,875 --> 00:06:44,166
 And the decoder, exactly as in Unit 2: k
 to thirty-two, ReLU, thirty-two to
 
 108
-00:06:37,512 --> 00:06:39,347
+00:06:44,166 --> 00:06:46,000
 sixty-four, and a sigmoid.
 
 109
-00:06:40,497 --> 00:06:42,331
+00:06:47,150 --> 00:06:49,027
 The forward pass. Run the body.
 
 110
-00:06:42,781 --> 00:06:45,533
+00:06:49,477 --> 00:06:52,421
 Get the mean and the log-variance from the
 two heads.
 
 111
-00:06:45,983 --> 00:06:47,903
+00:06:52,871 --> 00:06:54,876
 Turn the log-variance into a spread,
 
 112
-00:06:48,353 --> 00:06:53,640
+00:06:55,327 --> 00:07:00,613
 and use the reparameterization trick: the
 mean, plus the spread times random numbers
 
 113
-00:06:53,640 --> 00:06:55,969
-of the same shape. That's randn_like.
+00:07:00,613 --> 00:07:02,942
+of the same shape. That's randn like.
 
 114
-00:06:56,419 --> 00:07:01,019
+00:07:03,392 --> 00:07:08,067
 Return the rebuilt image, and also the
 mean and log-variance, because the loss
 
 115
-00:07:01,019 --> 00:07:01,667
+00:07:08,067 --> 00:07:08,726
 needs them.
 
 116
-00:07:02,817 --> 00:07:06,252
+00:07:09,877 --> 00:07:13,310
 Why two heads on one body, and not two
 separate encoders?
 
 117
-00:07:06,702 --> 00:07:11,538
+00:07:13,761 --> 00:07:18,695
 The mean and the spread describe the same
 image. Reading the image once, and then
 
 118
-00:07:11,538 --> 00:07:16,195
+00:07:18,695 --> 00:07:23,447
 making two small predictions, is cheaper
 and shares what the body has learned.
 
 119
-00:07:16,645 --> 00:07:21,687
+00:07:23,897 --> 00:07:28,938
 And the decoder is no different from Unit
 2. All the new ideas sit in the encoder
 
 120
-00:07:21,687 --> 00:07:22,683
+00:07:28,938 --> 00:07:29,934
 and in the loss.
 
 121
-00:07:23,133 --> 00:07:28,206
+00:07:30,383 --> 00:07:35,457
 That's a pattern worth remembering. A new
 kind of model is often an old one with a
 
 122
-00:07:28,206 --> 00:07:29,319
+00:07:35,457 --> 00:07:36,571
 few lines changed.
 
 123
-00:07:30,469 --> 00:07:34,523
+00:07:37,721 --> 00:07:42,094
 Worked example. Let's check the shapes,
 and see the randomness for ourselves.
 
 124
-00:07:34,973 --> 00:07:38,002
+00:07:42,543 --> 00:07:45,764
 We'll push the same five images through
 the network, twice.
 
 125
-00:07:39,152 --> 00:07:44,067
+00:07:46,915 --> 00:07:51,830
 Make a VAE with a code of eight. Fix the
 seed first, so the starting weights are
 
 126
-00:07:44,067 --> 00:07:45,296
+00:07:51,830 --> 00:07:53,058
 the same every time.
 
 127
-00:07:45,746 --> 00:07:50,533
+00:07:53,509 --> 00:07:58,336
 Run five images through it, and print the
 shapes of the rebuilt images and of the
 
 128
-00:07:50,533 --> 00:07:50,887
+00:07:58,336 --> 00:07:58,693
 means.
 
 129
-00:07:51,337 --> 00:07:56,095
+00:07:59,142 --> 00:08:03,901
 Five rebuilt images of sixty-four pixels,
 and five means of eight numbers.
 
 130
-00:07:56,545 --> 00:07:59,254
+00:08:04,350 --> 00:08:07,060
 Now run the same five images a second
 time.
 
 131
-00:07:59,704 --> 00:08:02,925
+00:08:07,510 --> 00:08:10,901
 Are the means the same? And are the
 rebuilt images the same?
 
 132
-00:08:03,375 --> 00:08:09,097
+00:08:11,351 --> 00:08:17,073
 The means are identical: the encoder is an
 ordinary function. But the rebuilt images
 
 133
-00:08:09,097 --> 00:08:12,911
+00:08:17,073 --> 00:08:20,887
 differ, because a fresh random code is
 drawn every time.
 
 134
-00:08:14,061 --> 00:08:15,043
+00:08:22,038 --> 00:08:23,019
 Step by step.
 
 135
-00:08:15,493 --> 00:08:18,351
+00:08:23,469 --> 00:08:26,328
 The input: five images of sixty-four
 pixels.
 
 136
-00:08:18,801 --> 00:08:22,748
+00:08:26,777 --> 00:08:30,724
 The means: five rows of eight numbers, one
 cloud centre per image.
 
 137
-00:08:23,198 --> 00:08:25,331
+00:08:31,174 --> 00:08:33,414
 Two runs give exactly the same means.
 
 138
-00:08:25,781 --> 00:08:30,411
+00:08:33,865 --> 00:08:38,707
 But different rebuilt images, because each
 run draws a new code from each cloud.
 
 139
-00:08:31,561 --> 00:08:35,634
+00:08:39,856 --> 00:08:44,262
 The result: the shapes are right, the
 means are fixed, and the outputs are
 
 140
-00:08:35,634 --> 00:08:36,019
+00:08:44,262 --> 00:08:44,678
 random.
 
 141
-00:08:36,469 --> 00:08:41,316
+00:08:45,129 --> 00:08:50,067
 A tip. Always push a few examples through
 a new network and check the shapes, before
 
 142
-00:08:41,316 --> 00:08:43,104
+00:08:50,067 --> 00:08:51,891
 you spend any time training it.
 
 143
-00:08:43,554 --> 00:08:48,408
+00:08:52,341 --> 00:08:57,319
 And when you just want the best rebuild of
 an image, without randomness, decode the
 
 144
-00:08:48,408 --> 00:08:51,917
+00:08:57,319 --> 00:09:00,917
 mean directly. We'll do exactly that when
 we measure errors.
 
 145
-00:08:53,067 --> 00:08:53,856
+00:09:02,067 --> 00:09:02,856
 Your turn.
 
 146
-00:08:54,306 --> 00:08:59,320
+00:09:03,307 --> 00:09:08,340
 During training, why is it useful that the
 same image gives slightly different codes
 
 147
-00:08:59,320 --> 00:08:59,917
+00:09:08,340 --> 00:09:08,939
 each time?
 
 148
-00:09:00,367 --> 00:09:01,305
+00:09:09,389 --> 00:09:10,327
 Pause and think.
 
 149
-00:09:01,755 --> 00:09:05,041
+00:09:10,776 --> 00:09:14,275
 The decoder sees a whole neighbourhood of
 codes for each image.
 
 150
-00:09:05,491 --> 00:09:10,075
+00:09:14,726 --> 00:09:19,510
 So it learns that the whole area means
 that digit, and the gaps between islands
 
 151
-00:09:10,075 --> 00:09:10,888
+00:09:19,510 --> 00:09:20,357
 get filled in.
 
 152
-00:09:12,038 --> 00:09:14,107
+00:09:21,508 --> 00:09:23,577
 Lesson 3. A loss with two parts.
 
 153
-00:09:14,557 --> 00:09:19,369
+00:09:24,026 --> 00:09:28,838
 The VAE's loss asks for two things at
 once, and the balance between them is what
 
 154
-00:09:19,369 --> 00:09:20,211
+00:09:28,838 --> 00:09:29,681
 makes it work.
 
 155
-00:09:21,361 --> 00:09:26,762
+00:09:30,831 --> 00:09:36,231
 Part one is the rebuild loss. As in Unit
 2, it compares the rebuilt image with the
 
 156
-00:09:26,762 --> 00:09:27,355
+00:09:36,231 --> 00:09:36,825
 real one.
 
 157
-00:09:27,805 --> 00:09:32,815
+00:09:37,275 --> 00:09:42,285
 This time we'll use binary cross-entropy,
 summed over the sixty-four pixels. It
 
 158
-00:09:32,815 --> 00:09:38,077
+00:09:42,285 --> 00:09:47,547
 treats each pixel as a probability of ink,
 and it punishes confident mistakes hard.
 
 159
-00:09:38,077 --> 00:09:41,501
+00:09:47,547 --> 00:09:50,971
 It's the usual choice for pixels between
 zero and one.
 
 160
-00:09:41,951 --> 00:09:47,712
+00:09:51,421 --> 00:09:57,182
 Part two is the KL divergence. It measures
 how far each cloud is from the standard
 
 161
-00:09:47,712 --> 00:09:53,614
+00:09:57,182 --> 00:10:03,084
 bell curve. A cloud at zero with a spread
 of one costs nothing. A cloud far away, or
 
 162
-00:09:53,614 --> 00:09:55,370
+00:10:03,084 --> 00:10:04,840
 very narrow, costs a lot.
 
 163
-00:09:55,820 --> 00:10:01,367
+00:10:05,289 --> 00:10:10,837
 The loss is the rebuild part plus beta
 times the KL part. For now, beta is one.
 
 164
-00:10:02,517 --> 00:10:04,735
+00:10:11,987 --> 00:10:14,375
 The two parts pull in opposite directions.
 
 165
-00:10:05,185 --> 00:10:10,621
+00:10:14,826 --> 00:10:20,261
 The rebuild part wants every image to have
 its own narrow, separate cloud, so it can
 
 166
-00:10:10,621 --> 00:10:14,828
+00:10:20,261 --> 00:10:24,469
 be rebuilt exactly. Left alone, that gives
 the islands of Unit 2.
 
 167
-00:10:15,278 --> 00:10:20,564
+00:10:24,919 --> 00:10:30,204
 The KL part wants every cloud to be the
 same standard bell curve. Left alone,
 
 168
-00:10:20,564 --> 00:10:25,987
+00:10:30,204 --> 00:10:35,627
 every image gets the same code, and the
 decoder can only draw one average blur.
 
 169
-00:10:26,437 --> 00:10:31,274
+00:10:36,077 --> 00:10:41,043
 Together they meet in the middle: clouds
 that are different enough to rebuild each
 
 170
-00:10:31,274 --> 00:10:34,459
+00:10:41,043 --> 00:10:44,313
 digit, and overlapping enough to fill one
 tidy region.
 
 171
-00:10:35,609 --> 00:10:40,365
+00:10:45,462 --> 00:10:50,219
 The code. The rebuild part: binary
 cross-entropy between the rebuilt and real
 
 172
-00:10:40,365 --> 00:10:43,886
+00:10:50,219 --> 00:10:53,740
 pixels, with no reduction, so we get one
 value per pixel.
 
 173
-00:10:44,336 --> 00:10:47,984
+00:10:54,190 --> 00:10:57,837
 Sum over the sixty-four pixels, and
 average over the images.
 
 174
-00:10:48,434 --> 00:10:53,721
+00:10:58,288 --> 00:11:03,575
 The KL part. For a bell-curve cloud, it
 has an exact formula: a half, times the
 
 175
-00:10:53,721 --> 00:10:58,205
+00:11:03,575 --> 00:11:08,058
 mean squared, plus the variance, minus
 one, minus the log-variance.
 
 176
-00:10:58,655 --> 00:11:02,132
+00:11:08,509 --> 00:11:12,135
 Again, sum over the code numbers and
 average over the images.
 
 177
-00:11:02,582 --> 00:11:06,273
+00:11:12,585 --> 00:11:16,510
 Return the total, and the two parts
 separately, so we can watch them.
 
 178
-00:11:07,423 --> 00:11:12,454
+00:11:17,661 --> 00:11:22,692
 Worked example. Let's get a feel for the
 KL part, by computing it for three single
 
 179
-00:11:12,454 --> 00:11:12,884
+00:11:22,692 --> 00:11:23,122
 clouds.
 
 180
-00:11:13,334 --> 00:11:17,686
+00:11:23,572 --> 00:11:28,115
 One sitting on the bell curve, one moved
 away from it, and one squeezed narrow.
 
 181
-00:11:18,836 --> 00:11:23,843
+00:11:29,266 --> 00:11:34,273
 Step by step, with the formula: a half,
 times the mean squared, plus e to the
 
 182
-00:11:23,843 --> 00:11:26,964
+00:11:34,273 --> 00:11:37,394
 log-variance, minus one, minus the
 log-variance.
 
 183
-00:11:27,414 --> 00:11:33,596
+00:11:37,844 --> 00:11:44,026
 Cloud one, mean zero, log-variance zero.
 Zero, plus one, minus one, minus zero, is
 
 184
-00:11:33,596 --> 00:11:36,310
+00:11:44,026 --> 00:11:46,740
 zero. No cost. It is the bell curve.
 
 185
-00:11:36,760 --> 00:11:42,728
+00:11:47,190 --> 00:11:53,158
 Cloud two, mean two. Four, plus one, minus
 one, minus zero, is four. Times a half: a
 
 186
-00:11:42,728 --> 00:11:44,931
+00:11:53,158 --> 00:11:55,361
 cost of two. Moving away costs.
 
 187
-00:11:45,381 --> 00:11:51,375
+00:11:55,811 --> 00:12:01,805
 Cloud three, log-variance minus two. Zero,
 plus zero point one three five, minus one,
 
 188
-00:11:51,375 --> 00:11:57,087
+00:12:01,805 --> 00:12:07,517
 plus two, is one point one three five.
 Times a half: about zero point five seven.
 
 189
-00:11:57,087 --> 00:11:58,991
+00:12:07,517 --> 00:12:09,421
 Squeezing narrow costs too.
 
 190
-00:12:00,141 --> 00:12:05,133
+00:12:10,571 --> 00:12:15,649
 Let's check with the code. Three clouds as
 tensors: the means, and the log-variances.
 
 191
-00:12:05,583 --> 00:12:08,229
+00:12:16,098 --> 00:12:18,744
 Apply the same formula, element by
 element.
 
 192
-00:12:08,679 --> 00:12:13,457
+00:12:19,193 --> 00:12:23,972
 Zero, two, and zero point five seven.
 Exactly our hand calculation.
 
 193
-00:12:14,607 --> 00:12:17,317
+00:12:25,123 --> 00:12:27,832
 Now training. Fix the seed, and make a
 VAE.
 
 194
-00:12:17,767 --> 00:12:22,652
+00:12:28,281 --> 00:12:33,167
 An Adam optimizer, with a learning rate of
 zero point zero zero five.
 
 195
-00:12:23,102 --> 00:12:26,217
+00:12:33,616 --> 00:12:36,881
 Each step: run all the training images
 through the VAE,
 
 196
-00:12:26,667 --> 00:12:28,501
+00:12:37,331 --> 00:12:39,315
 compute the loss with its two parts,
 
 197
-00:12:28,951 --> 00:12:33,506
+00:12:39,765 --> 00:12:44,319
 and the usual three lines: clear,
 backpropagate, step. One thousand steps
 
 198
-00:12:33,506 --> 00:12:34,754
+00:12:44,319 --> 00:12:45,567
 takes a few seconds.
 
 199
-00:12:35,904 --> 00:12:41,076
+00:12:46,718 --> 00:12:51,890
 Let's watch both parts as it learns. The
 same loop, printing the loss, the rebuild
 
 200
-00:12:41,076 --> 00:12:44,608
+00:12:51,890 --> 00:12:55,422
 part, and the KL part every two hundred
 and fifty steps.
 
 201
-00:12:45,058 --> 00:12:45,698
+00:12:55,872 --> 00:12:56,511
 Run it.
 
 202
-00:12:46,148 --> 00:12:51,138
+00:12:56,962 --> 00:13:01,952
 At the start, the rebuild part is about
 forty-five, and the KL part is almost
 
 203
-00:12:51,138 --> 00:12:56,516
+00:13:01,952 --> 00:13:07,329
 zero. The untrained encoder gives clouds
 near the bell curve, but useless rebuilds.
 
 204
-00:12:56,966 --> 00:13:02,229
+00:13:07,780 --> 00:13:13,043
 Then the rebuild part falls fast, to about
 twenty-one, while the KL part rises to
 
 205
-00:13:02,229 --> 00:13:06,907
+00:13:13,043 --> 00:13:17,721
 about three. The clouds move apart just
 enough to tell the digits apart.
 
 206
-00:13:07,357 --> 00:13:12,544
+00:13:18,171 --> 00:13:23,357
 That rise in the KL part isn't a failure.
 It's the price of rebuilding well, and the
 
 207
-00:13:12,544 --> 00:13:13,779
+00:13:23,357 --> 00:13:24,593
 loss keeps it small.
 
 208
-00:13:14,929 --> 00:13:20,162
+00:13:25,743 --> 00:13:30,976
 The result: the rebuild part falls from
 about forty-five, and the KL part settles
 
 209
-00:13:20,162 --> 00:13:21,777
+00:13:30,976 --> 00:13:32,591
 at a small, steady value.
 
 210
-00:13:22,227 --> 00:13:26,903
+00:13:33,040 --> 00:13:37,717
 A tip. Always print the two parts
 separately. The total alone can hide which
 
 211
-00:13:26,903 --> 00:13:28,072
+00:13:37,717 --> 00:13:38,885
 part is doing what.
 
 212
-00:13:28,522 --> 00:13:33,748
+00:13:39,335 --> 00:13:44,562
 And a KL part of exactly zero is a warning
 sign. It means the codes carry no
 
 213
-00:13:33,748 --> 00:13:37,461
+00:13:44,562 --> 00:13:48,275
 information at all. We'll see that happen
 in Lesson 5.
 
 214
-00:13:38,611 --> 00:13:39,400
+00:13:49,425 --> 00:13:50,213
 Your turn.
 
 215
-00:13:39,850 --> 00:13:44,927
+00:13:50,663 --> 00:13:55,740
 A cloud has a mean of one and a
 log-variance of zero. What is its KL cost?
 
 216
-00:13:45,377 --> 00:13:46,572
+00:13:56,191 --> 00:13:57,492
 Pause and work it out.
 
 217
-00:13:47,022 --> 00:13:49,987
+00:13:57,942 --> 00:14:00,908
 One, plus one, minus one, minus zero, is
 one.
 
 218
-00:13:50,437 --> 00:13:52,379
+00:14:01,357 --> 00:14:03,299
 Times a half: zero point five.
 
 219
-00:13:53,529 --> 00:13:55,577
+00:14:04,448 --> 00:14:06,497
 Lesson 4. Sampling new digits.
 
 220
-00:13:56,027 --> 00:14:00,856
+00:14:06,947 --> 00:14:11,965
 Now the payoff. We throw away the encoder,
 and draw codes straight from the standard
 
 221
-00:14:00,856 --> 00:14:01,488
+00:14:11,965 --> 00:14:12,622
 bell curve.
 
 222
-00:14:02,638 --> 00:14:06,926
+00:14:13,772 --> 00:14:18,060
 Sampling takes three lines. Fix a seed, so
 the samples are repeatable.
 
 223
-00:14:07,376 --> 00:14:09,381
+00:14:18,510 --> 00:14:20,643
 Find the code size from the mean head.
 
 224
-00:14:09,831 --> 00:14:14,874
+00:14:21,093 --> 00:14:26,135
 Then draw n codes from the standard bell
 curve with randn, and decode them. No
 
 225
-00:14:14,874 --> 00:14:18,301
+00:14:26,135 --> 00:14:29,563
 encoder, and no training images. Just
 random numbers.
 
 226
-00:14:19,451 --> 00:14:23,888
+00:14:30,713 --> 00:14:35,449
 To judge the samples fairly, we'll bring
 back two measures from the earlier units.
 
 227
-00:14:24,338 --> 00:14:29,382
+00:14:35,899 --> 00:14:40,942
 Confidence: how sure a judge, trained on
 real digits, is about each image. Does it
 
 228
-00:14:29,382 --> 00:14:30,674
+00:14:40,942 --> 00:14:42,235
 look like some digit?
 
 229
-00:14:31,124 --> 00:14:36,970
+00:14:42,684 --> 00:14:48,530
 Distance: how far each image is from the
 nearest real training digit. Too far means
 
 230
-00:14:36,970 --> 00:14:39,999
+00:14:48,530 --> 00:14:51,559
 unrealistic. Almost zero would mean a
 copy.
 
 231
-00:14:40,449 --> 00:14:45,815
+00:14:52,009 --> 00:14:57,374
 And we'll compare three things: real test
 digits, the plain autoencoder's random
 
 232
-00:14:45,815 --> 00:14:47,894
+00:14:57,374 --> 00:14:59,454
 codes from Unit 2, and our VAE.
 
 233
-00:14:49,044 --> 00:14:52,585
+00:15:00,605 --> 00:15:04,145
 The judge: logistic regression on the real
 training digits.
 
 234
-00:14:53,035 --> 00:14:56,427
+00:15:04,595 --> 00:15:08,328
 A nearest-neighbour search over the
 training digits, for the distance.
 
 235
-00:14:56,877 --> 00:15:01,379
+00:15:08,779 --> 00:15:13,280
 Confidence: the judge's largest
 probability, averaged over the images.
 
 236
-00:15:01,829 --> 00:15:05,349
+00:15:13,730 --> 00:15:17,485
 And distance: the average distance to the
 nearest training digit.
 
 237
-00:15:06,499 --> 00:15:11,597
+00:15:18,635 --> 00:15:23,734
 Worked example. Is the VAE really a better
 generator than the plain autoencoder?
 
 238
-00:15:12,047 --> 00:15:16,610
+00:15:24,183 --> 00:15:28,822
 One hundred samples from each, the same
 two measures, and real digits as the
 
 239
-00:15:16,610 --> 00:15:17,210
+00:15:28,822 --> 00:15:29,432
 reference.
 
 240
-00:15:18,360 --> 00:15:23,460
+00:15:30,582 --> 00:15:35,682
 Train the VAE, and draw one hundred
 samples. And one hundred from the plain
 
 241
-00:15:23,460 --> 00:15:27,064
+00:15:35,682 --> 00:15:39,285
 autoencoder of Unit 2, built exactly as in
 that unit.
 
 242
-00:15:27,514 --> 00:15:29,519
+00:15:39,736 --> 00:15:41,784
 Measure the real test digits first.
 
 243
-00:15:29,969 --> 00:15:35,234
+00:15:42,234 --> 00:15:47,498
 Confidence zero point nine, distance one
 point zero eight. That's what real looks
 
 244
-00:15:35,234 --> 00:15:35,559
+00:15:47,498 --> 00:15:47,823
 like.
 
 245
-00:15:36,009 --> 00:15:37,310
+00:15:48,273 --> 00:15:49,616
 The plain autoencoder.
 
 246
-00:15:37,760 --> 00:15:43,173
+00:15:50,067 --> 00:15:55,480
 The confidence we saw in Unit 2, and a
 distance of one point five: far from any
 
 247
-00:15:43,173 --> 00:15:45,845
+00:15:55,480 --> 00:15:58,153
 real digit. Its samples are out at sea.
 
 248
-00:15:46,295 --> 00:15:47,277
+00:15:58,603 --> 00:15:59,584
 And the VAE.
 
 249
-00:15:47,727 --> 00:15:53,024
+00:16:00,034 --> 00:16:05,332
 A little more confident, and a distance of
 one point one seven, close to the real
 
 250
-00:15:53,024 --> 00:15:56,687
+00:16:05,332 --> 00:16:08,994
 digits. Not copies, but close to where
 real digits live.
 
 251
-00:15:57,837 --> 00:15:58,818
+00:16:10,144 --> 00:16:11,125
 Step by step.
 
 252
-00:15:59,268 --> 00:16:04,324
+00:16:11,575 --> 00:16:16,630
 Real test digits: confidence zero point
 nine, distance one point zero eight.
 
 253
-00:16:04,774 --> 00:16:10,274
+00:16:17,081 --> 00:16:22,581
 The plain autoencoder from random codes:
 confidence zero point six five, and a
 
 254
-00:16:10,274 --> 00:16:14,011
+00:16:22,581 --> 00:16:26,318
 distance of one point five. Far from the
 real digits.
 
 255
-00:16:14,461 --> 00:16:19,815
+00:16:26,769 --> 00:16:32,122
 The VAE from the bell curve: confidence
 zero point six eight, a little higher, and
 
 256
-00:16:19,815 --> 00:16:22,035
+00:16:32,122 --> 00:16:34,341
 a distance of one point one seven.
 
 257
-00:16:22,485 --> 00:16:27,704
+00:16:34,792 --> 00:16:40,010
 The confidence gain is modest, but the
 distance tells the real story. The VAE's
 
 258
-00:16:27,704 --> 00:16:33,121
+00:16:40,010 --> 00:16:45,428
 digits sit in the same neighbourhood as
 the real ones, not out at sea. That's what
 
 259
-00:16:33,121 --> 00:16:34,773
+00:16:45,428 --> 00:16:47,079
 the tidy code space buys.
 
 260
-00:16:35,923 --> 00:16:41,364
+00:16:48,230 --> 00:16:53,671
 Here's a map of the code space itself. For
 this picture we trained a VAE with only
 
 261
-00:16:41,364 --> 00:16:44,947
+00:16:53,671 --> 00:16:57,254
 two code numbers, so the whole space is a
 flat square.
 
 262
-00:16:45,397 --> 00:16:50,113
+00:16:57,703 --> 00:17:02,442
 Each tile is the decoder's output for one
 point, from minus two to two in both
 
 263
-00:16:50,113 --> 00:16:54,828
+00:17:02,442 --> 00:17:07,180
 directions. There's no sea: every point
 draws a digit, and neighbouring points
 
 264
-00:16:54,828 --> 00:16:58,879
+00:17:07,180 --> 00:17:11,250
 draw similar digits, with smooth changes
 from one kind to the next.
 
 265
-00:17:00,029 --> 00:17:05,369
+00:17:12,400 --> 00:17:17,740
 The result: the VAE's random digits are a
 little more recognisable, and much closer
 
 266
-00:17:05,369 --> 00:17:08,136
+00:17:17,740 --> 00:17:20,506
 to real ones, than the plain
 autoencoder's.
 
 267
-00:17:08,586 --> 00:17:13,400
+00:17:20,956 --> 00:17:25,770
 A tip. Sample from exactly the bell curve
 that the KL part pulled the clouds
 
 268
-00:17:13,400 --> 00:17:16,821
+00:17:25,770 --> 00:17:29,191
 towards. That's the region the decoder was
 trained on.
 
 269
-00:17:17,271 --> 00:17:22,007
+00:17:29,641 --> 00:17:34,378
 And compare generators with the same
 measures, the same number of samples, and
 
 270
-00:17:22,007 --> 00:17:25,164
+00:17:34,378 --> 00:17:37,535
 fixed seeds. Otherwise the comparison
 means nothing.
 
 271
-00:17:26,314 --> 00:17:27,935
+00:17:38,684 --> 00:17:40,306
 Where are VAEs used today?
 
 272
-00:17:28,385 --> 00:17:33,305
+00:17:40,756 --> 00:17:45,675
 As generators on their own, for small
 images, molecules for new medicines, and
 
 273
-00:17:33,305 --> 00:17:38,476
+00:17:45,675 --> 00:17:50,846
 music. They train quickly and steadily,
 and their code space is smooth to explore.
 
 274
-00:17:38,926 --> 00:17:44,160
+00:17:51,296 --> 00:17:56,530
 Inside larger systems. Many of today's
 best image and video generators start with
 
 275
-00:17:44,160 --> 00:17:49,393
+00:17:56,530 --> 00:18:01,763
 a VAE, which squeezes each picture into a
 small grid of codes. All the generating
 
 276
-00:17:49,393 --> 00:17:54,691
+00:18:01,763 --> 00:18:07,062
 happens there, and the VAE's decoder turns
 the result back into pixels at the end.
 
 277
-00:17:55,141 --> 00:18:00,126
+00:18:07,512 --> 00:18:12,496
 And for finding what's unusual, as with
 plain autoencoders, but with a score that
 
 278
-00:18:00,126 --> 00:18:01,541
+00:18:12,496 --> 00:18:13,912
 comes from probability.
 
 279
-00:18:01,991 --> 00:18:06,993
+00:18:14,362 --> 00:18:19,364
 Their main weakness is the one you can see
 on screen: samples tend to be a little
 
 280
-00:18:06,993 --> 00:18:10,205
+00:18:19,364 --> 00:18:22,575
 soft. Fixing that is where diffusion
 models come in.
 
 281
-00:18:11,355 --> 00:18:12,144
+00:18:23,725 --> 00:18:24,514
 Your turn.
 
 282
-00:18:12,594 --> 00:18:17,047
+00:18:24,964 --> 00:18:29,683
 Why can we sample from the standard bell
 curve, without ever looking at the codes
 
 283
-00:18:17,047 --> 00:18:18,311
+00:18:29,683 --> 00:18:31,023
 of the training images?
 
 284
-00:18:18,761 --> 00:18:19,700
+00:18:31,473 --> 00:18:32,412
 Pause and think.
 
 285
-00:18:20,150 --> 00:18:24,715
+00:18:32,862 --> 00:18:37,448
 Because the KL part pulled every cloud
 onto that bell curve during training.
 
 286
-00:18:25,165 --> 00:18:29,453
+00:18:37,898 --> 00:18:42,272
 So we already know where the codes live.
 In Unit 2, we had to measure that.
 
 287
-00:18:30,603 --> 00:18:32,054
+00:18:43,422 --> 00:18:44,872
 Lesson 5. The balance.
 
 288
-00:18:32,504 --> 00:18:37,434
+00:18:45,322 --> 00:18:50,253
 The number beta, in front of the KL part,
 sets the balance of the tug of war. It
 
 289
-00:18:37,434 --> 00:18:38,605
+00:18:50,253 --> 00:18:51,424
 changes everything.
 
 290
-00:18:39,755 --> 00:18:40,929
+00:18:52,574 --> 00:18:53,747
 What does beta do?
 
 291
-00:18:41,379 --> 00:18:46,413
+00:18:54,197 --> 00:18:59,231
 With a small beta, the rebuild part wins.
 Sharp rebuilds, but the clouds drift
 
 292
-00:18:46,413 --> 00:18:49,059
+00:18:59,231 --> 00:19:01,877
 apart, and we drift back towards islands.
 
 293
-00:18:49,509 --> 00:18:54,821
+00:19:02,327 --> 00:19:07,639
 With a large beta, the KL part wins. The
 clouds all collapse onto the bell curve,
 
 294
-00:18:54,821 --> 00:19:00,133
+00:19:07,639 --> 00:19:12,951
 the codes carry no information, and the
 decoder can only draw one blurry average.
 
 295
-00:19:00,583 --> 00:19:06,036
+00:19:13,401 --> 00:19:18,854
 Beta equal to one is the classic VAE. But
 it's a choice, and like the code size in
 
 296
-00:19:06,036 --> 00:19:07,964
+00:19:18,854 --> 00:19:20,782
 Unit 2, we should measure it.
 
 297
-00:19:09,114 --> 00:19:14,149
+00:19:21,932 --> 00:19:26,988
 Worked example. Let's try three values of
 beta, and measure both sides of the trade.
 
 298
-00:19:14,599 --> 00:19:19,889
+00:19:27,438 --> 00:19:32,729
 The rebuild error on test images, and the
 confidence and distance of random samples.
 
 299
-00:19:21,039 --> 00:19:22,917
+00:19:33,879 --> 00:19:35,906
 For beta a quarter, one, and four,
 
 300
-00:19:23,367 --> 00:19:24,412
+00:19:36,356 --> 00:19:37,401
 train a VAE,
 
 301
-00:19:24,862 --> 00:19:26,249
+00:19:37,851 --> 00:19:39,430
 draw one hundred samples,
 
 302
-00:19:26,699 --> 00:19:31,029
+00:19:39,880 --> 00:19:44,530
 and print the rebuild error on the test
 images, the confidence, and the distance.
 
 303
-00:19:31,479 --> 00:19:32,119
+00:19:44,980 --> 00:19:45,620
 Run it.
 
 304
-00:19:32,569 --> 00:19:34,532
+00:19:46,070 --> 00:19:48,054
 Beta a quarter: the best rebuilds.
 
 305
-00:19:34,982 --> 00:19:40,807
+00:19:48,504 --> 00:19:54,329
 Beta one: worse rebuilds, but samples much
 closer to real digits, one point one seven
 
 306
-00:19:40,807 --> 00:19:42,726
+00:19:54,329 --> 00:19:56,248
 against one point two seven.
 
 307
-00:19:43,176 --> 00:19:48,486
+00:19:56,698 --> 00:20:02,008
 Beta four: everything falls apart. The
 rebuild error jumps, the confidence drops
 
 308
-00:19:48,486 --> 00:19:52,733
+00:20:02,008 --> 00:20:06,256
 to zero point three, and the samples drift
 far from real digits.
 
 309
-00:19:53,883 --> 00:19:56,529
+00:20:07,406 --> 00:20:10,072
 Here are ten samples from the beta four
 VAE.
 
 310
-00:19:56,979 --> 00:20:02,070
+00:20:10,522 --> 00:20:15,614
 They're nearly all the same grey blob. The
 KL part won the tug of war completely:
 
 311
-00:20:02,070 --> 00:20:07,225
+00:20:15,614 --> 00:20:20,768
 every cloud sits on the bell curve, the
 code says nothing about the image, and the
 
 312
-00:20:07,225 --> 00:20:12,253
+00:20:20,768 --> 00:20:25,797
 decoder draws its one safe average. This
 failure has a name: posterior collapse.
 
 313
-00:20:13,403 --> 00:20:18,754
+00:20:26,947 --> 00:20:32,297
 Step by step, with the rule: the samples
 closest to real digits, as long as the
 
 314
-00:20:18,754 --> 00:20:21,937
+00:20:32,297 --> 00:20:35,480
 rebuild error stays below zero point zero
 five.
 
 315
-00:20:22,387 --> 00:20:27,566
+00:20:35,930 --> 00:20:41,110
 Beta a quarter: rebuild error zero point
 zero one seven, which passes, and a
 
 316
-00:20:27,566 --> 00:20:29,747
+00:20:41,110 --> 00:20:43,290
 distance of one point two seven.
 
 317
-00:20:30,197 --> 00:20:35,820
+00:20:43,740 --> 00:20:49,364
 Beta one: rebuild error zero point zero
 two nine, which passes, and a distance of
 
 318
-00:20:35,820 --> 00:20:38,111
+00:20:49,364 --> 00:20:51,655
 one point one seven. The closest.
 
 319
-00:20:38,561 --> 00:20:43,893
+00:20:52,105 --> 00:20:57,437
 Beta four: rebuild error zero point zero
 seven four. It fails the rule, and its
 
 320
-00:20:43,893 --> 00:20:46,391
+00:20:57,437 --> 00:20:59,934
 samples are the furthest away anyway.
 
 321
-00:20:46,841 --> 00:20:50,510
+00:21:00,384 --> 00:21:04,054
 So our rule chooses beta equal to one, the
 classic VAE.
 
 322
-00:20:51,660 --> 00:20:56,656
+00:21:05,204 --> 00:21:10,217
 The result: beta equal to one gives the
 most realistic samples, with rebuilds that
 
 323
-00:20:56,656 --> 00:20:57,569
+00:21:10,217 --> 00:21:11,134
 are still good.
 
 324
-00:20:58,019 --> 00:21:03,067
+00:21:11,584 --> 00:21:16,632
 A tip. Watch the KL part during training.
 If it drops to zero, the codes have
 
 325
-00:21:03,067 --> 00:21:05,230
+00:21:16,632 --> 00:21:18,795
 collapsed, and beta is too large.
 
 326
-00:21:05,680 --> 00:21:10,412
+00:21:19,245 --> 00:21:23,977
 And the right beta depends on your goal.
 For compression, a smaller beta. For
 
 327
-00:21:10,412 --> 00:21:15,513
+00:21:23,977 --> 00:21:29,078
 generating, around one. Some researchers
 use a larger beta on purpose, to make each
 
 328
-00:21:15,513 --> 00:21:19,077
+00:21:29,078 --> 00:21:32,642
 code number mean one clear thing, like
 slant or thickness.
 
 329
-00:21:20,227 --> 00:21:21,443
+00:21:33,792 --> 00:21:35,094
 Three common mistakes.
 
 330
-00:21:21,893 --> 00:21:26,566
+00:21:35,544 --> 00:21:40,216
 Making the encoder output the spread
 itself. It can go negative. Output the
 
 331
-00:21:26,566 --> 00:21:27,376
+00:21:40,216 --> 00:21:41,026
 log-variance.
 
 332
-00:21:27,826 --> 00:21:33,331
+00:21:41,476 --> 00:21:46,982
 Forgetting the KL part, or setting beta to
 zero. Then you have a plain autoencoder
 
 333
-00:21:33,331 --> 00:21:34,674
+00:21:46,982 --> 00:21:48,324
 again, with islands.
 
 334
-00:21:35,124 --> 00:21:39,916
+00:21:48,774 --> 00:21:53,662
 And sampling from anywhere other than the
 standard bell curve, which is the only
 
 335
-00:21:39,916 --> 00:21:42,612
+00:21:53,662 --> 00:21:56,412
 region the decoder was trained to
 understand.
 
 336
-00:21:43,762 --> 00:21:44,551
+00:21:57,562 --> 00:21:58,351
 Your turn.
 
 337
-00:21:45,001 --> 00:21:50,719
+00:21:58,801 --> 00:22:04,518
 A VAE's KL part is exactly zero after
 training. What will its samples look like?
 
 338
-00:21:51,169 --> 00:21:52,107
+00:22:04,968 --> 00:22:05,907
 Pause and think.
 
 339
-00:21:52,557 --> 00:21:54,435
+00:22:06,357 --> 00:22:08,384
 Nearly all the same blurry average.
 
 340
-00:21:54,885 --> 00:22:00,377
+00:22:08,834 --> 00:22:14,326
 A KL part of zero means every cloud is the
 bell curve, so the code tells the decoder
 
 341
-00:22:00,377 --> 00:22:01,946
+00:22:14,326 --> 00:22:15,895
 nothing about the image.
 
 342
-00:22:03,096 --> 00:22:04,824
+00:22:17,045 --> 00:22:18,858
 Now let's put Unit 3 together.
 
 343
-00:22:05,274 --> 00:22:09,768
+00:22:19,308 --> 00:22:23,802
 Here is the whole unit as one program:
 data, the VAE, its loss, training,
 
 344
-00:22:09,768 --> 00:22:11,183
+00:22:23,802 --> 00:22:25,218
 sampling and measuring.
 
 345
-00:22:12,333 --> 00:22:13,869
+00:22:26,368 --> 00:22:28,010
 The program has four parts.
 
 346
-00:22:14,319 --> 00:22:15,471
+00:22:28,460 --> 00:22:29,612
 Part one, the data.
 
 347
-00:22:15,921 --> 00:22:17,777
+00:22:30,062 --> 00:22:31,940
 Part two, the VAE and its loss.
 
 348
-00:22:18,227 --> 00:22:19,891
+00:22:32,390 --> 00:22:34,224
 Part three, training and sampling.
 
 349
-00:22:20,341 --> 00:22:24,544
+00:22:34,674 --> 00:22:38,920
 And part four measures the samples, and
 compares them with real digits.
 
 350
-00:22:25,694 --> 00:22:30,602
-Part one. The imports, including torch.nn.functional
- for the binary
+00:22:40,070 --> 00:22:44,978
+Part one. The imports, including torch dot
+nn.functional for the binary
 
 351
-00:22:30,602 --> 00:22:31,518
+00:22:44,978 --> 00:22:45,894
 cross-entropy.
 
 352
-00:22:31,968 --> 00:22:34,507
+00:22:46,344 --> 00:22:48,968
 Load the digits from zero to one, split
 them,
 
 353
-00:22:34,957 --> 00:22:36,365
+00:22:49,418 --> 00:22:50,954
 and turn them into tensors.
 
 354
-00:22:37,515 --> 00:22:42,281
+00:22:52,104 --> 00:22:56,959
 Part two. The VAE: a shared body, the two
 heads for the mean and the log-variance,
 
 355
-00:22:42,281 --> 00:22:43,211
+00:22:56,959 --> 00:22:57,906
 and the decoder.
 
 356
-00:22:43,661 --> 00:22:46,541
+00:22:58,356 --> 00:23:01,471
 And the forward pass, with the
 reparameterization trick.
 
 357
-00:22:47,691 --> 00:22:52,516
+00:23:02,621 --> 00:23:07,486
 Still part two. The loss: the rebuild
 part, binary cross-entropy summed over the
 
 358
-00:22:52,516 --> 00:22:52,939
+00:23:07,486 --> 00:23:07,912
 pixels,
 
 359
-00:22:53,389 --> 00:22:58,377
+00:23:08,362 --> 00:23:13,350
 plus beta times the KL part, the cost of
 each cloud's distance from the standard
 
 360
-00:22:58,377 --> 00:22:59,063
+00:23:13,350 --> 00:23:14,036
 bell curve.
 
 361
-00:23:00,213 --> 00:23:04,333
+00:23:15,186 --> 00:23:19,414
 Part three. The train function: one
 thousand steps of Adam on the full
 
 362
-00:23:04,333 --> 00:23:05,099
+00:23:19,414 --> 00:23:20,200
 training set.
 
 363
-00:23:05,549 --> 00:23:09,794
+00:23:20,650 --> 00:23:24,980
 The sample function: random codes from the
 bell curve, through the decoder.
 
 364
-00:23:10,244 --> 00:23:14,105
+00:23:25,430 --> 00:23:29,484
 And the error function, which rebuilds
 each image from its mean code.
 
 365
-00:23:15,255 --> 00:23:20,357
+00:23:30,634 --> 00:23:35,735
 Part four. With the judge and the distance
 measure from before, train the VAE and
 
 366
-00:23:20,357 --> 00:23:21,869
+00:23:35,735 --> 00:23:37,247
 draw one hundred digits.
 
 367
-00:23:22,319 --> 00:23:26,516
+00:23:37,697 --> 00:23:42,016
 Print the rebuild error, and the
 confidence and distance of the samples,
 
 368
-00:23:26,516 --> 00:23:28,207
+00:23:42,016 --> 00:23:43,756
 next to those of real digits.
 
 369
-00:23:28,657 --> 00:23:33,265
+00:23:44,206 --> 00:23:48,814
 The same numbers as in the worked
 examples. Because every seed is fixed,
 
 370
-00:23:33,265 --> 00:23:36,849
+00:23:48,814 --> 00:23:52,398
 anyone who runs this program gets exactly
 these results.
 
 371
-00:23:37,999 --> 00:23:40,324
+00:23:53,548 --> 00:23:56,022
 Let's collect the whole unit in one table.
 
 372
-00:23:40,774 --> 00:23:45,659
+00:23:56,472 --> 00:24:01,358
 A VAE's encoder gives a cloud, a mean and
 a log-variance, instead of a point.
 
 373
-00:23:46,109 --> 00:23:50,973
+00:24:01,808 --> 00:24:06,672
 The reparameterization trick, mean plus
 spread times epsilon, makes it trainable.
 
 374
-00:23:51,423 --> 00:23:56,250
+00:24:07,122 --> 00:24:12,047
 The loss has two parts: rebuild well, and
 keep every cloud near the standard bell
 
 375
-00:23:56,250 --> 00:23:56,607
+00:24:12,047 --> 00:24:12,412
 curve.
 
 376
-00:23:57,057 --> 00:24:01,829
+00:24:12,862 --> 00:24:17,895
 And to generate, draw codes from that bell
 curve and decode them, with beta setting
 
 377
-00:24:01,829 --> 00:24:02,519
+00:24:17,895 --> 00:24:18,622
 the balance.
 
 378
-00:24:03,669 --> 00:24:04,821
+00:24:19,772 --> 00:24:20,924
 One last question.
 
 379
-00:24:05,271 --> 00:24:10,102
+00:24:21,374 --> 00:24:26,206
 Our VAE's samples are recognisable, but a
 little blurry. What could make them
 
 380
-00:24:10,102 --> 00:24:10,604
+00:24:26,206 --> 00:24:26,708
 sharper?
 
 381
-00:24:11,054 --> 00:24:11,993
+00:24:27,158 --> 00:24:28,096
 Pause and think.
 
 382
-00:24:12,443 --> 00:24:16,176
+00:24:28,546 --> 00:24:32,280
 A bigger network, more data, or a smaller
 beta, at some cost.
 
 383
-00:24:16,626 --> 00:24:21,456
+00:24:32,730 --> 00:24:37,559
 Or a different kind of generator
 altogether, one that builds an image in
 
 384
-00:24:21,456 --> 00:24:23,602
+00:24:37,559 --> 00:24:39,706
 many small steps. That's Unit 4.
 
 385
-00:24:24,752 --> 00:24:29,787
+00:24:40,856 --> 00:24:45,890
 That's Unit 3. You've built a variational
 autoencoder, trained it with a two-part
 
 386
-00:24:29,787 --> 00:24:33,392
+00:24:45,890 --> 00:24:49,496
 loss, and drawn brand-new digits from pure
 random numbers.
 
 387
-00:24:33,842 --> 00:24:36,722
+00:24:49,946 --> 00:24:52,826
 If this helped, subscribe to Sigma AI
 Academy.
 
 388
-00:24:37,172 --> 00:24:42,493
+00:24:53,276 --> 00:24:58,597
 In Unit 4, you'll meet the method behind
 today's best image generators: diffusion
 
 389
-00:24:42,493 --> 00:24:47,092
+00:24:58,597 --> 00:25:03,196
 models, which turn pure noise into an
 image, one small step at a time.
-

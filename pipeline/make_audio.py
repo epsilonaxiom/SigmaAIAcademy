@@ -17,6 +17,13 @@ for i, seg in enumerate(S["segments"]):
         rate = len(sent) / (len(a) / sr)   # Kokoro rushes short sentences; slow those back to a normal pace
         if rate > RATE:
             a, sr = k.create(sent, voice=S.get("voice", "am_puck"), speed=max(0.9, S.get("speed", 1.0) * RATE / rate), lang="en-us")
+            rate = len(sent) / (len(a) / sr)
+            if rate > 17.5:   # Kokoro barely slows short lines: stretch the rest of the way, pitch kept
+                import subprocess, tempfile
+                with tempfile.TemporaryDirectory() as td:
+                    sf.write(f"{td}/i.wav", a, sr)
+                    subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", f"{td}/i.wav", "-af", f"atempo={max(0.85, 17.5 / rate):.4f}", f"{td}/o.wav"], check=True)
+                    a, sr = sf.read(f"{td}/o.wav", dtype="float32")
         cues.append((t0 + t, t0 + t + len(a) / sr, sent)); rel.append([i, t, t + len(a) / sr, sent])
         parts += [a, np.zeros(int(GAP * sr), dtype=a.dtype)]
         t += len(a) / sr + GAP
