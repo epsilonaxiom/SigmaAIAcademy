@@ -1,0 +1,4 @@
+Title: Mean and Standard Deviation in NumPy #shorts
+Related video: https://youtu.be/NJmmZkaZf98
+Description: Mean and Standard Deviation in NumPy. Watch the full lesson, with worked examples and code: Statistics for AI Made Simple: Mean, Standard Deviation, Normal | Math for AI Unit 7 https://youtu.be/NJmmZkaZf98
+#shorts #math #ai #sigmaaiacademy

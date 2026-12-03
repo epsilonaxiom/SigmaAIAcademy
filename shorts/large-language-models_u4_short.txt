@@ -1,0 +1,4 @@
+Title: Attention Explained with One Example #shorts
+Related video: https://youtu.be/-blHMH1tiH4
+Description: Attention Explained with One Example. Watch the full lesson, with worked examples and code: Transformers Explained: Build Self-Attention in PyTorch | Large Language Models Unit 4 https://youtu.be/-blHMH1tiH4
+#shorts #llm #ai #sigmaaiacademy

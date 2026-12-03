@@ -1,0 +1,4 @@
+Title: Building a Language Model: The Goal #shorts
+Related video: https://youtu.be/81LfmkoPl8E
+Description: Building a Language Model: The Goal. Watch the full lesson, with worked examples and code: A Complete Language Model Project, Step by Step (Python) | Large Language Models Unit 8 https://youtu.be/81LfmkoPl8E
+#shorts #llm #ai #sigmaaiacademy

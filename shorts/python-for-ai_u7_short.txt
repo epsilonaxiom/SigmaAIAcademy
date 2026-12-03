@@ -1,0 +1,4 @@
+Title: NumPy Arrays vs Pandas DataFrames #shorts
+Related video: https://youtu.be/JOaFZ5m_rV8
+Description: NumPy Arrays vs Pandas DataFrames. Watch the full lesson, with worked examples and code: Pandas for AI Beginners: DataFrames, Filtering, Cleaning, groupby | Python for AI Unit 7 https://youtu.be/JOaFZ5m_rV8
+#shorts #python #coding #sigmaaiacademy

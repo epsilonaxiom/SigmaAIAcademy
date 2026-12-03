@@ -1,0 +1,4 @@
+Title: Why Counting Words Is Not Enough for AI #shorts
+Related video: https://youtu.be/yXtdUuGYmrc
+Description: Why Counting Words Is Not Enough for AI. Watch the full lesson, with worked examples and code: A Neural Language Model in PyTorch: Embeddings and Context | Large Language Models Unit 3 https://youtu.be/yXtdUuGYmrc
+#shorts #llm #ai #sigmaaiacademy

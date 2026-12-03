@@ -1,0 +1,4 @@
+Title: Why Deep Learning Uses PyTorch, Not NumPy #shorts
+Related video: https://youtu.be/8-lRuHOnH6g
+Description: Why Deep Learning Uses PyTorch, Not NumPy. Watch the full lesson, with worked examples and code: PyTorch for Beginners: Tensors and Autograd Explained | Deep Learning Unit 1 https://youtu.be/8-lRuHOnH6g
+#shorts #deeplearning #pytorch #sigmaaiacademy

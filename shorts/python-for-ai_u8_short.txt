@@ -1,0 +1,4 @@
+Title: Rules vs Examples: How ML Models Learn #shorts
+Related video: https://youtu.be/gv4CjfJN7Ds
+Description: Rules vs Examples: How ML Models Learn. Watch the full lesson, with worked examples and code: Build Your First Machine Learning Model in Python (scikit-learn) | Python for AI Unit 8 https://youtu.be/gv4CjfJN7Ds
+#shorts #python #coding #sigmaaiacademy

@@ -1,0 +1,4 @@
+Title: The 4 Kinds of Prediction (Confusion Matrix) #shorts
+Related video: https://youtu.be/_CB27znc1GA
+Description: The 4 Kinds of Prediction (Confusion Matrix). Watch the full lesson, with worked examples and code: Is Your Model Any Good? Confusion Matrix, Precision, Recall | Machine Learning Unit 4 https://youtu.be/_CB27znc1GA
+#shorts #machinelearning #ai #sigmaaiacademy

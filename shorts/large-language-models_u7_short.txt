@@ -1,0 +1,4 @@
+Title: Why Predicting the Next Word Teaches an AI #shorts
+Related video: https://youtu.be/xOhr40neIds
+Description: Why Predicting the Next Word Teaches an AI. Watch the full lesson, with worked examples and code: How LLMs Are Trained: Pretraining, Fine-Tuning and Prompts | Large Language Models Unit 7 https://youtu.be/xOhr40neIds
+#shorts #llm #ai #sigmaaiacademy

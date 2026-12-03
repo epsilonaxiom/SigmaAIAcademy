@@ -1,0 +1,4 @@
+Title: How to Plan a Deep Learning Project #shorts
+Related video: https://youtu.be/iwifMoHmEtU
+Description: How to Plan a Deep Learning Project. Watch the full lesson, with worked examples and code: A Complete Deep Learning Project in PyTorch, Start to Finish | Deep Learning Unit 8 https://youtu.be/iwifMoHmEtU
+#shorts #deeplearning #pytorch #sigmaaiacademy

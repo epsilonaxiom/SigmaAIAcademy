@@ -1,0 +1,4 @@
+Title: Predict Pass or Fail with Classification #shorts
+Related video: https://youtu.be/OR2pMgf9Y7Y
+Description: Predict Pass or Fail with Classification. Watch the full lesson, with worked examples and code: Logistic Regression Explained Simply: Classification in Python | Machine Learning Unit 3 https://youtu.be/OR2pMgf9Y7Y
+#shorts #machinelearning #ai #sigmaaiacademy

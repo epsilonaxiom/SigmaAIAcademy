@@ -1,0 +1,4 @@
+Title: How a Decision Tree Makes Decisions #shorts
+Related video: https://youtu.be/ecYojIPB9a4
+Description: How a Decision Tree Makes Decisions. Watch the full lesson, with worked examples and code: Decision Trees and Random Forests Explained Simply | Machine Learning Unit 6 https://youtu.be/ecYojIPB9a4
+#shorts #machinelearning #ai #sigmaaiacademy

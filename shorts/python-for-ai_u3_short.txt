@@ -1,0 +1,4 @@
+Title: Python Lists in Under a Minute #shorts
+Related video: https://youtu.be/ABj2js9pPXE
+Description: Python Lists in Under a Minute. Watch the full lesson, with worked examples and code: Python Lists and Dictionaries: Build a Word Counter | Python for AI Unit 3 https://youtu.be/ABj2js9pPXE
+#shorts #python #coding #sigmaaiacademy

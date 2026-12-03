@@ -1,0 +1,4 @@
+Title: The 2 Ideas Behind Convolutional Networks #shorts
+Related video: https://youtu.be/SYDoSAe6pH4
+Description: The 2 Ideas Behind Convolutional Networks. Watch the full lesson, with worked examples and code: How AI Sees Images: Convolutional Neural Networks (CNNs) Explained | Deep Learning Unit 6 https://youtu.be/SYDoSAe6pH4
+#shorts #deeplearning #pytorch #sigmaaiacademy

@@ -1,0 +1,4 @@
+Title: Train, Validation and Test Sets Explained #shorts
+Related video: https://youtu.be/R1WQ4bX_mTE
+Description: Train, Validation and Test Sets Explained. Watch the full lesson, with worked examples and code: Stop Overfitting in Deep Learning: Dropout, Early Stopping | Deep Learning Unit 5 https://youtu.be/R1WQ4bX_mTE
+#shorts #deeplearning #pytorch #sigmaaiacademy

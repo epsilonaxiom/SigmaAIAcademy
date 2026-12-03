@@ -1,0 +1,4 @@
+Title: Weight and Bias in Linear Regression #shorts
+Related video: https://youtu.be/rSD5YfLlviY
+Description: Weight and Bias in Linear Regression. Watch the full lesson, with worked examples and code: Linear Regression Explained Simply, with Python (scikit-learn) | Machine Learning Unit 2 https://youtu.be/rSD5YfLlviY
+#shorts #machinelearning #ai #sigmaaiacademy

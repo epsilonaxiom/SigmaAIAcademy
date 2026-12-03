@@ -1,0 +1,4 @@
+Title: How an LLM Turns Scores into Probabilities #shorts
+Related video: https://youtu.be/emNhz_kj3hQ
+Description: How an LLM Turns Scores into Probabilities. Watch the full lesson, with worked examples and code: How ChatGPT-Style AI Picks Words: Temperature, Top-k, Top-p | Large Language Models Unit 6 https://youtu.be/emNhz_kj3hQ
+#shorts #llm #ai #sigmaaiacademy

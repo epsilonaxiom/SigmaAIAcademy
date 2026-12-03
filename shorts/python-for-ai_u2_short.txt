@@ -1,0 +1,4 @@
+Title: The 6 Comparison Operators in Python #shorts
+Related video: https://youtu.be/aqp2-q507sM
+Description: The 6 Comparison Operators in Python. Watch the full lesson, with worked examples and code: Python If Statements and Loops Made Easy (for AI Beginners) | Python for AI Unit 2 https://youtu.be/aqp2-q507sM
+#shorts #python #coding #sigmaaiacademy

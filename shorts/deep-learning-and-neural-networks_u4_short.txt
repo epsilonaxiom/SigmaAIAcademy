@@ -1,0 +1,4 @@
+Title: Why Neural Networks Train on Mini-Batches #shorts
+Related video: https://youtu.be/NQ0IgnFGEiY
+Description: Why Neural Networks Train on Mini-Batches. Watch the full lesson, with worked examples and code: Train Neural Networks Faster: Mini-Batches, Learning Rate, Adam | Deep Learning Unit 4 https://youtu.be/NQ0IgnFGEiY
+#shorts #deeplearning #pytorch #sigmaaiacademy

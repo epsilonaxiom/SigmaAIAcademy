@@ -1,0 +1,4 @@
+Title: K-Nearest Neighbours: A Vote Among Neighbours #shorts
+Related video: https://youtu.be/V4y7wgta98c
+Description: K-Nearest Neighbours: A Vote Among Neighbours. Watch the full lesson, with worked examples and code: K-Means Clustering and KNN Explained Simply, in Python | Machine Learning Unit 7 https://youtu.be/V4y7wgta98c
+#shorts #machinelearning #ai #sigmaaiacademy

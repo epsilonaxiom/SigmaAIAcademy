@@ -1,0 +1,4 @@
+Title: Plan an AI Agent Before You Code #shorts
+Related video: https://youtu.be/0_A2aqv-yy8
+Description: Plan an AI Agent Before You Code. Watch the full lesson, with worked examples and code: A Complete AI Agent Project in Python, Start to Finish | AI Apps and Agents Unit 8 https://youtu.be/0_A2aqv-yy8
+#shorts #aiagents #python #sigmaaiacademy

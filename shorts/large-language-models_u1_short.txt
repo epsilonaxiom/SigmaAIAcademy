@@ -1,0 +1,4 @@
+Title: The Loop Every Language Model Uses to Write #shorts
+Related video: https://youtu.be/H5BtoyvgZko
+Description: The Loop Every Language Model Uses to Write. Watch the full lesson, with worked examples and code: What Is a Language Model? Build One from Scratch in Python | Large Language Models Unit 1 https://youtu.be/H5BtoyvgZko
+#shorts #llm #ai #sigmaaiacademy

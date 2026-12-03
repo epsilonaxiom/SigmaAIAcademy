@@ -1,0 +1,4 @@
+Title: The 2 Steps Inside Every Neural Network #shorts
+Related video: https://youtu.be/tmxMQDwd6qc
+Description: The 2 Steps Inside Every Neural Network. Watch the full lesson, with worked examples and code: The Math Inside a Neural Network: Forward Pass and Backpropagation | Math for AI Unit 8 https://youtu.be/tmxMQDwd6qc
+#shorts #math #ai #sigmaaiacademy

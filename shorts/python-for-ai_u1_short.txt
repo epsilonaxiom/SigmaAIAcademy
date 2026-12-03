@@ -1,0 +1,4 @@
+Title: How Python Actually Runs Your Code #shorts
+Related video: https://youtu.be/OcM3kqhq2E8
+Description: How Python Actually Runs Your Code. Watch the full lesson, with worked examples and code: Learn Python from Zero for AI: Variables, Strings and Input | Python for AI Unit 1 https://youtu.be/OcM3kqhq2E8
+#shorts #python #coding #sigmaaiacademy

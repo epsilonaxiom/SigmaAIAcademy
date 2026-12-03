@@ -1,0 +1,4 @@
+Title: Clean Messy Text in Python: strip, lower, upper #shorts
+Related video: https://youtu.be/Fz6RBjllSo8
+Description: Clean Messy Text in Python: strip, lower, upper. Watch the full lesson, with worked examples and code: Clean Real Data in Python: Text, Files, CSV and JSON | Python for AI Unit 5 https://youtu.be/Fz6RBjllSo8
+#shorts #python #coding #sigmaaiacademy

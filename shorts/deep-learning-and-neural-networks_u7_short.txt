@@ -1,0 +1,4 @@
+Title: Attention in 3 Steps #shorts
+Related video: https://youtu.be/yBDzTgLtNlo
+Description: Attention in 3 Steps. Watch the full lesson, with worked examples and code: Attention Explained Simply: Embeddings and Sequences in PyTorch | Deep Learning Unit 7 https://youtu.be/yBDzTgLtNlo
+#shorts #deeplearning #pytorch #sigmaaiacademy

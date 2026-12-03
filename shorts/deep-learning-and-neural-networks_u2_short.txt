@@ -1,0 +1,4 @@
+Title: nn.Linear: One Neural Network Layer Explained #shorts
+Related video: https://youtu.be/1sLhACgYzoQ
+Description: nn.Linear: One Neural Network Layer Explained. Watch the full lesson, with worked examples and code: Build Your First Neural Network in PyTorch (nn.Module) | Deep Learning Unit 2 https://youtu.be/1sLhACgYzoQ
+#shorts #deeplearning #pytorch #sigmaaiacademy

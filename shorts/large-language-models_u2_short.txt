@@ -1,0 +1,4 @@
+Title: How AI Turns Text into Numbers (Token IDs) #shorts
+Related video: https://youtu.be/MfAGSvuM1Qw
+Description: How AI Turns Text into Numbers (Token IDs). Watch the full lesson, with worked examples and code: How AI Reads Text: Tokens and a BPE Tokenizer in Python | Large Language Models Unit 2 https://youtu.be/MfAGSvuM1Qw
+#shorts #llm #ai #sigmaaiacademy

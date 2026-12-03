@@ -1,0 +1,4 @@
+Title: What a Loss Function Must Do #shorts
+Related video: https://youtu.be/HCEbxyEtT9I
+Description: What a Loss Function Must Do. Watch the full lesson, with worked examples and code: How to Train a Neural Network in PyTorch, Step by Step | Deep Learning Unit 3 https://youtu.be/HCEbxyEtT9I
+#shorts #deeplearning #pytorch #sigmaaiacademy

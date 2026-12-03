@@ -1,0 +1,4 @@
+Title: Overfitting Explained with Two Numbers #shorts
+Related video: https://youtu.be/utiSNFglQ4o
+Description: Overfitting Explained with Two Numbers. Watch the full lesson, with worked examples and code: Overfitting Explained and How to Stop It: Ridge and Lasso | Machine Learning Unit 5 https://youtu.be/utiSNFglQ4o
+#shorts #machinelearning #ai #sigmaaiacademy

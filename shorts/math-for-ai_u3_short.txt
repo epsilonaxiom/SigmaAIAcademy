@@ -1,0 +1,4 @@
+Title: Matrices in NumPy for AI #shorts
+Related video: https://youtu.be/vH_JZ4a22fs
+Description: Matrices in NumPy for AI. Watch the full lesson, with worked examples and code: Matrices for AI Explained Simply: How a Neural Network Layer Works | Math for AI Unit 3 https://youtu.be/vH_JZ4a22fs
+#shorts #math #ai #sigmaaiacademy

@@ -16,7 +16,7 @@ def ass_t(x):
 
 def main(folder, a, b, hook, name):
     a, b = float(a), float(b); os.makedirs(OUT, exist_ok=True); tmp = f"/tmp/sh/{name}"; os.makedirs(tmp, exist_ok=True)
-    src = f"{REPO}/{folder}/video.mp4"
+    base = folder if folder.startswith("/") else f"{REPO}/{folder}"; src = f"{base}/video.mp4"
     # background colour from the video itself
     subprocess.run(["ffmpeg", "-v", "error", "-y", "-ss", str(a + 8), "-i", src, "-frames:v", "1", f"{tmp}/f.png"], check=True)
     bg = Image.open(f"{tmp}/f.png").convert("RGB").getpixel((20, 1000))
@@ -32,7 +32,7 @@ def main(folder, a, b, hook, name):
     im.save(f"{tmp}/bg.png")
     # captions -> ASS
     ev = []
-    for blk in open(f"{REPO}/{folder}/captions.srt").read().strip().split("\n\n"):
+    for blk in open(f"{base}/captions.srt").read().strip().split("\n\n"):
         l = blk.split("\n"); t0, t1 = [ts(x) for x in l[1].split(" --> ")]
         if t1 <= a or t0 >= b: continue
         txt = " ".join(l[2:]); words = txt.split(); rows = []; cur = ""

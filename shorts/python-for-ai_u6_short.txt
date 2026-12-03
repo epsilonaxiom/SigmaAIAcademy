@@ -1,0 +1,4 @@
+Title: Python Lists vs NumPy Arrays for AI #shorts
+Related video: https://youtu.be/B1DyRT509LY
+Description: Python Lists vs NumPy Arrays for AI. Watch the full lesson, with worked examples and code: NumPy for AI in One Video: Arrays, Masks and the Dot Product | Python for AI Unit 6 https://youtu.be/B1DyRT509LY
+#shorts #python #coding #sigmaaiacademy

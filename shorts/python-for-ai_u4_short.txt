@@ -1,0 +1,4 @@
+Title: How to Write a Python Function (def) #shorts
+Related video: https://youtu.be/asXn5IiQJvU
+Description: How to Write a Python Function (def). Watch the full lesson, with worked examples and code: Write Your Own Python Functions: Parameters, Return and Modules | Python for AI Unit 4 https://youtu.be/asXn5IiQJvU
+#shorts #python #coding #sigmaaiacademy
