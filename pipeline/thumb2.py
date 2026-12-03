@@ -109,6 +109,23 @@ def art_cloud(d):      # random codes from a bell-curve cloud -> new digits
     line(d, [(1000, 380), (1050, 380)], WH, 8)
     grid(d, 1065, 300, THREE)
     txt(d, 960, 580, "random  →  new digit", 44, WH)
+
+def art_denoise(d):    # static -> digit in steps
+    for g, soft in enumerate([1.0, 0.6, 0.25, 0.0]):
+        rnd = random.Random(7)
+        x0 = 712 + g * 132
+        for r_ in range(8):
+            for c in range(8):
+                t = 0.95 if THREE[r_][c] == "#" else 0.06
+                v = (1 - soft) * t + soft * rnd.random()
+                col = tuple(int(BG[i] + (YE[i] - BG[i]) * v) for i in range(3))
+                d.rectangle([P(x0 + c * 15, 310 + r_ * 15), P(x0 + c * 15 + 13, 310 + r_ * 15 + 13)], fill=col)
+    txt(d, 970, 520, "static  →  digit", 44, WH)
+def art_guide(d):      # prompt -> digit
+    box(d, 720, 250, 1210, 330, CY, w=5, r=20)
+    txt(d, 740, 290, '"draw a three"', 40, WH, anchor="lm")
+    line(d, [(965, 345), (965, 395)], WH, 8)
+    grid(d, 890, 410, THREE)
 def art_scale(d):      # balance scale
     line(d, [(970, 180), (970, 600)], WH, 14); line(d, [(860, 610), (1080, 610)], WH, 16)
     line(d, [(770, 250), (1170, 210)], YE, 14)
