@@ -7,7 +7,10 @@ cd $W
 import sys, json; sys.path.insert(0, "/mnt/project-files/ai-channel/data")
 m = __import__("$SLUG")
 json.dump(m.S, open("deck.json", "w")); json.dump(m.META, open("meta.json", "w"))
-json.dump({"segments": [s["say"] for s in m.S], "voice": "am_puck", "speed": 1.0}, open("script.json", "w"))
+sc = {"segments": [s["say"] for s in m.S], "voice": "am_puck", "speed": 1.0}
+snd = {str(i): s["sound"] for i, s in enumerate(m.S) if s.get("sound")}
+if snd: sc["sounds"] = snd
+json.dump(sc, open("script.json", "w"))
 PY
 if [ ! -f audio/timings.json ] || [ script.json -nt audio/timings.json ]; then
   [ -f audio/script.json ] && cmp -s script.json audio/script.json || { rm -rf audio; KOKORO_DIR=/tmp/kokoro /tmp/venv/bin/python $P/make_audio.py script.json audio; cp script.json audio/; }

@@ -1,0 +1,71 @@
+How does an image generator draw exactly what your prompt asks for? In Unit 5 of the Generative AI course you add control to the diffusion model from Unit 4. You give the denoiser a label, train it to work both with and without one, and then use classifier-free guidance, the trick behind the guidance scale in today's image generators, to make it follow your request. You measure how often it draws the digit you asked for, find the sweet spot between accuracy and variety, and finish by turning a typed prompt into a picture, with a look at how text encoders do this for real systems. Every lesson is followed by a step-by-step worked example with a results table, tips and a practice question, and the video ends with one complete program. Every program shown has been run, and the output on screen is its real output.
+
+Course: Generative AI: Images, Audio and Video · Unit 5: Guided Generation: Labels and Prompts
+Previous: Generative AI, Unit 4: Diffusion Models: From Noise to Images
+Next: Generative AI, Unit 6: Generating Audio
+
+0:00 What you'll build
+0:36 Introduction
+1:07 Lesson 1: Give it a label
+1:17 Conditioning
+1:52 The guided denoiser
+2:17 Why add?
+2:48 Without the label
+3:15 Worked example: count the new weights
+3:44 Step by step
+4:07 Result and tips
+4:28 Your turn
+4:47 Lesson 2: Train with and without
+5:28 Training
+6:07 Why the loss is lower
+6:38 The no-label row
+7:12 Worked example: how many labels are hidden?
+7:47 Step by step
+8:17 Result and tips
+8:38 Your turn
+8:53 Lesson 3: Classifier-free guidance
+9:03 The formula
+9:40 Two friends sketching
+10:11 Worked example: guidance on one number
+10:21 Step by step
+10:53 The generate function
+11:16 Why 'classifier-free'?
+11:49 Check in code
+12:05 Result and tips
+12:25 Your turn
+12:38 Lesson 4: The sweet spot
+13:07 Worked example: find the sweet spot
+13:25 Five guidance scales
+14:23 Six sevens, four scales
+14:45 Step by step
+15:10 Result and tips
+15:36 Your turn
+15:53 Lesson 5: From prompts to pictures
+16:44 Reading a prompt
+17:07 Worked example: prompts to pictures
+17:46 Toy and real
+18:32 Responsible prompting
+19:14 A negative prompt
+19:58 Common mistakes
+20:22 Your turn
+20:38 Putting it all together: the complete program
+21:00 Part 1: the guided denoiser
+21:12 Part 2: train
+21:27 Part 4: prompts and checks
+21:42 How far we've come
+22:20 The unit in one table
+22:49 Your turn
+
+Generative AI: Images, Audio and Video, the complete course (8 units):
+• Unit 1: What Is Generative AI?
+• Unit 2: Autoencoders: Compress and Rebuild
+• Unit 3: Variational Autoencoders: Sampling New Images
+• Unit 4: Diffusion Models: From Noise to Images
+▶ Unit 5: Guided Generation: Labels and Prompts  (you are here)
+• Unit 6: Generating Audio
+• Unit 7: Generating Video
+• Unit 8: A Complete Generative AI Project
+Follow the whole course in order in the "Generative AI: Images, Audio and Video (Full Course)" playlist.
+
+Sigma AI Academy teaches artificial intelligence from the ground up: what AI is, how machine learning and neural networks work, large language models, and how to build with AI.
+#GenerativeAI #DiffusionModels #PyTorch

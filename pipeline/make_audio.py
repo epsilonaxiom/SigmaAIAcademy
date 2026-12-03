@@ -7,14 +7,26 @@ os.makedirs(out_dir, exist_ok=True)
 S = json.load(open(script_path))
 k = Kokoro(f"{MODEL}/kokoro-v1.0.onnx", f"{MODEL}/voices-v1.0.bin")
 GAP, TAIL = 0.45, 0.7   # pause between sentences, pause after a segment
+RATE = 16.5              # target characters per second (median of normal narration)
 timings, cues, rel, t0 = [], [], [], 0.0
 for i, seg in enumerate(S["segments"]):
     parts, t = [], 0.0
-    for sent in seg:
+    snd = S.get("sounds", {}).get(str(i))   # optional [after_sentence, wav]: play a clip after that sentence
+    for j, sent in enumerate(seg):
         a, sr = k.create(sent, voice=S.get("voice", "am_puck"), speed=S.get("speed", 1.0), lang="en-us")
+        rate = len(sent) / (len(a) / sr)   # Kokoro rushes short sentences; slow those back to a normal pace
+        if rate > RATE:
+            a, sr = k.create(sent, voice=S.get("voice", "am_puck"), speed=max(0.9, S.get("speed", 1.0) * RATE / rate), lang="en-us")
         cues.append((t0 + t, t0 + t + len(a) / sr, sent)); rel.append([i, t, t + len(a) / sr, sent])
         parts += [a, np.zeros(int(GAP * sr), dtype=a.dtype)]
         t += len(a) / sr + GAP
+        if snd and snd[0] == j:
+            c, csr = sf.read(snd[1], dtype="float32")
+            if c.ndim > 1: c = c.mean(axis=1)
+            if csr != sr: c = np.interp(np.arange(int(len(c) * sr / csr)) * csr / sr, np.arange(len(c)), c).astype("float32")
+            c = (0.8 * c / max(1e-9, np.abs(c).max())).astype(a.dtype)
+            parts += [c, np.zeros(int(GAP * sr), dtype=a.dtype)]
+            t += len(c) / sr + GAP
     parts.append(np.zeros(int(TAIL * sr), dtype=a.dtype))
     audio = np.concatenate(parts)
     path = os.path.join(out_dir, f"seg{i:02d}.wav")
