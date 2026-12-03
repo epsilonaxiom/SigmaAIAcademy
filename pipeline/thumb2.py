@@ -82,6 +82,33 @@ def art_noise(d):      # noise turning into a picture (pixel grids)
                 v = mix * rnd.random() + (1 - mix) * t; col = tuple(int(BG[i] + (YE[i] - BG[i]) * v) for i in range(3))
                 d.rectangle([P(x0 + c * 19, 300 + r_ * 19), P(x0 + c * 19 + 17, 300 + r_ * 19 + 17)], fill=col)
     txt(d, 985, 520, "noise  →  image", 44, WH)
+
+THREE = ["..####..", ".#....#.", "......#.", "...###..", "......#.", "......#.", ".#....#.", "..####.."]
+def grid(d, x0, y0, pat, cell=19, soft=0.0, seed=3):
+    rnd = random.Random(seed)
+    for r_ in range(8):
+        for c in range(8):
+            t = 0.95 if pat[r_][c] == "#" else 0.06
+            v = (1 - soft) * t + soft * (0.35 + 0.3 * rnd.random()) * (1 if t > 0.5 else 0.4)
+            col = tuple(int(BG[i] + (YE[i] - BG[i]) * v) for i in range(3))
+            d.rectangle([P(x0 + c * cell, y0 + r_ * cell), P(x0 + c * cell + cell - 2, y0 + r_ * cell + cell - 2)], fill=col)
+def art_squeeze(d):    # image -> 8 numbers -> image
+    grid(d, 720, 300, THREE)
+    line(d, [(885, 376), (930, 376)], WH, 8)
+    for k in range(8): d.rectangle([P(950, 262 + k * 30), P(1010, 262 + k * 30 + 24)], fill=CY if k % 3 else VI)
+    line(d, [(1030, 376), (1075, 376)], WH, 8)
+    grid(d, 1085, 300, THREE, soft=0.25)
+    txt(d, 980, 560, "64  →  8  →  64", 44, WH)
+def art_cloud(d):      # random codes from a bell-curve cloud -> new digits
+    rnd = random.Random(5)
+    for k in range(5, 0, -1):
+        r = 34 * k; c = tuple(int(BG[i] + (VI[i] - BG[i]) * (0.25 + 0.12 * (5 - k))) for i in range(3))
+        d.ellipse([P(860 - r, 380 - r), P(860 + r, 380 + r)], fill=c)
+    for _ in range(26):
+        a = rnd.gauss(0, 55); b = rnd.gauss(0, 55); dot(d, 860 + a, 380 + b, 7, WH)
+    line(d, [(1000, 380), (1050, 380)], WH, 8)
+    grid(d, 1065, 300, THREE)
+    txt(d, 960, 580, "random  →  new digit", 44, WH)
 def art_scale(d):      # balance scale
     line(d, [(970, 180), (970, 600)], WH, 14); line(d, [(860, 610), (1080, 610)], WH, 16)
     line(d, [(770, 250), (1170, 210)], YE, 14)
