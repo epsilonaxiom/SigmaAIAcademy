@@ -1,0 +1,73 @@
+In the final unit of the Generative AI course you build one complete project from start to finish: a handwriting generator that takes any number you type, like 2026, and writes it by hand, differently every time. You plan the project with clear goals and measures, split the data three ways, train with mini-batches and a data loader, track a validation loss and keep the best checkpoint, then test the model honestly against simple baselines that each beat it on one measure. Finally you ship it: a function anyone can call, a saved image, and a model card that says what it can and can't do. Every lesson is followed by a step-by-step worked example with a results table, tips and a practice question, and the video ends with one complete program. Every program shown has been run, and the output on screen is its real output.
+
+Course: Generative AI: Images, Audio and Video · Unit 8: A Complete Generative AI Project
+Previous: Generative AI, Unit 7: Generating Video
+Next: Next course: AI Projects for Beginners
+
+0:00 What you'll build
+0:35 Introduction
+1:09 Lesson 1: Plan the project
+1:19 The goal
+1:52 The measures
+2:23 Three splits
+2:52 Split the data
+3:08 Worked example: check the split
+3:20 Step by step
+3:49 Result and tips
+4:17 Your turn
+4:39 Lesson 2: Mini-batches
+5:24 Batch, epoch, shuffle
+5:52 The data loader
+6:27 Loaders in real projects
+7:00 One training step
+7:24 Worked example: count the steps
+7:35 Step by step
+8:11 Result and tips
+8:36 Your turn
+8:59 Lesson 3: Validation and checkpoints
+9:47 A fair validation loss
+10:11 Checkpoints
+10:38 Train with validation
+11:19 Worked example: read the validation curve
+12:01 Result and tips
+12:23 Your turn
+12:48 Lesson 4: Test against baselines
+13:00 Three baselines
+13:38 The report
+14:09 Model and baselines
+14:42 Worked example: who passes all three?
+14:56 Step by step
+15:45 Average vs model
+16:02 Result and tips
+16:30 Your turn
+16:51 Lesson 5: Ship it
+17:01 The write function
+17:20 Check it reads back
+17:48 Save an image
+18:14 The model card
+18:56 Next steps
+19:28 Worked example: write the model card numbers
+20:02 Common mistakes
+20:26 Your turn
+20:49 Putting it all together: the complete program
+21:02 The plan
+21:20 Part 1: data and loader
+21:31 Part 2: model and training
+21:43 Part 3: test report
+21:54 Part 4: ship
+22:18 The unit in one table
+22:46 The course in review
+
+Generative AI: Images, Audio and Video, the complete course (8 units):
+• Unit 1: What Is Generative AI?
+• Unit 2: Autoencoders: Compress and Rebuild
+• Unit 3: Variational Autoencoders: Sampling New Images
+• Unit 4: Diffusion Models: From Noise to Images
+• Unit 5: Guided Generation: Labels and Prompts
+• Unit 6: Generating Audio
+• Unit 7: Generating Video
+▶ Unit 8: A Complete Generative AI Project  (you are here)
+Follow the whole course in order in the "Generative AI: Images, Audio and Video (Full Course)" playlist.
+
+Sigma AI Academy teaches artificial intelligence from the ground up: what AI is, how machine learning and neural networks work, large language models, and how to build with AI.
+#GenerativeAI #PyTorch #MachineLearning

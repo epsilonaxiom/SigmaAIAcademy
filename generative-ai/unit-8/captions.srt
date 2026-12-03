@@ -1,0 +1,1716 @@
+1
+00:00:00,000 --> 00:00:03,051
+Type a number, any number. Here, twenty
+twenty-six.
+
+2
+00:00:03,501 --> 00:00:07,742
+And a program writes it by hand. Run it
+again, and you get a different
+
+3
+00:00:07,742 --> 00:00:12,589
+handwriting. And again. Three runs, three
+different hands, every digit readable.
+
+4
+00:00:13,039 --> 00:00:18,036
+This is the final project of the course.
+You'll build it from start to finish, the
+
+5
+00:00:18,036 --> 00:00:22,972
+way real AI projects are built: a clear
+plan, clean data, training you can trust,
+
+6
+00:00:22,972 --> 00:00:27,481
+honest tests against simple baselines, and
+a finished tool anyone can use.
+
+7
+00:00:27,931 --> 00:00:32,505
+And at the end, you'll find out which
+simple trick beats our model on every
+
+8
+00:00:32,505 --> 00:00:33,969
+single test, except one.
+
+9
+00:00:35,119 --> 00:00:37,167
+Welcome to Sigma AI Academy.
+
+10
+00:00:37,617 --> 00:00:42,609
+This is Generative AI, Unit 8: a complete
+generative AI project.
+
+11
+00:00:43,059 --> 00:00:47,368
+First, you'll plan the project, with
+goals, measures and three data splits.
+
+12
+00:00:47,818 --> 00:00:50,897
+Then you'll train in mini-batches, with a
+DataLoader.
+
+13
+00:00:51,347 --> 00:00:55,230
+Next, you'll track a validation loss, and
+keep the best checkpoint.
+
+14
+00:00:55,680 --> 00:00:59,392
+Then you'll test the model honestly,
+against simple baselines.
+
+15
+00:00:59,842 --> 00:01:04,066
+And finally, you'll ship it, with a
+function, an image and a model card.
+
+16
+00:01:04,516 --> 00:01:08,633
+After each lesson, we work through an
+example together, step by step.
+
+17
+00:01:09,783 --> 00:01:11,639
+Lesson 1. Plan the project.
+
+18
+00:01:12,089 --> 00:01:17,562
+Most failed AI projects fail before the
+first line of code: nobody wrote down what
+
+19
+00:01:17,562 --> 00:01:18,830
+success looks like.
+
+20
+00:01:19,980 --> 00:01:22,114
+Here's our project, in one sentence.
+
+21
+00:01:22,564 --> 00:01:27,062
+A handwriting generator. You type a
+number, like twenty twenty-six, and it
+
+22
+00:01:27,062 --> 00:01:30,649
+writes each digit by hand, in a new
+handwriting every time.
+
+23
+00:01:31,099 --> 00:01:36,190
+It brings the whole course together. The
+guided diffusion model from Unit 5 draws
+
+24
+00:01:36,190 --> 00:01:40,464
+each digit, and we'll add everything a
+real project needs around it.
+
+25
+00:01:40,914 --> 00:01:45,798
+Writing the goal as one plain sentence
+matters. It tells you what to build, and
+
+26
+00:01:45,798 --> 00:01:50,805
+just as important, what not to build. We
+won't draw letters, or colours, or whole
+
+27
+00:01:50,805 --> 00:01:51,176
+words.
+
+28
+00:01:52,326 --> 00:01:57,019
+Next, the measures. How will we know it
+works? We write them down now, before we
+
+29
+00:01:57,019 --> 00:01:59,835
+train anything, so we can't move the goal
+later.
+
+30
+00:02:00,285 --> 00:02:05,341
+One. Asked: the judge must read the digit
+we asked for at least nine times in ten.
+
+31
+00:02:05,791 --> 00:02:10,663
+Two. Variety: two sevens shouldn't be
+identical. Each digit should vary about as
+
+32
+00:02:10,663 --> 00:02:12,490
+much as real handwriting does.
+
+33
+00:02:12,940 --> 00:02:17,935
+Three. Not copied: the drawings mustn't be
+exact copies of training images. We'll
+
+34
+00:02:17,935 --> 00:02:22,561
+measure the distance to the closest
+training image, which must not be zero.
+
+35
+00:02:23,711 --> 00:02:25,524
+And the data, split three ways.
+
+36
+00:02:25,974 --> 00:02:28,653
+The training set is what the model learns
+from.
+
+37
+00:02:29,103 --> 00:02:34,022
+The validation set is for choosing: which
+checkpoint to keep, and which settings to
+
+38
+00:02:34,022 --> 00:02:35,503
+use. We look at it often.
+
+39
+00:02:35,953 --> 00:02:41,182
+The test set is locked away until the very
+end. We use it once, for the final report.
+
+40
+00:02:41,182 --> 00:02:45,980
+If you choose anything by looking at the
+test set, it's no longer a fair test.
+
+41
+00:02:46,430 --> 00:02:50,952
+We already used this idea in the machine
+learning course. Now it's a habit.
+
+42
+00:02:52,102 --> 00:02:56,964
+Here's the split. First, the familiar one:
+a quarter of the digits become the test
+
+43
+00:02:56,964 --> 00:02:57,201
+set.
+
+44
+00:02:57,651 --> 00:03:02,824
+Then we split the rest again: a fifth of
+it becomes the validation set. Stratify
+
+45
+00:03:02,824 --> 00:03:05,992
+keeps the same share of every digit in
+each part.
+
+46
+00:03:06,442 --> 00:03:07,786
+Let's print the sizes.
+
+47
+00:03:08,936 --> 00:03:13,626
+Let's work through an example. Where do
+our seventeen hundred and ninety-seven
+
+48
+00:03:13,626 --> 00:03:14,227
+digits go?
+
+49
+00:03:14,677 --> 00:03:18,922
+Take a quarter for testing, then a fifth
+of what's left for validation.
+
+50
+00:03:20,072 --> 00:03:21,054
+Step by step.
+
+51
+00:03:21,504 --> 00:03:26,282
+A quarter of one thousand, seven hundred
+and ninety-seven, rounded up, is four
+
+52
+00:03:26,282 --> 00:03:28,672
+hundred and fifty. That's the test set.
+
+53
+00:03:29,122 --> 00:03:33,438
+One thousand, three hundred and
+forty-seven remain. A fifth of them,
+
+54
+00:03:33,438 --> 00:03:36,930
+rounded up, is two hundred and seventy,
+for validation.
+
+55
+00:03:37,380 --> 00:03:40,686
+That leaves one thousand and seventy-seven
+to train on.
+
+56
+00:03:41,136 --> 00:03:45,832
+And per digit: about a hundred and eight
+of each in training, twenty-seven in
+
+57
+00:03:45,832 --> 00:03:48,454
+validation, and forty-five in the test
+set.
+
+58
+00:03:49,604 --> 00:03:54,383
+The result: one thousand and seventy-seven
+digits to train on, two hundred and
+
+59
+00:03:54,383 --> 00:03:58,244
+seventy to choose with, and four hundred
+and fifty locked away.
+
+60
+00:03:58,694 --> 00:04:03,225
+A tip. Write the measures down before
+training. Once you've seen the results,
+
+61
+00:04:03,225 --> 00:04:07,462
+it's very tempting to pick the measure
+your model happens to be good at.
+
+62
+00:04:07,912 --> 00:04:12,658
+And always fix random state. Then the
+split is the same every time you run the
+
+63
+00:04:12,658 --> 00:04:16,552
+program, and results from different days
+can be compared fairly.
+
+64
+00:04:17,702 --> 00:04:18,491
+Your turn.
+
+65
+00:04:18,941 --> 00:04:23,863
+You try five settings, and keep the one
+with the best test score. Is that score a
+
+66
+00:04:23,863 --> 00:04:24,957
+fair final result?
+
+67
+00:04:25,407 --> 00:04:26,346
+Pause and think.
+
+68
+00:04:26,796 --> 00:04:31,840
+No. You used the test set to choose, so
+the score is too hopeful: it got a little
+
+69
+00:04:31,840 --> 00:04:33,708
+lucky on exactly those images.
+
+70
+00:04:34,158 --> 00:04:38,595
+Choose on the validation set, and touch
+the test set only once, at the end.
+
+71
+00:04:39,745 --> 00:04:41,260
+Lesson 2. Mini-batches.
+
+72
+00:04:41,710 --> 00:04:47,316
+Back in Unit 2, I promised we'd learn how
+real projects feed data to a model. Here
+
+73
+00:04:47,316 --> 00:04:47,726
+it is.
+
+74
+00:04:48,876 --> 00:04:53,664
+So far, every training step used the whole
+training set at once. That's called
+
+75
+00:04:53,664 --> 00:04:54,892
+full-batch training.
+
+76
+00:04:55,342 --> 00:05:00,502
+With seventeen hundred tiny images, that's
+fine. But real datasets have millions of
+
+77
+00:05:00,502 --> 00:05:05,475
+large images. They don't fit in memory at
+once, and one step would take minutes.
+
+78
+00:05:05,925 --> 00:05:10,746
+Mini-batch training takes a small random
+handful, say a hundred and twenty-eight
+
+79
+00:05:10,746 --> 00:05:14,181
+images, takes one step, then the next
+handful, and so on.
+
+80
+00:05:14,631 --> 00:05:19,774
+Each step is cheaper, there are many more
+of them, and the randomness even helps the
+
+81
+00:05:19,774 --> 00:05:23,570
+model generalize. Almost every real model
+is trained this way.
+
+82
+00:05:24,720 --> 00:05:26,822
+Three words you'll hear all the time.
+
+83
+00:05:27,272 --> 00:05:32,387
+A batch is one handful of examples, used
+for one training step. The batch size is
+
+84
+00:05:32,387 --> 00:05:33,587
+how many are in it.
+
+85
+00:05:34,037 --> 00:05:38,633
+An epoch is one full pass through the
+training set, batch by batch, so that
+
+86
+00:05:38,633 --> 00:05:40,288
+every example is seen once.
+
+87
+00:05:40,738 --> 00:05:45,419
+And shuffling means mixing the order
+before each epoch. Without it, the model
+
+88
+00:05:45,419 --> 00:05:50,101
+would see the same batches in the same
+order, every time, and could learn the
+
+89
+00:05:50,101 --> 00:05:51,682
+order instead of the data.
+
+90
+00:05:52,832 --> 00:05:57,962
+PyTorch does all of this for us. A
+TensorDataset pairs each image with its
+
+91
+00:05:57,962 --> 00:05:58,378
+label.
+
+92
+00:05:58,828 --> 00:06:03,522
+A small helper, f32, turns a NumPy array
+into a float tensor.
+
+93
+00:06:03,972 --> 00:06:08,758
+And the DataLoader serves the dataset in
+batches of a hundred and twenty-eight,
+
+94
+00:06:08,758 --> 00:06:10,030
+shuffled every epoch.
+
+95
+00:06:10,480 --> 00:06:15,209
+Let's take one batch, and print how many
+batches there are, the batch's shape, and
+
+96
+00:06:15,209 --> 00:06:16,536
+its first eight labels.
+
+97
+00:06:16,986 --> 00:06:21,685
+Nine batches per epoch. Each batch holds a
+hundred and twenty-eight images of
+
+98
+00:06:21,685 --> 00:06:26,628
+sixty-four pixels, and the labels come in
+a random order, because of the shuffle.
+
+99
+00:06:27,778 --> 00:06:30,808
+In bigger projects, the DataLoader does
+even more.
+
+100
+00:06:31,258 --> 00:06:36,267
+Real images don't sit in memory. They're
+files on disk, and the loader reads each
+
+101
+00:06:36,267 --> 00:06:38,618
+batch from disk only when it's needed.
+
+102
+00:06:39,068 --> 00:06:44,021
+It can use several worker processes, so
+the next batch is being prepared while the
+
+103
+00:06:44,021 --> 00:06:45,532
+model trains on this one.
+
+104
+00:06:45,982 --> 00:06:51,058
+And it can change each image a little as
+it loads, flipping or cropping it, so the
+
+105
+00:06:51,058 --> 00:06:55,639
+model sees more variety. That's called
+data augmentation. Our tiny project
+
+106
+00:06:55,639 --> 00:06:59,848
+doesn't need any of this, but the code
+shape stays exactly the same.
+
+107
+00:07:00,998 --> 00:07:06,574
+The loss for one batch is the same as in
+Unit 5. A random step and random noise for
+
+108
+00:07:06,574 --> 00:07:07,313
+each image,
+
+109
+00:07:07,763 --> 00:07:13,030
+and one label in ten hidden, so the model
+also learns to draw without a label, which
+
+110
+00:07:13,030 --> 00:07:13,971
+guidance needs.
+
+111
+00:07:14,421 --> 00:07:17,441
+Then predict the noise, and return the
+squared error.
+
+112
+00:07:17,891 --> 00:07:22,947
+The only difference from Unit 5: it gets a
+batch, x and c, instead of the whole
+
+113
+00:07:22,947 --> 00:07:23,779
+training set.
+
+114
+00:07:24,929 --> 00:07:28,812
+Let's work through an example. How many
+training steps will we take?
+
+115
+00:07:29,262 --> 00:07:34,467
+Divide the training set by the batch size,
+rounding up, then multiply by the epochs.
+
+116
+00:07:35,617 --> 00:07:36,599
+Step by step.
+
+117
+00:07:37,049 --> 00:07:42,515
+One thousand and seventy-seven divided by
+a hundred and twenty-eight is eight point
+
+118
+00:07:42,515 --> 00:07:46,862
+four. Rounded up: nine batches per epoch,
+just as the loader said.
+
+119
+00:07:47,312 --> 00:07:51,966
+Eight full batches hold a thousand and
+twenty-four images, so the last batch
+
+120
+00:07:51,966 --> 00:07:53,925
+holds the remaining fifty-three.
+
+121
+00:07:54,375 --> 00:07:59,069
+Four hundred epochs, times nine batches:
+three thousand, six hundred steps.
+
+122
+00:07:59,519 --> 00:08:04,111
+Each step sees only a hundred and
+twenty-eight images, so the whole training
+
+123
+00:08:04,111 --> 00:08:09,005
+takes about the same work as four hundred
+and twenty full-batch steps. It runs in
+
+124
+00:08:09,005 --> 00:08:10,697
+about a quarter of a minute.
+
+125
+00:08:11,847 --> 00:08:16,695
+The result: nine batches per epoch, and
+three thousand six hundred steps, the last
+
+126
+00:08:16,695 --> 00:08:18,055
+batch a little smaller.
+
+127
+00:08:18,505 --> 00:08:23,409
+A tip. Batch sizes are usually powers of
+two, like thirty-two, sixty-four or a
+
+128
+00:08:23,409 --> 00:08:27,999
+hundred and twenty-eight, because computer
+chips handle them efficiently.
+
+129
+00:08:28,449 --> 00:08:33,347
+And if you make the batches much smaller,
+the steps get noisier, so you'll usually
+
+130
+00:08:33,347 --> 00:08:35,318
+need a smaller learning rate too.
+
+131
+00:08:36,468 --> 00:08:37,257
+Your turn.
+
+132
+00:08:37,707 --> 00:08:43,281
+A dataset has ten thousand images, and the
+batch size is sixty-four. How many batches
+
+133
+00:08:43,281 --> 00:08:43,937
+per epoch?
+
+134
+00:08:44,387 --> 00:08:45,325
+Pause and think.
+
+135
+00:08:45,775 --> 00:08:51,130
+Ten thousand divided by sixty-four is a
+hundred and fifty-six point two five.
+
+136
+00:08:51,580 --> 00:08:56,385
+So a hundred and fifty-seven batches: a
+hundred and fifty-six full ones, and a
+
+137
+00:08:56,385 --> 00:08:58,172
+last one with sixteen images.
+
+138
+00:08:59,322 --> 00:09:01,690
+Lesson 3. Validation and checkpoints.
+
+139
+00:09:02,140 --> 00:09:06,989
+While a model trains, we need a fair way
+to see how it's doing, and a way to keep
+
+140
+00:09:06,989 --> 00:09:08,007
+its best version.
+
+141
+00:09:09,157 --> 00:09:11,263
+Why not just watch the training loss?
+
+142
+00:09:11,713 --> 00:09:16,600
+Because the training loss is measured on
+the images the model is learning from. A
+
+143
+00:09:16,600 --> 00:09:21,547
+model can get better and better at its own
+training images, while getting worse at
+
+144
+00:09:21,547 --> 00:09:23,297
+new ones. That's overfitting.
+
+145
+00:09:23,747 --> 00:09:29,033
+The validation loss is the same loss, on
+images the model never trains on. If it
+
+146
+00:09:29,033 --> 00:09:31,875
+stops falling, more training isn't
+helping.
+
+147
+00:09:32,325 --> 00:09:36,981
+There's one more problem. Our loss is
+noisy, because every step picks random
+
+148
+00:09:36,981 --> 00:09:41,759
+noise. So, for validation, we fix the
+noise once, and use the same noise every
+
+149
+00:09:41,759 --> 00:09:46,170
+time. Then a change in the number means
+the model changed, not the dice.
+
+150
+00:09:47,320 --> 00:09:52,052
+Here's the validation loss. Seed the
+random numbers once, so the setup is the
+
+151
+00:09:52,052 --> 00:09:52,973
+same every run.
+
+152
+00:09:53,423 --> 00:09:57,498
+Repeat the validation images four times,
+for a steadier average.
+
+153
+00:09:57,948 --> 00:10:00,741
+Draw the steps and the noise once, and
+keep them.
+
+154
+00:10:01,191 --> 00:10:06,713
+Then val loss runs the model on exactly
+the same noisy images every time, with the
+
+155
+00:10:06,713 --> 00:10:10,215
+real labels and no gradients, and returns
+the error.
+
+156
+00:10:11,365 --> 00:10:12,453
+Now, checkpoints.
+
+157
+00:10:12,903 --> 00:10:17,682
+A checkpoint is a saved copy of the
+model's weights at one moment in training.
+
+158
+00:10:18,132 --> 00:10:22,837
+Every fifty epochs, we measure the
+validation loss. If it's the best so far,
+
+159
+00:10:22,837 --> 00:10:26,366
+we save the weights. If it's worse, we
+keep the old file.
+
+160
+00:10:26,816 --> 00:10:31,903
+At the end, we load the best checkpoint,
+not simply the last one. If training ever
+
+161
+00:10:31,903 --> 00:10:37,053
+starts to overfit, we've lost nothing. And
+if the computer crashes, we restart from
+
+162
+00:10:37,053 --> 00:10:37,611
+the file.
+
+163
+00:10:38,761 --> 00:10:43,611
+The training loop. Seed, model, Adam, and
+a cosine schedule over four hundred
+
+164
+00:10:43,611 --> 00:10:44,052
+epochs.
+
+165
+00:10:44,502 --> 00:10:49,088
+Best starts at infinity, so the first
+check always counts as an improvement.
+
+166
+00:10:49,538 --> 00:10:54,189
+Each epoch walks through the loader, one
+batch at a time, taking one step per
+
+167
+00:10:54,189 --> 00:10:54,552
+batch.
+
+168
+00:10:55,002 --> 00:10:59,923
+Every fifty epochs, it measures the
+validation loss and prints it. If it beats
+
+169
+00:10:59,923 --> 00:11:02,383
+the best so far, it saves a checkpoint.
+
+170
+00:11:02,833 --> 00:11:07,524
+The validation loss falls all the way,
+from zero point three one one at epoch
+
+171
+00:11:07,524 --> 00:11:12,458
+fifty, to zero point one nine zero five at
+epoch four hundred. It's still falling
+
+172
+00:11:12,458 --> 00:11:17,209
+slowly at the end, so the last checkpoint
+is the best one, and it took about a
+
+173
+00:11:17,209 --> 00:11:18,428
+quarter of a minute.
+
+174
+00:11:19,578 --> 00:11:23,546
+Let's work through an example. What does
+the validation loss tell us?
+
+175
+00:11:23,996 --> 00:11:27,759
+We'll read it every fifty epochs, and find
+the checkpoint to keep.
+
+176
+00:11:28,909 --> 00:11:29,890
+Step by step.
+
+177
+00:11:30,340 --> 00:11:35,877
+The big gains come early. From epoch fifty
+to one hundred, the loss drops by about
+
+178
+00:11:35,877 --> 00:11:37,295
+zero point zero five.
+
+179
+00:11:37,745 --> 00:11:40,540
+In the middle, the drops get smaller and
+smaller.
+
+180
+00:11:40,990 --> 00:11:46,290
+Near the end, the cosine schedule lowers
+the learning rate, and the loss settles.
+
+181
+00:11:46,290 --> 00:11:50,740
+The last hundred epochs improve it by less
+than zero point zero one.
+
+182
+00:11:51,190 --> 00:11:56,199
+The lowest value is at epoch four hundred,
+so that's the checkpoint we keep. If the
+
+183
+00:11:56,199 --> 00:12:00,363
+loss had started rising, we'd have kept an
+earlier one automatically.
+
+184
+00:12:01,513 --> 00:12:06,533
+The result: the validation loss improved
+at every check, and the best checkpoint is
+
+185
+00:12:06,533 --> 00:12:07,380
+the final one.
+
+186
+00:12:07,830 --> 00:12:12,653
+A tip. For noisy losses like this one,
+always measure validation with fixed
+
+187
+00:12:12,653 --> 00:12:16,640
+noise. Otherwise, the dice can make a
+worse model look better.
+
+188
+00:12:17,090 --> 00:12:22,056
+And in long trainings, save often. A crash
+after ten hours shouldn't cost you ten
+
+189
+00:12:22,056 --> 00:12:22,424
+hours.
+
+190
+00:12:23,574 --> 00:12:24,363
+Your turn.
+
+191
+00:12:24,813 --> 00:12:30,277
+The validation loss reads zero point two
+one, zero point two, zero point two two,
+
+192
+00:12:30,277 --> 00:12:35,808
+and zero point two three, at four checks.
+Which checkpoint do you keep, and what's
+
+193
+00:12:35,808 --> 00:12:36,482
+happening?
+
+194
+00:12:36,932 --> 00:12:37,871
+Pause and think.
+
+195
+00:12:38,321 --> 00:12:41,158
+Keep the second checkpoint, with zero
+point two.
+
+196
+00:12:41,608 --> 00:12:46,996
+After it, the validation loss rises while
+training continues: the model has started
+
+197
+00:12:46,996 --> 00:12:47,710
+to overfit.
+
+198
+00:12:48,860 --> 00:12:51,036
+Lesson 4. Test against baselines.
+
+199
+00:12:51,486 --> 00:12:56,456
+Now we open the test set, once, and ask
+the hardest question in any project: is
+
+200
+00:12:56,456 --> 00:12:58,910
+our model better than something simple?
+
+201
+00:13:00,060 --> 00:13:03,942
+A baseline is a simple method that needs
+no deep learning at all.
+
+202
+00:13:04,392 --> 00:13:09,174
+Our first: the average. For each digit,
+average all its training images, and
+
+203
+00:13:09,174 --> 00:13:14,334
+always return that. It always draws the
+right digit, but every seven is identical.
+
+204
+00:13:14,784 --> 00:13:19,575
+Our second: the copy. Return a random
+training image of the digit you ask for.
+
+205
+00:13:19,575 --> 00:13:23,997
+It looks perfect, because it's real
+handwriting. But it's not generating
+
+206
+00:13:23,997 --> 00:13:25,472
+anything; it's stealing.
+
+207
+00:13:25,922 --> 00:13:30,597
+And our third: noise. Random pixels. A
+floor that any model must beat. Each
+
+208
+00:13:30,597 --> 00:13:35,460
+baseline will fail at least one of our
+three measures. The question is whether
+
+209
+00:13:35,460 --> 00:13:37,143
+our model passes all three.
+
+210
+00:13:38,293 --> 00:13:43,602
+Here's our test report. The judge is the
+same digit classifier as always, and near
+
+211
+00:13:43,602 --> 00:13:45,738
+finds the closest training image.
+
+212
+00:13:46,188 --> 00:13:51,315
+Report takes a set of images and the
+labels we asked for. Ok is the share the
+
+213
+00:13:51,315 --> 00:13:52,780
+judge reads correctly.
+
+214
+00:13:53,230 --> 00:13:58,023
+Variety is how much the images of each
+digit differ from each other, averaged
+
+215
+00:13:58,023 --> 00:13:59,268
+over the ten digits.
+
+216
+00:13:59,718 --> 00:14:04,880
+And dist is the average distance to the
+nearest training image. Zero means a copy.
+
+217
+00:14:05,330 --> 00:14:07,950
+Then it prints the name and the three
+numbers.
+
+218
+00:14:09,100 --> 00:14:12,662
+Twenty of each digit, two hundred in all.
+First our model.
+
+219
+00:14:13,112 --> 00:14:16,462
+Then the average baseline: the mean image
+of each digit.
+
+220
+00:14:16,912 --> 00:14:21,221
+The copy baseline: a random training image
+of each digit asked for.
+
+221
+00:14:21,671 --> 00:14:22,674
+Random noise.
+
+222
+00:14:23,124 --> 00:14:28,244
+And, as a reference, real handwriting from
+the test set, which the model never saw.
+
+223
+00:14:28,694 --> 00:14:33,828
+Our model: asked zero point nine six,
+variety zero point one seven three, and a
+
+224
+00:14:33,828 --> 00:14:38,963
+distance of one point four nine. The
+baselines and real handwriting follow, and
+
+225
+00:14:38,963 --> 00:14:41,238
+we'll compare them all in a moment.
+
+226
+00:14:42,388 --> 00:14:47,045
+Let's work through an example. Which
+method passes all three of the tests we
+
+227
+00:14:47,045 --> 00:14:48,148
+wrote in Lesson 1?
+
+228
+00:14:48,598 --> 00:14:53,914
+Remember: asked at least zero point nine,
+variety close to real handwriting, and a
+
+229
+00:14:53,914 --> 00:14:55,211
+distance above zero.
+
+230
+00:14:56,361 --> 00:14:57,342
+Step by step.
+
+231
+00:14:57,792 --> 00:15:03,631
+The average: asked is perfect, but variety
+is zero. Every seven is the same image. It
+
+232
+00:15:03,631 --> 00:15:04,043
+fails.
+
+233
+00:15:04,493 --> 00:15:09,826
+The copy: asked and variety look just like
+real handwriting, but the distance is
+
+234
+00:15:09,826 --> 00:15:13,026
+zero. Every image is a training image. It
+fails.
+
+235
+00:15:13,476 --> 00:15:15,055
+Noise fails asked, badly.
+
+236
+00:15:15,505 --> 00:15:20,978
+And our model: asked zero point nine six,
+the same as real handwriting. Variety zero
+
+237
+00:15:20,978 --> 00:15:25,929
+point one seven three, close to real
+handwriting at zero point one five two.
+
+238
+00:15:25,929 --> 00:15:31,206
+And a distance of one point four nine, so
+nothing is copied. It passes all three.
+
+239
+00:15:31,656 --> 00:15:36,760
+So the simple average beats our model on
+asked, and copying looks better on almost
+
+240
+00:15:36,760 --> 00:15:41,428
+everything. But only our model passes all
+three, and that last test, making
+
+241
+00:15:41,428 --> 00:15:44,478
+something new, is the whole point of a
+generator.
+
+242
+00:15:45,628 --> 00:15:50,402
+Here's the difference, in pictures. On
+top, twenty twenty-six from the average
+
+243
+00:15:50,402 --> 00:15:54,993
+baseline. Run it a thousand times, and
+you'll get exactly this, every time.
+
+244
+00:15:55,443 --> 00:16:00,053
+Below, our model, with three different
+seeds. Each one is new, readable, and
+
+245
+00:16:00,053 --> 00:16:01,630
+different from the others.
+
+246
+00:16:02,780 --> 00:16:07,532
+The result: only our model passes all
+three measures, though simple baselines
+
+247
+00:16:07,532 --> 00:16:09,137
+beat it on single numbers.
+
+248
+00:16:09,587 --> 00:16:14,894
+A tip. Without baselines, the numbers mean
+nothing. Is zero point nine six asked
+
+249
+00:16:14,894 --> 00:16:20,201
+good? Only the baselines tell you that the
+average gets one point zero, and real
+
+250
+00:16:20,201 --> 00:16:22,920
+handwriting gets zero point nine six too.
+
+251
+00:16:23,370 --> 00:16:28,353
+And we opened the test set exactly once,
+here. Everything before was chosen with
+
+252
+00:16:28,353 --> 00:16:29,536
+the validation set.
+
+253
+00:16:30,686 --> 00:16:31,475
+Your turn.
+
+254
+00:16:31,925 --> 00:16:37,363
+A generator scores asked one point zero,
+and a distance of zero. What has it most
+
+255
+00:16:37,363 --> 00:16:38,773
+likely learned to do?
+
+256
+00:16:39,223 --> 00:16:40,162
+Pause and think.
+
+257
+00:16:40,612 --> 00:16:43,812
+It has memorised the training set, and
+returns copies.
+
+258
+00:16:44,262 --> 00:16:48,781
+Perfect-looking digits, but nothing new,
+and possibly someone else's data
+
+259
+00:16:48,781 --> 00:16:49,958
+reproduced exactly.
+
+260
+00:16:51,108 --> 00:16:52,452
+Lesson 5. Ship it.
+
+261
+00:16:52,902 --> 00:16:57,651
+A model in a notebook helps nobody.
+Shipping means turning it into something
+
+262
+00:16:57,651 --> 00:16:59,963
+other people can use, and understand.
+
+263
+00:17:01,113 --> 00:17:05,934
+First, the function people will call.
+Write takes a number, as text, and a seed.
+
+264
+00:17:06,384 --> 00:17:11,509
+It turns each character into a digit
+label, so twenty twenty-six becomes two,
+
+265
+00:17:11,509 --> 00:17:12,507
+zero, two, six.
+
+266
+00:17:12,957 --> 00:17:18,346
+Generates one drawing per digit, and lays
+them side by side, into one strip eight
+
+267
+00:17:18,346 --> 00:17:19,144
+pixels tall.
+
+268
+00:17:20,294 --> 00:17:25,179
+How do we check a whole number? Read cuts
+the strip back into eight by eight pieces,
+
+269
+00:17:25,629 --> 00:17:29,554
+asks the judge for each digit, and joins
+the answers into text.
+
+270
+00:17:30,004 --> 00:17:34,866
+Now, write twenty twenty-six with twenty
+different seeds, and count how often it
+
+271
+00:17:34,866 --> 00:17:36,020
+reads back exactly.
+
+272
+00:17:36,470 --> 00:17:41,644
+Seventeen out of twenty. Each digit is
+right about ninety-six times in a hundred,
+
+273
+00:17:41,644 --> 00:17:46,754
+so all four right is about eighty-five
+percent of the time, and that's just what
+
+274
+00:17:46,754 --> 00:17:47,201
+we see.
+
+275
+00:17:48,351 --> 00:17:53,283
+And a way to keep the result. Pillow, the
+standard image library, turns our strip
+
+276
+00:17:53,283 --> 00:17:54,196
+into a picture.
+
+277
+00:17:54,646 --> 00:17:59,871
+We scale the values to whole numbers from
+zero to two hundred and fifty-five, make
+
+278
+00:17:59,871 --> 00:18:04,140
+an image, and enlarge it ten times, so the
+tiny digits are visible.
+
+279
+00:18:04,590 --> 00:18:06,924
+Save it, and print the size of the strip.
+
+280
+00:18:07,374 --> 00:18:12,622
+Eight pixels tall, thirty-two wide: four
+digits of eight. The saved picture is ten
+
+281
+00:18:12,622 --> 00:18:13,454
+times bigger.
+
+282
+00:18:14,604 --> 00:18:19,832
+Finally, the model card: a short page that
+ships with every model, so anyone can see
+
+283
+00:18:19,832 --> 00:18:22,135
+what it's for, and what it's not for.
+
+284
+00:18:22,585 --> 00:18:27,814
+What it does: writes numbers, as eight by
+eight handwritten digits. Trained on about
+
+285
+00:18:27,814 --> 00:18:30,926
+eleven hundred digit images from a public
+dataset.
+
+286
+00:18:31,376 --> 00:18:36,478
+How well: the digit asked for is read
+correctly ninety-six times in a hundred,
+
+287
+00:18:36,478 --> 00:18:41,645
+with variety close to real handwriting,
+and no copied images, all on a test set
+
+288
+00:18:41,645 --> 00:18:42,299
+used once.
+
+289
+00:18:42,749 --> 00:18:47,394
+And its limits: digits only, tiny and
+grey, in one style family, and it
+
+290
+00:18:47,394 --> 00:18:52,758
+sometimes draws a digit the reader can't
+recognise. It is not for forging anyone's
+
+291
+00:18:52,758 --> 00:18:55,506
+real handwriting, on cheques or documents.
+
+292
+00:18:56,656 --> 00:18:58,878
+Where could you take this project next?
+
+293
+00:18:59,328 --> 00:19:04,306
+Make the digits bigger and sharper, with a
+larger dataset like the twenty-eight by
+
+294
+00:19:04,306 --> 00:19:09,407
+twenty-eight digits used in many courses,
+and a convolutional denoiser from the deep
+
+295
+00:19:09,407 --> 00:19:10,378
+learning course.
+
+296
+00:19:10,828 --> 00:19:15,752
+Let people choose a style, by adding a
+second label for the writer, just like the
+
+297
+00:19:15,752 --> 00:19:16,482
+digit label.
+
+298
+00:19:16,932 --> 00:19:22,148
+Or put it behind a simple web page, so
+anyone can type a number and download the
+
+299
+00:19:22,148 --> 00:19:27,364
+picture. Each of these is the same four
+steps again: plan, train, test and ship.
+
+300
+00:19:28,514 --> 00:19:33,156
+Let's work through an example. Every
+number on a model card should come from a
+
+301
+00:19:33,156 --> 00:19:34,466
+test you actually ran.
+
+302
+00:19:34,916 --> 00:19:36,852
+Let's collect them from this unit.
+
+303
+00:19:38,002 --> 00:19:38,984
+Step by step.
+
+304
+00:19:39,434 --> 00:19:44,309
+Data: one thousand and seventy-seven
+images to train, two hundred and seventy
+
+305
+00:19:44,309 --> 00:19:47,348
+to validate, and four hundred and fifty to
+test.
+
+306
+00:19:47,798 --> 00:19:51,446
+Asked, variety and distance, from our
+Lesson 4 test report.
+
+307
+00:19:51,896 --> 00:19:56,613
+And the read-back: how often a full
+four-digit number comes back exactly, out
+
+308
+00:19:56,613 --> 00:19:57,592
+of twenty tries.
+
+309
+00:19:58,042 --> 00:20:01,328
+That's the card. Short, honest, and backed
+by real tests.
+
+310
+00:20:02,478 --> 00:20:03,779
+Three common mistakes.
+
+311
+00:20:04,229 --> 00:20:08,986
+Choosing settings, or checkpoints, by
+looking at the test score. Then the test
+
+312
+00:20:08,986 --> 00:20:10,266
+isn't a test anymore.
+
+313
+00:20:10,716 --> 00:20:15,938
+Reporting numbers with no baselines.
+Without them, nobody can tell whether zero
+
+314
+00:20:15,938 --> 00:20:17,458
+point nine six is good.
+
+315
+00:20:17,908 --> 00:20:22,727
+And shipping a model without a model card.
+People will use it in ways you never
+
+316
+00:20:22,727 --> 00:20:25,289
+intended, unless you tell them its limits.
+
+317
+00:20:26,439 --> 00:20:27,228
+Your turn.
+
+318
+00:20:27,678 --> 00:20:32,531
+Users ask for letters too. What must
+change: the data, the model, the measures,
+
+319
+00:20:32,531 --> 00:20:33,268
+or the card?
+
+320
+00:20:33,718 --> 00:20:34,656
+Pause and think.
+
+321
+00:20:35,106 --> 00:20:39,554
+All four. You need handwritten letter
+data, a label table with room for the
+
+322
+00:20:39,554 --> 00:20:42,104
+letters, and a judge that can read
+letters.
+
+323
+00:20:42,554 --> 00:20:47,438
+And a new model card, with new tests,
+because the old numbers no longer describe
+
+324
+00:20:47,438 --> 00:20:48,292
+the new model.
+
+325
+00:20:49,442 --> 00:20:52,600
+Now let's put Unit 8, and the whole
+course, together.
+
+326
+00:20:53,050 --> 00:20:57,605
+Here is the complete project as one
+program: data, loader, model, training
+
+327
+00:20:57,605 --> 00:21:01,114
+with checkpoints, the test report, and the
+finished tool.
+
+328
+00:21:02,264 --> 00:21:03,906
+The program has four parts.
+
+329
+00:21:04,356 --> 00:21:07,382
+Part one, the data, the three splits, and
+the loader.
+
+330
+00:21:07,832 --> 00:21:12,525
+Part two, the diffusion model and its
+training, with validation and checkpoints.
+
+331
+00:21:12,975 --> 00:21:15,535
+Part three, generation and the test
+report.
+
+332
+00:21:15,985 --> 00:21:19,236
+And part four, the finished tool: write,
+check, and save.
+
+333
+00:21:20,386 --> 00:21:25,114
+Part one. Load the digits, scaled from
+minus one to one, and split them three
+
+334
+00:21:25,114 --> 00:21:25,421
+ways.
+
+335
+00:21:25,871 --> 00:21:30,650
+Then the dataset and the shuffled loader,
+in batches of a hundred and twenty-eight.
+
+336
+00:21:31,800 --> 00:21:36,931
+Part two. The guided denoiser from Unit 5,
+the batch loss, and the fixed validation
+
+337
+00:21:36,931 --> 00:21:37,240
+loss,
+
+338
+00:21:37,690 --> 00:21:42,084
+then four hundred epochs of mini-batch
+training, saving the best checkpoint.
+
+339
+00:21:43,235 --> 00:21:48,013
+Part three. Load the best checkpoint, and
+generate with guidance, in twenty steps.
+
+340
+00:21:48,463 --> 00:21:53,262
+Then the test report, with our model and
+the three baselines, using the test set
+
+341
+00:21:53,262 --> 00:21:53,562
+once.
+
+342
+00:21:54,712 --> 00:21:59,331
+Part four. The finished tool: write a
+number, check that it reads back, and save
+
+343
+00:21:59,331 --> 00:22:00,197
+it as an image.
+
+344
+00:22:00,647 --> 00:22:05,422
+The judge reads one, seven, nine, four.
+The last seven came out so loose that it
+
+345
+00:22:05,422 --> 00:22:10,257
+reads as a four. That is the kind of miss
+our read-back test predicted, about one
+
+346
+00:22:10,257 --> 00:22:15,032
+number in seven, and it's exactly why the
+model card lists it as a limit. Run it
+
+347
+00:22:15,032 --> 00:22:17,479
+with another seed, and you get a new try.
+
+348
+00:22:18,629 --> 00:22:21,103
+Let's collect the whole unit in one table.
+
+349
+00:22:21,553 --> 00:22:25,843
+Plan: one sentence of goal, three
+measures, and three data splits, all
+
+350
+00:22:25,843 --> 00:22:27,313
+decided before training.
+
+351
+00:22:27,763 --> 00:22:32,635
+Train: mini-batches from a DataLoader,
+with a fair validation loss and the best
+
+352
+00:22:32,635 --> 00:22:33,609
+checkpoint kept.
+
+353
+00:22:34,059 --> 00:22:38,765
+Test: once, on the test set, against
+simple baselines that each fail at least
+
+354
+00:22:38,765 --> 00:22:39,499
+one measure.
+
+355
+00:22:39,949 --> 00:22:44,877
+And ship: a function, a saved image, and a
+model card that says what it can't do.
+
+356
+00:22:46,027 --> 00:22:47,613
+And that's the whole course.
+
+357
+00:22:48,063 --> 00:22:53,267
+You started with what generative AI is,
+and built an autoencoder, a variational
+
+358
+00:22:53,267 --> 00:22:57,877
+autoencoder, a diffusion model, and
+guidance, the core of modern image
+
+359
+00:22:57,877 --> 00:22:58,602
+generators.
+
+360
+00:22:59,052 --> 00:23:04,289
+You made sound and music from numbers, and
+video that stays consistent from frame to
+
+361
+00:23:04,289 --> 00:23:04,663
+frame.
+
+362
+00:23:05,113 --> 00:23:10,067
+And today you put it all together the way
+real projects are built. Next comes the
+
+363
+00:23:10,067 --> 00:23:14,899
+course AI Projects for Beginners, where
+you'll use what you've learned to build
+
+364
+00:23:14,899 --> 00:23:16,611
+useful things, step by step.
+
+365
+00:23:17,761 --> 00:23:23,181
+That's Unit 8, and the end of Generative
+AI: Images, Audio and Video. You've
+
+366
+00:23:23,181 --> 00:23:28,172
+planned, trained, tested and shipped a
+complete generative AI project.
+
+367
+00:23:28,622 --> 00:23:31,502
+If this helped, subscribe to Sigma AI
+Academy.
+
+368
+00:23:31,952 --> 00:23:34,853
+Next, a new course: AI Projects for
+Beginners.
+
