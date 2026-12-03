@@ -63,9 +63,9 @@ Next: Generative AI, Unit 2: Autoencoders: Compress and Rebuild
 25:21 Part 3: detective and distance
 25:31 Part 4: score
 25:50 Part 4: choose
-26:19 Reading the winner
-27:00 The unit in one table
-27:24 Your turn
+26:20 Reading the winner
+27:01 The unit in one table
+27:25 Your turn
 
 Generative AI: Images, Audio and Video, the complete course (8 units):
 ▶ Unit 1: What Is Generative AI?  (you are here)

@@ -1361,676 +1361,675 @@ measure all three generators with all
 three measures.
 
 290
-00:18:54,980 --> 00:18:57,049
+00:18:54,980 --> 00:18:57,256
 And then we'll decide which one is best.
 
 291
-00:18:58,199 --> 00:19:03,042
+00:18:58,406 --> 00:19:03,249
 For each generator, start from the same
 random seed, so the comparison is fair.
 
 292
-00:19:03,492 --> 00:19:07,545
+00:19:03,699 --> 00:19:07,752
 Measure the recognised share, with one
 hundred images of each digit.
 
 293
-00:19:07,995 --> 00:19:13,131
+00:19:08,202 --> 00:19:13,338
 Then make four hundred and fifty fake
 images, forty-five of each digit, the same
 
 294
-00:19:13,131 --> 00:19:14,929
+00:19:13,338 --> 00:19:15,136
 number as the real test set.
 
 295
-00:19:15,379 --> 00:19:19,389
+00:19:15,586 --> 00:19:19,596
 Measure the detective's accuracy and the
 distance, and print all three.
 
 296
-00:19:19,839 --> 00:19:25,016
+00:19:20,046 --> 00:19:25,223
 The average: recognised every time, but
 the detective catches eighty percent. It's
 
 297
-00:19:25,016 --> 00:19:27,605
+00:19:25,223 --> 00:19:27,812
 easy to spot an image that never changes.
 
 298
-00:19:28,055 --> 00:19:33,106
+00:19:28,262 --> 00:19:33,313
 Independent pixels: ninety-six percent
 recognised, the detective catches seventy
 
 299
-00:19:33,106 --> 00:19:38,348
+00:19:33,313 --> 00:19:38,555
 percent, and the distance is twenty-four
 point six. Far from any real digit: that's
 
 300
-00:19:38,348 --> 00:19:39,105
+00:19:38,555 --> 00:19:39,312
 the speckle.
 
 301
-00:19:39,555 --> 00:19:43,680
+00:19:39,762 --> 00:19:43,887
 The Gaussian: ninety-nine percent
 recognised, the detective drops to
 
 302
-00:19:43,680 --> 00:19:48,169
+00:19:43,887 --> 00:19:48,376
 sixty-three percent, and the distance is
 nineteen point four, close to the
 
 303
-00:19:48,169 --> 00:19:53,022
+00:19:48,376 --> 00:19:53,229
 seventeen point two of real digits. The
 best of the three, on every measure that
 
 304
-00:19:53,022 --> 00:19:53,507
+00:19:53,229 --> 00:19:53,714
 matters.
 
 305
-00:19:54,657 --> 00:19:59,612
+00:19:54,864 --> 00:19:59,819
 Step by step. Here are the results side by
 side, with the real test digits for
 
 306
-00:19:59,612 --> 00:20:00,311
+00:19:59,819 --> 00:20:00,518
 comparison.
 
 307
-00:20:00,761 --> 00:20:05,613
+00:20:00,968 --> 00:20:05,820
 The average is recognised every time, but
 it's caught eighty percent of the time,
 
 308
-00:20:05,613 --> 00:20:08,249
+00:20:05,820 --> 00:20:08,456
 and it only ever makes ten different
 images.
 
 309
-00:20:08,699 --> 00:20:13,520
+00:20:08,906 --> 00:20:13,727
 Independent pixels: new images, but far
 from real ones, and easy to catch.
 
 310
-00:20:13,970 --> 00:20:18,938
+00:20:14,177 --> 00:20:19,145
 The Gaussian is the hardest to catch, and
 its distance is closest to that of real
 
 311
-00:20:18,938 --> 00:20:19,367
+00:20:19,145 --> 00:20:19,574
 digits.
 
 312
-00:20:19,817 --> 00:20:24,303
+00:20:20,024 --> 00:20:24,510
 And real digits: the detective is at
 fifty-one percent, which is guessing.
 
 313
-00:20:24,303 --> 00:20:28,244
+00:20:24,510 --> 00:20:28,451
 That's the target that every generator in
 this course will chase.
 
 314
-00:20:29,394 --> 00:20:33,922
+00:20:29,601 --> 00:20:34,129
 The result: the Gaussian wins. Most
 recognisable apart from the frozen
 
 315
-00:20:33,922 --> 00:20:37,415
+00:20:34,129 --> 00:20:37,622
 average, hardest to catch, and closest to
 real digits.
 
 316
-00:20:37,865 --> 00:20:42,900
+00:20:38,072 --> 00:20:43,107
 A tip. Use several measures, never just
 one. The average generator wins the first
 
 317
-00:20:42,900 --> 00:20:44,329
+00:20:43,107 --> 00:20:44,536
 measure and is useless.
 
 318
-00:20:44,779 --> 00:20:49,854
+00:20:44,986 --> 00:20:50,061
 Another tip. Always measure real data with
 the same tools. Real data's own scores
 
 319
-00:20:49,854 --> 00:20:51,734
+00:20:50,061 --> 00:20:51,941
 tell you what good looks like.
 
 320
-00:20:52,884 --> 00:20:54,292
+00:20:53,091 --> 00:20:54,499
 Three mistakes to avoid.
 
 321
-00:20:54,742 --> 00:20:58,454
+00:20:54,949 --> 00:20:58,661
 First, trusting one measure. Each one can
 be gamed on its own.
 
 322
-00:20:58,904 --> 00:21:03,965
+00:20:59,111 --> 00:21:04,172
 Second, forgetting to check for copies. A
 generator that memorises looks perfect,
 
 323
-00:21:03,965 --> 00:21:05,901
+00:21:04,172 --> 00:21:06,108
 until you measure the distance.
 
 324
-00:21:06,351 --> 00:21:11,649
+00:21:06,558 --> 00:21:11,856
 Third, reading the detective backwards.
 For a generator, a low detection accuracy,
 
 325
-00:21:11,649 --> 00:21:13,135
+00:21:11,856 --> 00:21:13,342
 near one half, is good.
 
 326
-00:21:14,285 --> 00:21:15,075
+00:21:14,492 --> 00:21:15,282
 Your turn.
 
 327
-00:21:15,525 --> 00:21:20,718
+00:21:15,732 --> 00:21:20,925
 A generator scores one point zero for
 recognised, and a distance of zero. What
 
 328
-00:21:20,718 --> 00:21:22,117
+00:21:20,925 --> 00:21:22,324
 has it learned to do?
 
 329
-00:21:22,567 --> 00:21:23,505
+00:21:22,774 --> 00:21:23,712
 Pause and think.
 
 330
-00:21:23,955 --> 00:21:25,513
+00:21:24,162 --> 00:21:25,720
 It copies training images.
 
 331
-00:21:25,963 --> 00:21:30,571
+00:21:26,170 --> 00:21:30,778
 They are real and recognisable, because
 they are real. But nothing is new.
 
 332
-00:21:31,721 --> 00:21:34,643
+00:21:31,928 --> 00:21:34,850
 Lesson 5. Generative AI in the real world.
 
 333
-00:21:35,093 --> 00:21:40,597
+00:21:35,300 --> 00:21:40,804
 Our generators are tiny. But the recipe is
 exactly the one used by the big systems.
 
 334
-00:21:41,747 --> 00:21:44,307
+00:21:41,954 --> 00:21:44,514
 Here is where generative AI is used today.
 
 335
-00:21:44,757 --> 00:21:49,792
+00:21:44,964 --> 00:21:49,999
 Images. From a short description, models
 produce photographs, drawings and designs.
 
 336
-00:21:50,242 --> 00:21:54,922
+00:21:50,449 --> 00:21:55,129
 Audio. Text to speech, like the voice
 you're hearing now, which is generated.
 
 337
-00:21:54,922 --> 00:21:56,685
+00:21:55,129 --> 00:21:56,892
 And music, and sound effects.
 
 338
-00:21:57,135 --> 00:22:00,228
+00:21:57,342 --> 00:22:00,435
 Video. Short clips from a sentence or a
 still image.
 
 339
-00:22:00,678 --> 00:22:05,317
+00:22:00,885 --> 00:22:05,524
 And text, which you met in the Large
 Language Models course: a model that
 
 340
-00:22:05,317 --> 00:22:06,715
+00:22:05,524 --> 00:22:06,922
 samples the next word.
 
 341
-00:22:07,865 --> 00:22:12,227
+00:22:08,072 --> 00:22:12,434
 What's the difference between our digits
 and those systems? Less than you might
 
 342
-00:22:12,227 --> 00:22:12,559
+00:22:12,434 --> 00:22:12,766
 think.
 
 343
-00:22:13,009 --> 00:22:18,338
+00:22:13,216 --> 00:22:18,545
 Ours: sixty-four pixels, about one hundred
 and thirty-five examples per digit, and a
 
 344
-00:22:18,338 --> 00:22:20,241
+00:22:18,545 --> 00:22:20,448
 Gaussian, trained in a second.
 
 345
-00:22:20,691 --> 00:22:25,161
+00:22:20,898 --> 00:22:25,368
 Theirs: millions of pixels, billions of
 examples, and neural networks with
 
 346
-00:22:25,161 --> 00:22:27,517
+00:22:25,368 --> 00:22:27,724
 billions of weights, trained for weeks.
 
 347
-00:22:27,967 --> 00:22:32,895
+00:22:28,174 --> 00:22:33,102
 But the recipe is the same: collect
 examples, learn the distribution, sample.
 
 348
-00:22:32,895 --> 00:22:38,015
+00:22:33,102 --> 00:22:38,222
 And they are judged with the same three
 questions: recognisable, realistic, new.
 
 349
-00:22:39,165 --> 00:22:44,456
+00:22:39,372 --> 00:22:44,663
 Generative AI also raises real questions,
 and a course about it should name them.
 
 350
-00:22:44,906 --> 00:22:50,140
+00:22:45,113 --> 00:22:50,347
 Copying. If a model memorises its training
 images, it can reproduce someone's work.
 
 351
-00:22:50,140 --> 00:22:52,095
+00:22:50,347 --> 00:22:52,302
 That's why we measure distance.
 
 352
-00:22:52,545 --> 00:22:57,559
+00:22:52,752 --> 00:22:57,766
 Fakes. Realistic images, voices and video
 can be used to deceive. Detecting
 
 353
-00:22:57,559 --> 00:23:02,572
+00:22:57,766 --> 00:23:02,779
 generated content is a whole field, and
 our detective is its simplest form.
 
 354
-00:23:03,022 --> 00:23:08,323
+00:23:03,229 --> 00:23:08,530
 Consent. The examples come from people.
 Whose photos, voices and drawings may be
 
 355
-00:23:08,323 --> 00:23:10,510
+00:23:08,530 --> 00:23:10,717
 used, and how, is an open debate.
 
 356
-00:23:10,960 --> 00:23:15,643
+00:23:11,167 --> 00:23:15,850
 Knowing how these systems work is the best
 starting point for thinking about all
 
 357
-00:23:15,643 --> 00:23:15,995
+00:23:15,850 --> 00:23:16,202
 three.
 
 358
-00:23:17,145 --> 00:23:18,830
+00:23:17,352 --> 00:23:19,037
 Here is the map of this course.
 
 359
-00:23:19,280 --> 00:23:24,475
+00:23:19,487 --> 00:23:24,682
 In Units 2 and 3, autoencoders and
 variational autoencoders: neural networks
 
 360
-00:23:24,475 --> 00:23:28,987
+00:23:24,682 --> 00:23:29,194
 that learn a compact code for images, and
 sample new ones from it.
 
 361
-00:23:29,437 --> 00:23:34,104
+00:23:29,644 --> 00:23:34,311
 In Units 4 and 5, diffusion models, the
 method behind today's best image
 
 362
-00:23:34,104 --> 00:23:37,863
+00:23:34,311 --> 00:23:38,070
 generators, and how to steer them with
 labels and prompts.
 
 363
-00:23:38,313 --> 00:23:43,931
+00:23:38,520 --> 00:23:44,138
 In Units 6 and 7, audio and video: the
 same ideas, applied to sound waves and to
 
 364
-00:23:43,931 --> 00:23:45,055
+00:23:44,138 --> 00:23:45,262
 moving pictures.
 
 365
-00:23:45,505 --> 00:23:50,987
+00:23:45,712 --> 00:23:51,194
 And Unit 8: a complete generative AI
 project, from data to a tested generator.
 
 366
-00:23:52,137 --> 00:23:52,927
+00:23:52,344 --> 00:23:53,134
 Your turn.
 
 367
-00:23:53,377 --> 00:23:57,997
+00:23:53,584 --> 00:23:58,204
 Which of our three questions protects the
 people whose work was used to train a
 
 368
-00:23:57,997 --> 00:23:58,582
+00:23:58,204 --> 00:23:58,789
 generator?
 
 369
-00:23:59,032 --> 00:23:59,971
+00:23:59,239 --> 00:24:00,178
 Pause and think.
 
 370
-00:24:00,421 --> 00:24:01,231
+00:24:00,628 --> 00:24:01,438
 Is it new?
 
 371
-00:24:01,681 --> 00:24:05,820
+00:24:01,888 --> 00:24:06,027
 The distance check catches a model that
 reproduces its training data.
 
 372
-00:24:06,970 --> 00:24:08,783
+00:24:07,177 --> 00:24:08,990
 Now let's put Unit 1 together.
 
 373
-00:24:09,233 --> 00:24:14,244
+00:24:09,440 --> 00:24:14,451
 Here is the whole unit as one program: the
 data, three generators, three measures,
 
 374
-00:24:14,244 --> 00:24:15,100
+00:24:14,451 --> 00:24:15,307
 and a verdict.
 
 375
-00:24:16,250 --> 00:24:17,893
+00:24:16,457 --> 00:24:18,100
 The program has four parts.
 
 376
-00:24:18,343 --> 00:24:20,433
+00:24:18,550 --> 00:24:20,640
 Part one loads and splits the data.
 
 377
-00:24:20,883 --> 00:24:23,166
+00:24:21,090 --> 00:24:23,373
 Part two defines the three generators.
 
 378
-00:24:23,616 --> 00:24:25,685
+00:24:23,823 --> 00:24:25,892
 Part three defines the three measures.
 
 379
-00:24:26,135 --> 00:24:31,213
+00:24:26,342 --> 00:24:31,420
 And part four runs every generator through
 every measure, and picks the winner with a
 
 380
-00:24:31,213 --> 00:24:31,511
+00:24:31,420 --> 00:24:31,718
 rule.
 
 381
-00:24:32,661 --> 00:24:37,830
+00:24:32,868 --> 00:24:38,037
 Part one. The imports: NumPy, the digit
 loader, and scikit-learn's model selection
 
 382
-00:24:37,830 --> 00:24:38,208
+00:24:38,037 --> 00:24:38,415
 tools.
 
 383
-00:24:38,658 --> 00:24:39,639
+00:24:38,865 --> 00:24:39,846
 Load the digits,
 
 384
-00:24:40,089 --> 00:24:44,605
+00:24:40,296 --> 00:24:44,812
 and split them: three quarters for
 learning, one quarter for checking, with
 
 385
-00:24:44,605 --> 00:24:47,193
+00:24:44,812 --> 00:24:47,400
 the same share of each digit in both
 parts.
 
 386
-00:24:48,343 --> 00:24:51,607
+00:24:48,550 --> 00:24:51,814
 Part two. The average: one image per
 digit, repeated.
 
 387
-00:24:52,057 --> 00:24:55,513
+00:24:52,264 --> 00:24:55,720
 Independent pixels: each pixel from its
 own bell curve.
 
 388
-00:24:55,963 --> 00:24:59,803
+00:24:56,170 --> 00:25:00,010
 And the Gaussian: all pixels together,
 with the covariance matrix.
 
 389
-00:25:00,253 --> 00:25:05,624
+00:25:00,460 --> 00:25:05,831
 Three generators with the same interface:
 digit k and a count n in, n images out.
 
 390
-00:25:05,624 --> 00:25:09,469
+00:25:05,831 --> 00:25:09,676
 That shared interface is what lets one
 loop test them all.
 
 391
-00:25:10,619 --> 00:25:14,097
+00:25:10,826 --> 00:25:14,304
 Part three. The judge, trained on the real
 training digits,
 
 392
-00:25:14,547 --> 00:25:19,512
+00:25:14,754 --> 00:25:19,719
 and the recognised measure, which asks the
 judge about one hundred images of each
 
 393
-00:25:19,512 --> 00:25:19,880
+00:25:19,719 --> 00:25:20,087
 digit.
 
 394
-00:25:21,030 --> 00:25:26,150
+00:25:21,237 --> 00:25:26,357
 Still part three. The detective, a random
 forest that tries to tell real from fake,
 
 395
-00:25:26,600 --> 00:25:30,611
+00:25:26,807 --> 00:25:30,818
 and the distance to the nearest training
 image, which catches copying.
 
 396
-00:25:31,761 --> 00:25:36,563
+00:25:31,968 --> 00:25:36,770
 Part four. For each generator, start from
 the same seed, and measure all three
 
 397
-00:25:36,563 --> 00:25:38,779
+00:25:36,770 --> 00:25:38,986
 things, in the same order as before.
 
 398
-00:25:39,229 --> 00:25:43,581
+00:25:39,436 --> 00:25:43,788
 Keep the three scores of each generator in
 a dictionary, under its name.
 
 399
-00:25:44,031 --> 00:25:44,863
+00:25:44,238 --> 00:25:45,070
 Print them.
 
 400
-00:25:45,313 --> 00:25:49,559
+00:25:45,520 --> 00:25:49,766
 The same numbers as in the worked example,
 because the seed is the same.
 
 401
-00:25:50,709 --> 00:25:55,665
+00:25:50,916 --> 00:25:55,872
 Still part four. Now our rule, written
 before we looked at any numbers. Keep only
 
 402
-00:25:55,665 --> 00:26:00,010
+00:25:55,872 --> 00:26:00,217
 the generators that are recognised at
 least ninety percent of the time.
 
 403
-00:26:00,460 --> 00:26:04,343
+00:26:00,667 --> 00:26:04,550
 Among those, choose the one that the
 detective catches least often.
 
 404
-00:26:04,793 --> 00:26:07,289
+00:26:04,000 --> 00:26:07,789
 Print the generators that passed, and the
 winner.
 
 405
-00:26:07,739 --> 00:26:12,766
+00:26:08,239 --> 00:26:13,266
 All three pass the first test. And the
 winner is the Gaussian. The rule we wrote
 
 406
-00:26:12,766 --> 00:26:17,794
+00:26:13,266 --> 00:26:18,294
 down gives the same answer as our eyes
 did, and now anyone can run it again, and
 
 407
-00:26:17,794 --> 00:26:18,171
+00:26:18,294 --> 00:26:18,671
 check.
 
 408
-00:26:19,321 --> 00:26:23,902
+00:26:19,821 --> 00:26:24,402
 Let's read the winner's line once more,
 and put each number next to what real
 
 409
-00:26:23,902 --> 00:26:24,675
+00:26:24,402 --> 00:26:25,175
 digits score.
 
 410
-00:26:25,125 --> 00:26:30,705
+00:26:25,625 --> 00:26:31,205
 Recognised: zero point nine nine. Almost
 every Gaussian digit is read as the digit
 
 411
-00:26:30,705 --> 00:26:31,589
+00:26:31,205 --> 00:26:32,089
 we asked for.
 
 412
-00:26:32,039 --> 00:26:37,389
+00:26:32,539 --> 00:26:37,889
 Detected: zero point six three. Real
 digits score zero point five one, so the
 
 413
-00:26:37,389 --> 00:26:39,890
+00:26:37,889 --> 00:26:40,390
 detective can still find some fakes.
 
 414
-00:26:40,340 --> 00:26:45,769
+00:26:40,840 --> 00:26:46,269
 Distance: nineteen point four, against
 seventeen point two for real digits. New
 
 415
-00:26:45,769 --> 00:26:48,724
+00:26:46,269 --> 00:26:49,224
 images, close to real ones, and not
 copies.
 
 416
-00:26:49,174 --> 00:26:54,042
+00:26:49,674 --> 00:26:54,542
 Recognisable, harder to catch than the
 others, and new. But not yet good enough
 
 417
-00:26:54,042 --> 00:26:59,094
+00:26:54,542 --> 00:26:59,594
 to fool the detective completely. Closing
 that gap is what the rest of this course
 
 418
-00:26:59,094 --> 00:26:59,649
+00:26:59,594 --> 00:27:00,149
 is about.
 
 419
-00:27:00,799 --> 00:27:03,273
+00:27:01,299 --> 00:27:03,773
 Let's collect the whole unit in one table.
 
 420
-00:27:03,723 --> 00:27:08,566
+00:27:04,223 --> 00:27:09,066
 Generative AI makes new examples, where a
 discriminative model labels them.
 
 421
-00:27:09,016 --> 00:27:12,600
+00:27:09,516 --> 00:27:13,100
 Every generator learns a distribution, and
 samples from it.
 
 422
-00:27:13,050 --> 00:27:17,061
+00:27:13,550 --> 00:27:17,561
 Our three generators showed why both
 variety and structure matter.
 
 423
-00:27:17,511 --> 00:27:22,699
+00:27:18,011 --> 00:27:23,199
 And three measures, recognised, detected
 and distance, tell us how good a generator
 
 424
-00:27:22,699 --> 00:27:22,887
+00:27:23,199 --> 00:27:23,387
 is.
 
 425
-00:27:24,037 --> 00:27:25,189
+00:27:24,537 --> 00:27:25,689
 One last question.
 
 426
-00:27:25,639 --> 00:27:30,434
+00:27:26,139 --> 00:27:30,934
 Our Gaussian is detected sixty-three
 percent of the time. What would a perfect
 
 427
-00:27:30,434 --> 00:27:32,401
+00:27:30,934 --> 00:27:32,901
 generator score on that measure?
 
 428
-00:27:32,851 --> 00:27:33,790
+00:27:33,351 --> 00:27:34,290
 Pause and think.
 
 429
-00:27:34,240 --> 00:27:35,669
+00:27:34,740 --> 00:27:36,169
 About zero point five.
 
 430
-00:27:36,119 --> 00:27:40,919
+00:27:36,619 --> 00:27:41,419
 The detective could only guess, exactly as
 it does with two sets of real digits.
 
 431
-00:27:42,069 --> 00:27:46,115
+00:27:42,569 --> 00:27:46,615
 That's Unit 1. You've built three
 generators, judged them with three
 
 432
-00:27:46,115 --> 00:27:48,555
+00:27:46,615 --> 00:27:49,055
 measures, and seen why structure matters.
 
 433
-00:27:49,005 --> 00:27:51,885
+00:27:49,505 --> 00:27:52,385
 If this helped, subscribe to Sigma AI
 Academy.
 
 434
-00:27:52,335 --> 00:27:57,442
+00:27:52,835 --> 00:27:57,942
 In Unit 2, you'll build your first neural
 generator: an autoencoder, which squeezes
 
 435
-00:27:57,442 --> 00:28:00,335
+00:27:57,942 --> 00:28:00,835
 each image into a few numbers, and
 rebuilds it.
-
