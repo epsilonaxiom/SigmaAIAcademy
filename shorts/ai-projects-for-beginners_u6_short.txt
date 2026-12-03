@@ -1,0 +1,4 @@
+Title: A Homework Chatbot That Never Makes Things Up #shorts
+Related video: (add after the Unit 6 lesson is uploaded)
+Description: It answers only from class notes, and says when it can't help. Watch the full lesson, with worked examples and code: AI Projects for Beginners, Unit 6: A Homework Help Chatbot
+#shorts #python #machinelearning #aiprojects #sigmaaiacademy

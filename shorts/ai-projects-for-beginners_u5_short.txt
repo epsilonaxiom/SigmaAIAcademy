@@ -1,0 +1,4 @@
+Title: One Typo Broke My AI Model #shorts
+Related video: (add after the Unit 5 lesson is uploaded)
+Description: Predicting exam scores, and knowing when not to answer. Watch the full lesson, with worked examples and code: AI Projects for Beginners, Unit 5: Predicting Exam Scores
+#shorts #python #machinelearning #aiprojects #sigmaaiacademy

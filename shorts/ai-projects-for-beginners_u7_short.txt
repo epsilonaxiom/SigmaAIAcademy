@@ -1,0 +1,4 @@
+Title: Why My Neural Network Called Every Square a Circle #shorts
+Related video: (add after the Unit 7 lesson is uploaded)
+Description: A shape sorter in PyTorch, and the blind spot in its data. Watch the full lesson, with worked examples and code: AI Projects for Beginners, Unit 7: A Shape Sorter with a Neural Network
+#shorts #python #machinelearning #aiprojects #sigmaaiacademy

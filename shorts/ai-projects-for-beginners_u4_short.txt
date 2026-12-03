@@ -1,0 +1,4 @@
+Title: Can AI Tell If a Review Is Happy? #shorts
+Related video: (add after the Unit 4 lesson is uploaded)
+Description: Our mood detector, and the word that fooled it. Watch the full lesson, with worked examples and code: AI Projects for Beginners, Unit 4: A Review Mood Detector
+#shorts #python #machinelearning #aiprojects #sigmaaiacademy

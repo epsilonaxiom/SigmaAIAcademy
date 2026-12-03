@@ -1,0 +1,4 @@
+Title: Build a Real AI App in Python #shorts
+Related video: (add after the Unit 8 lesson is uploaded)
+Description: Two models, one app, tests, and a log that makes it better. Watch the full lesson, with worked examples and code: AI Projects for Beginners, Unit 8: Your Own AI App, Start to Finish
+#shorts #python #machinelearning #aiprojects #sigmaaiacademy

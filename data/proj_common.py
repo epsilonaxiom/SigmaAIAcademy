@@ -375,3 +375,41 @@ MY_SHAPES = [
 ("circle", ["............", "....####....", "...#....#...", "..#......#..", "..#......#..", "..#......#..", "..#......#..", "...#....#...", "....####....", "............", "............", "............"]),
 ]
 def shapes_text(): return "\n".join(l + "\n" + "\n".join(rows) for l, rows in MY_SHAPES) + "\n"
+
+
+# Unit 8 data: homework tasks written for this course, labelled by subject
+TASKS = {
+"maths": ["finish the algebra worksheet", "practise long division", "solve ten equations on page 42", "revise times tables", "graph the linear functions",
+ "learn the angle rules for triangles", "fractions homework sheet", "simplify the expressions in exercise 3", "work out the area of each shape", "percentages quiz practice",
+ "probability questions on dice", "measure angles with a protractor", "factorise the quadratics", "mean median and mode questions", "complete the geometry proofs",
+ "convert decimals to fractions", "solve the simultaneous equations", "draw a bar chart of the survey data", "learn the formula for circle area", "ratio and proportion problems",
+ "rounding and estimation practice", "multiply the negative numbers", "find the volume of the cuboids", "pythagoras worksheet", "practise mental maths for the test",
+ "plot coordinates on the grid", "write the number sequence rules", "algebra test revision", "calculate the perimeter of the garden", "square numbers and square roots"],
+"science": ["label a diagram of a plant cell", "write up the experiment results", "learn the parts of the heart", "revise the periodic table", "draw a food web for the pond",
+ "explain how magnets work", "research the planets in our solar system", "learn the states of matter", "write a method for the circuit experiment", "photosynthesis revision notes",
+ "balance the chemical equations", "measure the speed of a toy car", "learn the bones of the skeleton", "make a poster on the water cycle", "describe how sound travels",
+ "test which materials conduct electricity", "learn the life cycle of a frog", "revise acids and alkalis", "draw the digestive system", "explain why the moon has phases",
+ "record the temperature of the water every minute", "learn about forces and friction", "classify animals into vertebrates and invertebrates", "write a hypothesis for the plant growth test", "revise atoms and elements",
+ "label the layers of the earth", "investigate how light reflects off mirrors", "learn about germs and vaccines", "draw the results graph for the experiment", "revise energy stores and transfers"],
+"english": ["read chapter five of the novel", "write a persuasive letter to the council", "learn the spelling list", "write a poem about autumn", "practise using apostrophes",
+ "plan a story with a twist ending", "analyse the opening of the play", "find five metaphors in the poem", "write a diary entry as the main character", "revise nouns verbs and adjectives",
+ "prepare a speech for class", "write a book review", "learn quotes from macbeth", "proofread my essay for punctuation", "write a newspaper report",
+ "practise reading aloud", "summarise the article in a paragraph", "use speech marks correctly", "describe a setting using the five senses", "compare two poems about war",
+ "write an argument for and against school uniform", "learn the meanings of the vocabulary words", "finish my short story", "identify the themes of the novel", "write instructions for making toast",
+ "practise handwriting", "write a character profile of the villain", "learn about similes and personification", "edit the second draft of my essay", "read twenty pages of my reading book"],
+"history": ["learn the dates of world war two", "write about life in a medieval castle", "research the ancient egyptians", "revise the causes of world war one", "make a timeline of the tudors",
+ "explain why the romans built roads", "write about the industrial revolution", "learn about the battle of hastings", "research a famous explorer", "compare life in ancient greece and today",
+ "write a source analysis on the propaganda poster", "learn the six wives of henry the eighth", "describe the role of women in the war", "research the history of our town", "explain the fall of the roman empire",
+ "revise the cold war", "write about the civil rights movement", "learn the kings and queens of england", "research the vikings", "explain the causes of the french revolution",
+ "make a fact file on the aztecs", "write about evacuees in world war two", "revise the great fire of london", "learn about the black death", "research the space race",
+ "write about the suffragettes", "explain how the pyramids were built", "revise the slave trade and abolition", "learn about the stone age", "describe life in victorian times"],
+}
+def task_rows():
+    import random
+    rows = [[t, s] for s, ts in TASKS.items() for t in ts]
+    random.Random(8).shuffle(rows); return rows
+TASKS_NEW = [("revise for my maths exam on friday", "maths"), ("learn the parts of a flower", "science"), ("write a letter to my favourite author", "english"),
+ ("research the history of the olympics", "history"), ("practise the 7 times table", "maths"), ("write up the volcano experiment", "science"),
+ ("read the next chapter of my book", "english"), ("learn about the great wall of china", "history"), ("work out the angles in the shapes", "maths"),
+ ("learn the names of the bones in the hand", "science"), ("write a poem using rhyme", "english"), ("make a poster about world war one", "history"),
+ ("do the fractions homework", "maths"), ("explain how plants drink water", "science"), ("plan my essay about the play", "english"), ("research ancient rome", "history")]

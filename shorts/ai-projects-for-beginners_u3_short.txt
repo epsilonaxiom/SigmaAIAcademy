@@ -1,0 +1,4 @@
+Title: An AI That Knows What You'll Watch Next #shorts
+Related video: (add after the Unit 3 lesson is uploaded)
+Description: How a recommender guessed Gus's next favourite film. Watch the full lesson, with worked examples and code: AI Projects for Beginners, Unit 3: A Movie Recommender
+#shorts #python #machinelearning #aiprojects #sigmaaiacademy
