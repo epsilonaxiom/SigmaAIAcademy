@@ -126,6 +126,26 @@ def art_guide(d):      # prompt -> digit
     txt(d, 740, 290, '"draw a three"', 40, WH, anchor="lm")
     line(d, [(965, 345), (965, 395)], WH, 8)
     grid(d, 890, 410, THREE)
+def art_film(d):       # film strip: a digit sliding down across frames
+    x0, y0 = 700, 220
+    d.rectangle([P(x0 - 20, y0 - 50), P(x0 + 4 * 135 + 10, y0 + 260)], fill=(30, 34, 52))
+    for k in range(13):
+        for yy in (y0 - 38, y0 + 228):
+            d.rectangle([P(x0 - 5 + k * 42, yy), P(x0 + 17 + k * 42, yy + 18)], fill=BG)
+    for f in range(4):
+        fx = x0 + f * 135
+        d.rectangle([P(fx, y0), P(fx + 120, y0 + 165)], fill=BG)
+        for r_ in range(8):
+            for c in range(8):
+                if THREE[r_][c] == "#":
+                    d.rectangle([P(fx + 4 + c * 14, y0 + 4 + (r_ + f) * 14), P(fx + 16 + c * 14, y0 + 16 + (r_ + f) * 14)], fill=YE)
+    txt(d, 970, 545, "frame 1  →  frame 4", 44, WH)
+def art_project(d):    # checklist: plan, data, train, test, ship
+    for i, (s, col) in enumerate((("Plan", CY), ("Data", CY), ("Train", YE), ("Test", YE), ("Ship", PK))):
+        y = 200 + i * 82
+        box(d, 760, y, 820, y + 60, col, w=6, r=12)
+        line(d, [(772, y + 30), (788, y + 46), (810, y + 14)], col, 8)
+        txt(d, 850, y + 30, s, 50, WH, anchor="lm")
 def art_scale(d):      # balance scale
     line(d, [(970, 180), (970, 600)], WH, 14); line(d, [(860, 610), (1080, 610)], WH, 16)
     line(d, [(770, 250), (1170, 210)], YE, 14)
