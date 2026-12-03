@@ -1,0 +1,76 @@
+How does a computer make sound, and how can AI generate new music? In Unit 6 of the Generative AI course you turn numbers into sound you can hear: sample rates, sine waves, musical notes, and the harmonics and envelope that make a tone sound like a plucked string. You look inside sounds with the Fourier transform and the spectrogram, the picture of sound that many audio generators work on. Then you build a small music generator that learns from traditional tunes and composes new melodies, and measure how original they are. You hear every sound in the video, and the unit ends with how today's speech and music generators work, including the AI voice that narrates this course. Every lesson is followed by a step-by-step worked example with a results table, tips and a practice question, and the video ends with one complete program. Every program shown has been run, and the output on screen is its real output.
+
+Course: Generative AI: Images, Audio and Video · Unit 6: Generating Audio
+Previous: Generative AI, Unit 5: Guided Generation: Labels and Prompts
+Next: Generative AI, Unit 7: Generating Video
+
+0:00 What you'll build
+0:33 Introduction
+1:02 Lesson 1: Sound is numbers
+1:47 A sine wave
+2:08 A tone
+2:49 Saving a sound file
+3:11 Worked example: how big is a song?
+3:22 Step by step
+3:50 Check in code
+4:02 Result and tips
+4:26 Your turn
+4:42 Lesson 2: Pitch and notes
+5:28 The freq function
+5:48 Why notes agree
+6:24 Worked example: a major scale
+6:41 The scale
+7:01 Step by step
+7:28 Result and tips
+7:52 Your turn
+8:09 Lesson 3: Sounding like an instrument
+8:35 Two missing ingredients
+9:04 The envelope
+9:20 The pluck function
+9:44 The play function
+10:02 Worked example: look inside a sound
+10:14 The Fourier transform
+10:52 Step by step
+11:17 Result and tips
+11:39 Your turn
+11:57 Lesson 4: Learning melodies
+12:42 The training tunes
+13:03 Learn
+13:22 Compose
+13:41 What's missing
+14:13 Worked example: how original is it?
+14:28 Measure the copying
+15:03 Step by step
+15:38 Listen
+16:09 The two-note melody
+16:27 Result and tips
+16:52 Your turn
+17:12 Lesson 5: Audio generation in the real world
+17:22 Spectrograms
+17:57 A spectrogram
+18:26 Audio tokens
+18:59 The voice you're hearing
+19:39 Worked example: the size of a spectrogram
+20:29 Result and tips
+20:49 Judging sound
+21:26 Common mistakes
+21:44 Your turn
+22:06 Putting it all together: the complete program
+22:31 Part 1: the synthesizer
+22:54 Part 4: compose and save
+23:20 The unit in one table
+23:45 Your turn
+
+Generative AI: Images, Audio and Video, the complete course (8 units):
+• Unit 1: What Is Generative AI?
+• Unit 2: Autoencoders: Compress and Rebuild
+• Unit 3: Variational Autoencoders: Sampling New Images
+• Unit 4: Diffusion Models: From Noise to Images
+• Unit 5: Guided Generation: Labels and Prompts
+▶ Unit 6: Generating Audio  (you are here)
+• Unit 7: Generating Video
+• Unit 8: A Complete Generative AI Project
+Follow the whole course in order in the "Generative AI: Images, Audio and Video (Full Course)" playlist.
+
+Sigma AI Academy teaches artificial intelligence from the ground up: what AI is, how machine learning and neural networks work, large language models, and how to build with AI.
+#GenerativeAI #AIMusic #Python

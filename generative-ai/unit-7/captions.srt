@@ -1,0 +1,1645 @@
+1
+00:00:00,000 --> 00:00:04,629
+Each row here is a tiny video, four frames
+long. Read it from left to right.
+
+2
+00:00:05,079 --> 00:00:10,343
+The top row was made one frame at a time,
+by a good image generator. Every frame is
+
+3
+00:00:10,343 --> 00:00:15,480
+a decent digit, but it's a different digit
+each time. Played as a video, it would
+
+4
+00:00:15,480 --> 00:00:16,685
+flicker like crazy.
+
+5
+00:00:17,135 --> 00:00:22,208
+The bottom row was made by a model that
+thinks about time. One digit, sliding
+
+6
+00:00:22,208 --> 00:00:23,855
+smoothly down the screen.
+
+7
+00:00:24,305 --> 00:00:29,596
+That difference is the whole challenge of
+AI video. In this video you'll build both
+
+8
+00:00:29,596 --> 00:00:34,887
+kinds of generator in PyTorch, and measure
+exactly how much smoother the second one
+
+9
+00:00:34,887 --> 00:00:35,078
+is.
+
+10
+00:00:36,228 --> 00:00:38,276
+Welcome to Sigma AI Academy.
+
+11
+00:00:38,726 --> 00:00:42,438
+This is Generative AI, Unit 7: generating
+video.
+
+12
+00:00:42,888 --> 00:00:46,142
+First, you'll see that a video is just a
+stack of frames.
+
+13
+00:00:46,592 --> 00:00:50,070
+Then you'll make each frame on its own,
+and watch it flicker.
+
+14
+00:00:50,520 --> 00:00:54,424
+Next, you'll fix it with one keyframe and
+a learned motion model.
+
+15
+00:00:54,874 --> 00:00:59,184
+Then you'll train a diffusion model that
+denoises the whole clip at once.
+
+16
+00:00:59,634 --> 00:01:04,050
+And finally, you'll see how real video
+models work, and how to use them
+
+17
+00:01:04,050 --> 00:01:04,796
+responsibly.
+
+18
+00:01:05,246 --> 00:01:09,364
+After each lesson, we work through an
+example together, step by step.
+
+19
+00:01:10,514 --> 00:01:12,370
+Lesson 1. A stack of frames.
+
+20
+00:01:12,820 --> 00:01:17,342
+Before we generate any video, let's see
+what a video really is, in numbers.
+
+21
+00:01:18,492 --> 00:01:19,900
+A video is a flip book.
+
+22
+00:01:20,350 --> 00:01:25,193
+It's a list of still images, called
+frames, shown quickly one after another.
+
+23
+00:01:25,193 --> 00:01:29,972
+Films use twenty-four frames per second,
+and phone videos often use thirty.
+
+24
+00:01:30,422 --> 00:01:35,966
+Your eye can't follow images that fast, so
+the small changes from frame to frame look
+
+25
+00:01:35,966 --> 00:01:37,206
+like smooth motion.
+
+26
+00:01:37,656 --> 00:01:42,704
+So, to a computer, a video is just one
+more dimension: an image has height and
+
+27
+00:01:42,704 --> 00:01:47,493
+width, and a video adds time. A colour
+video is four numbers deep: frames,
+
+28
+00:01:47,493 --> 00:01:49,176
+height, width, and colour.
+
+29
+00:01:50,326 --> 00:01:55,623
+Here's the tiny video we'll use in this
+unit. It's one handwritten digit from our
+
+30
+00:01:55,623 --> 00:01:58,304
+dataset, a zero, sliding down the screen.
+
+31
+00:01:58,754 --> 00:02:04,389
+Each frame is eleven pixels tall and eight
+wide, so there's room to move. In each new
+
+32
+00:02:04,389 --> 00:02:06,776
+frame, the digit is one pixel lower.
+
+33
+00:02:07,226 --> 00:02:12,196
+Four frames, one pixel per frame. Small
+enough to train on a laptop, but it has
+
+34
+00:02:12,196 --> 00:02:17,167
+everything that makes video hard: the same
+object, in a new place, every frame.
+
+35
+00:02:18,317 --> 00:02:23,603
+Here's how we make those clips. F, H and W
+are the number of frames, the height, and
+
+36
+00:02:23,603 --> 00:02:25,805
+the width: four, eleven, and eight.
+
+37
+00:02:26,255 --> 00:02:31,088
+The place function takes a list of four
+eight by eight images. It starts with a
+
+38
+00:02:31,088 --> 00:02:33,658
+blank clip, all minus one, which is black,
+
+39
+00:02:34,108 --> 00:02:39,535
+and pastes frame f's image starting at row
+f. So each frame sits one row lower than
+
+40
+00:02:39,535 --> 00:02:40,124
+the last.
+
+41
+00:02:40,574 --> 00:02:45,395
+And clip makes the simplest video: the
+same image, four times, sliding down.
+
+42
+00:02:45,845 --> 00:02:50,602
+Let's make a clip from the first training
+digit, and print its shape and its size.
+
+43
+00:02:51,752 --> 00:02:53,630
+Why does the digit need to move?
+
+44
+00:02:54,080 --> 00:02:59,126
+Because a video where nothing changes is
+just a photo, repeated. The interesting
+
+45
+00:02:59,126 --> 00:03:04,234
+part of video is how things change over
+time, and stay the same at the same time.
+
+46
+00:03:04,684 --> 00:03:09,663
+The digit must stay the same digit, with
+the same shape and the same stroke, in
+
+47
+00:03:09,663 --> 00:03:14,263
+every frame. But its position must change,
+smoothly, by the right amount.
+
+48
+00:03:14,713 --> 00:03:19,345
+Those two demands together are called
+temporal consistency. It's the single
+
+49
+00:03:19,345 --> 00:03:24,100
+hardest thing in AI video, and it's what
+we'll measure all through this unit.
+
+50
+00:03:25,250 --> 00:03:29,175
+Let's work through an example. How many
+numbers does a video hold?
+
+51
+00:03:29,625 --> 00:03:34,077
+Multiply the frames, the height, the
+width, and the number of colour channels.
+
+52
+00:03:35,227 --> 00:03:36,208
+Step by step.
+
+53
+00:03:36,658 --> 00:03:41,403
+Our tiny clip: four frames, eleven by
+eight, one grey channel. Four times
+
+54
+00:03:41,403 --> 00:03:45,888
+eighty-eight is three hundred and
+fifty-two numbers, just as our code
+
+55
+00:03:45,888 --> 00:03:46,408
+printed.
+
+56
+00:03:46,858 --> 00:03:51,815
+One digit image, for comparison, is
+sixty-four numbers. The clip is five and a
+
+57
+00:03:51,815 --> 00:03:52,959
+half times bigger.
+
+58
+00:03:53,409 --> 00:03:57,887
+Now a real clip. Five seconds at
+twenty-four frames per second is one
+
+59
+00:03:57,887 --> 00:03:59,574
+hundred and twenty frames.
+
+60
+00:04:00,024 --> 00:04:04,817
+Each frame is five hundred and twelve by
+five hundred and twelve, with three
+
+61
+00:04:04,817 --> 00:04:08,664
+colours: about seven hundred and
+eighty-six thousand numbers.
+
+62
+00:04:09,114 --> 00:04:14,118
+Times one hundred and twenty frames: about
+ninety-four million numbers. For five
+
+63
+00:04:14,118 --> 00:04:14,618
+seconds.
+
+64
+00:04:15,768 --> 00:04:20,689
+The result: our clip has three hundred and
+fifty-two numbers, and a short real clip
+
+65
+00:04:20,689 --> 00:04:22,467
+has about ninety-four million.
+
+66
+00:04:22,917 --> 00:04:28,310
+A tip. Video size grows with every frame
+you add, so doubling the length doubles
+
+67
+00:04:28,310 --> 00:04:32,624
+the work. That's why most AI videos are
+only a few seconds long.
+
+68
+00:04:33,074 --> 00:04:38,040
+And because ninety-four million numbers is
+far too many, real video models first
+
+69
+00:04:38,040 --> 00:04:42,882
+squeeze each clip into a much smaller
+code, just like the autoencoders of Unit
+
+70
+00:04:42,882 --> 00:04:46,855
+2, and do their work there. We'll come
+back to that in Lesson 5.
+
+71
+00:04:48,005 --> 00:04:48,794
+Your turn.
+
+72
+00:04:49,244 --> 00:04:54,474
+A clip is ten frames of thirty-two by
+thirty-two grey pixels. How many numbers
+
+73
+00:04:54,474 --> 00:04:54,876
+is it?
+
+74
+00:04:55,326 --> 00:04:56,265
+Pause and think.
+
+75
+00:04:56,715 --> 00:04:59,019
+Ten times thirty-two times thirty-two.
+
+76
+00:04:59,469 --> 00:05:02,392
+That's ten thousand, two hundred and forty
+numbers.
+
+77
+00:05:03,542 --> 00:05:05,355
+Lesson 2. Frame by frame.
+
+78
+00:05:05,805 --> 00:05:11,234
+We already have a good image generator,
+from Unit 4. So the obvious idea is to use
+
+79
+00:05:11,234 --> 00:05:12,824
+it once for every frame.
+
+80
+00:05:13,974 --> 00:05:14,934
+Here's the plan.
+
+81
+00:05:15,384 --> 00:05:20,080
+Take the diffusion model from Unit 4,
+which turns random static into a new
+
+82
+00:05:20,080 --> 00:05:20,461
+digit.
+
+83
+00:05:20,911 --> 00:05:24,388
+Run it four times, with different random
+static each time,
+
+84
+00:05:24,838 --> 00:05:28,614
+and place the four images in a clip, one
+row lower each frame.
+
+85
+00:05:29,064 --> 00:05:33,912
+Each frame is made with no idea what the
+other frames look like. Let's see what
+
+86
+00:05:33,912 --> 00:05:34,526
+that does.
+
+87
+00:05:35,676 --> 00:05:40,917
+Here's the generator from Unit 4, with one
+change. The denoiser now takes D, the
+
+88
+00:05:40,917 --> 00:05:44,913
+number of values it works on. For a digit,
+that's sixty-four.
+
+89
+00:05:45,363 --> 00:05:50,462
+That's the only change, so we can load the
+weights we trained in Unit 4, unchanged.
+
+90
+00:05:50,912 --> 00:05:55,918
+And generate now takes the network and D,
+so the same function will work for whole
+
+91
+00:05:55,918 --> 00:05:56,650
+clips later.
+
+92
+00:05:57,100 --> 00:06:02,034
+It's the same twenty-step sampling loop:
+start from static, guess the clean image,
+
+93
+00:06:02,034 --> 00:06:04,140
+re-noise a little less, and repeat.
+
+94
+00:06:05,290 --> 00:06:10,382
+Now we need ways to measure a video.
+First, a judge: the same digit classifier
+
+95
+00:06:10,382 --> 00:06:11,818
+we've used all course.
+
+96
+00:06:12,268 --> 00:06:17,446
+Crops cuts the eight by eight digit out of
+each frame, following it down one row at a
+
+97
+00:06:17,446 --> 00:06:17,751
+time.
+
+98
+00:06:18,201 --> 00:06:23,564
+Same asks the judge to read every frame,
+and returns the share of clips where all
+
+99
+00:06:23,564 --> 00:06:27,801
+four frames show the same digit. One means
+perfectly consistent.
+
+100
+00:06:28,251 --> 00:06:33,239
+Flicker is the average change in each
+pixel from one frame to the next, after
+
+101
+00:06:33,239 --> 00:06:37,126
+following the motion. A perfect video has
+a flicker of zero.
+
+102
+00:06:37,576 --> 00:06:42,478
+And conf is the judge's confidence on the
+first frame, to check the frames still
+
+103
+00:06:42,478 --> 00:06:43,826
+look like real digits.
+
+104
+00:06:44,976 --> 00:06:49,686
+Let's try it. Generate four hundred
+digits, and reshape them into one hundred
+
+105
+00:06:49,686 --> 00:06:50,971
+clips of four frames.
+
+106
+00:06:51,421 --> 00:06:54,792
+Place each set of four into a clip, and
+cut out the crops.
+
+107
+00:06:55,242 --> 00:06:56,948
+Then print our three measures.
+
+108
+00:06:57,398 --> 00:07:02,691
+The same score is zero. In not one of the
+hundred clips did all four frames show the
+
+109
+00:07:02,691 --> 00:07:07,985
+same digit. The flicker is zero point two
+one, and each frame on its own is a decent
+
+110
+00:07:07,985 --> 00:07:11,073
+digit, with a confidence of zero point
+seven one.
+
+111
+00:07:12,223 --> 00:07:16,959
+Let's work through an example. What does
+the judge see in a frame-by-frame clip?
+
+112
+00:07:17,409 --> 00:07:22,038
+We'll read four clips, frame by frame, and
+count how often the digit changes.
+
+113
+00:07:23,188 --> 00:07:26,388
+Here are three of those clips. Each row is
+one video.
+
+114
+00:07:26,838 --> 00:07:31,404
+Look along any row. The digit is a
+different one in almost every frame. The
+
+115
+00:07:31,404 --> 00:07:35,544
+first row turns from one digit into
+another, then another. Played at
+
+116
+00:07:35,544 --> 00:07:39,745
+twenty-four frames per second, it would be
+a blur of changing shapes.
+
+117
+00:07:40,895 --> 00:07:44,884
+Let's ask the judge to read the first four
+clips, frame by frame.
+
+118
+00:07:45,334 --> 00:07:50,433
+Each row is one clip, and each number is
+the digit the judge sees in one frame.
+
+119
+00:07:50,883 --> 00:07:56,251
+The first clip reads three, six, nine,
+four. Four frames, four different digits.
+
+120
+00:07:56,251 --> 00:08:01,016
+Every clip changes digit at least once,
+and most change at every frame.
+
+121
+00:08:02,166 --> 00:08:07,202
+The result: not one clip in a hundred kept
+the same digit, even though every frame
+
+122
+00:08:07,202 --> 00:08:08,246
+was a good image.
+
+123
+00:08:08,696 --> 00:08:13,629
+A tip. Good frames don't make a good
+video. Early AI video tools had exactly
+
+124
+00:08:13,629 --> 00:08:18,238
+this problem: faces and objects that
+changed a little in every frame, a
+
+125
+00:08:18,238 --> 00:08:20,835
+shimmering effect people called flicker.
+
+126
+00:08:21,285 --> 00:08:25,971
+The cure is that each frame must know
+about the others. In the next two lessons,
+
+127
+00:08:25,971 --> 00:08:28,666
+you'll see two ways to give it that
+knowledge.
+
+128
+00:08:29,816 --> 00:08:30,605
+Your turn.
+
+129
+00:08:31,055 --> 00:08:36,090
+Would using the same random seed for every
+frame fix the flicker? What would you get?
+
+130
+00:08:36,540 --> 00:08:37,479
+Pause and think.
+
+131
+00:08:37,929 --> 00:08:42,131
+The same seed gives the same digit every
+time, so there's no flicker.
+
+132
+00:08:42,581 --> 00:08:47,479
+But there's no motion either. You'd get
+four copies of one image: a still photo,
+
+133
+00:08:47,479 --> 00:08:48,213
+not a video.
+
+134
+00:08:49,363 --> 00:08:51,369
+Lesson 3. Keyframe and motion.
+
+135
+00:08:51,819 --> 00:08:56,457
+Animators have used this trick for a
+hundred years: draw the important frame
+
+136
+00:08:56,457 --> 00:08:58,411
+first, then work out the motion.
+
+137
+00:08:59,561 --> 00:09:01,033
+The idea has two parts.
+
+138
+00:09:01,483 --> 00:09:06,367
+First, make one good frame, called the
+keyframe. Our Unit 4 generator can do
+
+139
+00:09:06,367 --> 00:09:06,688
+that.
+
+140
+00:09:07,138 --> 00:09:11,681
+Then a second model, the motion model,
+looks at a frame and predicts the next
+
+141
+00:09:11,681 --> 00:09:11,917
+one.
+
+142
+00:09:12,367 --> 00:09:17,355
+Feed its answer back in, and it predicts
+the frame after that, and so on, one frame
+
+143
+00:09:17,355 --> 00:09:17,956
+at a time.
+
+144
+00:09:18,406 --> 00:09:23,453
+Because every new frame is built from the
+one before, the digit can't suddenly
+
+145
+00:09:23,453 --> 00:09:28,113
+change. Many real tools work this way:
+they turn one image into a video.
+
+146
+00:09:29,263 --> 00:09:33,791
+Here's the motion model. First the
+training pairs. A is every frame except
+
+147
+00:09:33,791 --> 00:09:37,156
+the last, and B is the frame that comes
+right after it.
+
+148
+00:09:37,606 --> 00:09:42,373
+The model is small: eighty-eight pixels
+in, two hundred and fifty-six hidden
+
+149
+00:09:42,373 --> 00:09:47,014
+values, and eighty-eight pixels out. A
+whole frame in, the next frame out.
+
+150
+00:09:47,464 --> 00:09:52,141
+We train it to make its prediction match
+the real next frame, with the squared
+
+151
+00:09:52,141 --> 00:09:54,120
+error, for fifteen hundred steps.
+
+152
+00:09:54,570 --> 00:09:59,784
+The error falls from zero point eight to
+almost nothing. Moving a digit down one
+
+153
+00:09:59,784 --> 00:10:01,674
+row is an easy rule to learn.
+
+154
+00:10:02,124 --> 00:10:03,483
+And we save the weights.
+
+155
+00:10:04,633 --> 00:10:09,866
+Now we animate. The keyframe goes at the
+top of a blank frame, the same place as
+
+156
+00:10:09,866 --> 00:10:11,566
+frame zero of a real clip.
+
+157
+00:10:12,016 --> 00:10:16,723
+Then, three times, the motion model
+predicts the next frame from the last one,
+
+158
+00:10:16,723 --> 00:10:18,352
+and we clamp it into range.
+
+159
+00:10:18,803 --> 00:10:23,112
+Finally we stack the frames into a clip,
+and scale it from zero to one.
+
+160
+00:10:24,262 --> 00:10:27,859
+Let's work through an example. How good
+are the animated clips?
+
+161
+00:10:28,309 --> 00:10:33,188
+We'll make a hundred keyframes, animate
+them, and use the same three measures as
+
+162
+00:10:33,188 --> 00:10:33,920
+in Lesson 2.
+
+163
+00:10:35,070 --> 00:10:40,535
+One hundred keyframes from the Unit 4
+generator, scaled to minus one to one, and
+
+164
+00:10:40,535 --> 00:10:41,150
+animated.
+
+165
+00:10:41,600 --> 00:10:42,960
+Then our three measures.
+
+166
+00:10:43,410 --> 00:10:48,961
+Same is one: every clip keeps its digit in
+all four frames. Flicker drops from zero
+
+167
+00:10:48,961 --> 00:10:54,245
+point two one to zero point zero zero
+three. And confidence stays at zero point
+
+168
+00:10:54,245 --> 00:10:58,258
+seven one, because the keyframes are just
+as good as before.
+
+169
+00:10:59,408 --> 00:11:04,456
+Here are three animated clips. A keyframe
+on the left, and the motion model's frames
+
+170
+00:11:04,456 --> 00:11:04,997
+after it.
+
+171
+00:11:05,447 --> 00:11:10,736
+Look along each row. One digit, sliding
+smoothly down, one pixel per frame. This
+
+172
+00:11:10,736 --> 00:11:11,463
+is a video.
+
+173
+00:11:12,613 --> 00:11:14,341
+Step by step, side by side.
+
+174
+00:11:14,791 --> 00:11:18,290
+Same: from zero clips out of a hundred, to
+all one hundred.
+
+175
+00:11:18,740 --> 00:11:24,771
+Flicker: from zero point two one, to zero
+point zero zero three. About seventy times
+
+176
+00:11:24,771 --> 00:11:25,417
+smoother.
+
+177
+00:11:25,867 --> 00:11:30,684
+And confidence: zero point seven one in
+both, because both use the same image
+
+178
+00:11:30,684 --> 00:11:32,374
+generator for their frames.
+
+179
+00:11:33,524 --> 00:11:36,830
+The result: a perfect same score, and
+almost no flicker.
+
+180
+00:11:37,280 --> 00:11:42,470
+A tip. Each frame is built from the last,
+so any small error is copied forward, and
+
+181
+00:11:42,470 --> 00:11:47,471
+grows. Over hundreds of frames, videos
+made this way slowly drift and melt. Real
+
+182
+00:11:47,471 --> 00:11:51,723
+tools fix the keyframes at both ends, or
+add new ones along the way.
+
+183
+00:11:52,173 --> 00:11:57,600
+And the motion model only knows the motion
+it was trained on. Ours knows exactly one
+
+184
+00:11:57,600 --> 00:12:02,834
+move: down by one pixel. To show a digit
+turning, or growing, you'd need clips of
+
+185
+00:12:02,834 --> 00:12:03,480
+that, too.
+
+186
+00:12:04,630 --> 00:12:05,419
+Your turn.
+
+187
+00:12:05,869 --> 00:12:10,754
+Your motion model is used for a hundred
+frames instead of three. What might go
+
+188
+00:12:10,754 --> 00:12:11,693
+wrong, and why?
+
+189
+00:12:12,143 --> 00:12:13,082
+Pause and think.
+
+190
+00:12:13,532 --> 00:12:17,713
+Each frame is predicted from the last one,
+including its small errors.
+
+191
+00:12:18,163 --> 00:12:23,434
+So the errors are copied forward and grow,
+and the digit slowly smears. In our clip
+
+192
+00:12:23,434 --> 00:12:26,483
+it would also slide off the bottom of the
+frame.
+
+193
+00:12:27,633 --> 00:12:29,638
+Lesson 4. Denoise the whole clip.
+
+194
+00:12:30,088 --> 00:12:35,135
+This is how most modern video generators
+work: not frame by frame, but the whole
+
+195
+00:12:35,135 --> 00:12:35,955
+clip at once.
+
+196
+00:12:37,105 --> 00:12:39,158
+Here's the difference from Lesson 3.
+
+197
+00:12:39,608 --> 00:12:44,890
+Keyframe and motion works in order: first
+frame, then the next, then the next. Each
+
+198
+00:12:44,890 --> 00:12:47,117
+frame only sees the ones before it.
+
+199
+00:12:47,567 --> 00:12:52,514
+Video diffusion treats the whole clip as
+one big image. It starts with static in
+
+200
+00:12:52,514 --> 00:12:57,461
+every frame, and removes the noise from
+all of them together, so every frame can
+
+201
+00:12:57,461 --> 00:13:00,367
+agree with every other frame, before and
+after.
+
+202
+00:13:00,817 --> 00:13:05,746
+And because it's a diffusion model, it
+doesn't just copy one learned move. It can
+
+203
+00:13:05,746 --> 00:13:08,241
+invent a whole new clip from pure static.
+
+204
+00:13:09,391 --> 00:13:14,868
+The code is almost exactly Unit 4. First,
+flatten each clip into one long row of
+
+205
+00:13:14,868 --> 00:13:17,263
+three hundred and fifty-two values.
+
+206
+00:13:17,713 --> 00:13:22,778
+The denoiser is our Denoiser class, with D
+set to the whole clip, and a wider hidden
+
+207
+00:13:22,778 --> 00:13:26,396
+layer of five hundred and twelve, because
+the job is bigger.
+
+208
+00:13:26,846 --> 00:13:31,807
+The training loop is unchanged: a random
+step, random noise, predict the noise,
+
+209
+00:13:31,807 --> 00:13:33,502
+minimise the squared error.
+
+210
+00:13:33,952 --> 00:13:39,064
+Sixteen thousand steps, twice as many as
+for single digits. It takes about twenty
+
+211
+00:13:39,064 --> 00:13:43,040
+minutes on one laptop core, so we've saved
+the weights for you.
+
+212
+00:13:44,190 --> 00:13:46,071
+To generate, we load the weights,
+
+213
+00:13:46,521 --> 00:13:50,425
+and call the same generate function, with
+D set to the whole clip.
+
+214
+00:13:50,875 --> 00:13:54,246
+Reshape each long row back into four
+frames, and measure.
+
+215
+00:13:54,696 --> 00:13:59,663
+Same is zero point six two: in sixty-two
+clips out of a hundred, the judge reads
+
+216
+00:13:59,663 --> 00:14:04,506
+one digit in all four frames, up from
+zero. Flicker halves, to zero point one.
+
+217
+00:14:04,506 --> 00:14:09,597
+And confidence is zero point six four, a
+little lower, because the network now has
+
+218
+00:14:09,597 --> 00:14:11,336
+to draw four frames at once.
+
+219
+00:14:12,486 --> 00:14:16,176
+Let's work through an example. How do all
+three methods compare?
+
+220
+00:14:16,626 --> 00:14:21,009
+Same, where higher is better, flicker,
+where lower is better, and confidence.
+
+221
+00:14:22,159 --> 00:14:26,634
+Here are three clips from the video
+diffusion model, each made from pure
+
+222
+00:14:26,634 --> 00:14:28,623
+static, all four frames at once.
+
+223
+00:14:29,073 --> 00:14:33,720
+Follow each row. The digit moves down,
+about one pixel per frame, and mostly
+
+224
+00:14:33,720 --> 00:14:38,796
+keeps its shape, even though nobody told
+the model how things move. It learned that
+
+225
+00:14:38,796 --> 00:14:43,626
+from the clips. But the strokes are a
+little blurry, and they wobble from frame
+
+226
+00:14:43,626 --> 00:14:44,177
+to frame.
+
+227
+00:14:45,327 --> 00:14:46,308
+Step by step.
+
+228
+00:14:46,758 --> 00:14:51,153
+Frame by frame: good frames, but zero
+consistency, and the most flicker.
+
+229
+00:14:51,603 --> 00:14:56,329
+Video diffusion: sixty-two clips in a
+hundred stay the same digit, and the
+
+230
+00:14:56,329 --> 00:15:01,438
+flicker is cut in half. That is from pure
+static, with no keyframe and no motion
+
+231
+00:15:01,438 --> 00:15:01,757
+rule.
+
+232
+00:15:02,207 --> 00:15:07,556
+Keyframe plus motion: the most consistent
+of all, on our simple task, because the
+
+233
+00:15:07,556 --> 00:15:09,141
+motion is one easy rule.
+
+234
+00:15:09,591 --> 00:15:14,820
+So the simple keyframe method wins on our
+tiny task. But real video has motion no
+
+235
+00:15:14,820 --> 00:15:19,920
+simple rule can describe: people walking,
+water, a camera turning. That's where
+
+236
+00:15:19,920 --> 00:15:24,439
+video diffusion wins, and why almost every
+modern video model uses it.
+
+237
+00:15:25,589 --> 00:15:30,440
+The result: video diffusion, from pure
+static, keeps the digit in sixty-two clips
+
+238
+00:15:30,440 --> 00:15:33,973
+out of a hundred, and halves the flicker
+of frame by frame.
+
+239
+00:15:34,423 --> 00:15:39,623
+A tip. Our video model is a plain network
+that must learn, from scratch, that frame
+
+240
+00:15:39,623 --> 00:15:44,510
+two is frame one moved down. Real video
+models build that in, with layers that
+
+241
+00:15:44,510 --> 00:15:48,332
+compare each frame to the others. We'll
+see them in Lesson 5.
+
+242
+00:15:48,782 --> 00:15:53,982
+And real systems often combine both ideas:
+video diffusion to make a short clip,
+
+243
+00:15:53,982 --> 00:15:58,986
+keyframes to control where it starts or
+ends, and extra models to fill in the
+
+244
+00:15:58,986 --> 00:15:59,961
+frames between.
+
+245
+00:16:01,111 --> 00:16:01,900
+Your turn.
+
+246
+00:16:02,350 --> 00:16:07,022
+Why can video diffusion make a new kind of
+motion, but our motion model can't?
+
+247
+00:16:07,472 --> 00:16:08,411
+Pause and think.
+
+248
+00:16:08,861 --> 00:16:13,537
+Video diffusion learns what whole clips
+look like, so it can sample brand-new
+
+249
+00:16:13,537 --> 00:16:15,602
+clips from static, motion and all.
+
+250
+00:16:16,052 --> 00:16:21,165
+Our motion model learned one fixed rule,
+move down one pixel, and it applies that
+
+251
+00:16:21,165 --> 00:16:22,175
+rule every time.
+
+252
+00:16:23,325 --> 00:16:25,330
+Lesson 5. Real video models.
+
+253
+00:16:25,780 --> 00:16:30,217
+Let's connect our tiny models to the video
+generators you've seen online.
+
+254
+00:16:31,367 --> 00:16:34,397
+A typical text to video model has four
+stages.
+
+255
+00:16:34,847 --> 00:16:40,308
+First, an autoencoder squeezes the video
+into a much smaller code, both in space
+
+256
+00:16:40,308 --> 00:16:45,155
+and in time. The ninety-four million
+numbers become maybe a few hundred
+
+257
+00:16:45,155 --> 00:16:45,769
+thousand.
+
+258
+00:16:46,219 --> 00:16:51,926
+Then a diffusion model denoises that whole
+code at once, guided by your prompt, just
+
+259
+00:16:51,926 --> 00:16:53,217
+like Units 4 and 5.
+
+260
+00:16:53,667 --> 00:16:57,165
+Then the decoder turns the code back into
+full-size frames.
+
+261
+00:16:57,615 --> 00:17:02,377
+And often, extra models raise the
+resolution, and fill in frames between, to
+
+262
+00:17:02,377 --> 00:17:04,570
+make the video smoother and longer.
+
+263
+00:17:05,720 --> 00:17:08,877
+How do real models make frames agree with
+each other?
+
+264
+00:17:09,327 --> 00:17:14,333
+With a layer called temporal attention.
+For every spot in a frame, it looks at the
+
+265
+00:17:14,333 --> 00:17:19,278
+same spot in all the other frames, and
+lets them share information. It's the same
+
+266
+00:17:19,278 --> 00:17:23,429
+attention you met in the language models
+course, pointed along time.
+
+267
+00:17:23,879 --> 00:17:29,006
+Most models alternate. One layer looks
+across space, inside each frame, and the
+
+268
+00:17:29,006 --> 00:17:31,537
+next looks across time, between frames.
+
+269
+00:17:31,987 --> 00:17:36,763
+That's exactly the knowledge our Lesson 2
+generator was missing: what the other
+
+270
+00:17:36,763 --> 00:17:37,790
+frames look like.
+
+271
+00:17:38,940 --> 00:17:40,881
+Video generation is expensive.
+
+272
+00:17:41,331 --> 00:17:46,767
+Every extra second means more frames, and
+every frame is a full image. Making one
+
+273
+00:17:46,767 --> 00:17:51,934
+short clip can take many times the
+computing work of making a single picture.
+
+274
+00:17:52,384 --> 00:17:57,264
+That's why clips are often five to ten
+seconds, why longer videos are stitched
+
+275
+00:17:57,264 --> 00:18:01,707
+together from pieces, and why many
+services charge per second of video.
+
+276
+00:18:02,157 --> 00:18:07,004
+When you use these tools, plan short shots
+and edit them together, just as film
+
+277
+00:18:07,004 --> 00:18:07,618
+makers do.
+
+278
+00:18:08,768 --> 00:18:12,928
+Finally, responsibility. Realistic video
+can be used to deceive.
+
+279
+00:18:13,378 --> 00:18:18,621
+A deepfake is a video that makes a real
+person appear to say or do something they
+
+280
+00:18:18,621 --> 00:18:22,893
+never did. They've been used for fraud,
+harassment and false news.
+
+281
+00:18:23,343 --> 00:18:28,386
+So, a few rules. Never make realistic
+video of a real person without their
+
+282
+00:18:28,386 --> 00:18:33,839
+permission. Label AI video clearly as AI.
+And be careful what you believe: check
+
+283
+00:18:33,839 --> 00:18:36,633
+surprising clips against trusted sources.
+
+284
+00:18:37,083 --> 00:18:42,059
+Many tools now add hidden watermarks to
+the videos they make, so that others can
+
+285
+00:18:42,059 --> 00:18:44,422
+detect them. Never try to remove them.
+
+286
+00:18:45,572 --> 00:18:49,110
+Let's work through an example. How do you
+plan a longer video?
+
+287
+00:18:49,560 --> 00:18:53,328
+Divide the total length by the clip
+length, then count the frames.
+
+288
+00:18:54,478 --> 00:18:55,460
+Step by step.
+
+289
+00:18:55,910 --> 00:18:58,896
+Sixty seconds, in five second clips:
+twelve clips.
+
+290
+00:18:59,346 --> 00:19:03,570
+Each clip has five times twenty-four: one
+hundred and twenty frames.
+
+291
+00:19:04,020 --> 00:19:09,111
+Twelve clips times one hundred and twenty
+frames: one thousand, four hundred and
+
+292
+00:19:09,111 --> 00:19:11,401
+forty frames, each one a full image.
+
+293
+00:19:11,852 --> 00:19:16,964
+And the twelve clips must agree with each
+other where they join. A common trick: use
+
+294
+00:19:16,964 --> 00:19:21,285
+the last frame of each clip as the
+keyframe for the next, just like our
+
+295
+00:19:21,285 --> 00:19:22,198
+Lesson 3 model.
+
+296
+00:19:23,348 --> 00:19:24,649
+Three common mistakes.
+
+297
+00:19:25,100 --> 00:19:30,157
+Judging a video by its single frames.
+Every frame can be perfect while the video
+
+298
+00:19:30,157 --> 00:19:33,761
+flickers. Always measure, and watch, the
+frames together.
+
+299
+00:19:34,211 --> 00:19:39,304
+Running a frame-by-frame model for a long
+time with no fresh keyframes. The errors
+
+300
+00:19:39,304 --> 00:19:41,229
+build up, and the video drifts.
+
+301
+00:19:41,679 --> 00:19:46,437
+And making realistic video of a real
+person, without their permission. Don't.
+
+302
+00:19:47,587 --> 00:19:48,376
+Your turn.
+
+303
+00:19:48,826 --> 00:19:53,674
+A tool makes four second clips. How many
+do you need for a thirty second ad, and
+
+304
+00:19:53,674 --> 00:19:55,674
+how do you keep the joins smooth?
+
+305
+00:19:56,124 --> 00:19:57,063
+Pause and think.
+
+306
+00:19:57,513 --> 00:20:01,502
+Thirty divided by four is seven and a
+half, so you need eight clips.
+
+307
+00:20:01,952 --> 00:20:06,727
+And to keep the joins smooth, use each
+clip's last frame as the keyframe for the
+
+308
+00:20:06,727 --> 00:20:07,264
+next one.
+
+309
+00:20:08,414 --> 00:20:10,292
+Now let's put Unit 7 together.
+
+310
+00:20:10,742 --> 00:20:15,804
+Here is the whole unit as one program: the
+clips, the generators, the motion model,
+
+311
+00:20:15,804 --> 00:20:18,976
+the video model, and a fair comparison of
+all three.
+
+312
+00:20:20,126 --> 00:20:21,769
+The program has four parts.
+
+313
+00:20:22,219 --> 00:20:24,897
+Part one, the data, the clips and the
+measures.
+
+314
+00:20:25,347 --> 00:20:29,251
+Part two, the diffusion code from Unit 4,
+now for any size.
+
+315
+00:20:29,701 --> 00:20:33,066
+Part three, the three generators, with
+their saved weights.
+
+316
+00:20:33,516 --> 00:20:38,401
+And part four makes one hundred clips with
+each method, and prints a results table.
+
+317
+00:20:39,551 --> 00:20:44,415
+Part one. Load the digits and split them.
+Make sliding clips with place and clip,
+
+318
+00:20:44,865 --> 00:20:49,360
+and set up the judge, the crops, and our
+three measures: same, flicker and
+
+319
+00:20:49,360 --> 00:20:50,028
+confidence.
+
+320
+00:20:51,178 --> 00:20:53,994
+Part two. The noise schedule and jump
+formula,
+
+321
+00:20:54,444 --> 00:20:56,300
+the denoiser, for any size D,
+
+322
+00:20:56,750 --> 00:20:59,907
+and the clean guess and twenty-step
+generate function.
+
+323
+00:21:01,057 --> 00:21:06,276
+Part three. Load the three trained models:
+the image denoiser from Unit 4, the motion
+
+324
+00:21:06,276 --> 00:21:08,118
+model, and the video denoiser.
+
+325
+00:21:08,568 --> 00:21:12,216
+And the animate function, which turns a
+keyframe into a clip.
+
+326
+00:21:13,366 --> 00:21:18,177
+Part four. One function per method, each
+making one hundred clips with the code
+
+327
+00:21:18,177 --> 00:21:19,212
+from the lessons,
+
+328
+00:21:19,662 --> 00:21:24,196
+then a loop that prints one line per
+method: its name, same, flicker and
+
+329
+00:21:24,196 --> 00:21:24,888
+confidence.
+
+330
+00:21:25,338 --> 00:21:31,355
+Frame by frame: zero consistency. Keyframe
+plus motion: perfect on our simple slide.
+
+331
+00:21:31,355 --> 00:21:37,157
+And video diffusion in between, at zero
+point six two, from pure static. The same
+
+332
+00:21:37,157 --> 00:21:40,165
+results as in the lessons, in one program.
+
+333
+00:21:41,315 --> 00:21:43,790
+Let's collect the whole unit in one table.
+
+334
+00:21:44,240 --> 00:21:48,272
+A video is a stack of frames, and its size
+grows with every frame.
+
+335
+00:21:48,722 --> 00:21:52,924
+Making each frame on its own gives good
+frames, but a flickering video.
+
+336
+00:21:53,374 --> 00:21:58,457
+A keyframe plus a motion model is smooth,
+but only knows the motion it was taught,
+
+337
+00:21:58,457 --> 00:21:59,945
+and its errors build up.
+
+338
+00:22:00,395 --> 00:22:05,346
+And video diffusion denoises every frame
+together, which is how most real video
+
+339
+00:22:05,346 --> 00:22:09,483
+generators work, with temporal attention
+to help the frames agree.
+
+340
+00:22:10,633 --> 00:22:11,785
+One last question.
+
+341
+00:22:12,235 --> 00:22:17,340
+You now know how to build image, sound and
+video generators. What does a complete
+
+342
+00:22:17,340 --> 00:22:19,168
+project need besides a model?
+
+343
+00:22:19,618 --> 00:22:20,557
+Pause and think.
+
+344
+00:22:21,007 --> 00:22:26,199
+Clean data, a clear plan, measures, a fair
+test against simple baselines, and a way
+
+345
+00:22:26,199 --> 00:22:27,450
+to share the result.
+
+346
+00:22:27,900 --> 00:22:33,509
+That's exactly what you'll do in Unit 8,
+the final unit: one complete generative AI
+
+347
+00:22:33,509 --> 00:22:35,537
+project, from start to finish.
+
+348
+00:22:36,687 --> 00:22:41,745
+That's Unit 7. You've learned that a video
+is a stack of frames, seen why frame by
+
+349
+00:22:41,745 --> 00:22:46,557
+frame flickers, and built two generators
+that keep a digit consistent while it
+
+350
+00:22:46,557 --> 00:22:46,927
+moves.
+
+351
+00:22:47,377 --> 00:22:50,257
+If this helped, subscribe to Sigma AI
+Academy.
+
+352
+00:22:50,707 --> 00:22:56,323
+In Unit 8, the final unit, you'll build
+one complete generative AI project, from
+
+353
+00:22:56,323 --> 00:22:58,920
+data to a finished, tested generator.
+
