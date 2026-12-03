@@ -5,67 +5,67 @@ Previous: Building AI Apps and Agents, Unit 8: A Complete AI Agent Project
 Next: Generative AI, Unit 2: Autoencoders: Compress and Rebuild
 
 0:00 Introduction
-0:37 What you need
-1:13 Lesson 1: What generative AI is
-1:24 Two kinds of model
-2:01 The one idea
-2:41 What a distribution is
-3:24 Load the digits
-3:52 One digit, as numbers
-4:16 Ten real digits
-4:38 Worked example: a first look at the data
-4:50 Split and count
-5:25 Step by step
-5:48 Result and tips
-6:11 Common mistakes
-6:32 Your turn
-6:48 Lesson 2: The simplest generators
-7:00 Generator 1: the average
-7:32 The ten averages
-7:55 Adding randomness
-8:35 Generator 2: independent pixels
-9:13 Worked example: five new threes
-9:23 Five independent threes
-9:57 Step by step
-10:18 Result and tips
-10:41 Common mistakes
-10:57 Your turn
-11:11 Lesson 3: Pixels that work together
-11:22 Do pixels move together?
-12:06 The Gaussian model
-12:58 Generator 3: the Gaussian
-13:31 Worked example: threes from the Gaussian
-14:14 All ten digits
-14:32 Step by step
-15:01 Result and tips
-15:23 Common mistakes
-15:46 Your turn
-16:06 Lesson 4: Judging a generator
-16:16 Three questions
-16:50 Measure 1: recognisable
-17:25 Measure 2: realistic
-17:58 Measure 3: new
-18:30 Worked example: judge all three generators
-19:35 Step by step
-20:09 Result and tips
-20:32 Common mistakes
-20:53 Your turn
-21:11 Lesson 5: In the real world
-21:21 Where it is used
-21:46 Ours and theirs
-22:18 Questions it raises
-22:55 The course map
-23:30 Your turn
-23:45 Putting it all together: the complete program
-24:10 Part 1: data
-24:25 Part 2: the generators
-24:47 Part 3: the judge
-24:57 Part 3: detective and distance
-25:07 Part 4: score
-25:26 Part 4: choose
-25:54 Reading the winner
-26:35 The unit in one table
-26:58 Your turn
+0:43 What you need
+1:19 Lesson 1: What generative AI is
+1:29 Two kinds of model
+2:08 The one idea
+2:47 What a distribution is
+3:31 Load the digits
+3:59 One digit, as numbers
+4:23 Ten real digits
+4:45 Worked example: a first look at the data
+4:57 Split and count
+5:34 Step by step
+5:57 Result and tips
+6:20 Common mistakes
+6:41 Your turn
+6:57 Lesson 2: The simplest generators
+7:10 Generator 1: the average
+7:42 The ten averages
+8:05 Adding randomness
+8:45 Generator 2: independent pixels
+9:23 Worked example: five new threes
+9:34 Five independent threes
+10:09 Step by step
+10:30 Result and tips
+10:52 Common mistakes
+11:09 Your turn
+11:23 Lesson 3: Pixels that work together
+11:34 Do pixels move together?
+12:18 The Gaussian model
+13:10 Generator 3: the Gaussian
+13:44 Worked example: threes from the Gaussian
+14:29 All ten digits
+14:47 Step by step
+15:17 Result and tips
+15:40 Common mistakes
+16:03 Your turn
+16:23 Lesson 4: Judging a generator
+16:33 Three questions
+17:07 Measure 1: recognisable
+17:43 Measure 2: realistic
+18:16 Measure 3: new
+18:49 Worked example: judge all three generators
+19:54 Step by step
+20:29 Result and tips
+20:52 Common mistakes
+21:14 Your turn
+21:31 Lesson 5: In the real world
+21:41 Where it is used
+22:07 Ours and theirs
+22:39 Questions it raises
+23:17 The course map
+23:52 Your turn
+24:06 Putting it all together: the complete program
+24:32 Part 1: data
+24:48 Part 2: the generators
+25:10 Part 3: the judge
+25:21 Part 3: detective and distance
+25:31 Part 4: score
+25:50 Part 4: choose
+26:19 Reading the winner
+27:00 The unit in one table
+27:24 Your turn
 
 Generative AI: Images, Audio and Video, the complete course (8 units):
 ▶ Unit 1: What Is Generative AI?  (you are here)

@@ -146,6 +146,15 @@ def art_project(d):    # checklist: plan, data, train, test, ship
         box(d, 760, y, 820, y + 60, col, w=6, r=12)
         line(d, [(772, y + 30), (788, y + 46), (810, y + 14)], col, 8)
         txt(d, 850, y + 30, s, 50, WH, anchor="lm")
+def art_wave(d):       # sound wave turning into notes
+    import math
+    pts = [(700 + i * 4, 300 + 90 * math.sin(i / 9) * math.exp(-i / 160)) for i in range(130)]
+    line(d, pts, CY, 9)
+    for k, (x, y) in enumerate(((960, 420), (1050, 380), (1140, 330))):
+        d.ellipse([P(x - 30, y - 22), P(x + 30, y + 22)], fill=YE)
+        line(d, [(x + 26, y), (x + 26, y - 150)], YE, 9)
+    line(d, [(1076, 230), (1166, 180)], YE, 12)
+    txt(d, 960, 545, "numbers  →  music", 44, WH)
 def art_scale(d):      # balance scale
     line(d, [(970, 180), (970, 600)], WH, 14); line(d, [(860, 610), (1080, 610)], WH, 16)
     line(d, [(770, 250), (1170, 210)], YE, 14)
