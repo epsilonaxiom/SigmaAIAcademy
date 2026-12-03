@@ -1,0 +1,1686 @@
+1
+00:00:00,000 --> 00:00:05,043
+Here's a message: claim your free prize
+now. One function call, and the program
+
+2
+00:00:05,043 --> 00:00:08,043
+answers: spam, and it's a hundred percent
+sure.
+
+3
+00:00:08,493 --> 00:00:13,386
+Now a normal message from a friend: can
+you bring the notes? Not spam, and again a
+
+4
+00:00:13,386 --> 00:00:18,338
+hundred percent sure. Nobody wrote a rule
+for either of these messages. The program
+
+5
+00:00:18,338 --> 00:00:20,546
+learned the difference from examples.
+
+6
+00:00:20,996 --> 00:00:26,190
+In this video, you'll build it yourself,
+from an empty folder to a working spam
+
+7
+00:00:26,190 --> 00:00:30,660
+detector, in the same five steps that
+every real AI project follows.
+
+8
+00:00:31,110 --> 00:00:36,099
+And along the way, you'll find out why the
+word free doesn't always mean spam, and
+
+9
+00:00:36,099 --> 00:00:39,323
+how ten new examples fixed every mistake
+on our test.
+
+10
+00:00:40,473 --> 00:00:42,521
+Welcome to Sigma AI Academy.
+
+11
+00:00:42,971 --> 00:00:49,009
+This is AI Projects for Beginners, Unit 1:
+your first AI project, a spam detector.
+
+12
+00:00:49,459 --> 00:00:54,195
+First, you'll plan the project, in five
+steps that work for any AI project.
+
+13
+00:00:54,645 --> 00:00:59,381
+Then you'll collect and label your own
+data, and split it fairly into two parts.
+
+14
+00:00:59,831 --> 00:01:03,841
+Next, you'll turn words into numbers, so
+that a model can read them.
+
+15
+00:01:04,291 --> 00:01:08,387
+Then you'll train a model, and test it on
+messages it has never seen.
+
+16
+00:01:08,837 --> 00:01:13,275
+And finally, you'll use the detector, read
+its mistakes, and make it better.
+
+17
+00:01:13,725 --> 00:01:17,842
+After each lesson, we work through an
+example together, step by step.
+
+18
+00:01:18,992 --> 00:01:20,848
+Lesson 1. Plan the project.
+
+19
+00:01:21,298 --> 00:01:26,020
+Welcome to the first course where every
+unit ends with something you've built, and
+
+20
+00:01:26,020 --> 00:01:27,460
+can show to other people.
+
+21
+00:01:28,610 --> 00:01:33,977
+So what is an AI project? It's a program
+that learns a job from examples, instead
+
+22
+00:01:33,977 --> 00:01:36,759
+of following rules that you wrote by hand.
+
+23
+00:01:37,209 --> 00:01:42,307
+Our job for today is a spam detector. It
+reads a text message, and decides whether
+
+24
+00:01:42,307 --> 00:01:47,280
+it's spam, meaning an unwanted message
+that tries to sell you something or trick
+
+25
+00:01:47,280 --> 00:01:50,948
+you, or a normal message, which
+programmers often call ham.
+
+26
+00:01:51,398 --> 00:01:56,244
+Why not just write rules, like: if the
+message contains the word free, it's spam?
+
+27
+00:01:56,244 --> 00:02:01,270
+Because a friend might write: are you free
+on Friday? And a scammer can simply avoid
+
+28
+00:02:01,270 --> 00:02:01,809
+the word.
+
+29
+00:02:02,259 --> 00:02:06,928
+Learning from examples handles all of
+this, because the model weighs every word
+
+30
+00:02:06,928 --> 00:02:10,771
+in the message together, instead of
+looking for a single trigger.
+
+31
+00:02:11,921 --> 00:02:16,721
+Every project in this course follows the
+same five steps, so let's meet them now.
+
+32
+00:02:17,171 --> 00:02:22,118
+Step one is the goal. You write one plain
+sentence that says what the program should
+
+33
+00:02:22,118 --> 00:02:24,061
+do, and how you'll know it works.
+
+34
+00:02:24,511 --> 00:02:29,482
+Step two is the data. You collect examples
+and label them with the right answers.
+
+35
+00:02:29,932 --> 00:02:34,798
+Step three is the model. You turn the data
+into numbers, and the model learns from
+
+36
+00:02:34,798 --> 00:02:35,095
+them.
+
+37
+00:02:35,545 --> 00:02:40,606
+Step four is the test. You check the model
+fairly, on examples it has never seen
+
+38
+00:02:40,606 --> 00:02:41,049
+before.
+
+39
+00:02:41,499 --> 00:02:46,508
+And step five is to use it. You wrap the
+model in something people can use, watch
+
+40
+00:02:46,508 --> 00:02:49,477
+where it fails, and then go back and
+improve it.
+
+41
+00:02:50,627 --> 00:02:54,894
+Let's write down the plan for our spam
+detector before we write any code.
+
+42
+00:02:55,344 --> 00:03:00,315
+The goal: read one text message, and say
+spam or ham, with how sure the model is.
+
+43
+00:03:00,765 --> 00:03:05,637
+The data: eighty short messages that we
+write ourselves, forty spam and forty
+
+44
+00:03:05,637 --> 00:03:06,397
+normal ones.
+
+45
+00:03:06,847 --> 00:03:12,194
+The model: a word counter, plus a classic
+text model called Naive Bayes, which is
+
+46
+00:03:12,194 --> 00:03:15,231
+fast, simple and works well on small
+datasets.
+
+47
+00:03:15,681 --> 00:03:20,355
+And the test: we hide a quarter of the
+messages, and we want at least nine out of
+
+48
+00:03:20,355 --> 00:03:21,393
+ten of them right.
+
+49
+00:03:22,543 --> 00:03:24,765
+Let's work through an example together.
+
+50
+00:03:25,215 --> 00:03:30,856
+Your friend has an idea: an AI that sorts
+school emails. Let's turn that into a goal
+
+51
+00:03:30,856 --> 00:03:32,938
+we can actually build and test.
+
+52
+00:03:34,088 --> 00:03:35,069
+Step by step.
+
+53
+00:03:35,519 --> 00:03:40,255
+First, decide what goes in. That's one
+email, its subject line and its text.
+
+54
+00:03:40,705 --> 00:03:45,506
+Next, decide what comes out. We'll keep it
+small: one of three labels, which are
+
+55
+00:03:45,506 --> 00:03:47,127
+homework, events, or other.
+
+56
+00:03:47,577 --> 00:03:52,550
+Then, decide how to measure it. We'll hide
+some emails and check how many the model
+
+57
+00:03:52,550 --> 00:03:56,025
+labels correctly, and we'll aim for at
+least eight in ten.
+
+58
+00:03:56,475 --> 00:04:00,976
+And finally, put it together in one
+sentence: given one school email, the
+
+59
+00:04:00,976 --> 00:04:05,785
+program picks homework, events or other,
+and gets at least eight in ten hidden
+
+60
+00:04:05,785 --> 00:04:06,587
+emails right.
+
+61
+00:04:07,737 --> 00:04:12,606
+The result is a goal with three parts:
+what goes in, what comes out, and a number
+
+62
+00:04:12,606 --> 00:04:13,027
+to hit.
+
+63
+00:04:13,477 --> 00:04:18,384
+A tip: start with only a few labels. Three
+labels that work are much better than
+
+64
+00:04:18,384 --> 00:04:21,819
+twenty labels that don't. You can always
+add more later.
+
+65
+00:04:22,269 --> 00:04:26,901
+And pick your target number before you
+train, so that you can't quietly lower it
+
+66
+00:04:26,901 --> 00:04:28,349
+once you see the results.
+
+67
+00:04:29,499 --> 00:04:30,416
+Your turn now.
+
+68
+00:04:30,866 --> 00:04:35,154
+Is this a good goal? Make an AI that
+understands messages really well.
+
+69
+00:04:35,604 --> 00:04:38,399
+Pause the video, and think about it for a
+moment.
+
+70
+00:04:38,849 --> 00:04:43,571
+No, it isn't. It doesn't say what comes
+out of the program, and there's no way to
+
+71
+00:04:43,571 --> 00:04:44,737
+measure really well.
+
+72
+00:04:45,187 --> 00:04:49,901
+A good goal names the output, like spam or
+ham, and the number you want to hit.
+
+73
+00:04:51,051 --> 00:04:53,270
+Lesson 2. Collect and label data.
+
+74
+00:04:53,720 --> 00:04:58,243
+A model can only be as good as the
+examples it learns from, so this step
+
+75
+00:04:58,243 --> 00:04:59,437
+deserves real care.
+
+76
+00:05:00,587 --> 00:05:05,486
+For our project, we wrote eighty short
+messages ourselves. Forty of them are
+
+77
+00:05:05,486 --> 00:05:09,547
+spam, and forty are normal messages
+between friends and family.
+
+78
+00:05:09,997 --> 00:05:14,963
+Each message gets a label, which is the
+right answer: spam, or ham. Labelled
+
+79
+00:05:14,963 --> 00:05:18,296
+examples like these are what the model
+learns from.
+
+80
+00:05:18,746 --> 00:05:24,036
+We kept the two groups the same size on
+purpose. If ninety percent of the messages
+
+81
+00:05:24,036 --> 00:05:29,196
+were normal, a lazy model could say ham
+every time and still look ninety percent
+
+82
+00:05:29,196 --> 00:05:29,583
+right.
+
+83
+00:05:30,033 --> 00:05:34,433
+And we wrote a mix of styles in each
+group: long and short messages, with
+
+84
+00:05:34,433 --> 00:05:39,133
+capitals and without, and with numbers and
+without, so the model can't learn a
+
+85
+00:05:39,133 --> 00:05:39,676
+shortcut.
+
+86
+00:05:40,826 --> 00:05:44,816
+Here are a few of them, so you can see
+what the model will learn from.
+
+87
+00:05:45,266 --> 00:05:50,148
+On the left, some spam. Notice the words
+that come up again and again: free, win,
+
+88
+00:05:50,148 --> 00:05:51,474
+claim, click, and now.
+
+89
+00:05:51,924 --> 00:05:56,682
+On the right, some normal messages. They
+talk about school, family and meeting up.
+
+90
+00:05:57,132 --> 00:06:01,847
+Some words appear on both sides, like
+phone or your. Those will be the hard
+
+91
+00:06:01,847 --> 00:06:03,105
+cases for our model.
+
+92
+00:06:04,255 --> 00:06:10,028
+The messages are saved in a file called
+messages.csv, with one message on each
+
+93
+00:06:10,028 --> 00:06:14,111
+row: the text, and its label. Pandas reads
+it in one line.
+
+94
+00:06:14,561 --> 00:06:18,264
+Let's check that the file looks right.
+There are eighty messages.
+
+95
+00:06:18,714 --> 00:06:22,746
+Forty of them are ham and forty are spam,
+so the data is balanced.
+
+96
+00:06:23,196 --> 00:06:27,889
+And here are the first three rows, with
+each label and the start of each message.
+
+97
+00:06:29,039 --> 00:06:34,063
+Now the most important idea in this whole
+course, which is to split the data before
+
+98
+00:06:34,063 --> 00:06:34,607
+training.
+
+99
+00:06:35,057 --> 00:06:39,757
+The training set is what the model learns
+from. We'll use three quarters of the
+
+100
+00:06:39,757 --> 00:06:41,244
+messages, which is sixty.
+
+101
+00:06:41,694 --> 00:06:46,265
+The test set is hidden from the model
+while it learns. That's the other twenty
+
+102
+00:06:46,265 --> 00:06:46,793
+messages.
+
+103
+00:06:47,243 --> 00:06:51,881
+At the end, we ask the model about the
+test messages. They're new to it, just
+
+104
+00:06:51,881 --> 00:06:56,699
+like the messages it will meet in real
+life, so the score is a fair one. Testing
+
+105
+00:06:56,699 --> 00:07:01,578
+on the training messages would be like
+marking a test that you'd already seen the
+
+106
+00:07:01,578 --> 00:07:02,240
+answers to.
+
+107
+00:07:03,390 --> 00:07:07,891
+Scikit-learn splits the data for us. We
+import its model selection tools.
+
+108
+00:07:08,341 --> 00:07:12,949
+train_test_split shuffles the rows, and
+puts a quarter of them in the test set.
+
+109
+00:07:13,399 --> 00:07:18,566
+Random state fixes the shuffle, so we get
+the same split every time we run the
+
+110
+00:07:18,566 --> 00:07:22,871
+program. And stratify keeps the same share
+of spam in both parts.
+
+111
+00:07:23,321 --> 00:07:28,707
+Sixty messages to train on, and twenty to
+test with. Ten of the test messages are
+
+112
+00:07:28,707 --> 00:07:30,169
+spam, and ten are ham.
+
+113
+00:07:31,319 --> 00:07:36,277
+Let's work through an example. Labelling
+isn't always easy, so let's label three
+
+114
+00:07:36,277 --> 00:07:37,826
+tricky messages together.
+
+115
+00:07:38,276 --> 00:07:42,137
+Each one contains at least one word that
+often appears in spam.
+
+116
+00:07:43,287 --> 00:07:44,269
+Step by step.
+
+117
+00:07:44,719 --> 00:07:50,341
+Message one says free pizza in the hall at
+lunch. It contains the word free, but it's
+
+118
+00:07:50,341 --> 00:07:55,236
+a real school event that nobody is trying
+to sell you. So we label it ham.
+
+119
+00:07:55,686 --> 00:08:00,696
+Message two says click the link to claim
+your gift. A stranger wants you to click a
+
+120
+00:08:00,696 --> 00:08:05,222
+link to claim something, which is the
+classic spam pattern. So that's spam.
+
+121
+00:08:05,672 --> 00:08:10,616
+Message three says your mum says call her
+now. It contains your and now, but it's
+
+122
+00:08:10,616 --> 00:08:12,264
+family news. So that's ham.
+
+123
+00:08:12,714 --> 00:08:17,619
+So the rule for labelling is to read the
+whole message and ask what the sender
+
+124
+00:08:17,619 --> 00:08:19,882
+wants. Never label by a single word.
+
+125
+00:08:21,032 --> 00:08:26,274
+The result is ham, spam, ham, even though
+all three messages contain words that
+
+126
+00:08:26,274 --> 00:08:27,667
+often appear in spam.
+
+127
+00:08:28,117 --> 00:08:33,182
+A tip: label by meaning. If your labels
+follow single words, the model will learn
+
+128
+00:08:33,182 --> 00:08:37,247
+exactly that shortcut, and it'll make the
+same mistakes you made.
+
+129
+00:08:37,697 --> 00:08:42,728
+And check a few of your labels a second
+time, or ask a friend to. One wrong label
+
+130
+00:08:42,728 --> 00:08:46,764
+in eighty messages is already more than
+one percent of your data.
+
+131
+00:08:47,914 --> 00:08:48,831
+Your turn now.
+
+132
+00:08:49,281 --> 00:08:54,169
+You test your model on the same sixty
+messages that it trained on, and you get a
+
+133
+00:08:54,169 --> 00:08:56,919
+hundred percent. Is it a great spam
+detector?
+
+134
+00:08:57,369 --> 00:09:00,163
+Pause the video, and think about it for a
+moment.
+
+135
+00:09:00,613 --> 00:09:05,524
+We can't tell yet. The model has already
+seen the answers to those messages, so a
+
+136
+00:09:05,524 --> 00:09:07,525
+perfect score proves very little.
+
+137
+00:09:07,975 --> 00:09:11,261
+Only the hidden test messages can give you
+a fair score.
+
+138
+00:09:12,411 --> 00:09:14,437
+Lesson 3. Words into numbers.
+
+139
+00:09:14,887 --> 00:09:19,207
+A model only understands numbers, so
+before it can learn anything, every
+
+140
+00:09:19,207 --> 00:09:21,607
+message has to become a list of numbers.
+
+141
+00:09:22,757 --> 00:09:25,915
+The simplest way to do that is called a
+bag of words.
+
+142
+00:09:26,365 --> 00:09:31,021
+First, we collect every different word
+that appears in the training messages.
+
+143
+00:09:31,021 --> 00:09:33,682
+That list of words is called the
+vocabulary.
+
+144
+00:09:34,132 --> 00:09:39,077
+Then each message becomes one row of
+numbers, with one number for every word in
+
+145
+00:09:39,077 --> 00:09:43,647
+the vocabulary, counting how many times
+that word appears in the message.
+
+146
+00:09:44,097 --> 00:09:49,180
+The order of the words is thrown away, as
+if the words were shaken up in a bag. That
+
+147
+00:09:49,180 --> 00:09:54,021
+sounds like a big loss, but for spam it
+works surprisingly well, because spam is
+
+148
+00:09:54,021 --> 00:09:55,958
+mostly about which words appear.
+
+149
+00:09:57,108 --> 00:10:01,842
+Here's a tiny example with three short
+messages, so that you can see the whole
+
+150
+00:10:01,842 --> 00:10:02,207
+table.
+
+151
+00:10:02,657 --> 00:10:06,902
+The vocabulary has six words: claim, free,
+now, prize, see, and you.
+
+152
+00:10:07,352 --> 00:10:10,637
+Claim free prize now gets a one in four of
+the columns.
+
+153
+00:10:11,087 --> 00:10:13,598
+See you now gets a one for see, you and
+now.
+
+154
+00:10:14,048 --> 00:10:17,504
+And free free now counts free twice, so
+its row has a two.
+
+155
+00:10:18,654 --> 00:10:22,516
+In code, scikit-learn's CountVectorizer
+builds the table for us.
+
+156
+00:10:22,966 --> 00:10:28,112
+Fit transform does two jobs at once. It
+learns the vocabulary from the training
+
+157
+00:10:28,112 --> 00:10:31,435
+messages, and it turns them into a table
+of counts.
+
+158
+00:10:31,885 --> 00:10:36,774
+The table has sixty rows, one for each
+training message, and two hundred and
+
+159
+00:10:36,774 --> 00:10:40,376
+forty-five columns, one for each word in
+the vocabulary.
+
+160
+00:10:40,826 --> 00:10:45,961
+Most of the table is zeros, because each
+message uses only a few of the words.
+
+161
+00:10:45,961 --> 00:10:49,978
+Scikit-learn stores it in a compact way
+that skips the zeros.
+
+162
+00:10:51,128 --> 00:10:56,422
+Now a new message. For new messages we
+call transform, not fit transform, so the
+
+163
+00:10:56,422 --> 00:11:00,194
+vocabulary stays the same as the one
+learned in training.
+
+164
+00:11:00,644 --> 00:11:04,297
+Then we look up which words the vectorizer
+found in the message.
+
+165
+00:11:04,747 --> 00:11:10,117
+It found claim, free, now, prize and your.
+Notice that it lowercased everything, so
+
+166
+00:11:10,117 --> 00:11:12,641
+Claim and claim count as the same word.
+
+167
+00:11:13,091 --> 00:11:18,045
+And any word that isn't in the vocabulary
+is simply ignored, because the model has
+
+168
+00:11:18,045 --> 00:11:21,005
+never seen it, so it has nothing to say
+about it.
+
+169
+00:11:22,155 --> 00:11:26,813
+Let's work through an example. We'll do
+the vectorizer's job by hand, for one
+
+170
+00:11:26,813 --> 00:11:27,297
+message.
+
+171
+00:11:27,747 --> 00:11:31,629
+The vocabulary has five words: click,
+free, here, now and win.
+
+172
+00:11:32,779 --> 00:11:33,761
+Step by step.
+
+173
+00:11:34,211 --> 00:11:38,435
+First, make everything lowercase, so Win
+and win become the same word.
+
+174
+00:11:38,885 --> 00:11:44,266
+Next, split the message into words, and
+drop the punctuation. That gives win, now,
+
+175
+00:11:44,266 --> 00:11:45,775
+win, free, click, here.
+
+176
+00:11:46,225 --> 00:11:51,393
+Then count each word in the vocabulary.
+Click appears once, free once, here once,
+
+177
+00:11:51,393 --> 00:11:52,924
+now once, and win twice.
+
+178
+00:11:53,374 --> 00:11:56,659
+So the row for this message is one, one,
+one, one, two.
+
+179
+00:11:57,809 --> 00:12:03,313
+The result is the row one, one, one, one,
+two, in the same order as the vocabulary.
+
+180
+00:12:03,763 --> 00:12:08,805
+A tip: always fit the vectorizer on the
+training data only, and use transform for
+
+181
+00:12:08,805 --> 00:12:13,474
+everything else. If the test messages
+helped build the vocabulary, the test
+
+182
+00:12:13,474 --> 00:12:15,902
+wouldn't be completely hidden any more.
+
+183
+00:12:16,352 --> 00:12:21,549
+And remember that unknown words are
+ignored. A message made only of new words
+
+184
+00:12:21,549 --> 00:12:24,992
+becomes a row of zeros, and the model has
+to guess.
+
+185
+00:12:26,142 --> 00:12:27,059
+Your turn now.
+
+186
+00:12:27,509 --> 00:12:32,501
+The vocabulary is free, now and win. What
+row does hello, see you soon become?
+
+187
+00:12:32,951 --> 00:12:34,831
+Pause the video, and work it out.
+
+188
+00:12:35,281 --> 00:12:40,998
+Zero, zero, zero. None of its words are in
+the vocabulary, so every count is zero.
+
+189
+00:12:41,448 --> 00:12:46,772
+That's exactly the situation where a model
+can only guess, and we'll see it happen in
+
+190
+00:12:46,772 --> 00:12:47,336
+Lesson 5.
+
+191
+00:12:48,486 --> 00:12:50,257
+Lesson 4. Train and test.
+
+192
+00:12:50,707 --> 00:12:55,101
+Our messages are numbers now, so it's time
+for the model to learn from them.
+
+193
+00:12:56,251 --> 00:13:01,709
+Our model is called Naive Bayes. It's one
+of the oldest text models, and real email
+
+194
+00:13:01,709 --> 00:13:03,419
+filters used it for years.
+
+195
+00:13:03,869 --> 00:13:08,893
+During training it counts how often each
+word appears in spam, and how often it
+
+196
+00:13:08,893 --> 00:13:10,611
+appears in normal messages.
+
+197
+00:13:11,061 --> 00:13:16,005
+To judge a new message, it combines the
+evidence from every word in it. Free and
+
+198
+00:13:16,005 --> 00:13:21,258
+claim push the message towards spam, while
+words like we and can push it towards ham.
+
+199
+00:13:21,708 --> 00:13:26,764
+It's called naive because it treats every
+word as separate from the others, which is
+
+200
+00:13:26,764 --> 00:13:31,338
+never quite true. But it's fast, it needs
+very little data, and it's easy to
+
+201
+00:13:31,338 --> 00:13:31,820
+explain.
+
+202
+00:13:32,970 --> 00:13:36,085
+Training takes three lines. First, import
+the model.
+
+203
+00:13:36,535 --> 00:13:39,799
+Then create the model, which hasn't
+learned anything yet.
+
+204
+00:13:40,249 --> 00:13:44,417
+And fit it, which means learning from the
+table of counts and the labels.
+
+205
+00:13:44,867 --> 00:13:50,302
+Now we turn the test messages into counts,
+using transform with the same vocabulary,
+
+206
+00:13:50,302 --> 00:13:52,632
+and we predict a label for each one.
+
+207
+00:13:53,082 --> 00:13:57,979
+Then we compare the predictions with the
+true labels. Nine out of ten are right,
+
+208
+00:13:57,979 --> 00:14:02,998
+which is ninety percent on messages the
+model has never seen. That hits the target
+
+209
+00:14:02,998 --> 00:14:03,855
+from our plan.
+
+210
+00:14:05,005 --> 00:14:09,983
+A score of ninety percent tells us how
+many mistakes there were, but not which
+
+211
+00:14:09,983 --> 00:14:12,280
+kind. A confusion matrix shows both.
+
+212
+00:14:12,730 --> 00:14:17,470
+The rows are the true labels, and the
+columns are the predictions, both in the
+
+213
+00:14:17,470 --> 00:14:18,746
+order ham, then spam.
+
+214
+00:14:19,196 --> 00:14:24,388
+All ten spam messages were caught. But two
+of the ten normal messages were wrongly
+
+215
+00:14:24,388 --> 00:14:27,111
+called spam. Those are called false
+alarms.
+
+216
+00:14:27,561 --> 00:14:32,378
+For a spam filter, false alarms are the
+worse mistake, because a message from a
+
+217
+00:14:32,378 --> 00:14:34,878
+friend ends up hidden in the spam folder.
+
+218
+00:14:36,028 --> 00:14:39,918
+Let's read the two false alarms
+themselves. We loop over the test
+
+219
+00:14:39,918 --> 00:14:44,647
+messages, and print every one where the
+true label and the prediction disagree.
+
+220
+00:14:45,097 --> 00:14:49,449
+My phone battery is almost dead. And don't
+forget your PE kit tomorrow.
+
+221
+00:14:49,899 --> 00:14:55,260
+Both are completely normal. But phone and
+your appear in many of our spam messages,
+
+222
+00:14:55,260 --> 00:15:00,363
+and the model only has sixty examples to
+learn from. In Lesson 5 we'll fix this
+
+223
+00:15:00,363 --> 00:15:01,461
+with better data.
+
+224
+00:15:02,611 --> 00:15:07,561
+We can also look inside the model, and ask
+which words it thinks are the most spammy.
+
+225
+00:15:08,011 --> 00:15:13,107
+For each word, the model stores how likely
+it is in ham, and how likely it is in
+
+226
+00:15:13,107 --> 00:15:17,248
+spam. The gap between the two tells us
+which way the word pushes.
+
+227
+00:15:17,698 --> 00:15:23,066
+The six most spammy words are free, now,
+click, claim, win and your. Those are just
+
+228
+00:15:23,066 --> 00:15:25,847
+the words we noticed in the data
+ourselves.
+
+229
+00:15:26,297 --> 00:15:30,137
+And the model learned that from examples.
+Nobody gave it a list.
+
+230
+00:15:31,287 --> 00:15:36,091
+Let's work through an example. Here's the
+confusion matrix of a different spam
+
+231
+00:15:36,091 --> 00:15:38,370
+filter, tested on a hundred messages.
+
+232
+00:15:38,820 --> 00:15:42,041
+Let's work out its accuracy, and both
+kinds of mistake.
+
+233
+00:15:43,191 --> 00:15:44,173
+Step by step.
+
+234
+00:15:44,623 --> 00:15:49,770
+The correct answers lie on the diagonal:
+forty-five ham messages called ham, and
+
+235
+00:15:49,770 --> 00:15:54,660
+forty spam messages called spam. That's
+eighty-five out of a hundred, so the
+
+236
+00:15:54,660 --> 00:15:56,719
+accuracy is eighty-five percent.
+
+237
+00:15:57,169 --> 00:16:02,150
+The false alarms are the normal messages
+called spam. There are five of them, out
+
+238
+00:16:02,150 --> 00:16:05,041
+of fifty normal messages, which is ten
+percent.
+
+239
+00:16:05,491 --> 00:16:10,187
+The missed spam is the spam called ham.
+There are ten, out of fifty, which is
+
+240
+00:16:10,187 --> 00:16:11,101
+twenty percent.
+
+241
+00:16:11,551 --> 00:16:16,140
+So this filter lets one spam in five
+through, but it hides only one normal
+
+242
+00:16:16,140 --> 00:16:21,225
+message in ten. Whether that's good enough
+depends on which mistake you care about
+
+243
+00:16:21,225 --> 00:16:21,535
+more.
+
+244
+00:16:22,685 --> 00:16:27,525
+The result: eighty-five percent accuracy,
+ten percent false alarms, and twenty
+
+245
+00:16:27,525 --> 00:16:28,765
+percent missed spam.
+
+246
+00:16:29,215 --> 00:16:34,481
+A tip: one accuracy number hides the kind
+of mistake. Always look at the confusion
+
+247
+00:16:34,481 --> 00:16:35,445
+matrix as well.
+
+248
+00:16:35,895 --> 00:16:41,081
+And read the actual mistakes, like we did.
+They usually tell you exactly what data is
+
+249
+00:16:41,081 --> 00:16:41,569
+missing.
+
+250
+00:16:42,719 --> 00:16:43,637
+Your turn now.
+
+251
+00:16:44,087 --> 00:16:49,768
+A filter calls every single message ham.
+The test has ninety ham messages and ten
+
+252
+00:16:49,768 --> 00:16:52,855
+spam. What's its accuracy, and is it
+useful?
+
+253
+00:16:53,305 --> 00:16:55,184
+Pause the video, and work it out.
+
+254
+00:16:55,634 --> 00:17:00,434
+Its accuracy is ninety percent, but it
+catches no spam at all, so it's useless.
+
+255
+00:17:00,884 --> 00:17:05,471
+That's why we balanced our data, and why
+we always read the confusion matrix.
+
+256
+00:17:06,621 --> 00:17:08,818
+Lesson 5. Use it, and improve it.
+
+257
+00:17:09,268 --> 00:17:14,144
+A model sitting inside a notebook helps
+nobody, so let's turn ours into a tool,
+
+258
+00:17:14,144 --> 00:17:15,625
+and then make it better.
+
+259
+00:17:16,775 --> 00:17:21,597
+We wrap everything in one function called
+check, which takes any message as text.
+
+260
+00:17:22,047 --> 00:17:26,676
+It turns the message into word counts,
+using the same vectorizer as before.
+
+261
+00:17:27,126 --> 00:17:32,042
+It asks the model for the label, and for
+how sure it is. predict_proba gives the
+
+262
+00:17:32,042 --> 00:17:35,361
+probability of each label, and we take the
+bigger one.
+
+263
+00:17:35,811 --> 00:17:38,989
+Then it returns both, as one short,
+readable answer.
+
+264
+00:17:40,139 --> 00:17:43,851
+Let's try four messages that the model has
+never seen before.
+
+265
+00:17:44,301 --> 00:17:49,443
+Reply to confirm your free trial is spam,
+and the model is a hundred percent sure.
+
+266
+00:17:49,893 --> 00:17:54,675
+Free pizza in the hall at lunch is ham, at
+ninety-four percent, even though it
+
+267
+00:17:54,675 --> 00:17:58,661
+contains free. The other words, like hall
+and lunch, outweigh it.
+
+268
+00:17:59,111 --> 00:18:04,567
+Win tickets to the school concert is ham,
+but only sixty-seven percent sure. A close
+
+269
+00:18:04,567 --> 00:18:04,892
+call.
+
+270
+00:18:05,342 --> 00:18:10,674
+And hi is fifty-fifty. The word hi isn't
+in the vocabulary, so the model has no
+
+271
+00:18:10,674 --> 00:18:13,171
+evidence at all, and it just guesses.
+
+272
+00:18:14,321 --> 00:18:17,820
+How sure the model is matters as much as
+the label itself.
+
+273
+00:18:18,270 --> 00:18:22,466
+When it's very sure, like a hundred
+percent, you can act on its answer
+
+274
+00:18:22,466 --> 00:18:23,305
+automatically.
+
+275
+00:18:23,755 --> 00:18:28,666
+When it's close to fifty percent, the
+honest answer is: I don't know. A real app
+
+276
+00:18:28,666 --> 00:18:32,779
+might leave those messages in the inbox,
+or ask a person to decide.
+
+277
+00:18:33,229 --> 00:18:38,139
+So your tool can use a threshold. For
+example, only move a message to spam when
+
+278
+00:18:38,139 --> 00:18:43,174
+the model is at least ninety percent sure.
+That cuts false alarms, which were our
+
+279
+00:18:43,174 --> 00:18:44,045
+worst mistake.
+
+280
+00:18:45,195 --> 00:18:50,313
+Now let's fix those false alarms. They
+happened because normal messages hardly
+
+281
+00:18:50,313 --> 00:18:53,856
+ever used words like phone, your and free
+in our data.
+
+282
+00:18:54,306 --> 00:18:59,585
+So we wrote ten more normal messages that
+do use them, like: call me on my phone
+
+283
+00:18:59,585 --> 00:19:02,818
+when you are free. They're saved in more
+dot CSV.
+
+284
+00:19:03,268 --> 00:19:08,590
+We add them to the training set only. The
+test set stays exactly the same, so the
+
+285
+00:19:08,590 --> 00:19:09,839
+comparison is fair.
+
+286
+00:19:10,289 --> 00:19:14,747
+Then we build the vocabulary again, and
+train again, with seventy messages.
+
+287
+00:19:15,197 --> 00:19:20,002
+And on the same twenty test messages, the
+score goes from ninety percent to a
+
+288
+00:19:20,002 --> 00:19:24,745
+hundred percent. Both false alarms are
+gone, and every spam message is still
+
+289
+00:19:24,745 --> 00:19:25,181
+caught.
+
+290
+00:19:26,331 --> 00:19:30,950
+Let's work through an example. Our
+detector is out in the world, and a user
+
+291
+00:19:30,950 --> 00:19:32,305
+reports a new mistake.
+
+292
+00:19:32,755 --> 00:19:37,067
+Congrats on the match, see you at
+training, went to the spam folder. What
+
+293
+00:19:37,067 --> 00:19:38,131
+should we do next?
+
+294
+00:19:39,281 --> 00:19:40,262
+Step by step.
+
+295
+00:19:40,712 --> 00:19:45,753
+First, find the likely cause. Congrats
+looks a lot like congratulations, which
+
+296
+00:19:45,753 --> 00:19:49,565
+appears in our spam, and our normal
+messages rarely use it.
+
+297
+00:19:50,015 --> 00:19:55,262
+Next, collect more examples of that kind.
+We'd write or gather normal messages that
+
+298
+00:19:55,262 --> 00:20:00,255
+congratulate people, like well done on the
+test, or congrats on your new puppy.
+
+299
+00:20:00,705 --> 00:20:05,335
+Then label them carefully, add them to the
+training set only, and train again.
+
+300
+00:20:05,785 --> 00:20:10,912
+And finally, test again on the same hidden
+test set, to make sure that nothing else
+
+301
+00:20:10,912 --> 00:20:15,854
+got worse, and add the reported message to
+a list of cases you check every time.
+
+302
+00:20:17,004 --> 00:20:21,781
+The result is the improvement loop: find
+the cause, collect data, retrain, and
+
+303
+00:20:21,781 --> 00:20:22,209
+retest.
+
+304
+00:20:22,659 --> 00:20:27,740
+A tip: for small projects, more of the
+right data almost always helps more than a
+
+305
+00:20:27,740 --> 00:20:28,931
+fancier model does.
+
+306
+00:20:29,381 --> 00:20:34,737
+And keep every mistake that users report
+as a test case. Over time, those cases
+
+307
+00:20:34,737 --> 00:20:37,381
+become the most valuable test you have.
+
+308
+00:20:38,531 --> 00:20:42,691
+Before we put it all together, here are
+four common mistakes to avoid.
+
+309
+00:20:43,141 --> 00:20:47,707
+Testing on the training messages, which
+gives a score that's far too hopeful.
+
+310
+00:20:48,157 --> 00:20:52,626
+Fitting the vectorizer on the test data,
+which quietly leaks the test into
+
+311
+00:20:52,626 --> 00:20:53,170
+training.
+
+312
+00:20:53,620 --> 00:20:58,427
+Labelling by single words instead of
+meaning, which teaches the model the wrong
+
+313
+00:20:58,427 --> 00:20:58,975
+shortcut.
+
+314
+00:20:59,425 --> 00:21:04,095
+And trusting one accuracy number, without
+looking at which mistakes are hiding
+
+315
+00:21:04,095 --> 00:21:04,694
+behind it.
+
+316
+00:21:05,844 --> 00:21:06,761
+Your turn now.
+
+317
+00:21:07,211 --> 00:21:12,254
+Your detector gets ninety-five percent on
+the test set. You keep changing settings
+
+318
+00:21:12,254 --> 00:21:17,296
+until it gets a hundred percent on that
+same test set. Is a hundred percent a fair
+
+319
+00:21:17,296 --> 00:21:17,665
+score?
+
+320
+00:21:18,115 --> 00:21:20,909
+Pause the video, and think about it for a
+moment.
+
+321
+00:21:21,359 --> 00:21:25,956
+No, it isn't. You used the test set to
+choose the settings, so it's no longer
+
+322
+00:21:25,956 --> 00:21:27,567
+hidden from your decisions.
+
+323
+00:21:28,017 --> 00:21:32,465
+To get a fair score now, you'd need fresh
+messages that you haven't looked at.
+
+324
+00:21:33,615 --> 00:21:38,840
+Now let's put everything together into one
+complete program: your spam detector, from
+
+325
+00:21:38,840 --> 00:21:39,823
+start to finish.
+
+326
+00:21:40,273 --> 00:21:45,006
+It loads the data, splits it, trains,
+tests, and then answers any message that
+
+327
+00:21:45,006 --> 00:21:45,734
+you type in.
+
+328
+00:21:46,884 --> 00:21:48,527
+The program has four parts.
+
+329
+00:21:48,977 --> 00:21:51,068
+Part one loads and splits the data.
+
+330
+00:21:51,518 --> 00:21:54,334
+Part two counts the words, and trains the
+model.
+
+331
+00:21:54,784 --> 00:21:57,792
+Part three tests it fairly, on the hidden
+messages.
+
+332
+00:21:58,242 --> 00:22:02,928
+And part four is the finished tool: a
+check function, and a loop that answers
+
+333
+00:22:02,928 --> 00:22:04,023
+whatever you type.
+
+334
+00:22:05,173 --> 00:22:09,803
+Parts one to three. We load the eighty
+messages, split them, and add the ten
+
+335
+00:22:09,803 --> 00:22:12,362
+extra normal messages to the training set.
+
+336
+00:22:12,812 --> 00:22:15,500
+Then we count the words, and train Naive
+Bayes.
+
+337
+00:22:15,950 --> 00:22:21,117
+And we test once, on the twenty hidden
+messages. A hundred percent, with all ten
+
+338
+00:22:21,117 --> 00:22:22,990
+ham and all ten spam correct.
+
+339
+00:22:24,140 --> 00:22:28,884
+Part four. The check function from Lesson
+5, and a loop that keeps asking for
+
+340
+00:22:28,884 --> 00:22:31,842
+messages until you press enter on an empty
+line.
+
+341
+00:22:32,292 --> 00:22:37,183
+Let's type two messages. Claim your free
+reward, click now. That's spam, and the
+
+342
+00:22:37,183 --> 00:22:39,140
+model is a hundred percent sure.
+
+343
+00:22:39,590 --> 00:22:44,561
+Are you free to study on Sunday? That's
+ham, at ninety-one percent, even though it
+
+344
+00:22:44,561 --> 00:22:45,712
+uses the word free.
+
+345
+00:22:46,162 --> 00:22:51,433
+And an empty line ends the program. That's
+your first complete AI project, and it
+
+346
+00:22:51,433 --> 00:22:52,669
+fits on one screen.
+
+347
+00:22:53,819 --> 00:22:56,294
+Let's collect the whole unit in one table.
+
+348
+00:22:56,744 --> 00:23:00,946
+The goal: one message in, spam or ham out,
+with how sure the model is.
+
+349
+00:23:01,396 --> 00:23:05,981
+The data: eighty labelled messages,
+balanced, plus ten extra normal ones,
+
+350
+00:23:05,981 --> 00:23:08,116
+split into training and test sets.
+
+351
+00:23:08,566 --> 00:23:12,342
+The model: word counts and Naive Bayes,
+trained in three lines.
+
+352
+00:23:12,792 --> 00:23:17,853
+And the test and use steps: ninety percent
+at first, a hundred percent after better
+
+353
+00:23:17,853 --> 00:23:20,963
+data, and a tool that answers any message
+you type.
+
+354
+00:23:22,113 --> 00:23:27,183
+That's Unit 1 of AI Projects for
+Beginners. You've planned, built, tested
+
+355
+00:23:27,183 --> 00:23:31,350
+and improved your first AI project: a
+working spam detector.
+
+356
+00:23:31,800 --> 00:23:34,680
+If this helped, subscribe to Sigma AI
+Academy.
+
+357
+00:23:35,130 --> 00:23:40,100
+Next time, you'll build an AI that reads
+handwritten digits, and you'll test it on
+
+358
+00:23:40,100 --> 00:23:41,978
+numbers that you draw yourself.
+

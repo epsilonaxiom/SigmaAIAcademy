@@ -1,0 +1,4 @@
+Title: A Spam Detector in Two Lines of Python #shorts
+Related video: (add after the Unit 1 lesson is uploaded)
+Description: A program that learned spam from examples, not rules. Watch the full lesson, with worked examples and code: AI Projects for Beginners, Unit 1: Your First AI Project: A Spam Detector
+#shorts #python #machinelearning #aiprojects #sigmaaiacademy

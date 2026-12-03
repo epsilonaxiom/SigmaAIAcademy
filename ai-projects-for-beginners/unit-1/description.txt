@@ -1,0 +1,71 @@
+Build your first complete AI project: a spam detector that reads a text message and tells you whether it's spam, and how sure it is. You plan the project in five steps, write and label your own small dataset of messages, turn words into numbers with a bag of words, train a Naive Bayes model with scikit-learn, test it fairly on messages it has never seen, read its mistakes, and then improve it with better data. Every lesson is followed by a step-by-step worked example with a results table, tips and a practice question, and the video ends with one complete program you can run yourself. Every program shown has been run, and the output on screen is its real output.
+
+Course: AI Projects for Beginners · Unit 1: Your First AI Project: A Spam Detector
+Previous: Generative AI, Unit 8: A Complete Generative AI Project
+Next: AI Projects for Beginners, Unit 2: A Handwritten Digit Reader
+
+0:00 What you'll build
+0:40 Introduction
+1:18 Lesson 1: Plan the project
+2:11 The five steps
+2:50 The plan
+3:22 Worked example: write the goal
+3:34 Step by step
+4:07 Result and tips
+4:29 Your turn
+4:51 Lesson 2: Collect and label data
+5:40 A look at the data
+6:04 Load the data
+6:29 Train and test
+7:03 Split the data
+7:31 Worked example: label tricky messages
+7:43 Step by step
+8:21 Result and tips
+8:47 Your turn
+9:12 Lesson 3: Words into numbers
+9:22 A bag of words
+9:57 A tiny example
+10:18 Count the words
+10:51 One new message
+11:22 Worked example: count by hand
+11:32 Step by step
+11:57 Result and tips
+12:26 Your turn
+12:48 Lesson 4: Train and test
+13:32 Train the model
+14:05 Which mistakes?
+14:36 Read the mistakes
+15:02 What did it learn?
+15:31 Worked example: read a confusion matrix
+15:43 Step by step
+16:22 Result and tips
+16:42 Your turn
+17:06 Lesson 5: Use it and improve it
+17:16 A check function
+17:40 Try it
+18:14 How sure is it?
+18:45 Better data
+19:26 Worked example: choose the next fix
+19:39 Step by step
+20:17 Result and tips
+20:38 Common mistakes
+21:05 Your turn
+21:33 Putting it all together: the complete program
+21:46 The plan
+22:05 Parts 1 to 3
+22:24 Part 4: use it
+22:53 The unit in one table
+
+AI Projects for Beginners, the complete course (8 units):
+▶ Unit 1: Your First AI Project: A Spam Detector  (you are here)
+• Unit 2: A Handwritten Digit Reader
+• Unit 3: A Movie Recommender
+• Unit 4: A Review Mood Detector
+• Unit 5: Predicting Exam Scores
+• Unit 6: A Homework Help Chatbot
+• Unit 7: A Shape Sorter with a Neural Network
+• Unit 8: Your Own AI App, Start to Finish
+Follow the whole course in order in the "AI Projects for Beginners (Full Course)" playlist.
+
+Sigma AI Academy teaches artificial intelligence from the ground up: what AI is, how machine learning and neural networks work, large language models, and how to build with AI.
+#AIProjects #Python #MachineLearning
