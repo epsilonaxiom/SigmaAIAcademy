@@ -1,0 +1,4 @@
+Title: 99% on the Test, 4 out of 7 in Real Life #shorts
+Related video: (add after the Unit 2 lesson is uploaded)
+Description: Our digit reader aced its test, then failed on our own drawings. Watch the full lesson, with worked examples and code: AI Projects for Beginners, Unit 2: A Handwritten Digit Reader
+#shorts #python #machinelearning #aiprojects #sigmaaiacademy

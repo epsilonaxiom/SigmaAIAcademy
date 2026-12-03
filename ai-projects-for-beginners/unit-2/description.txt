@@ -1,0 +1,68 @@
+Build an AI that reads handwritten digits, then test it on digits you draw yourself. You explore a real dataset of 1,797 handwritten digits, train a k-nearest neighbours model with scikit-learn, compare it with two other models, and read its mistakes. Then comes the real-world twist: a model that scores 99% on its test set reads only 4 of our own 7 drawings. You find out why, by comparing pixels, and fix it by making your input look like the training data. Every lesson is followed by a step-by-step worked example with a results table, tips and a practice question, and the video ends with one complete program you can run yourself. Every program shown has been run, and the output on screen is its real output.
+
+Course: AI Projects for Beginners · Unit 2: A Handwritten Digit Reader
+Previous: AI Projects for Beginners, Unit 1: Your First AI Project: A Spam Detector
+Next: AI Projects for Beginners, Unit 3: A Movie Recommender
+
+0:00 What you'll build
+0:33 Introduction
+1:10 Lesson 1: Pictures as numbers
+1:52 The digits
+2:18 Load the data
+2:45 Worked example: flatten a picture
+3:00 Step by step
+3:21 Result and tips
+3:45 Your turn
+4:09 Lesson 2: k nearest neighbours
+4:53 Split and train
+5:21 Try different k
+5:53 Worked example: vote with k = 3
+6:07 Step by step
+6:35 Result and tips
+6:56 Your turn
+7:24 Lesson 3: Compare models
+7:35 Three models
+8:07 Side by side
+8:43 Which digits fail?
+9:14 Worked example: choose a model
+9:26 Step by step
+10:00 Result and tips
+10:22 Your turn
+10:50 Lesson 4: Test on your own digits
+11:03 Our own drawings
+11:35 Two helpers
+11:53 The first test
+12:16 Ours and theirs
+12:53 Worked example: spot the data shift
+13:07 Step by step
+13:38 Result and tips
+14:03 Your turn
+14:27 Lesson 5: Match the training data
+14:39 Fix 1: draw narrower
+15:04 Fix 2: soften the edges
+15:38 The second test
+15:59 Before and after
+16:19 Worked example: soften one pixel
+16:34 Step by step
+17:04 Result and tips
+17:26 Common mistakes
+17:57 Your turn
+18:26 Putting it all together: the complete program
+18:39 The plan
+18:58 Parts 1 and 2
+19:10 Parts 3 and 4
+19:30 The unit in one table
+
+AI Projects for Beginners, the complete course (8 units):
+• Unit 1: Your First AI Project: A Spam Detector
+▶ Unit 2: A Handwritten Digit Reader  (you are here)
+• Unit 3: A Movie Recommender
+• Unit 4: A Review Mood Detector
+• Unit 5: Predicting Exam Scores
+• Unit 6: A Homework Help Chatbot
+• Unit 7: A Shape Sorter with a Neural Network
+• Unit 8: Your Own AI App, Start to Finish
+Follow the whole course in order in the "AI Projects for Beginners (Full Course)" playlist.
+
+Sigma AI Academy teaches artificial intelligence from the ground up: what AI is, how machine learning and neural networks work, large language models, and how to build with AI.
+#AIProjects #Python #MachineLearning

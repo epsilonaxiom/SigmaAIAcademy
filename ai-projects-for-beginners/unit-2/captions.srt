@@ -1,0 +1,1456 @@
+1
+00:00:00,000 --> 00:00:04,945
+This is a three that we drew ourselves,
+with hashes for ink and dots for paper. We
+
+2
+00:00:04,945 --> 00:00:07,659
+hand it to our program, and it answers
+three.
+
+3
+00:00:08,109 --> 00:00:12,990
+Here's the surprising part. The first
+version of this program scored ninety-nine
+
+4
+00:00:12,990 --> 00:00:17,261
+percent on its test set, but it got three
+of our seven drawings wrong.
+
+5
+00:00:17,711 --> 00:00:22,616
+In this video you'll build a handwritten
+digit reader, and you'll test it the way
+
+6
+00:00:22,616 --> 00:00:27,703
+real AI projects need to be tested, on new
+data from the real world. And you'll find
+
+7
+00:00:27,703 --> 00:00:32,366
+out the two small changes that took it
+from four out of seven to seven out of
+
+8
+00:00:32,366 --> 00:00:32,729
+seven.
+
+9
+00:00:33,879 --> 00:00:35,927
+Welcome to Sigma AI Academy.
+
+10
+00:00:36,377 --> 00:00:41,113
+This is AI Projects for Beginners, Unit 2:
+a handwritten digit reader.
+
+11
+00:00:41,563 --> 00:00:46,451
+First, you'll look closely at the data,
+and see how a picture becomes sixty-four
+
+12
+00:00:46,451 --> 00:00:46,939
+numbers.
+
+13
+00:00:47,389 --> 00:00:51,387
+Then you'll train your first image model,
+called k nearest neighbours.
+
+14
+00:00:51,837 --> 00:00:55,659
+Next, you'll compare three models, and
+read the mistakes they make.
+
+15
+00:00:56,109 --> 00:00:59,589
+Then you'll test the reader on digits that
+you draw yourself.
+
+16
+00:01:00,039 --> 00:01:04,543
+And finally, you'll make your drawings
+match the training data, and watch the
+
+17
+00:01:04,543 --> 00:01:05,244
+score go up.
+
+18
+00:01:05,694 --> 00:01:09,812
+After each lesson, we work through an
+example together, step by step.
+
+19
+00:01:10,962 --> 00:01:12,967
+Lesson 1. Pictures as numbers.
+
+20
+00:01:13,417 --> 00:01:17,705
+Let's start, as always, with the plan, and
+then look closely at the data.
+
+21
+00:01:18,855 --> 00:01:21,927
+Here's the plan, using our five steps from
+Unit 1.
+
+22
+00:01:22,377 --> 00:01:27,340
+The goal: given a small picture of one
+handwritten digit, say which digit it is,
+
+23
+00:01:27,340 --> 00:01:28,457
+from zero to nine.
+
+24
+00:01:28,907 --> 00:01:33,748
+The data: a real dataset that comes with
+scikit-learn, with one thousand, seven
+
+25
+00:01:33,748 --> 00:01:37,547
+hundred and ninety-seven handwritten
+digits, already labelled.
+
+26
+00:01:37,997 --> 00:01:42,743
+The model: k nearest neighbours, which is
+one of the simplest models there is, and
+
+27
+00:01:42,743 --> 00:01:44,653
+we'll compare it with two others.
+
+28
+00:01:45,103 --> 00:01:49,818
+And the test: a quarter of the digits are
+hidden, and then, just as important,
+
+29
+00:01:49,818 --> 00:01:51,631
+digits that we draw ourselves.
+
+30
+00:01:52,781 --> 00:01:56,621
+Here are the first ten digits in the
+dataset, from zero to nine.
+
+31
+00:01:57,071 --> 00:02:02,081
+Each one is tiny: just eight pixels wide
+and eight pixels tall. They were scanned
+
+32
+00:02:02,081 --> 00:02:06,287
+from forms that real people filled in by
+hand, and then shrunk down.
+
+33
+00:02:06,737 --> 00:02:12,108
+Every pixel has a brightness from zero,
+which is black paper, to sixteen, which is
+
+34
+00:02:12,108 --> 00:02:17,020
+full ink. The grey pixels in between are
+the soft edges of each pen stroke.
+
+35
+00:02:18,170 --> 00:02:23,311
+Loading the digits takes one line. X holds
+the pictures, and y holds the labels.
+
+36
+00:02:23,761 --> 00:02:28,964
+X has one thousand, seven hundred and
+ninety-seven rows, one for each digit, and
+
+37
+00:02:28,964 --> 00:02:34,166
+sixty-four columns. Each eight by eight
+picture has been flattened into a single
+
+38
+00:02:34,166 --> 00:02:35,857
+row of sixty-four numbers.
+
+39
+00:02:36,307 --> 00:02:41,177
+The labels of the first ten digits are
+zero to nine, just like the pictures we
+
+40
+00:02:41,177 --> 00:02:41,427
+saw.
+
+41
+00:02:41,877 --> 00:02:44,224
+And the brightest pixel value is sixteen.
+
+42
+00:02:45,374 --> 00:02:50,090
+Let's work through an example. Flattening
+sounds technical, but it's simple, so
+
+43
+00:02:50,090 --> 00:02:52,478
+let's do it by hand with a tiny picture.
+
+44
+00:02:52,928 --> 00:02:57,433
+This picture is three pixels by three,
+with a vertical line of ink down the
+
+45
+00:02:57,433 --> 00:02:59,114
+middle. It looks like a one.
+
+46
+00:03:00,264 --> 00:03:01,246
+Step by step.
+
+47
+00:03:01,696 --> 00:03:05,301
+Read the top row from left to right: zero,
+sixteen, zero.
+
+48
+00:03:05,751 --> 00:03:08,247
+Then the middle row: zero, sixteen, zero.
+
+49
+00:03:08,697 --> 00:03:11,257
+Then the bottom row: zero, sixteen, zero.
+
+50
+00:03:11,707 --> 00:03:16,881
+Put them one after another, and you get
+one row of nine numbers. An eight by eight
+
+51
+00:03:16,881 --> 00:03:20,603
+picture becomes sixty-four numbers in
+exactly the same way.
+
+52
+00:03:21,753 --> 00:03:26,651
+The result is nine numbers, where every
+third number, starting from the second, is
+
+53
+00:03:26,651 --> 00:03:27,129
+sixteen.
+
+54
+00:03:27,579 --> 00:03:32,757
+A tip: the order is always row by row. The
+model doesn't know where the rows end, it
+
+55
+00:03:32,757 --> 00:03:37,627
+just sees sixty-four numbers, but the
+order must be the same for every picture.
+
+56
+00:03:38,077 --> 00:03:42,860
+And reshape eight, eight turns a row of
+sixty-four numbers back into a picture,
+
+57
+00:03:42,860 --> 00:03:44,797
+whenever you want to look at it.
+
+58
+00:03:45,947 --> 00:03:46,864
+Your turn now.
+
+59
+00:03:47,314 --> 00:03:52,272
+In an eight by eight picture, which
+position in the flat row holds the pixel
+
+60
+00:03:52,272 --> 00:03:56,317
+in row two, column five? Count the rows
+and columns from zero.
+
+61
+00:03:56,767 --> 00:03:58,646
+Pause the video, and work it out.
+
+62
+00:03:59,096 --> 00:04:03,932
+Position twenty-one. You skip two full
+rows of eight, which is sixteen, and then
+
+63
+00:04:03,932 --> 00:04:04,536
+five more.
+
+64
+00:04:04,986 --> 00:04:08,698
+That's the rule: position equals row times
+eight, plus column.
+
+65
+00:04:09,848 --> 00:04:11,768
+Lesson 2. k nearest neighbours.
+
+66
+00:04:12,218 --> 00:04:16,708
+This is a model you could explain to a
+friend in one sentence, and it works
+
+67
+00:04:16,708 --> 00:04:18,384
+remarkably well on pictures.
+
+68
+00:04:19,534 --> 00:04:24,381
+Here's that one sentence: to read a new
+digit, find the training digits that look
+
+69
+00:04:24,381 --> 00:04:26,296
+most like it, and let them vote.
+
+70
+00:04:26,746 --> 00:04:31,650
+Looks like is measured as a distance
+between two rows of sixty-four numbers. If
+
+71
+00:04:31,650 --> 00:04:35,002
+the pixels are nearly the same, the
+distance is small.
+
+72
+00:04:35,452 --> 00:04:40,662
+The k is how many neighbours get a vote.
+With k equal to three, the three closest
+
+73
+00:04:40,662 --> 00:04:44,071
+training digits vote, and the most common
+label wins.
+
+74
+00:04:44,521 --> 00:04:49,576
+There's no real training step. The model
+simply remembers every training digit, and
+
+75
+00:04:49,576 --> 00:04:52,500
+does all of its work when you ask it a
+question.
+
+76
+00:04:53,650 --> 00:04:59,027
+As always, we hide a quarter of the data
+first. Stratify keeps the same share of
+
+77
+00:04:59,027 --> 00:05:00,775
+every digit in both parts.
+
+78
+00:05:01,225 --> 00:05:06,004
+That gives one thousand, three hundred and
+forty-seven training digits, and four
+
+79
+00:05:06,004 --> 00:05:07,796
+hundred and fifty test digits.
+
+80
+00:05:08,246 --> 00:05:12,404
+Then we create the model with three
+neighbours, and fit it, which simply
+
+81
+00:05:12,404 --> 00:05:13,963
+stores the training digits.
+
+82
+00:05:14,413 --> 00:05:19,409
+And we score it on the hidden test digits.
+Ninety-eight point seven percent, right
+
+83
+00:05:19,409 --> 00:05:20,322
+out of the box.
+
+84
+00:05:21,472 --> 00:05:26,208
+How many neighbours should vote? Let's try
+five values of k, and score each one.
+
+85
+00:05:26,658 --> 00:05:31,314
+One neighbour gives ninety-eight point two
+percent, and three gives ninety-eight
+
+86
+00:05:31,314 --> 00:05:33,293
+point seven, the best of the five.
+
+87
+00:05:33,743 --> 00:05:38,614
+With more neighbours, the score slowly
+drops, because faraway digits start to
+
+88
+00:05:38,614 --> 00:05:42,852
+join the vote. Choosing a setting like k
+this way is called tuning.
+
+89
+00:05:43,302 --> 00:05:47,935
+Strictly speaking, choosing k with the
+test set makes the test a little too
+
+90
+00:05:47,935 --> 00:05:52,753
+hopeful. In Unit 8 we'll do it the proper
+way, with a separate validation set.
+
+91
+00:05:53,903 --> 00:05:58,680
+Let's work through an example. We have a
+new digit, and here are its five nearest
+
+92
+00:05:58,680 --> 00:06:01,156
+training digits, from closest to farthest.
+
+93
+00:06:01,606 --> 00:06:06,193
+What does the model answer with k equal to
+three, and with k equal to five?
+
+94
+00:06:07,343 --> 00:06:08,324
+Step by step.
+
+95
+00:06:08,774 --> 00:06:13,594
+With k equal to three, only the three
+closest vote. They are seven, one and
+
+96
+00:06:13,594 --> 00:06:13,980
+seven.
+
+97
+00:06:14,430 --> 00:06:18,504
+Seven gets two votes and one gets one
+vote, so the answer is seven.
+
+98
+00:06:18,954 --> 00:06:24,688
+With k equal to five, all five vote:
+seven, one, seven, one, one. Now one gets
+
+99
+00:06:24,688 --> 00:06:27,040
+three votes, and seven gets two.
+
+100
+00:06:27,490 --> 00:06:32,927
+So the answer changes to one. The value of
+k really matters, especially for digits
+
+101
+00:06:32,927 --> 00:06:34,850
+that sit between two classes.
+
+102
+00:06:35,1000 --> 00:06:40,444
+The result: with three neighbours the
+answer is seven, and with five it's one.
+
+103
+00:06:40,894 --> 00:06:46,304
+A tip: an odd value of k avoids many ties
+when two classes are fighting. With ten
+
+104
+00:06:46,304 --> 00:06:51,112
+digits ties can still happen, and
+scikit-learn then picks the first one.
+
+105
+00:06:51,562 --> 00:06:55,658
+And always try a few values of k, rather
+than trusting the default.
+
+106
+00:06:56,808 --> 00:06:57,726
+Your turn now.
+
+107
+00:06:58,176 --> 00:07:03,236
+With k equal to one, the nearest training
+digit has a wrong label. It's a four that
+
+108
+00:07:03,236 --> 00:07:07,626
+someone labelled nine. What happens to new
+fours that look just like it?
+
+109
+00:07:08,076 --> 00:07:10,871
+Pause the video, and think about it for a
+moment.
+
+110
+00:07:11,321 --> 00:07:15,950
+They get read as nine. With only one
+neighbour, one bad label decides alone.
+
+111
+00:07:16,400 --> 00:07:21,380
+With three or five neighbours, the other
+votes can outvote it, which is one reason
+
+112
+00:07:21,380 --> 00:07:23,142
+a slightly bigger k is safer.
+
+113
+00:07:24,292 --> 00:07:26,020
+Lesson 3. Compare models.
+
+114
+00:07:26,470 --> 00:07:31,301
+A good project never stops at the first
+model that works. You compare it with
+
+115
+00:07:31,301 --> 00:07:33,936
+others, on the same test, in the same way.
+
+116
+00:07:35,086 --> 00:07:39,830
+Let's train three different models on the
+same training digits, and score them on
+
+117
+00:07:39,830 --> 00:07:41,060
+the same test digits.
+
+118
+00:07:41,510 --> 00:07:46,454
+k nearest neighbours, logistic regression,
+which draws straight boundaries between
+
+119
+00:07:46,454 --> 00:07:51,339
+the classes, and a decision tree, which
+asks one yes or no question about a pixel
+
+120
+00:07:51,339 --> 00:07:51,942
+at a time.
+
+121
+00:07:52,392 --> 00:07:57,470
+Nearest neighbours wins with ninety-eight
+point seven. Logistic regression gets
+
+122
+00:07:57,470 --> 00:08:02,678
+ninety-five point eight, and the single
+decision tree only eighty-five point six.
+
+123
+00:08:02,678 --> 00:08:06,600
+On small pictures, comparing pixels
+directly works very well.
+
+124
+00:08:07,750 --> 00:08:11,675
+Here are the three results side by side,
+with what each model does.
+
+125
+00:08:12,125 --> 00:08:16,819
+Nearest neighbours compares the whole
+picture with remembered digits. It's the
+
+126
+00:08:16,819 --> 00:08:21,392
+best here, but it gets slower as the
+dataset grows, because it compares with
+
+127
+00:08:21,392 --> 00:08:22,536
+every stored digit.
+
+128
+00:08:22,986 --> 00:08:28,399
+Logistic regression learns one weight for
+every pixel and every digit. It's fast to
+
+129
+00:08:28,399 --> 00:08:29,834
+use, and close behind.
+
+130
+00:08:30,284 --> 00:08:35,454
+And the decision tree asks questions about
+single pixels. One tree is easy to read,
+
+131
+00:08:35,454 --> 00:08:40,686
+but it's the weakest here. In the machine
+learning course, we saw how a whole forest
+
+132
+00:08:40,686 --> 00:08:41,932
+of trees fixes that.
+
+133
+00:08:43,082 --> 00:08:47,815
+Now let's read the mistakes of our best
+model. We predict every test digit, and
+
+134
+00:08:47,815 --> 00:08:49,972
+count where the prediction is wrong.
+
+135
+00:08:50,422 --> 00:08:53,025
+Six mistakes, out of four hundred and
+fifty.
+
+136
+00:08:53,475 --> 00:08:58,647
+And here they are, as true digit, then
+prediction. Nines read as threes twice,
+
+137
+00:08:58,647 --> 00:09:03,886
+eights read as threes and ones, a four
+read as nine, and a three read as seven.
+
+138
+00:09:04,336 --> 00:09:09,194
+These are digits with similar shapes. A
+nine and a three share the curved right
+
+139
+00:09:09,194 --> 00:09:13,253
+side, and an eight with a thin left loop
+looks a lot like a three.
+
+140
+00:09:14,403 --> 00:09:19,035
+Let's work through an example. Real
+projects rarely pick a model on score
+
+141
+00:09:19,035 --> 00:09:19,416
+alone.
+
+142
+00:09:19,866 --> 00:09:24,764
+Here are two models, and an app that must
+read a whole page of five hundred digits
+
+143
+00:09:24,764 --> 00:09:25,242
+at once.
+
+144
+00:09:26,392 --> 00:09:27,374
+Step by step.
+
+145
+00:09:27,824 --> 00:09:32,696
+First, the time. Model A takes two seconds
+per digit, so a page takes a thousand
+
+146
+00:09:32,696 --> 00:09:35,376
+seconds, which is more than sixteen
+minutes.
+
+147
+00:09:35,826 --> 00:09:40,769
+Model B takes a thousandth of a second per
+digit, so the whole page takes half a
+
+148
+00:09:40,769 --> 00:09:41,202
+second.
+
+149
+00:09:41,652 --> 00:09:46,753
+Next, the mistakes. Model A gets about
+five digits wrong per page, and Model B
+
+150
+00:09:46,753 --> 00:09:47,604
+about twenty.
+
+151
+00:09:48,054 --> 00:09:53,088
+So for an app where someone is waiting,
+Model B is the better choice, perhaps with
+
+152
+00:09:53,088 --> 00:09:57,999
+a person checking the digits that it isn't
+sure about. For a slow overnight job,
+
+153
+00:09:57,999 --> 00:09:59,104
+Model A could win.
+
+154
+00:10:00,254 --> 00:10:05,325
+The result is Model B, for an app where
+people are waiting, and Model A for slow
+
+155
+00:10:05,325 --> 00:10:06,846
+jobs that run overnight.
+
+156
+00:10:07,296 --> 00:10:12,758
+A tip: always compare models on exactly
+the same test set, or the comparison means
+
+157
+00:10:12,758 --> 00:10:13,291
+nothing.
+
+158
+00:10:13,741 --> 00:10:18,839
+And remember that speed and cost are part
+of the score. A model that's too slow to
+
+159
+00:10:18,839 --> 00:10:21,016
+use is never really the best model.
+
+160
+00:10:22,166 --> 00:10:23,083
+Your turn now.
+
+161
+00:10:23,533 --> 00:10:28,775
+Model C scores a hundred percent, but its
+test set had only ten digits. Is it better
+
+162
+00:10:28,775 --> 00:10:33,642
+than our nearest neighbours model, at
+ninety-eight point seven percent on four
+
+163
+00:10:33,642 --> 00:10:35,202
+hundred and fifty digits?
+
+164
+00:10:35,652 --> 00:10:38,447
+Pause the video, and think about it for a
+moment.
+
+165
+00:10:38,897 --> 00:10:43,695
+We can't tell. Ten digits is far too few,
+because one lucky guess is worth ten
+
+166
+00:10:43,695 --> 00:10:44,187
+percent.
+
+167
+00:10:44,637 --> 00:10:49,629
+To compare them fairly, test both models
+on the same four hundred and fifty digits.
+
+168
+00:10:50,779 --> 00:10:52,870
+Lesson 4. Test on your own digits.
+
+169
+00:10:53,320 --> 00:10:58,343
+Ninety-eight point seven percent sounds
+finished. But the real test of a project
+
+170
+00:10:58,343 --> 00:11:02,173
+is whether it works on the data that real
+users will give it.
+
+171
+00:11:03,323 --> 00:11:07,675
+So we drew our own digits, the way a user
+might type them into a program.
+
+172
+00:11:08,125 --> 00:11:13,089
+Each drawing is eight rows of eight
+characters. A hash sign is ink, and a dot
+
+173
+00:11:13,089 --> 00:11:14,056
+is empty paper.
+
+174
+00:11:14,506 --> 00:11:19,798
+We drew seven digits: zero, one, two,
+three, four, seven and nine. They're saved
+
+175
+00:11:19,798 --> 00:11:25,023
+in a file called first.txt, with the
+label on the line above each drawing.
+
+176
+00:11:25,473 --> 00:11:30,490
+Our program needs two small helpers. One
+turns a drawing into sixty-four pixel
+
+177
+00:11:30,490 --> 00:11:34,028
+values, and the other reads the drawings
+from the file.
+
+178
+00:11:35,178 --> 00:11:39,843
+The first helper, to pixels, turns every
+hash into sixteen, and every other
+
+179
+00:11:39,843 --> 00:11:41,087
+character into zero.
+
+180
+00:11:41,537 --> 00:11:46,651
+The second helper splits the file at the
+blank lines, so each block holds one label
+
+181
+00:11:46,651 --> 00:11:47,575
+and eight rows.
+
+182
+00:11:48,025 --> 00:11:51,929
+It returns a list of pairs: the label, and
+the rows of the drawing.
+
+183
+00:11:53,079 --> 00:11:58,134
+Now the moment of truth. For each drawing,
+we turn it into pixels, flatten it into
+
+184
+00:11:58,134 --> 00:11:59,799
+one row, and ask the model.
+
+185
+00:12:00,249 --> 00:12:05,619
+Zero, one and two are right. But our three
+is read as a five, our four as a nine, and
+
+186
+00:12:05,619 --> 00:12:06,819
+our nine as a five.
+
+187
+00:12:07,269 --> 00:12:12,099
+And seven is right. That's four out of
+seven, which is only fifty-seven percent,
+
+188
+00:12:12,099 --> 00:12:15,781
+from a model that scored ninety-nine
+percent on its test set.
+
+189
+00:12:16,931 --> 00:12:21,506
+Why did that happen? Let's put our three
+next to a real three from the training
+
+190
+00:12:21,506 --> 00:12:21,795
+data.
+
+191
+00:12:22,245 --> 00:12:26,918
+Our three fills the whole width of the
+picture, from edge to edge, and every
+
+192
+00:12:26,918 --> 00:12:29,008
+pixel is either full ink or empty.
+
+193
+00:12:29,458 --> 00:12:34,335
+The real three sits in the middle six
+columns, it's narrower, and its edges are
+
+194
+00:12:34,335 --> 00:12:36,434
+soft, with grey values in between.
+
+195
+00:12:36,884 --> 00:12:41,819
+To a model that measures pixel distances,
+those are very different pictures. Our
+
+196
+00:12:41,819 --> 00:12:46,754
+test set came from the same forms as the
+training data, but our drawings didn't.
+
+197
+00:12:46,754 --> 00:12:51,750
+This problem has a name, data shift, and
+it's one of the most common reasons real
+
+198
+00:12:51,750 --> 00:12:52,799
+AI projects fail.
+
+199
+00:12:53,949 --> 00:12:58,877
+Let's work through an example. Data shift
+happens everywhere, not just with digits.
+
+200
+00:12:59,327 --> 00:13:05,044
+A cat or dog model was trained on bright
+daytime photos, and it's now being used on
+
+201
+00:13:05,044 --> 00:13:06,559
+photos taken at night.
+
+202
+00:13:07,709 --> 00:13:08,690
+Step by step.
+
+203
+00:13:09,140 --> 00:13:13,535
+First, what did it learn from? Bright,
+colourful photos, taken in daylight.
+
+204
+00:13:13,985 --> 00:13:18,294
+Next, what does it get now? Dark, grainy
+photos, with very little colour.
+
+205
+00:13:18,744 --> 00:13:23,095
+What's different? The brightness, the
+colours and the noise. So the pixel
+
+206
+00:13:23,095 --> 00:13:26,851
+patterns that the model learned don't
+appear in the new photos.
+
+207
+00:13:27,301 --> 00:13:32,245
+And the fix is the same as for our digits:
+either collect training photos taken at
+
+208
+00:13:32,245 --> 00:13:37,007
+night, or prepare the new photos so that
+they look more like the training ones.
+
+209
+00:13:38,157 --> 00:13:43,246
+The result: nothing changed in the model.
+The input changed, and the model had never
+
+210
+00:13:43,246 --> 00:13:44,579
+seen anything like it.
+
+211
+00:13:45,029 --> 00:13:50,121
+A tip: always test your project on real
+data from real users, and not only on a
+
+212
+00:13:50,121 --> 00:13:53,989
+test set that came from the same place as
+the training data.
+
+213
+00:13:54,439 --> 00:13:59,482
+And when the results surprise you, put a
+real input next to a training example,
+
+214
+00:13:59,482 --> 00:14:02,673
+side by side. The difference is often easy
+to see.
+
+215
+00:14:03,823 --> 00:14:04,741
+Your turn now.
+
+216
+00:14:05,191 --> 00:14:10,132
+A voice app was trained on adults,
+speaking slowly, in a quiet room. Name one
+
+217
+00:14:10,132 --> 00:14:13,276
+kind of user it might struggle with, and
+say why.
+
+218
+00:14:13,726 --> 00:14:16,521
+Pause the video, and think about it for a
+moment.
+
+219
+00:14:16,971 --> 00:14:21,899
+Children, people who talk fast, or anyone
+in a noisy place, like a busy street.
+
+220
+00:14:22,349 --> 00:14:26,765
+Their audio doesn't look like the training
+data, which is data shift again.
+
+221
+00:14:27,915 --> 00:14:30,133
+Lesson 5. Match the training data.
+
+222
+00:14:30,583 --> 00:14:35,528
+We can't change the dataset of handwritten
+forms, but we can change how we prepare
+
+223
+00:14:35,528 --> 00:14:38,242
+our own input, so that it looks more like
+it.
+
+224
+00:14:39,392 --> 00:14:44,644
+The first fix is to draw like the training
+data. We redrew all seven digits so that
+
+225
+00:14:44,644 --> 00:14:49,580
+they sit in the middle six columns, with
+paper on both sides. They're saved in
+
+226
+00:14:49,580 --> 00:14:50,592
+second.txt.
+
+227
+00:14:51,042 --> 00:14:53,410
+We run exactly the same test as before.
+
+228
+00:14:53,860 --> 00:14:59,061
+Now the three, four and nine are all read
+correctly. But the new zero is read as a
+
+229
+00:14:59,061 --> 00:15:03,375
+nine. That's six out of seven, so it's
+better, but not finished yet.
+
+230
+00:15:04,525 --> 00:15:09,303
+The second fix is to soften the edges,
+because real pen strokes fade out at the
+
+231
+00:15:09,303 --> 00:15:09,666
+sides.
+
+232
+00:15:10,116 --> 00:15:14,994
+For every pixel, we take the average of
+its four neighbours: above, below, left
+
+233
+00:15:14,994 --> 00:15:20,057
+and right. Padding adds a border of zeros,
+so the edge pixels have neighbours too.
+
+234
+00:15:20,507 --> 00:15:25,766
+Then each pixel keeps whichever is bigger:
+its own value, or three quarters of that
+
+235
+00:15:25,766 --> 00:15:30,961
+neighbour average. Ink stays at sixteen,
+and the paper next to the ink turns grey.
+
+236
+00:15:31,411 --> 00:15:36,424
+And read puts it all together: it turns
+the drawing into pixels, softens them, and
+
+237
+00:15:36,424 --> 00:15:37,341
+asks the model.
+
+238
+00:15:38,491 --> 00:15:43,330
+Now we test the second drawings again,
+this time through the read function, which
+
+239
+00:15:43,330 --> 00:15:44,465
+softens them first.
+
+240
+00:15:44,915 --> 00:15:48,797
+All seven are right: zero, one, two,
+three, four, seven and nine.
+
+241
+00:15:49,247 --> 00:15:54,106
+From four out of seven to seven out of
+seven, without changing the model at all.
+
+242
+00:15:54,106 --> 00:15:58,357
+We only made our input look like the data
+that the model learned from.
+
+243
+00:15:59,507 --> 00:16:02,771
+Here's the three again, before and after
+our two fixes.
+
+244
+00:16:03,221 --> 00:16:08,439
+On the left is our first drawing, wide and
+sharp. In the middle is a real three. And
+
+245
+00:16:08,439 --> 00:16:12,415
+on the right is our new three, narrow, and
+with soft grey edges.
+
+246
+00:16:12,865 --> 00:16:17,298
+Now it looks like it belongs in the
+dataset, and the model reads it without
+
+247
+00:16:17,298 --> 00:16:18,007
+any trouble.
+
+248
+00:16:19,157 --> 00:16:24,215
+Let's work through an example. We'll do
+the soften function's job by hand, for one
+
+249
+00:16:24,215 --> 00:16:26,559
+paper pixel that sits next to the ink.
+
+250
+00:16:27,009 --> 00:16:31,898
+Its neighbour above is ink, the one below
+is paper, the one on the left is ink, and
+
+251
+00:16:31,898 --> 00:16:33,665
+the one on the right is paper.
+
+252
+00:16:34,815 --> 00:16:35,797
+Step by step.
+
+253
+00:16:36,247 --> 00:16:41,228
+First, average the four neighbours:
+sixteen plus zero plus sixteen plus zero
+
+254
+00:16:41,228 --> 00:16:44,375
+is thirty-two, and divided by four that's
+eight.
+
+255
+00:16:44,825 --> 00:16:48,590
+Next, take three quarters of that: three
+quarters of eight is six.
+
+256
+00:16:49,040 --> 00:16:53,627
+Then keep the bigger of the pixel's own
+value, zero, and six. That's six.
+
+257
+00:16:54,077 --> 00:16:59,663
+So this paper pixel becomes a soft grey
+six. A pixel that is already ink stays at
+
+258
+00:16:59,663 --> 00:17:03,250
+sixteen, because sixteen is always the
+bigger value.
+
+259
+00:17:04,400 --> 00:17:07,728
+The result is six, a soft grey pixel next
+to the ink.
+
+260
+00:17:08,178 --> 00:17:13,669
+A tip: prepare every input in exactly the
+same way, inside one function like read,
+
+261
+00:17:13,669 --> 00:17:15,879
+so that nobody can forget a step.
+
+262
+00:17:16,329 --> 00:17:21,311
+And when real inputs don't look like the
+training data, try fixing the input before
+
+263
+00:17:21,311 --> 00:17:25,332
+you reach for a bigger model. It's often
+the cheapest fix there is.
+
+264
+00:17:26,482 --> 00:17:30,642
+Before we put it all together, here are
+four common mistakes to avoid.
+
+265
+00:17:31,092 --> 00:17:35,978
+Trusting the test score alone. Ninety-nine
+percent on the test set meant only
+
+266
+00:17:35,978 --> 00:17:38,516
+fifty-seven percent on our own drawings.
+
+267
+00:17:38,966 --> 00:17:43,654
+Testing on too few examples. Seven
+drawings were enough to spot the problem,
+
+268
+00:17:43,654 --> 00:17:46,369
+but for a real project, you'd want
+hundreds.
+
+269
+00:17:46,819 --> 00:17:50,104
+Changing the model, when the real problem
+is the input.
+
+270
+00:17:50,554 --> 00:17:55,441
+And preparing the inputs differently each
+time, instead of using one function for
+
+271
+00:17:55,441 --> 00:17:56,165
+every input.
+
+272
+00:17:57,315 --> 00:17:58,232
+Your turn now.
+
+273
+00:17:58,682 --> 00:18:03,873
+Your digit reader works on drawings, but
+it fails on photos of digits written on
+
+274
+00:18:03,873 --> 00:18:08,090
+lined paper. Suggest one fix for the
+input, and one for the data.
+
+275
+00:18:08,540 --> 00:18:11,335
+Pause the video, and think about it for a
+moment.
+
+276
+00:18:11,785 --> 00:18:16,709
+For the input, remove the lines and crop
+the photo to the digit, before it goes to
+
+277
+00:18:16,709 --> 00:18:17,310
+the model.
+
+278
+00:18:17,760 --> 00:18:22,890
+And for the data, add labelled photos of
+digits on lined paper to the training set,
+
+279
+00:18:22,890 --> 00:18:24,992
+so the model learns that look too.
+
+280
+00:18:26,142 --> 00:18:31,267
+Now let's put everything together into one
+complete program: your digit reader, from
+
+281
+00:18:31,267 --> 00:18:32,243
+start to finish.
+
+282
+00:18:32,693 --> 00:18:37,597
+It loads the digits, trains the model,
+tests it, and then reads every drawing in
+
+283
+00:18:37,597 --> 00:18:38,027
+a file.
+
+284
+00:18:39,177 --> 00:18:40,819
+The program has four parts.
+
+285
+00:18:41,269 --> 00:18:43,509
+Part one loads and splits the digits.
+
+286
+00:18:43,959 --> 00:18:48,013
+Part two trains nearest neighbours, and
+tests it on the hidden digits.
+
+287
+00:18:48,463 --> 00:18:52,431
+Part three is the input preparation:
+pixels, and soft edges.
+
+288
+00:18:52,881 --> 00:18:56,870
+And part four reads your own drawings, and
+counts how many are right.
+
+289
+00:18:58,020 --> 00:19:02,716
+Parts one and two. We load the digits,
+split off a quarter for testing, and train
+
+290
+00:19:02,716 --> 00:19:04,804
+nearest neighbours with three votes.
+
+291
+00:19:05,254 --> 00:19:09,819
+Then we test it once, on the hidden
+digits: ninety-eight point seven percent.
+
+292
+00:19:10,969 --> 00:19:15,204
+Parts three and four. The input
+preparation, with to pixels and soften,
+
+293
+00:19:15,204 --> 00:19:16,516
+and the read function.
+
+294
+00:19:16,966 --> 00:19:21,584
+Then we read every drawing in the file,
+print each answer, and count the correct
+
+295
+00:19:21,584 --> 00:19:21,872
+ones.
+
+296
+00:19:22,322 --> 00:19:26,974
+Seven out of seven. That's a complete
+digit reader, tested on the hidden test
+
+297
+00:19:26,974 --> 00:19:29,512
+set, and on digits that we drew ourselves.
+
+298
+00:19:30,662 --> 00:19:33,136
+Let's collect the whole unit in one table.
+
+299
+00:19:33,586 --> 00:19:38,962
+The data: one thousand, seven hundred and
+ninety-seven real handwritten digits, each
+
+300
+00:19:38,962 --> 00:19:40,434
+one sixty-four numbers.
+
+301
+00:19:40,884 --> 00:19:45,920
+The model: k nearest neighbours with three
+votes, which beat logistic regression and
+
+302
+00:19:45,920 --> 00:19:46,879
+a decision tree.
+
+303
+00:19:47,329 --> 00:19:52,369
+The first real test: ninety-eight point
+seven percent on hidden digits, but only
+
+304
+00:19:52,369 --> 00:19:54,070
+four of our seven drawings.
+
+305
+00:19:54,520 --> 00:19:59,100
+And the fix: draw in the middle six
+columns, and soften the edges, which made
+
+306
+00:19:59,100 --> 00:20:00,408
+it seven out of seven.
+
+307
+00:20:01,558 --> 00:20:06,188
+That's Unit 2 of AI Projects for
+Beginners. You've built a digit reader,
+
+308
+00:20:06,188 --> 00:20:10,561
+tested it on your own drawings, and fixed
+a real data shift problem.
+
+309
+00:20:11,011 --> 00:20:13,891
+If this helped, subscribe to Sigma AI
+Academy.
+
+310
+00:20:14,341 --> 00:20:18,786
+Next time, you'll build a movie
+recommender, which suggests films that
+
+311
+00:20:18,786 --> 00:20:22,469
+someone is likely to enjoy, using only a
+table of ratings.
+

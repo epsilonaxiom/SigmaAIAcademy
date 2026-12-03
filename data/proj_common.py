@@ -287,3 +287,91 @@ REV_NEG += [
 "Rubbish, nobody in my class likes it", "Really unhappy, a waste of money", "Flimsy and unreliable, bad buy", "Boring and hard, hate it",
 "One star, broke in a day", "Do not recommend, poor quality",
 ]
+
+
+# Unit 5 data: made-up students (hours of study a week, hours of sleep a night, classes missed, exam score)
+def student_rows():
+    import random
+    rnd = random.Random(11); rows = []
+    for i in range(150):
+        h = round(min(12, max(0, rnd.gauss(5.5, 2.8))), 1)
+        sl = round(min(9.5, max(4.5, rnd.gauss(7.2, 1.0))), 1)
+        m = min(12, max(0, int(rnd.expovariate(0.35))))
+        s = 38 + 4.2 * h + 3.0 * (sl - 7) - 1.6 * m + rnd.gauss(0, 6)
+        rows.append([h, sl, m, int(round(min(100, max(0, s))))])
+    rows[37] = [70.0, 7.4, 1, 71]   # a typo in the data: 7.0 hours typed as 70
+    return rows
+
+
+# Unit 6 data: homework help notes written for this course (question, answer)
+FAQ = [
+("What is photosynthesis?", "Plants use sunlight, water and carbon dioxide to make glucose and oxygen."),
+("Why do we have seasons?", "The Earth is tilted, so each half gets more direct sunlight for part of the year."),
+("What is the water cycle?", "Water evaporates, condenses into clouds, falls as rain, and flows back to the sea."),
+("What is a food chain?", "It shows who eats whom, starting with a plant and ending with a top predator."),
+("How do vaccines work?", "They train the immune system to recognise a germ before a real infection."),
+("What is the difference between weather and climate?", "Weather is what happens today; climate is the pattern over many years."),
+("How do I add fractions?", "Give them a common denominator, then add the numerators."),
+("How do I find the area of a triangle?", "Multiply the base by the height, then divide by two."),
+("What is a prime number?", "A whole number above 1 whose only factors are 1 and itself."),
+("How do I find the mean of a list of numbers?", "Add all the numbers, then divide by how many there are."),
+("What is Pythagoras' theorem?", "In a right triangle, a squared plus b squared equals c squared."),
+("How do I solve a linear equation?", "Do the same operation to both sides until x is on its own."),
+("What is a percentage?", "A number out of one hundred, so 30 percent means 30 out of 100."),
+("How do I find the circumference of a circle?", "Multiply the diameter by pi, which is about 3.14."),
+("What is a noun?", "A word that names a person, place, thing or idea."),
+("What is a verb?", "A word for an action or a state, like run, think or be."),
+("When do I use an apostrophe?", "To show ownership, like the dog's bone, or a missing letter, like don't."),
+("How do I write a good paragraph?", "Start with a topic sentence, add evidence, then explain how it links back."),
+("What is a metaphor?", "Describing something as if it were something else, like time is a thief."),
+("What is the difference between their, there and they're?", "Their means belonging to them, there is a place, and they're means they are."),
+("What caused World War One?", "Alliances, empires, an arms race, and the assassination of Franz Ferdinand in 1914."),
+("Who built the pyramids of Giza?", "Ancient Egyptian workers, about 4,500 years ago, as tombs for the pharaohs."),
+("What was the Industrial Revolution?", "A time from about 1760 when machines and factories changed how goods were made."),
+("What is democracy?", "A system where the people choose their government by voting."),
+("What is the capital of Australia?", "Canberra, not Sydney, which is the largest city."),
+("What is the longest river in the world?", "The Nile and the Amazon are both about 6,500 km long, so sources differ."),
+("What is an atom?", "The smallest part of an element, with protons, neutrons and electrons."),
+("What is the difference between speed and velocity?", "Velocity is speed in a given direction."),
+("What is gravity?", "A force that pulls masses towards each other, like you towards the Earth."),
+("How does electricity flow in a circuit?", "Electrons flow around a closed loop from the battery and back."),
+("What is a variable in programming?", "A named box that stores a value, like score = 10."),
+("What is a loop in programming?", "Code that repeats, for example for each item in a list."),
+("How do I revise for an exam?", "Test yourself with questions, space your revision out, and sleep well."),
+("How do I manage my homework time?", "Make a list, do the hardest task first, and take short breaks."),
+("How do I cite a source?", "Write the author, title, date and where you found it, like a website link."),
+("How do I check if a website is reliable?", "Look for a named author, a date, sources, and a trusted organisation."),
+]
+FAQ_TESTS = [
+("how do plants make food from sunlight", 0), ("why is it hot in summer and cold in winter", 1), ("where does rain come from", 2),
+("how does a vaccine protect you", 4), ("how to add two fractions together", 6), ("area of a triangle formula", 7),
+("is 7 a prime number", 8), ("how do i work out the average", 9), ("what does pythagoras say about triangles", 10),
+("how to solve 2x + 3 = 11", 11), ("what does 30 percent mean", 12), ("circumference of a circle", 13),
+("what is a verb in english", 15), ("where do apostrophes go", 16), ("what is a metaphor example", 18),
+("their or there", 19), ("why did world war 1 start", 20), ("who made the pyramids", 21),
+("what is the capital city of australia", 24), ("what are atoms made of", 26), ("velocity vs speed", 27),
+("why do things fall down", 28), ("what is a variable", 30), ("best way to study for a test", 32),
+("is this website trustworthy", 35),
+]
+# extra words students use, added to some notes after reading the bot's mistakes
+FAQ_KEYS = {1: "summer winter hot cold", 2: "rain clouds", 4: "vaccine protect", 9: "average", 12: "percent",
+            16: "apostrophe", 26: "made of", 28: "fall falling drop", 32: "study test", 33: "busy",
+            10: "hypotenuse", 7: "formula", 3: "eat"}
+def notes_rows(): return [[q, a, FAQ_KEYS.get(i, "")] for i, (q, a) in enumerate(FAQ)]
+FAQ_NEW = [
+("why does it snow in winter but not in summer", 1), ("what happens to rain after it falls", 2), ("what does mean mean in maths", 9),
+("why does an apple fall from a tree", 28), ("how to find the hypotenuse", 10), ("what eats what in a food chain", 3),
+("how can i stop being so busy with homework", 33), ("what is a good way to study", 32), ("what makes a number prime", 8), ("how do i add 1/2 and 1/3", 6),
+]
+
+
+# Unit 7: the shapes.py helper file the unit uses (written silently by a pre line)
+SHAPES_SRC = 'import numpy as np\nNAMES = ["circle", "square", "triangle"]\ndef draw(kind, rng, n=12, filled=False):\n    img = np.zeros((n, n))\n    s = rng.integers(5, 11)                 # size in pixels\n    x0 = rng.integers(0, n - s + 1); y0 = rng.integers(0, n - s + 1)\n    yy, xx = np.mgrid[0:n, 0:n] + 0.5\n    cx, cy, r = x0 + s / 2, y0 + s / 2, s / 2\n    if kind == 0:\n        d = np.hypot(xx - cx, yy - cy)\n        m = d <= r if filled else abs(d - r + 0.5) <= 0.6\n    elif kind == 1:\n        inside = (xx >= x0) & (xx <= x0 + s) & (yy >= y0) & (yy <= y0 + s)\n        edge = (xx < x0 + 1) | (xx > x0 + s - 1) | (yy < y0 + 1) | (yy > y0 + s - 1)\n        m = inside if filled else inside & edge\n    else:\n        t = (yy - y0) / s                       # 0 at top, 1 at bottom\n        half = t * s / 2\n        inside = (t >= 0) & (t <= 1) & (abs(xx - cx) <= half + 0.3)\n        edge = (abs(abs(xx - cx) - half) <= 0.7) | (yy > y0 + s - 1)\n        m = inside if filled else inside & edge\n    img[m] = 1.0\n    img += rng.normal(0, 0.15, img.shape)          # a little noise\n    return np.clip(img, 0, 1)\ndef make_set(count, seed, filled=False):\n    rng = np.random.default_rng(seed)\n    y = rng.integers(0, 3, count)\n    X = np.stack([draw(k, rng, filled=filled).ravel() for k in y])\n    return X.astype("float32"), y\n'
+def file_writer(name, text): return f"open({name!r}, 'w').write({text!r})"
+# hand-typed 12x12 drawings: label, then 12 rows
+MY_SHAPES = [
+("triangle", ["............", ".....#......", "....#.#.....", "....#.#.....", "...#...#....", "...#...#....", "..#.....#...", "..#.....#...", ".#.......#..", ".#########..", "............", "............"]),
+("square", ["............", "............", "..#######...", "..#######...", "..#######...", "..#######...", "..#######...", "..#######...", "..#######...", "............", "............", "............"]),
+("circle", ["............", "....####....", "...#....#...", "..#......#..", "..#......#..", "..#......#..", "..#......#..", "...#....#...", "....####....", "............", "............", "............"]),
+]
+def shapes_text(): return "\n".join(l + "\n" + "\n".join(rows) for l, rows in MY_SHAPES) + "\n"

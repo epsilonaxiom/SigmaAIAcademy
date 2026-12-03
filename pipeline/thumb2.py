@@ -287,6 +287,44 @@ def art_gpt(d):      # transformer stack
         txt(d, 980, y0 + 38, ["embed", "attention", "attention", "next token"][k], 38, WH)
     line(d, [(980, 200), (980, 140)], YE, 10); txt(d, 980, 120, "GPT", 50, YE, BLACK)
 
+def art_spam(d):       # inbox: two messages, one stamped SPAM, one OK
+    RD = (248, 113, 113)
+    for k, (col, lab, y) in enumerate([(RD, "SPAM", 170), (GR, "OK", 420)]):
+        box(d, 730, y, 1210, y + 190, col, fill=(20, 28, 60), w=10, r=30)
+        for j, wdt in enumerate([300, 240, 270]):
+            d.rounded_rectangle([P(770, y + 40 + j * 45), P(770 + wdt, y + 64 + j * 45)], radius=10 * S, fill=(120, 130, 170))
+        d.rounded_rectangle([P(1095 - len(lab) * 26, y + 60), P(1185, y + 130)], radius=18 * S, fill=col)
+        txt(d, 1140 - len(lab) * 13, y + 95, lab, 44, BG, BLACK)
+
+def art_digit(d):      # hand-drawn 3 -> "3"
+    grid(d, 735, 250, THREE, cell=34)
+    line(d, [(1025, 386), (1085, 386)], WH, 10); line(d, [(1065, 366), (1088, 386), (1065, 406)], WH, 10)
+    box(d, 1100, 300, 1220, 470, GR, fill=(20, 28, 60), w=10, r=26)
+    txt(d, 1160, 385, "3", 120, GR, BLACK)
+def star(d, cx, cy, r, col):
+    pts = []
+    for k in range(10):
+        a = -math.pi / 2 + k * math.pi / 5; rr = r if k % 2 == 0 else r * 0.45
+        pts.append(P(cx + rr * math.cos(a), cy + rr * math.sin(a)))
+    d.polygon(pts, fill=col)
+def art_movies(d):     # three film cards with star ratings, one marked "for you"
+    for k, (col, n) in enumerate([(VI, 3), (CY, 2), (YE, 5)]):
+        x = 735 + k * 165
+        box(d, x, 240, x + 145, 450, col, fill=(20, 28, 60), w=8, r=22)
+        d.polygon([P(x + 55, 305), P(x + 55, 385), P(x + 105, 345)], fill=col)
+        for j in range(5): star(d, x + 18 + j * 27, 485, 13, YE if j < n else (70, 80, 120))
+    d.rounded_rectangle([P(1060, 525), P(1215, 590)], radius=20 * S, fill=YE)
+    txt(d, 1137, 557, "FOR YOU", 34, BG, BLACK)
+def face(d, cx, cy, r, col, happy):
+    d.ellipse([P(cx - r, cy - r), P(cx + r, cy + r)], outline=col, width=12 * S)
+    dot(d, cx - r * 0.35, cy - r * 0.25, r * 0.1, col); dot(d, cx + r * 0.35, cy - r * 0.25, r * 0.1, col)
+    if happy: d.arc([P(cx - r * 0.5, cy - r * 0.2), P(cx + r * 0.5, cy + r * 0.55)], 20, 160, fill=col, width=12 * S)
+    else: d.arc([P(cx - r * 0.5, cy + r * 0.25), P(cx + r * 0.5, cy + r * 0.95)], 200, 340, fill=col, width=12 * S)
+def art_mood(d):       # review card, then a happy and an unhappy face
+    box(d, 730, 170, 1210, 330, WH, fill=(20, 28, 60), w=6, r=26)
+    txt(d, 760, 225, '"Not bad at all,', 42, WH, anchor="lm"); txt(d, 760, 280, ' I like it!"', 42, WH, anchor="lm")
+    face(d, 860, 480, 95, GR, True); face(d, 1080, 480, 95, (248, 113, 113), False)
+
 ART = {k[4:]: v for k, v in globals().items() if k.startswith("art_")}
 
 def make(spec, out):
