@@ -1,0 +1,61 @@
+Build an exam score predictor: a program that takes a student's study hours, sleep and missed classes, and predicts their score with an honest range. You check the data first and catch a typo that would have wrecked the model, fit a straight line with linear regression, and measure it with the mean absolute error against a simple baseline. Then you add more features, read what each number in the model means, and teach the program to refuse questions about students unlike anyone in its data. Every lesson is followed by a step-by-step worked example with a results table, tips and a practice question, and the video ends with one complete program you can run yourself. Every program shown has been run, and the output on screen is its real output. The students in this dataset are made up for the course.
+
+Course: AI Projects for Beginners · Unit 5: Predicting Exam Scores
+Previous: AI Projects for Beginners, Unit 4: A Review Mood Detector
+Next: AI Projects for Beginners, Unit 6: A Homework Help Chatbot
+
+0:00 What you'll build
+0:35 Introduction
+1:14 Lesson 1: Plan and check the data
+1:26 The plan
+2:04 Load and summarise
+2:33 Find the culprit
+3:00 Worked example: spot the problem
+3:13 Step by step
+3:45 Result and tips
+4:07 Your turn
+4:28 Lesson 2: A line through the points
+5:16 Fit the line
+5:51 Worked example: read the line
+6:06 Step by step
+6:43 Result and tips
+7:08 Your turn
+7:34 Lesson 3: How far off?
+7:44 The mean absolute error
+8:18 Test the line
+8:43 Worked example: MAE by hand
+8:54 Step by step
+9:22 Result and tips
+9:44 Your turn
+10:04 Lesson 4: More features
+10:40 What it learned
+11:08 Worked example: use the formula
+11:24 Step by step
+11:57 Result and tips
+12:21 Your turn
+12:47 Lesson 5: Know the limits
+13:23 An honest answer
+13:57 Worked example: safe or not?
+14:09 Step by step
+14:53 Result and tips
+15:13 Common mistakes
+15:42 Your turn
+16:04 Putting it all together: the complete program
+16:19 The plan
+16:39 Parts 1 to 3
+16:55 Part 4: use it
+17:31 The unit in one table
+
+AI Projects for Beginners, the complete course (8 units):
+• Unit 1: Your First AI Project: A Spam Detector
+• Unit 2: A Handwritten Digit Reader
+• Unit 3: A Movie Recommender
+• Unit 4: A Review Mood Detector
+▶ Unit 5: Predicting Exam Scores  (you are here)
+• Unit 6: A Homework Help Chatbot
+• Unit 7: A Shape Sorter with a Neural Network
+• Unit 8: Your Own AI App, Start to Finish
+Follow the whole course in order in the "AI Projects for Beginners (Full Course)" playlist.
+
+Sigma AI Academy teaches artificial intelligence from the ground up: what AI is, how machine learning and neural networks work, large language models, and how to build with AI.
+#AIProjects #Python #LinearRegression

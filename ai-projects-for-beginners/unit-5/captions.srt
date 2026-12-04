@@ -1,0 +1,1317 @@
+1
+00:00:00,000 --> 00:00:05,261
+A student studies six hours a week, sleeps
+eight hours a night, and missed one class.
+
+2
+00:00:05,261 --> 00:00:10,150
+Our program predicts sixty-five out of a
+hundred, most likely between sixty and
+
+3
+00:00:10,150 --> 00:00:10,645
+seventy.
+
+4
+00:00:11,095 --> 00:00:16,065
+Now a student who claims to study thirty
+hours a week. The first version of this
+
+5
+00:00:16,065 --> 00:00:20,290
+program happily predicted a hundred and
+sixty-nine out of a hundred.
+
+6
+00:00:20,740 --> 00:00:25,804
+The finished one refuses to guess, because
+nobody in its data studied anywhere near
+
+7
+00:00:25,804 --> 00:00:26,415
+that much.
+
+8
+00:00:26,865 --> 00:00:31,795
+In this video you'll build it, and you'll
+also catch a single typo in the data that
+
+9
+00:00:31,795 --> 00:00:34,587
+would have made the whole model almost
+useless.
+
+10
+00:00:35,737 --> 00:00:37,785
+Welcome to Sigma AI Academy.
+
+11
+00:00:38,235 --> 00:00:42,907
+This is AI Projects for Beginners, Unit 5:
+predicting exam scores.
+
+12
+00:00:43,357 --> 00:00:47,475
+First, you'll plan the project, and check
+the data before you trust it.
+
+13
+00:00:47,925 --> 00:00:52,544
+Then you'll draw the best straight line
+through the data, with linear regression.
+
+14
+00:00:52,994 --> 00:00:57,447
+Next, you'll measure how far off the
+predictions are, and compare them with a
+
+15
+00:00:57,447 --> 00:00:58,199
+simple guess.
+
+16
+00:00:58,649 --> 00:01:03,127
+Then you'll add more information about
+each student, and read what the model
+
+17
+00:01:03,127 --> 00:01:03,599
+learned.
+
+18
+00:01:04,049 --> 00:01:08,664
+And finally, you'll teach the program its
+own limits, so it knows when not to
+
+19
+00:01:08,664 --> 00:01:09,083
+answer.
+
+20
+00:01:09,533 --> 00:01:13,651
+After each lesson, we work through an
+example together, step by step.
+
+21
+00:01:14,801 --> 00:01:17,019
+Lesson 1. Plan, and check the data.
+
+22
+00:01:17,469 --> 00:01:22,791
+Every project so far predicted a label,
+like spam or happy. This time we predict a
+
+23
+00:01:22,791 --> 00:01:25,192
+number, and that's called regression.
+
+24
+00:01:26,342 --> 00:01:28,338
+Here's the plan, in our five steps.
+
+25
+00:01:28,788 --> 00:01:33,612
+The goal: predict a student's exam score
+out of a hundred, from a few facts about
+
+26
+00:01:33,612 --> 00:01:37,662
+their habits, and give an honest range
+rather than one exact number.
+
+27
+00:01:38,112 --> 00:01:43,066
+The data: a hundred and fifty students,
+with hours of study a week, hours of sleep
+
+28
+00:01:43,066 --> 00:01:47,596
+a night, classes missed, and the score.
+These students are made up for this
+
+29
+00:01:47,596 --> 00:01:49,952
+course, but they behave like real ones.
+
+30
+00:01:50,402 --> 00:01:55,074
+The model: linear regression, which fits a
+straight line, and is easy to read.
+
+31
+00:01:55,524 --> 00:02:00,076
+And the test: the average size of the
+error on students the model has never
+
+32
+00:02:00,076 --> 00:02:03,354
+seen, compared with simply guessing the
+average score.
+
+33
+00:02:04,504 --> 00:02:09,107
+We load the students with pandas, and
+print the first three rows. The first
+
+34
+00:02:09,107 --> 00:02:13,955
+student studied two point one hours a
+week, slept seven point six hours, missed
+
+35
+00:02:13,955 --> 00:02:15,981
+seven classes, and scored thirty.
+
+36
+00:02:16,431 --> 00:02:21,291
+Then describe gives a quick summary of
+every column. Here we keep only two rows
+
+37
+00:02:21,291 --> 00:02:23,322
+of it: the mean, and the maximum.
+
+38
+00:02:23,772 --> 00:02:28,943
+And look at the maximum for hours: seventy
+hours of study a week. That's ten hours
+
+39
+00:02:28,943 --> 00:02:32,411
+every single day, on top of school.
+Something is wrong.
+
+40
+00:02:33,562 --> 00:02:37,994
+Let's find the row. We select every
+student with more than twenty hours a
+
+41
+00:02:37,994 --> 00:02:38,298
+week.
+
+42
+00:02:38,748 --> 00:02:43,056
+There's exactly one: row thirty-seven,
+seventy hours, with a score of
+
+43
+00:02:43,056 --> 00:02:48,114
+seventy-one. Checking the original survey
+shows that the student wrote seven, and
+
+44
+00:02:48,114 --> 00:02:49,862
+someone typed an extra zero.
+
+45
+00:02:50,312 --> 00:02:55,483
+So we keep every row with twenty hours or
+less, and we're left with a hundred and
+
+46
+00:02:55,483 --> 00:02:58,931
+forty-nine students. From now on, d is our
+clean data.
+
+47
+00:03:00,081 --> 00:03:04,718
+Let's work through an example. Here's
+another summary, this time for sleep, from
+
+48
+00:03:04,718 --> 00:03:05,820
+a different survey.
+
+49
+00:03:06,270 --> 00:03:11,499
+The minimum is four point five hours, the
+mean is seven point two, and the maximum
+
+50
+00:03:11,499 --> 00:03:12,456
+is seventy-two.
+
+51
+00:03:13,606 --> 00:03:14,588
+Step by step.
+
+52
+00:03:15,037 --> 00:03:20,036
+First, the minimum: four and a half hours
+of sleep a night is short, but real. Some
+
+53
+00:03:20,036 --> 00:03:21,843
+students do sleep that little.
+
+54
+00:03:22,293 --> 00:03:25,856
+Next, the mean: seven point two hours is
+completely normal.
+
+55
+00:03:26,305 --> 00:03:31,185
+Then the maximum: seventy-two hours a
+night is impossible, because a night has
+
+56
+00:03:31,185 --> 00:03:32,812
+at most twenty-four hours.
+
+57
+00:03:33,262 --> 00:03:38,606
+The most likely cause is a typing mistake,
+like seven point two with the point left
+
+58
+00:03:38,606 --> 00:03:43,950
+out. So find that row, check it, and fix
+it or remove it before you train anything.
+
+59
+00:03:45,100 --> 00:03:49,516
+The result: seventy-two is almost
+certainly a typo for seven point two.
+
+60
+00:03:49,966 --> 00:03:55,386
+A tip: always look at the minimum and the
+maximum of every column before you train.
+
+61
+00:03:55,386 --> 00:03:57,476
+Most typos hide at the extremes.
+
+62
+00:03:57,925 --> 00:04:02,729
+And check a strange value before you
+delete it. Sometimes a surprising number
+
+63
+00:04:02,729 --> 00:04:06,160
+is real, and it's the most interesting row
+in the data.
+
+64
+00:04:07,310 --> 00:04:08,228
+Your turn now.
+
+65
+00:04:08,678 --> 00:04:13,847
+A column of exam scores, out of a hundred,
+has a minimum of minus five. Is that an
+
+66
+00:04:13,847 --> 00:04:15,739
+error, and what should you do?
+
+67
+00:04:16,189 --> 00:04:18,983
+Pause the video, and think about it for a
+moment.
+
+68
+00:04:19,433 --> 00:04:22,804
+Yes, it's an error, because a score can't
+be below zero.
+
+69
+00:04:23,254 --> 00:04:27,478
+Find the row, check the original record,
+and then fix it or remove it.
+
+70
+00:04:28,628 --> 00:04:30,783
+Lesson 2. A line through the points.
+
+71
+00:04:31,233 --> 00:04:36,104
+Let's start with the simplest possible
+model: one input, the hours of study, and
+
+72
+00:04:36,104 --> 00:04:37,078
+a straight line.
+
+73
+00:04:38,228 --> 00:04:43,298
+Here are some of our students. Each dot is
+one student, with their study hours along
+
+74
+00:04:43,298 --> 00:04:46,015
+the bottom, and their exam score up the
+side.
+
+75
+00:04:46,465 --> 00:04:51,315
+The dots clearly go up from left to right:
+more study, higher scores. But they're
+
+76
+00:04:51,315 --> 00:04:54,849
+scattered, because study isn't the only
+thing that matters.
+
+77
+00:04:55,299 --> 00:05:00,555
+Linear regression finds the one straight
+line that sits as close as possible to all
+
+78
+00:05:00,555 --> 00:05:05,431
+the dots. Close means that the squared
+vertical gaps between the dots and the
+
+79
+00:05:05,431 --> 00:05:07,331
+line are as small as possible.
+
+80
+00:05:07,781 --> 00:05:12,987
+That line is our first model. To predict a
+score, find the hours along the bottom, go
+
+81
+00:05:12,987 --> 00:05:15,375
+up to the line, and read off the score.
+
+82
+00:05:16,525 --> 00:05:21,640
+In scikit-learn, it's two lines. We make a
+linear regression model, and fit it on the
+
+83
+00:05:21,640 --> 00:05:24,227
+hours column, with the score as the
+answer.
+
+84
+00:05:24,677 --> 00:05:29,910
+The model learns two numbers. The slope is
+four point two four: each extra hour of
+
+85
+00:05:29,910 --> 00:05:32,207
+study a week adds about four points.
+
+86
+00:05:32,657 --> 00:05:37,313
+And the intercept is thirty-five point
+two. That's the predicted score for a
+
+87
+00:05:37,313 --> 00:05:39,335
+student who doesn't study at all.
+
+88
+00:05:39,785 --> 00:05:44,687
+And here's what the typo would have done:
+with the seventy-hour row left in, the
+
+89
+00:05:44,687 --> 00:05:49,711
+slope drops to just one point oh seven. A
+single wrong number made study look four
+
+90
+00:05:49,711 --> 00:05:50,814
+times less useful.
+
+91
+00:05:51,964 --> 00:05:57,423
+Let's work through an example. The line is
+a formula: score equals thirty-five point
+
+92
+00:05:57,423 --> 00:06:00,412
+two, plus four point two four times the
+hours.
+
+93
+00:06:00,862 --> 00:06:05,641
+Let's use it to predict scores for zero,
+five, and ten hours of study a week.
+
+94
+00:06:06,791 --> 00:06:07,772
+Step by step.
+
+95
+00:06:08,222 --> 00:06:13,694
+Zero hours: four point two four times zero
+is zero, so the prediction is just the
+
+96
+00:06:13,694 --> 00:06:15,923
+intercept, thirty-five point two.
+
+97
+00:06:16,373 --> 00:06:22,093
+Five hours: four point two four times five
+is twenty-one point two. Add thirty-five
+
+98
+00:06:22,093 --> 00:06:25,056
+point two, and we get fifty-six point
+four.
+
+99
+00:06:25,506 --> 00:06:31,071
+Ten hours: four point two four times ten
+is forty-two point four. Add thirty-five
+
+100
+00:06:31,071 --> 00:06:34,231
+point two, and we get seventy-seven point
+six.
+
+101
+00:06:34,681 --> 00:06:39,529
+Notice that every five extra hours adds
+the same amount, twenty-one point two
+
+102
+00:06:39,529 --> 00:06:42,361
+points. That's what makes it a straight
+line.
+
+103
+00:06:43,511 --> 00:06:48,135
+The result: thirty-five point two,
+fifty-six point four, and seventy-seven
+
+104
+00:06:48,135 --> 00:06:48,759
+point six.
+
+105
+00:06:49,209 --> 00:06:54,316
+A tip: the slope tells you the effect of
+one more unit of the input, here one more
+
+106
+00:06:54,316 --> 00:06:57,679
+hour a week. It's the most useful number
+in the model.
+
+107
+00:06:58,129 --> 00:07:02,937
+And remember that a straight line can't
+bend. If the real pattern curves, for
+
+108
+00:07:02,937 --> 00:07:07,558
+example if extra study stops helping after
+a while, the line will miss it.
+
+109
+00:07:08,708 --> 00:07:09,625
+Your turn now.
+
+110
+00:07:10,075 --> 00:07:15,053
+With the same line, a student scores
+seventy-seven point six. How many hours a
+
+111
+00:07:15,053 --> 00:07:17,350
+week of study does the line suggest?
+
+112
+00:07:17,800 --> 00:07:19,679
+Pause the video, and work it out.
+
+113
+00:07:20,129 --> 00:07:25,390
+Subtract the intercept: seventy-seven
+point six minus thirty-five point two is
+
+114
+00:07:25,390 --> 00:07:26,807
+forty-two point four.
+
+115
+00:07:27,257 --> 00:07:33,091
+Then divide by the slope: forty-two point
+four divided by four point two four is ten
+
+116
+00:07:33,091 --> 00:07:33,507
+hours.
+
+117
+00:07:34,657 --> 00:07:36,193
+Lesson 3. How far off?
+
+118
+00:07:36,643 --> 00:07:42,035
+For a number, right or wrong doesn't work.
+Nobody predicts sixty-three exactly. So we
+
+119
+00:07:42,035 --> 00:07:43,747
+measure how far off we are.
+
+120
+00:07:44,897 --> 00:07:49,736
+The mean absolute error, or MAE, is the
+simplest way to measure that. For each
+
+121
+00:07:49,736 --> 00:07:54,327
+test student, take the gap between the
+true score and the predicted score.
+
+122
+00:07:54,777 --> 00:07:59,918
+Ignore the sign, so that being five too
+high and five too low both count as five.
+
+123
+00:08:00,368 --> 00:08:05,359
+Then take the average of all the gaps.
+That's the MAE, and it's measured in exam
+
+124
+00:08:05,359 --> 00:08:07,792
+points, which makes it easy to explain.
+
+125
+00:08:08,242 --> 00:08:13,174
+And always compare it with a baseline. Our
+baseline simply predicts the average
+
+126
+00:08:13,174 --> 00:08:17,543
+training score for every student. A useful
+model must beat it clearly.
+
+127
+00:08:18,693 --> 00:08:23,387
+We split the clean students into training
+and test sets, three quarters and one
+
+128
+00:08:23,387 --> 00:08:26,715
+quarter, and fit the line on the training
+students only.
+
+129
+00:08:27,165 --> 00:08:31,623
+On the test students, the line is off by
+seven point one points on average.
+
+130
+00:08:32,073 --> 00:08:37,016
+And the baseline, which always predicts
+the training average of fifty-eight, is
+
+131
+00:08:37,016 --> 00:08:41,834
+off by eleven point nine. So hours alone
+already cut the error by about forty
+
+132
+00:08:41,834 --> 00:08:42,335
+percent.
+
+133
+00:08:43,485 --> 00:08:48,290
+Let's work through an example. Here are
+three test students, each with their true
+
+134
+00:08:48,290 --> 00:08:50,247
+score and the model's prediction.
+
+135
+00:08:50,697 --> 00:08:53,449
+Let's work out the mean absolute error by
+hand.
+
+136
+00:08:54,599 --> 00:08:55,581
+Step by step.
+
+137
+00:08:56,031 --> 00:09:01,017
+Student one: the true score is sixty, and
+the prediction is fifty-five. The gap is
+
+138
+00:09:01,017 --> 00:09:01,321
+five.
+
+139
+00:09:01,771 --> 00:09:06,507
+Student two: seventy-two against
+seventy-five. The gap is minus three, but
+
+140
+00:09:06,507 --> 00:09:08,555
+we drop the sign, so it's three.
+
+141
+00:09:09,005 --> 00:09:12,803
+Student three: forty-eight against
+fifty-six. The gap is eight.
+
+142
+00:09:13,253 --> 00:09:18,463
+Add the gaps: five, plus three, plus
+eight, makes sixteen. Divide by three, and
+
+143
+00:09:18,463 --> 00:09:21,167
+the MAE is about five point three points.
+
+144
+00:09:22,317 --> 00:09:25,155
+The result: an MAE of five point three
+points.
+
+145
+00:09:25,605 --> 00:09:31,076
+A tip: the MAE is in the same units as
+what you predict, here exam points. That
+
+146
+00:09:31,076 --> 00:09:34,607
+makes it easy to explain to a teacher or a
+student.
+
+147
+00:09:35,057 --> 00:09:39,722
+And always compare it with a simple
+baseline. An error of seven points means
+
+148
+00:09:39,722 --> 00:09:43,527
+nothing until you know that guessing the
+average gives twelve.
+
+149
+00:09:44,677 --> 00:09:45,594
+Your turn now.
+
+150
+00:09:46,044 --> 00:09:51,213
+A model has an MAE of twelve point one
+points, and guessing the average gives
+
+151
+00:09:51,213 --> 00:09:53,831
+eleven point nine. Is the model useful?
+
+152
+00:09:54,281 --> 00:09:57,075
+Pause the video, and think about it for a
+moment.
+
+153
+00:09:57,525 --> 00:09:58,485
+No, it isn't.
+
+154
+00:09:58,935 --> 00:10:03,671
+It's actually slightly worse than simply
+guessing the average score for everyone.
+
+155
+00:10:04,821 --> 00:10:06,464
+Lesson 4. More features.
+
+156
+00:10:06,914 --> 00:10:11,948
+Study hours aren't the whole story. Let's
+give the model two more facts about each
+
+157
+00:10:11,948 --> 00:10:12,439
+student.
+
+158
+00:10:13,589 --> 00:10:18,939
+The change is tiny. Instead of one column,
+we pass a list of three: hours, sleep, and
+
+159
+00:10:18,939 --> 00:10:19,883
+missed classes.
+
+160
+00:10:20,333 --> 00:10:25,645
+On the same test students, the error drops
+from seven point one to four point eight
+
+161
+00:10:25,645 --> 00:10:27,949
+points. The extra facts really help.
+
+162
+00:10:28,399 --> 00:10:33,579
+And to be sure that this isn't a lucky
+split, we cross-validate, like in Unit 4.
+
+163
+00:10:33,579 --> 00:10:38,758
+The five folds give errors between four
+point six and five point six, about five
+
+164
+00:10:38,758 --> 00:10:39,471
+on average.
+
+165
+00:10:40,621 --> 00:10:45,232
+Now the model has one number for each
+feature. Let's print them next to their
+
+166
+00:10:45,232 --> 00:10:45,591
+names.
+
+167
+00:10:46,041 --> 00:10:51,572
+Hours: four point two six. Each extra hour
+of study a week adds about four points,
+
+168
+00:10:51,572 --> 00:10:52,719
+just like before.
+
+169
+00:10:53,169 --> 00:10:58,268
+Sleep: two point four seven. Each extra
+hour of sleep a night adds about two and a
+
+170
+00:10:58,268 --> 00:10:59,014
+half points.
+
+171
+00:10:59,464 --> 00:11:04,634
+Missed: minus one point eight two. Each
+missed class costs almost two points. And
+
+172
+00:11:04,634 --> 00:11:07,123
+the intercept is twenty-one point five.
+
+173
+00:11:08,273 --> 00:11:12,934
+Let's work through an example. With three
+features, the model is still just a
+
+174
+00:11:12,934 --> 00:11:15,355
+formula, with one term for each feature.
+
+175
+00:11:15,805 --> 00:11:20,584
+Let's predict the score of the student
+from the start of the video: six hours of
+
+176
+00:11:20,584 --> 00:11:23,571
+study, eight hours of sleep, and one
+missed class.
+
+177
+00:11:24,721 --> 00:11:25,702
+Step by step.
+
+178
+00:11:26,152 --> 00:11:28,989
+Start with the intercept, twenty-one point
+five.
+
+179
+00:11:29,439 --> 00:11:35,189
+Hours: four point two six times six is
+twenty-five point five six. Sleep: two
+
+180
+00:11:35,189 --> 00:11:39,445
+point four seven times eight is nineteen
+point seven six.
+
+181
+00:11:39,895 --> 00:11:44,332
+Missed: minus one point eight two times
+one is minus one point eight two.
+
+182
+00:11:44,782 --> 00:11:50,306
+Add it all up: twenty-one point five, plus
+twenty-five point five six, plus nineteen
+
+183
+00:11:50,306 --> 00:11:55,632
+point seven six, minus one point eight
+two, makes sixty-five. That's exactly what
+
+184
+00:11:55,632 --> 00:11:56,750
+our program said.
+
+185
+00:11:57,900 --> 00:11:59,713
+The result: sixty-five points.
+
+186
+00:12:00,163 --> 00:12:05,134
+A tip: the weights tell you how big each
+effect is, in the units of each feature.
+
+187
+00:12:05,134 --> 00:12:10,227
+One hour of study is worth more than one
+hour of sleep here, but you can study only
+
+188
+00:12:10,227 --> 00:12:11,086
+so many hours.
+
+189
+00:12:11,536 --> 00:12:16,719
+And a weight shows a pattern, not a cause.
+Students who miss classes score lower, but
+
+190
+00:12:16,719 --> 00:12:20,560
+the model can't tell you whether missing
+classes is the reason.
+
+191
+00:12:21,710 --> 00:12:22,627
+Your turn now.
+
+192
+00:12:23,077 --> 00:12:28,350
+Same formula. Student B also studies six
+hours and sleeps eight, but missed five
+
+193
+00:12:28,350 --> 00:12:32,635
+classes. How much lower is their predicted
+score than sixty-five?
+
+194
+00:12:33,085 --> 00:12:34,964
+Pause the video, and work it out.
+
+195
+00:12:35,414 --> 00:12:40,415
+That's four more missed classes, and four
+times one point eight two is seven point
+
+196
+00:12:40,415 --> 00:12:41,451
+two eight points.
+
+197
+00:12:41,901 --> 00:12:45,891
+So student B's predicted score is about
+fifty-seven point seven.
+
+198
+00:12:47,041 --> 00:12:48,641
+Lesson 5. Know the limits.
+
+199
+00:12:49,091 --> 00:12:53,955
+A good predictor says how sure it is, and
+it refuses questions it can't answer.
+
+200
+00:12:55,105 --> 00:13:00,059
+Let's ask the model about a student who
+studies thirty hours a week, sleeps eight
+
+201
+00:13:00,059 --> 00:13:02,017
+hours, and never misses a class.
+
+202
+00:13:02,467 --> 00:13:07,331
+It predicts a hundred and sixty-nine point
+two, on a test that's out of a hundred.
+
+203
+00:13:07,781 --> 00:13:12,667
+The model isn't broken. It just follows
+its straight line far beyond any student
+
+204
+00:13:12,667 --> 00:13:17,371
+it has seen. The most anyone studied in
+our data was twelve hours. Predicting
+
+205
+00:13:17,371 --> 00:13:22,074
+outside the range of your data is called
+extrapolation, and it's rarely safe.
+
+206
+00:13:23,224 --> 00:13:28,600
+So our final predict function does two
+extra things. First, if the hours are more
+
+207
+00:13:28,600 --> 00:13:32,184
+than anyone in the data studied, it
+refuses to answer.
+
+208
+00:13:32,634 --> 00:13:38,008
+Second, instead of one exact number, it
+gives a range of plus or minus the test
+
+209
+00:13:38,008 --> 00:13:42,021
+error. We round the MAE of four point
+eight to five points.
+
+210
+00:13:42,471 --> 00:13:47,591
+So for six hours, eight hours of sleep and
+one missed class, it says sixty-five,
+
+211
+00:13:47,591 --> 00:13:49,127
+likely sixty to seventy.
+
+212
+00:13:49,577 --> 00:13:54,464
+And for thirty hours, it says that it
+can't say, because no student studied that
+
+213
+00:13:54,464 --> 00:13:56,297
+much. Both answers are honest.
+
+214
+00:13:57,447 --> 00:14:02,162
+Let's work through an example. Here are
+the ranges of all three features in our
+
+215
+00:14:02,162 --> 00:14:02,460
+data.
+
+216
+00:14:02,910 --> 00:14:07,798
+We have three new students, A, B and C.
+Let's decide which predictions we can
+
+217
+00:14:07,798 --> 00:14:08,179
+trust.
+
+218
+00:14:09,329 --> 00:14:10,311
+Step by step.
+
+219
+00:14:10,761 --> 00:14:15,881
+Student A: eight hours, seven hours of
+sleep, two missed classes. Every value is
+
+220
+00:14:15,881 --> 00:14:18,953
+well inside the data, so the prediction is
+safe.
+
+221
+00:14:19,403 --> 00:14:24,349
+Student B: three hours, but only three
+hours of sleep a night. That's below the
+
+222
+00:14:24,349 --> 00:14:28,981
+smallest value in our data, four point
+five, so the prediction isn't safe.
+
+223
+00:14:29,431 --> 00:14:34,821
+Student C: eleven hours, nine hours of
+sleep, and ten missed classes. Each value
+
+224
+00:14:34,821 --> 00:14:40,481
+is inside its range, so it's mostly safe.
+But very few students study a lot and also
+
+225
+00:14:40,481 --> 00:14:42,637
+miss ten classes, so be careful.
+
+226
+00:14:43,087 --> 00:14:48,450
+So A is safe, B is not, and C is allowed,
+but with less confidence. Our program only
+
+227
+00:14:48,450 --> 00:14:52,025
+checks hours, so a better version would
+check all three.
+
+228
+00:14:53,175 --> 00:14:56,183
+The result: A is safe, B isn't, and C
+needs care.
+
+229
+00:14:56,633 --> 00:15:01,823
+A tip: check the range of every input, not
+just one. Each feature can push the model
+
+230
+00:15:01,823 --> 00:15:03,183
+outside what it knows.
+
+231
+00:15:03,633 --> 00:15:09,078
+And give a range, not a single number.
+Sixty-five, likely sixty to seventy, is
+
+232
+00:15:09,078 --> 00:15:12,081
+far more honest than sixty-five point
+zero.
+
+233
+00:15:13,231 --> 00:15:17,391
+Before we put it all together, here are
+four common mistakes to avoid.
+
+234
+00:15:17,841 --> 00:15:23,142
+Training before checking the data. One
+typo cut our slope from four point two to
+
+235
+00:15:23,142 --> 00:15:24,070
+one point one.
+
+236
+00:15:24,520 --> 00:15:29,142
+Judging a regression model without a
+baseline, so that you don't know whether
+
+237
+00:15:29,142 --> 00:15:30,643
+the error is good or bad.
+
+238
+00:15:31,093 --> 00:15:36,044
+Trusting predictions far outside the data,
+like a hundred and sixty-nine out of a
+
+239
+00:15:36,044 --> 00:15:36,533
+hundred.
+
+240
+00:15:36,983 --> 00:15:41,847
+And reading the weights as causes. They
+show patterns in the data, and that's all.
+
+241
+00:15:42,997 --> 00:15:43,914
+Your turn now.
+
+242
+00:15:44,364 --> 00:15:50,206
+Your model's MAE is five. A teacher asks:
+will this student get exactly seventy-two?
+
+243
+00:15:50,206 --> 00:15:51,319
+What do you say?
+
+244
+00:15:51,769 --> 00:15:54,563
+Pause the video, and think about it for a
+moment.
+
+245
+00:15:55,013 --> 00:15:57,061
+Nobody can promise an exact score.
+
+246
+00:15:57,511 --> 00:16:02,422
+The prediction is seventy-two, but
+anywhere from sixty-seven to seventy-seven
+
+247
+00:16:02,422 --> 00:16:03,442
+is a fair range.
+
+248
+00:16:04,592 --> 00:16:09,366
+Now let's put everything together into one
+complete program: your exam score
+
+249
+00:16:09,366 --> 00:16:11,376
+predictor, from start to finish.
+
+250
+00:16:11,826 --> 00:16:16,437
+It loads and cleans the data, trains and
+tests the model, and then answers
+
+251
+00:16:16,437 --> 00:16:18,119
+questions that you type in.
+
+252
+00:16:19,269 --> 00:16:20,912
+The program has four parts.
+
+253
+00:16:21,362 --> 00:16:24,370
+Part one loads the students, and removes
+the typo.
+
+254
+00:16:24,820 --> 00:16:28,767
+Part two splits the data, and trains the
+model on three features.
+
+255
+00:16:29,217 --> 00:16:32,822
+Part three measures the test error, and
+uses it for the range.
+
+256
+00:16:33,272 --> 00:16:37,752
+And part four is the tool: a predict
+function, and a loop that asks for each
+
+257
+00:16:37,752 --> 00:16:38,755
+student's habits.
+
+258
+00:16:39,905 --> 00:16:44,764
+Parts one to three. We load the students,
+keep the rows with twenty hours or less,
+
+259
+00:16:44,764 --> 00:16:47,371
+split them, and train on the three
+features.
+
+260
+00:16:47,821 --> 00:16:52,842
+Then we measure the test error, round it,
+and print it: five points. That's the size
+
+261
+00:16:52,842 --> 00:16:54,755
+of the range our tool will give.
+
+262
+00:16:55,905 --> 00:17:00,400
+Part four. The predict function from
+Lesson 5, and a loop that asks for the
+
+263
+00:17:00,400 --> 00:17:03,158
+three habits, until you leave the hours
+blank.
+
+264
+00:17:03,608 --> 00:17:08,426
+Let's try a student who studies nine
+hours, sleeps seven and a half, and missed
+
+265
+00:17:08,426 --> 00:17:12,696
+two classes. The prediction is
+seventy-five, likely seventy to eighty.
+
+266
+00:17:13,146 --> 00:17:17,644
+Now a student with two hours, six hours of
+sleep, and six missed classes:
+
+267
+00:17:17,644 --> 00:17:22,203
+thirty-four, likely twenty-nine to
+thirty-nine. That's a student who could
+
+268
+00:17:22,203 --> 00:17:23,066
+use some help.
+
+269
+00:17:23,516 --> 00:17:28,223
+And a blank line ends the program. That's
+a complete score predictor, which is
+
+270
+00:17:28,223 --> 00:17:30,577
+honest about its errors and its limits.
+
+271
+00:17:31,727 --> 00:17:34,202
+Let's collect the whole unit in one table.
+
+272
+00:17:34,652 --> 00:17:39,111
+The data: a hundred and fifty students,
+with one typo found and removed.
+
+273
+00:17:39,561 --> 00:17:43,315
+The model: linear regression on hours,
+sleep and missed classes.
+
+274
+00:17:43,765 --> 00:17:48,777
+The test: a mean absolute error of four
+point eight points, against eleven point
+
+275
+00:17:48,777 --> 00:17:50,656
+nine for guessing the average.
+
+276
+00:17:51,106 --> 00:17:56,500
+And use: a prediction with a range of plus
+or minus five, and a refusal for students
+
+277
+00:17:56,500 --> 00:17:57,591
+outside the data.
+
+278
+00:17:58,741 --> 00:18:03,443
+That's Unit 5 of AI Projects for
+Beginners. You've built a score predictor
+
+279
+00:18:03,443 --> 00:18:07,445
+that checks its data, measures its error,
+and knows its limits.
+
+280
+00:18:07,895 --> 00:18:10,775
+If this helped, subscribe to Sigma AI
+Academy.
+
+281
+00:18:11,225 --> 00:18:16,032
+Next time, you'll build a homework help
+chatbot, which finds the best answer to a
+
+282
+00:18:16,032 --> 00:18:17,753
+question from a set of notes.
+
