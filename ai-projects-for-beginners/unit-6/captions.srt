@@ -173,7 +173,7 @@ should answer it.
 
 37
 00:02:37,673 --> 00:02:42,632
-We load the notes with pandas. Fill N A
+We load the notes with pandas. fillna
 turns any empty cells into empty text,
 
 38
