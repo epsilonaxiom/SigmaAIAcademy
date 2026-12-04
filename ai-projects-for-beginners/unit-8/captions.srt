@@ -1,0 +1,1324 @@
+1
+00:00:00,000 --> 00:00:04,973
+This is Study Buddy, a complete app that
+we'll build in this video. We pick option
+
+2
+00:00:04,973 --> 00:00:09,765
+one, and type a student's habits: six
+hours of study, eight hours of sleep, one
+
+3
+00:00:09,765 --> 00:00:13,525
+missed class. It predicts sixty-five,
+likely sixty to seventy.
+
+4
+00:00:13,975 --> 00:00:18,969
+Then option two, and a question: why is it
+hot in summer? It answers from the class
+
+5
+00:00:18,969 --> 00:00:19,330
+notes.
+
+6
+00:00:19,780 --> 00:00:24,030
+And when we type letters instead of
+numbers, it doesn't crash. It asks
+
+7
+00:00:24,030 --> 00:00:29,009
+politely for numbers. In this final unit,
+you'll put the models from Units 5 and 6
+
+8
+00:00:29,009 --> 00:00:32,409
+into one app, test it, and make it learn
+from its users.
+
+9
+00:00:33,559 --> 00:00:35,607
+Welcome to Sigma AI Academy.
+
+10
+00:00:36,057 --> 00:00:41,886
+This is AI Projects for Beginners, Unit 8,
+the final unit: your own AI app, start to
+
+11
+00:00:41,886 --> 00:00:42,372
+finish.
+
+12
+00:00:42,822 --> 00:00:46,817
+First, you'll plan an app, and choose a
+project that's the right size.
+
+13
+00:00:47,267 --> 00:00:50,634
+Then you'll train your models once, and
+save them to files.
+
+14
+00:00:51,084 --> 00:00:55,031
+Next, you'll build the app around them,
+and make it handle bad input.
+
+15
+00:00:55,481 --> 00:00:58,745
+Then you'll write automatic tests, and
+catch a real bug.
+
+16
+00:00:59,195 --> 00:01:03,639
+And finally, you'll make the app learn
+from the questions people actually ask.
+
+17
+00:01:04,089 --> 00:01:08,206
+After each lesson, we work through an
+example together, step by step.
+
+18
+00:01:09,356 --> 00:01:10,807
+Lesson 1. Plan your app.
+
+19
+00:01:11,257 --> 00:01:16,433
+A model on its own isn't something people
+can use. An app wraps it in a way that
+
+20
+00:01:16,433 --> 00:01:19,086
+anyone can run, without reading the code.
+
+21
+00:01:20,236 --> 00:01:25,203
+Every project in this course followed the
+same five steps. An app adds one more
+
+22
+00:01:25,203 --> 00:01:27,404
+question: who will use it, and how?
+
+23
+00:01:27,854 --> 00:01:32,949
+Here's the plan for our app, called Study
+Buddy. The goal: help a student plan their
+
+24
+00:01:32,949 --> 00:01:38,044
+week. It predicts an exam score from study
+habits, and it answers homework questions
+
+25
+00:01:38,044 --> 00:01:39,075
+from class notes.
+
+26
+00:01:39,525 --> 00:01:44,677
+The data and the models come from Units 5
+and 6: the students file, with linear
+
+27
+00:01:44,677 --> 00:01:47,547
+regression, and the notes file, with
+TF-IDF.
+
+28
+00:01:47,997 --> 00:01:52,093
+The users: students at a computer, typing
+into a simple text menu.
+
+29
+00:01:52,543 --> 00:01:57,407
+And the test: automatic checks that every
+feature still works after every change.
+
+30
+00:01:58,557 --> 00:02:02,549
+Before you start your own app, check your
+idea against four questions.
+
+31
+00:02:02,999 --> 00:02:08,141
+Is it small? Can you build a first version
+in a weekend? A tiny app that works beats
+
+32
+00:02:08,141 --> 00:02:10,039
+a huge app that never finishes.
+
+33
+00:02:10,489 --> 00:02:15,365
+Do you have data? Can you collect, write,
+or generate at least a hundred labelled
+
+34
+00:02:15,365 --> 00:02:15,907
+examples?
+
+35
+00:02:16,357 --> 00:02:20,946
+Can you measure it? Do you know what a
+good score would be, and what simple
+
+36
+00:02:20,946 --> 00:02:25,840
+baseline it has to beat? And will someone
+use it? Even one real user teaches you
+
+37
+00:02:25,840 --> 00:02:27,003
+more than any test.
+
+38
+00:02:28,153 --> 00:02:32,227
+Let's work through an example. Here are
+three app ideas from students.
+
+39
+00:02:32,677 --> 00:02:37,174
+Let's rate each one with our four
+questions: small, data, measurable, and
+
+40
+00:02:37,174 --> 00:02:37,605
+useful.
+
+41
+00:02:38,755 --> 00:02:39,737
+Step by step.
+
+42
+00:02:40,187 --> 00:02:45,440
+Idea A, an app that writes any essay: it's
+not small at all, it needs huge amounts of
+
+43
+00:02:45,440 --> 00:02:50,384
+text, and a good essay is hard to measure.
+It fails three of the four questions.
+
+44
+00:02:50,834 --> 00:02:55,974
+Idea B, a photo sorter for pets, people
+and food: it's small, you already have
+
+45
+00:02:55,974 --> 00:03:00,916
+photos to label, accuracy is easy to
+measure, and you'd use it yourself. It
+
+46
+00:03:00,916 --> 00:03:01,970
+passes all four.
+
+47
+00:03:02,420 --> 00:03:07,604
+Idea C, predicting tomorrow's stock
+prices: there's plenty of data, but prices
+
+48
+00:03:07,604 --> 00:03:12,656
+are mostly unpredictable from past prices,
+so even experts can't beat simple
+
+49
+00:03:12,656 --> 00:03:13,919
+baselines reliably.
+
+50
+00:03:14,369 --> 00:03:20,001
+So idea B is the one to build. It's the
+same kind of project as our shape sorter
+
+51
+00:03:20,001 --> 00:03:20,705
+in Unit 7.
+
+52
+00:03:21,855 --> 00:03:24,457
+The result: build idea B, the photo
+sorter.
+
+53
+00:03:24,907 --> 00:03:29,569
+A tip: start with the smallest version
+that's still useful. You can always add
+
+54
+00:03:29,569 --> 00:03:31,841
+features once the first version works.
+
+55
+00:03:32,291 --> 00:03:37,684
+And reuse what you've already built. Study
+Buddy is mostly code from Units 5 and 6,
+
+56
+00:03:37,684 --> 00:03:39,373
+put together in a new way.
+
+57
+00:03:40,523 --> 00:03:41,441
+Your turn now.
+
+58
+00:03:41,891 --> 00:03:46,832
+Idea D: an app that tells you which of
+your two hundred saved recipes fits the
+
+59
+00:03:46,832 --> 00:03:50,189
+food in your fridge. Rate it with the four
+questions.
+
+60
+00:03:50,639 --> 00:03:53,434
+Pause the video, and think about it for a
+moment.
+
+61
+00:03:53,884 --> 00:03:57,318
+It's small, and the data is your own two
+hundred recipes.
+
+62
+00:03:57,768 --> 00:04:02,557
+You can measure whether it suggests a
+recipe you'd really cook, and you'd use it
+
+63
+00:04:02,557 --> 00:04:06,387
+every week. It's a great first project, a
+lot like our help bot.
+
+64
+00:04:07,537 --> 00:04:09,414
+Lesson 2. Train once, and save.
+
+65
+00:04:09,864 --> 00:04:15,463
+Until now, every program trained its model
+from scratch each time it ran. A real app
+
+66
+00:04:15,463 --> 00:04:18,995
+trains once, saves the model, and then
+just loads it.
+
+67
+00:04:20,145 --> 00:04:22,406
+So we split the work into two programs.
+
+68
+00:04:22,856 --> 00:04:27,950
+The training program loads the data,
+trains the models, checks them, and saves
+
+69
+00:04:27,950 --> 00:04:31,411
+them to files. You run it only when the
+data changes.
+
+70
+00:04:31,861 --> 00:04:36,469
+The app loads the saved models, and
+answers users. It starts quickly, and it
+
+71
+00:04:36,469 --> 00:04:38,773
+doesn't need the training data at all.
+
+72
+00:04:39,223 --> 00:04:44,524
+This is how real AI apps work. The model
+is trained once, often on a powerful
+
+73
+00:04:44,524 --> 00:04:48,930
+computer, and the saved file is copied to
+wherever the app runs.
+
+74
+00:04:50,080 --> 00:04:54,547
+Here's the training program. First, the
+score model from Unit 5: load the
+
+75
+00:04:54,547 --> 00:04:59,381
+students, remove the typo, and fit the
+linear regression on the three features.
+
+76
+00:04:59,831 --> 00:05:04,666
+Then we save it with joblib, a library
+that saves Python objects to files. We
+
+77
+00:05:04,666 --> 00:05:09,690
+save a small dictionary, called a pack:
+the model, the error of five points that
+
+78
+00:05:09,690 --> 00:05:14,274
+we measured in Unit 5, and the highest
+number of study hours in the data.
+
+79
+00:05:14,724 --> 00:05:20,374
+Then the help bot from Unit 6: the notes,
+the skip words, the joined text, and the
+
+80
+00:05:20,374 --> 00:05:21,614
+TF-IDF vectorizer.
+
+81
+00:05:22,064 --> 00:05:27,016
+And we save its pack too: the vectorizer,
+the matrix of note weights, and the list
+
+82
+00:05:27,016 --> 00:05:29,915
+of answers. Two files, and the training is
+done.
+
+83
+00:05:31,065 --> 00:05:36,681
+And here's the start of the app. It loads
+both packs with joblib.load. No CSV
+
+84
+00:05:36,681 --> 00:05:38,276
+files, and no training.
+
+85
+00:05:38,726 --> 00:05:43,698
+We can look inside a pack. The score pack
+holds the model, the error, and the max
+
+86
+00:05:43,698 --> 00:05:45,232
+hours, twelve point zero.
+
+87
+00:05:45,682 --> 00:05:50,569
+And the model works straight away. Its
+three weights, for hours, sleep and missed
+
+88
+00:05:50,569 --> 00:05:53,042
+classes, are exactly the ones we trained.
+
+89
+00:05:54,192 --> 00:05:59,312
+Let's work through an example. Our models
+train quickly, but small costs add up when
+
+90
+00:05:59,312 --> 00:06:00,592
+an app is used a lot.
+
+91
+00:06:01,042 --> 00:06:05,733
+Suppose training takes two seconds, and
+the app is started five hundred times a
+
+92
+00:06:05,733 --> 00:06:05,970
+day.
+
+93
+00:06:07,120 --> 00:06:08,102
+Step by step.
+
+94
+00:06:08,552 --> 00:06:13,656
+Training every time: five hundred starts,
+times two seconds, is a thousand seconds a
+
+95
+00:06:13,656 --> 00:06:18,152
+day. That's almost seventeen minutes of
+waiting, spread across your users.
+
+96
+00:06:18,602 --> 00:06:23,551
+Training once and saving: two seconds,
+once, plus a tiny load time on each start.
+
+97
+00:06:24,001 --> 00:06:28,868
+And the gap grows with the model. Our
+shape sorter took about a minute to train.
+
+98
+00:06:28,868 --> 00:06:33,857
+Big language models take months, so nobody
+could ever retrain them on every start.
+
+99
+00:06:34,307 --> 00:06:39,598
+So: train once, save, and load. It's
+faster, and every user gets exactly the
+
+100
+00:06:39,598 --> 00:06:40,920
+same, tested model.
+
+101
+00:06:42,070 --> 00:06:45,825
+The result: about seventeen minutes of
+waiting saved every day.
+
+102
+00:06:46,275 --> 00:06:50,722
+A tip: save everything the app needs
+together, like the model, its measured
+
+103
+00:06:50,722 --> 00:06:54,339
+error and its limits, so that they can
+never get out of step.
+
+104
+00:06:54,789 --> 00:06:59,924
+And retrain only when the data changes,
+then run your tests before you replace the
+
+105
+00:06:59,924 --> 00:07:00,613
+saved file.
+
+106
+00:07:01,763 --> 00:07:02,680
+Your turn now.
+
+107
+00:07:03,130 --> 00:07:07,982
+Your saved model file is from last month.
+Since then, you've added a hundred new
+
+108
+00:07:07,982 --> 00:07:10,469
+students to the data. What should you do?
+
+109
+00:07:10,919 --> 00:07:13,714
+Pause the video, and think about it for a
+moment.
+
+110
+00:07:14,164 --> 00:07:18,793
+Rerun the training program, and check that
+the error is still as good, or better.
+
+111
+00:07:19,243 --> 00:07:23,830
+Then run your tests, and only then replace
+the saved file that the app loads.
+
+112
+00:07:24,980 --> 00:07:26,558
+Lesson 3. Build the app.
+
+113
+00:07:27,008 --> 00:07:31,062
+The app is a few small functions, and a
+menu loop that calls them.
+
+114
+00:07:32,212 --> 00:07:36,946
+The first feature, predict score, is our
+function from Unit 5, now reading the
+
+115
+00:07:36,946 --> 00:07:40,041
+model, the error and the limit from the
+saved pack.
+
+116
+00:07:40,491 --> 00:07:45,966
+The second, ask, is the help bot from Unit
+6. One new line: when it has no notes on a
+
+117
+00:07:45,966 --> 00:07:51,313
+question, it calls log, which writes the
+question into a file called unanswered dot
+
+118
+00:07:51,313 --> 00:07:53,760
+text. We'll use that file in Lesson 5.
+
+119
+00:07:54,210 --> 00:07:59,245
+Each feature is a function with one job.
+That makes the app easy to read, and easy
+
+120
+00:07:59,245 --> 00:07:59,736
+to test.
+
+121
+00:08:00,886 --> 00:08:05,812
+The numbers function asks for the three
+habits. Float and int turn the typed text
+
+122
+00:08:05,812 --> 00:08:06,603
+into numbers.
+
+123
+00:08:07,053 --> 00:08:12,507
+The menu loop shows three choices, one,
+two or q, and calls the matching function.
+
+124
+00:08:12,507 --> 00:08:14,968
+Anything else gets a polite reminder.
+
+125
+00:08:15,418 --> 00:08:20,295
+And this try and except block is what
+stops the crash. If someone types six in
+
+126
+00:08:20,295 --> 00:08:25,173
+letters, float raises a value error.
+Instead of crashing, we catch it, print a
+
+127
+00:08:25,173 --> 00:08:27,236
+message, and show the menu again.
+
+128
+00:08:28,386 --> 00:08:33,139
+Let's work through an example. Tracing a
+loop by hand is the best way to be sure
+
+129
+00:08:33,139 --> 00:08:33,912
+what it does.
+
+130
+00:08:34,362 --> 00:08:38,543
+The user types three, then one, then
+seven, then a b c, and then q.
+
+131
+00:08:39,693 --> 00:08:40,674
+Step by step.
+
+132
+00:08:41,124 --> 00:08:46,398
+Input three: it isn't one, two or q, so
+the else branch prints: please type one,
+
+133
+00:08:46,398 --> 00:08:46,991
+two or q.
+
+134
+00:08:47,441 --> 00:08:52,634
+Input one: the app calls numbers, which
+asks for hours of study. The user types
+
+135
+00:08:52,634 --> 00:08:57,169
+seven, which works. Then it asks for
+sleep, and the user types a b c.
+
+136
+00:08:57,619 --> 00:09:02,914
+Float can't turn a b c into a number, so
+it raises a value error. The except block
+
+137
+00:09:02,914 --> 00:09:07,304
+prints: please type numbers only. And the
+loop shows the menu again.
+
+138
+00:09:07,754 --> 00:09:11,701
+Input q: the loop breaks, and the app
+ends. No crash at any point.
+
+139
+00:09:12,851 --> 00:09:15,262
+The result: three messages, and no crash.
+
+140
+00:09:15,712 --> 00:09:20,782
+A tip: never trust typed input. People
+make typos, press enter by accident, and
+
+141
+00:09:20,782 --> 00:09:23,093
+type words where you expect numbers.
+
+142
+00:09:23,543 --> 00:09:28,304
+And give each function one job. Small
+functions are easy to check, and easy to
+
+143
+00:09:28,304 --> 00:09:29,708
+reuse in your next app.
+
+144
+00:09:30,858 --> 00:09:31,776
+Your turn now.
+
+145
+00:09:32,226 --> 00:09:36,931
+What happens if the user just presses
+enter at the question prompt, in option
+
+146
+00:09:36,931 --> 00:09:37,175
+two?
+
+147
+00:09:37,625 --> 00:09:40,420
+Pause the video, and think about it for a
+moment.
+
+148
+00:09:40,870 --> 00:09:44,944
+Ask gets an empty question, which scores
+zero against every note.
+
+149
+00:09:45,394 --> 00:09:50,407
+So it logs an empty line, and replies:
+sorry, no notes on that. It doesn't crash,
+
+150
+00:09:50,407 --> 00:09:54,120
+but an improvement would be to skip
+logging empty questions.
+
+151
+00:09:55,270 --> 00:09:56,827
+Lesson 4. Test the app.
+
+152
+00:09:57,277 --> 00:10:01,953
+Every time you change an app, something
+else might break. Automatic tests check
+
+153
+00:10:01,953 --> 00:10:03,314
+everything in a second.
+
+154
+00:10:04,464 --> 00:10:08,539
+A test is a tiny piece of code that checks
+one thing, using assert.
+
+155
+00:10:08,989 --> 00:10:13,514
+Assert takes a condition. If it's true,
+nothing happens. If it's false, the
+
+156
+00:10:13,514 --> 00:10:17,074
+program stops with an assertion error, so
+you know at once.
+
+157
+00:10:17,524 --> 00:10:22,748
+Good tests check normal cases, like a
+typical student, and edge cases, like zero
+
+158
+00:10:22,748 --> 00:10:25,034
+hours, or a question with no notes.
+
+159
+00:10:25,484 --> 00:10:30,582
+And you run every test after every change,
+before anyone else uses the new version.
+
+160
+00:10:31,732 --> 00:10:36,501
+Here are four tests. A typical student
+gets a prediction that starts with
+
+161
+00:10:36,501 --> 00:10:39,114
+sixty-five. Thirty hours gets a refusal.
+
+162
+00:10:39,564 --> 00:10:44,355
+Photosynthesis gets an answer that
+mentions glucose. And a question about the
+
+163
+00:10:44,355 --> 00:10:46,284
+moon gets the no-notes message.
+
+164
+00:10:46,734 --> 00:10:51,602
+All four pass, so the last line prints:
+four tests passed. But we haven't tested
+
+165
+00:10:51,602 --> 00:10:52,515
+everything yet.
+
+166
+00:10:53,665 --> 00:10:58,588
+Let's add an edge case. What if someone
+types minus three hours? A good app should
+
+167
+00:10:58,588 --> 00:11:02,070
+refuse, because nobody studies a negative
+number of hours.
+
+168
+00:11:02,520 --> 00:11:06,713
+The test fails. Our app predicted
+twenty-seven, likely twenty-two to
+
+169
+00:11:06,713 --> 00:11:11,707
+thirty-two, for minus three hours. Our
+check only looked at the top of the range,
+
+170
+00:11:11,707 --> 00:11:12,632
+not the bottom.
+
+171
+00:11:13,082 --> 00:11:17,986
+That's a real bug, found in seconds.
+Imagine a user typing minus three by
+
+172
+00:11:17,986 --> 00:11:21,210
+accident, and being told to expect
+twenty-seven.
+
+173
+00:11:22,360 --> 00:11:27,261
+The fix is one line. Instead of checking
+only that the hours aren't too high, we
+
+174
+00:11:27,261 --> 00:11:30,936
+check that they're between zero and the
+maximum in our data.
+
+175
+00:11:31,386 --> 00:11:36,268
+Now we run the score tests again: the two
+old ones, and the new one for negative
+
+176
+00:11:36,268 --> 00:11:36,634
+hours.
+
+177
+00:11:37,084 --> 00:11:41,893
+All three pass. The bug is fixed, and the
+old tests prove that we didn't break
+
+178
+00:11:41,893 --> 00:11:46,023
+anything else. In a real project, you'd
+run the help bot tests too.
+
+179
+00:11:47,173 --> 00:11:52,321
+Let's work through an example. Edge cases
+are the inputs at the extremes, or the
+
+180
+00:11:52,321 --> 00:11:54,960
+impossible ones, where bugs love to hide.
+
+181
+00:11:55,410 --> 00:11:58,119
+Let's list three edge cases for predict
+score.
+
+182
+00:11:59,269 --> 00:12:00,250
+Step by step.
+
+183
+00:12:00,700 --> 00:12:06,215
+Edge case one: zero hours of study. That's
+the lowest possible real value, so the app
+
+184
+00:12:06,215 --> 00:12:08,615
+should give a prediction, not refuse.
+
+185
+00:12:09,065 --> 00:12:13,850
+Edge case two: negative hours, like minus
+three. That's impossible, so the app
+
+186
+00:12:13,850 --> 00:12:16,980
+should refuse. This is the one that caught
+our bug.
+
+187
+00:12:17,430 --> 00:12:22,199
+Edge case three: hours far above the data,
+like thirty. The app should refuse,
+
+188
+00:12:22,199 --> 00:12:24,278
+because it would be extrapolating.
+
+189
+00:12:24,728 --> 00:12:29,942
+You could also test negative sleep, or a
+huge number of missed classes. Each edge
+
+190
+00:12:29,942 --> 00:12:32,002
+case is one more line of assert.
+
+191
+00:12:33,152 --> 00:12:36,758
+The result: zero hours, minus three hours,
+and thirty hours.
+
+192
+00:12:37,208 --> 00:12:41,966
+A tip: test the edges, not just the
+middle. A typical student almost always
+
+193
+00:12:41,966 --> 00:12:44,504
+works. The extremes are where bugs hide.
+
+194
+00:12:44,954 --> 00:12:49,746
+And keep every test forever. A bug that
+was fixed once can come back, and an old
+
+195
+00:12:49,746 --> 00:12:50,884
+test will catch it.
+
+196
+00:12:52,034 --> 00:12:52,952
+Your turn now.
+
+197
+00:12:53,402 --> 00:12:58,372
+Write an assert that checks that ask finds
+the apostrophe note, for the question:
+
+198
+00:12:58,372 --> 00:12:59,844
+where do apostrophes go.
+
+199
+00:13:00,294 --> 00:13:03,089
+Pause the video, and think about it for a
+moment.
+
+200
+00:13:03,539 --> 00:13:07,848
+Check for a word that only appears in that
+note's answer, like ownership.
+
+201
+00:13:08,298 --> 00:13:13,230
+So: assert ownership in ask where do
+apostrophes go. If the bot ever picks the
+
+202
+00:13:13,230 --> 00:13:15,253
+wrong note, this test will fail.
+
+203
+00:13:16,403 --> 00:13:18,259
+Lesson 5. Learn from users.
+
+204
+00:13:18,709 --> 00:13:23,375
+Your users will ask things you never
+thought of. A good app keeps a record, so
+
+205
+00:13:23,375 --> 00:13:24,511
+you can improve it.
+
+206
+00:13:25,661 --> 00:13:30,671
+Imagine a week of students using Study
+Buddy. Every question without a note was
+
+207
+00:13:30,671 --> 00:13:35,744
+written to unanswered.txt. Here we
+simulate a few of those questions: three
+
+208
+00:13:35,744 --> 00:13:39,485
+about fractions, two about volume, and one
+about Cleopatra.
+
+209
+00:13:39,935 --> 00:13:44,771
+Then we read the log, and count how often
+each question was asked, with a Counter
+
+210
+00:13:44,771 --> 00:13:46,442
+from the collections module.
+
+211
+00:13:46,892 --> 00:13:51,865
+The top of the list: what is a fraction,
+asked three times, and volume of a cube,
+
+212
+00:13:51,865 --> 00:13:54,444
+twice. Those are the notes to write first.
+
+213
+00:13:55,594 --> 00:14:00,499
+This gives us an improvement loop that you
+can keep running for as long as people use
+
+214
+00:14:00,499 --> 00:14:00,961
+the app.
+
+215
+00:14:01,411 --> 00:14:05,523
+First, people use the app, and the
+questions it can't answer are logged.
+
+216
+00:14:05,973 --> 00:14:10,200
+Next, you read the log, and write new
+notes for the most common questions.
+
+217
+00:14:10,650 --> 00:14:14,011
+Then you rerun the training program, and
+run all the tests.
+
+218
+00:14:14,461 --> 00:14:19,819
+And you ship the new version, so the next
+week's log is shorter. Real AI products
+
+219
+00:14:19,819 --> 00:14:21,672
+improve in exactly this way.
+
+220
+00:14:22,822 --> 00:14:27,312
+Let's work through an example. Here's a
+bigger week's log, with four different
+
+221
+00:14:27,312 --> 00:14:27,888
+questions.
+
+222
+00:14:28,338 --> 00:14:33,266
+You have time to write two new notes this
+week. Which ones, and what about the rest?
+
+223
+00:14:34,416 --> 00:14:35,397
+Step by step.
+
+224
+00:14:35,847 --> 00:14:41,207
+First, sort by count. What is a fraction
+was asked nine times, what is an adjective
+
+225
+00:14:41,207 --> 00:14:45,468
+six times, football scores four times, and
+who was Cleopatra once.
+
+226
+00:14:45,918 --> 00:14:50,876
+Write notes for the top two, fractions and
+adjectives. They're homework topics, and
+
+227
+00:14:50,876 --> 00:14:53,982
+together they cover fifteen of the twenty
+questions.
+
+228
+00:14:54,432 --> 00:14:59,214
+Football scores was asked four times, but
+it isn't homework. The right answer is
+
+229
+00:14:59,214 --> 00:15:01,366
+still no notes, so you don't add it.
+
+230
+00:15:01,816 --> 00:15:06,574
+And Cleopatra was asked only once, so it
+can wait for next week. That's how you
+
+231
+00:15:06,574 --> 00:15:09,645
+spend a little time where it helps the
+most people.
+
+232
+00:15:10,795 --> 00:15:13,739
+The result: add notes on fractions and
+adjectives.
+
+233
+00:15:14,189 --> 00:15:18,977
+A tip: let your users tell you what's
+missing. The log shows real needs, which
+
+234
+00:15:18,977 --> 00:15:21,186
+are often not the ones you expected.
+
+235
+00:15:21,636 --> 00:15:26,593
+And not every gap should be filled. An app
+with a clear purpose is better than one
+
+236
+00:15:26,593 --> 00:15:28,890
+that tries to answer everything badly.
+
+237
+00:15:30,040 --> 00:15:34,200
+Before we put it all together, here are
+four common mistakes to avoid.
+
+238
+00:15:34,650 --> 00:15:39,066
+Retraining every time the app starts,
+instead of training once and saving.
+
+239
+00:15:39,516 --> 00:15:43,932
+Letting bad input crash the app, instead
+of catching it and asking again.
+
+240
+00:15:44,382 --> 00:15:48,862
+Changing the code without running the
+tests, which is how old bugs come back.
+
+241
+00:15:49,312 --> 00:15:54,060
+And ignoring what users actually ask. The
+log is the best guide to your next
+
+242
+00:15:54,060 --> 00:15:54,560
+version.
+
+243
+00:15:55,710 --> 00:15:56,627
+Your turn now.
+
+244
+00:15:57,077 --> 00:16:01,964
+You add a note on fractions, and retrain.
+What must you check before shipping the
+
+245
+00:16:01,964 --> 00:16:02,688
+new version?
+
+246
+00:16:03,138 --> 00:16:05,932
+Pause the video, and think about it for a
+moment.
+
+247
+00:16:06,382 --> 00:16:09,348
+Run all the old tests, to make sure
+nothing broke.
+
+248
+00:16:09,798 --> 00:16:14,256
+And add a new test, checking that what is
+a fraction now finds the new note.
+
+249
+00:16:15,406 --> 00:16:20,206
+Now let's put everything together, and run
+the complete app from start to finish.
+
+250
+00:16:20,656 --> 00:16:25,576
+The training program has already saved the
+two model files, so the app just loads
+
+251
+00:16:25,576 --> 00:16:26,608
+them, and starts.
+
+252
+00:16:27,758 --> 00:16:29,810
+The finished project has four parts.
+
+253
+00:16:30,260 --> 00:16:33,993
+The training program, which trains both
+models and saves them.
+
+254
+00:16:34,443 --> 00:16:36,953
+The app, with its two features and its
+menu.
+
+255
+00:16:37,403 --> 00:16:40,688
+The tests, which check every feature and
+every edge case.
+
+256
+00:16:41,138 --> 00:16:43,988
+And the log, which tells you what to
+improve next.
+
+257
+00:16:45,138 --> 00:16:50,059
+Here's the top of the finished app: the
+imports, loading the two saved packs, and
+
+258
+00:16:50,059 --> 00:16:54,738
+the fixed predict score function, which
+refuses hours outside zero to twelve.
+
+259
+00:16:55,188 --> 00:16:59,996
+Then the log and ask functions, from the
+help bot. Together, that's every feature
+
+260
+00:16:59,996 --> 00:17:00,649
+of the app.
+
+261
+00:17:01,799 --> 00:17:07,045
+And here's a full session. Option one,
+with nine hours of study, seven and a half
+
+262
+00:17:07,045 --> 00:17:11,837
+hours of sleep, and two missed classes:
+seventy-four, likely sixty-nine to
+
+263
+00:17:11,837 --> 00:17:12,679
+seventy-nine.
+
+264
+00:17:13,129 --> 00:17:18,268
+Option two: how do I add fractions? Give
+them a common denominator, then add the
+
+265
+00:17:18,268 --> 00:17:18,974
+numerators.
+
+266
+00:17:19,424 --> 00:17:24,231
+Then option two again, with a question it
+can't answer, so it's logged for next
+
+267
+00:17:24,231 --> 00:17:25,995
+week. And q ends the session.
+
+268
+00:17:26,445 --> 00:17:31,226
+That's Study Buddy: two models, trained
+once, wrapped in an app that handles bad
+
+269
+00:17:31,226 --> 00:17:34,274
+input, passes its tests, and learns from
+its users.
+
+270
+00:17:35,424 --> 00:17:38,774
+Let's look back at the whole course, one
+project per unit.
+
+271
+00:17:39,224 --> 00:17:43,538
+In Units 1 to 4, you built a spam
+detector, a digit reader, a movie
+
+272
+00:17:43,538 --> 00:17:48,753
+recommender and a review mood detector.
+Each one taught you to read mistakes, and
+
+273
+00:17:48,753 --> 00:17:49,848
+to test honestly.
+
+274
+00:17:50,298 --> 00:17:55,548
+In Units 5 to 7, you predicted exam
+scores, built a homework help chatbot, and
+
+275
+00:17:55,548 --> 00:17:57,231
+trained a neural network.
+
+276
+00:17:57,681 --> 00:18:02,965
+And in this unit, you turned two of them
+into a real app, with saved models, tests
+
+277
+00:18:02,965 --> 00:18:07,089
+and a feedback log. You now know the full
+life of an AI project.
+
+278
+00:18:08,239 --> 00:18:12,841
+That's the end of AI Projects for
+Beginners. You've built eight real AI
+
+279
+00:18:12,841 --> 00:18:18,351
+projects, and turned them into an app that
+people can use. Now go and build your own.
+
+280
+00:18:18,801 --> 00:18:21,681
+If this helped, subscribe to Sigma AI
+Academy.
+
+281
+00:18:22,131 --> 00:18:26,721
+Next, in our new course, Prompt
+Engineering and Using AI Tools, you'll
+
+282
+00:18:26,721 --> 00:18:31,048
+learn to get the best results from the AI
+tools you use every day.
+
