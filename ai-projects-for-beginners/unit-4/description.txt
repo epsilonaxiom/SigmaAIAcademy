@@ -1,0 +1,63 @@
+Build a review mood detector: a program that reads a product review and tells you whether the writer was happy or unhappy, how sure it is, and which words gave it away. You weight words with TF-IDF, train a logistic regression model, and find out why one test split can't be trusted on a small dataset, so you measure with cross-validation instead. Then you look inside the model, discover that it reads 'not great' as praise, fix it by joining 'not' to the next word, and add an honest 'not sure' answer for mixed reviews. Every lesson is followed by a step-by-step worked example with a results table, tips and a practice question, and the video ends with one complete program you can run yourself. Every program shown has been run, and the output on screen is its real output.
+
+Course: AI Projects for Beginners · Unit 4: A Review Mood Detector
+Previous: AI Projects for Beginners, Unit 3: A Movie Recommender
+Next: AI Projects for Beginners, Unit 5: Predicting Exam Scores
+
+0:00 What you'll build
+0:28 Introduction
+1:06 Lesson 1: Plan and data
+1:17 The plan
+1:52 A look at the data
+2:15 Load the reviews
+2:33 Worked example: where reviews come from
+2:46 Step by step
+3:22 Result and tips
+3:43 Your turn
+4:06 Lesson 2: Weighting words
+4:53 TF-IDF on four reviews
+5:30 Worked example: which word counts most?
+5:45 Step by step
+6:22 Result and tips
+6:43 Your turn
+7:05 Lesson 3: Train and cross-validate
+7:48 Five different splits
+8:15 Cross-validation
+8:40 Cross-validate
+9:03 Worked example: average the folds
+9:14 Step by step
+9:47 Result and tips
+10:09 Your turn
+10:36 Lesson 4: Inside the model
+11:16 Where it goes wrong
+11:47 Worked example: add up the evidence
+12:02 Step by step
+12:32 Result and tips
+12:56 Your turn
+13:18 Lesson 5: Not, and not sure
+14:02 Did it help?
+14:26 An honest not sure
+15:02 Worked example: choose a threshold
+15:20 Step by step
+15:51 Result and tips
+16:08 Common mistakes
+16:35 Your turn
+16:58 Putting it all together: the complete program
+17:13 The plan
+17:31 Parts 1 to 3
+17:51 Part 4: use it
+18:18 The unit in one table
+
+AI Projects for Beginners, the complete course (8 units):
+• Unit 1: Your First AI Project: A Spam Detector
+• Unit 2: A Handwritten Digit Reader
+• Unit 3: A Movie Recommender
+▶ Unit 4: A Review Mood Detector  (you are here)
+• Unit 5: Predicting Exam Scores
+• Unit 6: A Homework Help Chatbot
+• Unit 7: A Shape Sorter with a Neural Network
+• Unit 8: Your Own AI App, Start to Finish
+Follow the whole course in order in the "AI Projects for Beginners (Full Course)" playlist.
+
+Sigma AI Academy teaches artificial intelligence from the ground up: what AI is, how machine learning and neural networks work, large language models, and how to build with AI.
+#AIProjects #Python #SentimentAnalysis

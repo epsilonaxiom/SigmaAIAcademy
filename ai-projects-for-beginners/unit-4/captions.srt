@@ -1,0 +1,1386 @@
+1
+00:00:00,000 --> 00:00:04,818
+Three short reviews. Not good, it broke:
+unhappy, and the program is ninety-one
+
+2
+00:00:04,818 --> 00:00:05,611
+percent sure.
+
+3
+00:00:06,061 --> 00:00:09,773
+Great sound and easy to use: happy,
+ninety-six percent sure.
+
+4
+00:00:10,223 --> 00:00:15,224
+And good, but the battery dies quickly.
+The program says: not sure. That's a mixed
+
+5
+00:00:15,224 --> 00:00:18,457
+review, and admitting it is exactly the
+right answer.
+
+6
+00:00:18,907 --> 00:00:23,323
+In this video you'll build this mood
+detector. And you'll find out why the
+
+7
+00:00:23,323 --> 00:00:27,739
+first version read not great as a
+compliment, and the one-line fix for it.
+
+8
+00:00:28,889 --> 00:00:30,937
+Welcome to Sigma AI Academy.
+
+9
+00:00:31,387 --> 00:00:35,931
+This is AI Projects for Beginners, Unit 4:
+a review mood detector.
+
+10
+00:00:36,381 --> 00:00:41,011
+First, you'll plan the project, and load a
+set of real-looking product reviews.
+
+11
+00:00:41,461 --> 00:00:45,919
+Then you'll weight words with TF-IDF, so
+that common words count for less.
+
+12
+00:00:46,369 --> 00:00:50,679
+Next, you'll train a model, and measure it
+properly with cross-validation.
+
+13
+00:00:51,129 --> 00:00:55,577
+Then you'll look inside the model, and
+find the words that give the mood away.
+
+14
+00:00:56,027 --> 00:01:00,827
+And finally, you'll fix how it reads the
+word not, and teach it to say not sure.
+
+15
+00:01:01,277 --> 00:01:05,394
+After each lesson, we work through an
+example together, step by step.
+
+16
+00:01:06,544 --> 00:01:08,336
+Lesson 1. Plan and data.
+
+17
+00:01:08,786 --> 00:01:13,1000
+Shops get thousands of reviews every day,
+and nobody can read them all, so a mood
+
+18
+00:01:13,1000 --> 00:01:16,317
+detector is a genuinely useful tool.
+
+19
+00:01:17,467 --> 00:01:19,463
+Here's the plan, in our five steps.
+
+20
+00:01:19,913 --> 00:01:25,069
+The goal: read one review, and say whether
+the writer was happy or unhappy, with how
+
+21
+00:01:25,069 --> 00:01:28,937
+sure the program is. If it isn't sure
+enough, it should say so.
+
+22
+00:01:29,387 --> 00:01:34,145
+The data: one hundred and seventy short
+product reviews that we wrote for this
+
+23
+00:01:34,145 --> 00:01:37,195
+course, eighty-five happy and eighty-five
+unhappy.
+
+24
+00:01:37,645 --> 00:01:42,525
+The model: TF-IDF word weights, and
+logistic regression, which can also tell
+
+25
+00:01:42,525 --> 00:01:44,066
+us which words mattered.
+
+26
+00:01:44,516 --> 00:01:49,535
+And the test: cross-validation, which
+we'll meet in Lesson 3. We want about nine
+
+27
+00:01:49,535 --> 00:01:50,852
+in ten reviews right.
+
+28
+00:01:52,002 --> 00:01:56,389
+Here are a few of the reviews, so you can
+see what the model will learn from.
+
+29
+00:01:56,839 --> 00:02:01,340
+The happy ones are full of words like
+great, good, love, easy and recommend.
+
+30
+00:02:01,790 --> 00:02:05,438
+The unhappy ones use words like broke,
+poor, cheap and waste.
+
+31
+00:02:05,888 --> 00:02:11,120
+And some reviews on both sides contain the
+word not, like not bad, or not worth the
+
+32
+00:02:11,120 --> 00:02:14,272
+money. Those will turn out to be the
+hardest ones.
+
+33
+00:02:15,422 --> 00:02:20,834
+The reviews are in a CSV file with two
+columns: the text, and the mood. We read
+
+34
+00:02:20,834 --> 00:02:22,547
+it with pandas, as usual.
+
+35
+00:02:22,997 --> 00:02:27,422
+One hundred and seventy reviews,
+eighty-five of each mood, so the data is
+
+36
+00:02:27,422 --> 00:02:27,968
+balanced.
+
+37
+00:02:28,418 --> 00:02:32,130
+And here are the first three rows, with
+the start of each review.
+
+38
+00:02:33,280 --> 00:02:37,673
+Let's work through an example. In a real
+project, you rarely write the data
+
+39
+00:02:37,673 --> 00:02:40,192
+yourself, so where else could it come
+from?
+
+40
+00:02:40,642 --> 00:02:45,350
+Let's find two ways to get labelled
+reviews, and the risk that comes with each
+
+41
+00:02:45,350 --> 00:02:45,591
+one.
+
+42
+00:02:46,741 --> 00:02:47,722
+Step by step.
+
+43
+00:02:48,172 --> 00:02:53,071
+Way one: use the star ratings that
+shoppers already gave. Four or five stars
+
+44
+00:02:53,071 --> 00:02:57,260
+means happy, and one or two means unhappy.
+That's free labelling.
+
+45
+00:02:57,710 --> 00:03:02,390
+The risk: stars and words don't always
+agree. Someone might write a glowing
+
+46
+00:03:02,390 --> 00:03:06,009
+review and give three stars, so some
+labels will be noisy.
+
+47
+00:03:06,459 --> 00:03:11,294
+Way two: label reviews by hand, with
+friends or classmates. That's careful, but
+
+48
+00:03:11,294 --> 00:03:11,600
+slow.
+
+49
+00:03:12,050 --> 00:03:16,699
+The risk: people disagree about mixed
+reviews, so you should write down simple
+
+50
+00:03:16,699 --> 00:03:20,989
+rules for labelling, and check how often
+two people give the same label.
+
+51
+00:03:22,139 --> 00:03:27,003
+The result: star ratings are fast but
+noisy, and hand labels are careful but
+
+52
+00:03:27,003 --> 00:03:27,323
+slow.
+
+53
+00:03:27,773 --> 00:03:32,281
+A tip: when you use star ratings, leave
+out the three-star reviews at first.
+
+54
+00:03:32,281 --> 00:03:36,136
+They're the most mixed, and they make the
+labels much less clear.
+
+55
+00:03:36,586 --> 00:03:41,485
+And whenever people label by hand, write
+the rules down, so that everybody labels
+
+56
+00:03:41,485 --> 00:03:42,452
+in the same way.
+
+57
+00:03:43,602 --> 00:03:44,520
+Your turn now.
+
+58
+00:03:44,970 --> 00:03:49,761
+A review says: love the colour, but it
+broke in a week, and it has three stars.
+
+59
+00:03:49,761 --> 00:03:51,156
+Is it happy or unhappy?
+
+60
+00:03:51,606 --> 00:03:54,401
+Pause the video, and think about it for a
+moment.
+
+61
+00:03:54,851 --> 00:04:00,030
+It's honestly both. It's a mixed review,
+so forcing it into one label would confuse
+
+62
+00:04:00,030 --> 00:04:00,654
+the model.
+
+63
+00:04:01,104 --> 00:04:05,456
+Leave it out of the training data, or add
+a third label for mixed reviews.
+
+64
+00:04:06,606 --> 00:04:08,184
+Lesson 2. Weighting words.
+
+65
+00:04:08,634 --> 00:04:13,712
+In Unit 1 we counted words. This time,
+we'll also ask how useful each word is.
+
+66
+00:04:14,862 --> 00:04:19,882
+Plain counts treat every word the same.
+But a word that appears in almost every
+
+67
+00:04:19,882 --> 00:04:23,758
+review, like the or and, tells us very
+little about the mood.
+
+68
+00:04:24,208 --> 00:04:29,705
+TF-IDF fixes that. TF stands for term
+frequency, which is how often the word
+
+69
+00:04:29,705 --> 00:04:33,466
+appears in this review. That part is just
+the count.
+
+70
+00:04:33,916 --> 00:04:39,681
+IDF stands for inverse document frequency.
+It's high for words that appear in only a
+
+71
+00:04:39,681 --> 00:04:43,730
+few reviews, and low for words that appear
+in most of them.
+
+72
+00:04:44,180 --> 00:04:49,041
+Each word's weight is the two multiplied
+together, so rare, specific words like
+
+73
+00:04:49,041 --> 00:04:52,180
+cracked count for more than everyday words
+like it.
+
+74
+00:04:53,330 --> 00:04:59,154
+Let's see TF-IDF on four tiny reviews:
+good pens, good lamp, bad lamp and good
+
+75
+00:04:59,154 --> 00:04:59,452
+bag.
+
+76
+00:04:59,902 --> 00:05:04,930
+IDF gives one number per word. Good
+appears in three of the four reviews, so
+
+77
+00:05:04,930 --> 00:05:10,289
+it gets the lowest IDF, one point two two.
+Bad, bag and pens appear only once, so
+
+78
+00:05:10,289 --> 00:05:13,001
+they get the highest, one point nine two.
+
+79
+00:05:13,451 --> 00:05:18,464
+And here's the table of weights for each
+review. In good pens, the word pens gets
+
+80
+00:05:18,464 --> 00:05:23,478
+point eight four, but good gets only point
+five four, because good is everywhere.
+
+81
+00:05:23,928 --> 00:05:28,641
+Each row is also scaled, so that reviews
+of different lengths can be compared
+
+82
+00:05:28,641 --> 00:05:29,069
+fairly.
+
+83
+00:05:30,219 --> 00:05:35,475
+Let's work through an example. We don't
+need the exact formula to reason about
+
+84
+00:05:35,475 --> 00:05:37,430
+IDF, only the idea behind it.
+
+85
+00:05:37,880 --> 00:05:42,619
+Out of a thousand reviews, the appears in
+nine hundred and fifty, great in two
+
+86
+00:05:42,619 --> 00:05:44,685
+hundred, and cracked in only five.
+
+87
+00:05:45,835 --> 00:05:46,816
+Step by step.
+
+88
+00:05:47,266 --> 00:05:52,524
+The word the is in nearly every review.
+Knowing that a review contains the tells
+
+89
+00:05:52,524 --> 00:05:55,416
+us almost nothing, so its IDF is the
+lowest.
+
+90
+00:05:55,866 --> 00:06:00,791
+Great appears in one review in five. It's
+common, but it still points strongly
+
+91
+00:06:00,791 --> 00:06:03,695
+towards one mood, so its IDF is in the
+middle.
+
+92
+00:06:04,145 --> 00:06:09,676
+Cracked appears in only five reviews. When
+it appears, it's a strong clue, so its IDF
+
+93
+00:06:09,676 --> 00:06:10,652
+is the highest.
+
+94
+00:06:11,102 --> 00:06:16,033
+So the ranking is cracked, then great,
+then the. But remember that IDF only
+
+95
+00:06:16,033 --> 00:06:21,491
+measures rarity. Deciding whether a word
+means happy or unhappy is the model's job.
+
+96
+00:06:22,641 --> 00:06:25,602
+The result: cracked first, then great, and
+the last.
+
+97
+00:06:26,052 --> 00:06:31,629
+A tip: IDF measures how rare a word is,
+not whether it's positive or negative. The
+
+98
+00:06:31,629 --> 00:06:35,098
+model learns the mood of each word from
+the labels.
+
+99
+00:06:35,548 --> 00:06:41,047
+And just like the word counter in Unit 1,
+the TF-IDF vectorizer must be fitted on
+
+100
+00:06:41,047 --> 00:06:42,609
+the training data only.
+
+101
+00:06:43,759 --> 00:06:44,676
+Your turn now.
+
+102
+00:06:45,126 --> 00:06:50,508
+A word appears in every single review.
+What happens to its IDF, and why is that
+
+103
+00:06:50,508 --> 00:06:51,121
+sensible?
+
+104
+00:06:51,571 --> 00:06:54,365
+Pause the video, and think about it for a
+moment.
+
+105
+00:06:54,815 --> 00:06:57,418
+Its IDF is the lowest possible value.
+
+106
+00:06:57,868 --> 00:07:02,635
+That's sensible, because a word that's in
+every review can't help to tell happy
+
+107
+00:07:02,635 --> 00:07:04,204
+reviews from unhappy ones.
+
+108
+00:07:05,354 --> 00:07:07,722
+Lesson 3. Train, and cross-validate.
+
+109
+00:07:08,172 --> 00:07:13,270
+With a small dataset, the way you split it
+can change your score a lot. Let's see how
+
+110
+00:07:13,270 --> 00:07:13,569
+much.
+
+111
+00:07:14,719 --> 00:07:20,622
+First, a pipeline. make_pipeline glues the
+TF-IDF vectorizer and the model together
+
+112
+00:07:20,622 --> 00:07:21,760
+into one object.
+
+113
+00:07:22,209 --> 00:07:27,045
+When we call fit on the pipeline, it fits
+the vectorizer and then the model. And
+
+114
+00:07:27,045 --> 00:07:31,639
+when we call predict, it transforms the
+text and then predicts, in one step.
+
+115
+00:07:32,089 --> 00:07:37,712
+The model is logistic regression. C equals
+ten tells it to follow the training data
+
+116
+00:07:37,712 --> 00:07:40,558
+fairly closely, which suits short reviews.
+
+117
+00:07:41,008 --> 00:07:46,031
+Pipelines also make the next step safe,
+because the vectorizer is always refitted
+
+118
+00:07:46,031 --> 00:07:47,643
+on the training part only.
+
+119
+00:07:48,793 --> 00:07:53,968
+Now let's split the data five times, each
+time with a different random state, train,
+
+120
+00:07:53,968 --> 00:07:55,939
+and score on the hidden quarter.
+
+121
+00:07:56,389 --> 00:08:01,594
+The scores are point eight six, point nine
+eight, point eight one, point nine one and
+
+122
+00:08:01,594 --> 00:08:02,512
+point nine one.
+
+123
+00:08:02,962 --> 00:08:07,273
+The same model, and the same data. The
+only thing that changed is which
+
+124
+00:08:07,273 --> 00:08:12,131
+forty-three reviews were hidden. With one
+unlucky split, you'd report eighty-one
+
+125
+00:08:12,131 --> 00:08:14,802
+percent, and with a lucky one,
+ninety-eight.
+
+126
+00:08:15,952 --> 00:08:21,029
+Cross-validation fixes this by using every
+review for testing, exactly once.
+
+127
+00:08:21,479 --> 00:08:24,978
+First, cut the data into five equal parts,
+called folds.
+
+128
+00:08:25,428 --> 00:08:28,265
+Then train on four folds, and test on the
+fifth.
+
+129
+00:08:28,715 --> 00:08:33,238
+Repeat that five times, so that each fold
+gets one turn as the test set.
+
+130
+00:08:33,688 --> 00:08:38,779
+And the final score is the average of the
+five results. It's much steadier than any
+
+131
+00:08:38,779 --> 00:08:39,576
+single split.
+
+132
+00:08:40,726 --> 00:08:45,848
+Scikit-learn does all of that in one line.
+Cross val score takes the pipeline, the
+
+133
+00:08:45,848 --> 00:08:48,534
+texts, the labels, and the number of
+folds.
+
+134
+00:08:48,984 --> 00:08:53,421
+Here are the five fold scores, between
+point eight eight and point nine four.
+
+135
+00:08:53,871 --> 00:08:58,525
+And their average is point nine one.
+That's the number we report: about nine
+
+136
+00:08:58,525 --> 00:09:02,810
+reviews in ten are read correctly, which
+meets the target in our plan.
+
+137
+00:09:03,960 --> 00:09:08,845
+Let's work through an example. Here are
+the scores of another model on five folds.
+
+138
+00:09:09,295 --> 00:09:13,157
+Let's work out its cross-validation score,
+and how much it varies.
+
+139
+00:09:14,307 --> 00:09:15,288
+Step by step.
+
+140
+00:09:15,738 --> 00:09:20,652
+First, add the five scores: point eight,
+plus point nine, plus point eight five,
+
+141
+00:09:20,652 --> 00:09:24,399
+plus point nine five, plus point nine,
+makes four point four.
+
+142
+00:09:24,850 --> 00:09:29,736
+Divide by five, and the average is point
+eight eight. That's the cross-validation
+
+143
+00:09:29,736 --> 00:09:30,098
+score.
+
+144
+00:09:30,548 --> 00:09:35,581
+Next, the spread: the lowest fold is point
+eight, and the highest is point nine five,
+
+145
+00:09:35,581 --> 00:09:37,417
+a difference of fifteen points.
+
+146
+00:09:37,867 --> 00:09:42,417
+So any single split could have reported
+anything from eighty to ninety-five
+
+147
+00:09:42,417 --> 00:09:46,421
+percent. The average of eighty-eight is a
+much more honest number.
+
+148
+00:09:47,572 --> 00:09:52,576
+The result is a cross-validation score of
+point eight eight, with a spread of point
+
+149
+00:09:52,576 --> 00:09:53,118
+one five.
+
+150
+00:09:53,568 --> 00:09:58,845
+A tip: the smaller your dataset, the more
+you need cross-validation. With millions
+
+151
+00:09:58,845 --> 00:10:01,355
+of examples, one split is usually fine.
+
+152
+00:10:01,805 --> 00:10:06,374
+And report the spread as well as the
+average. A big spread tells your reader
+
+153
+00:10:06,374 --> 00:10:08,418
+that the score isn't very certain.
+
+154
+00:10:09,568 --> 00:10:10,486
+Your turn now.
+
+155
+00:10:10,936 --> 00:10:16,449
+Model A scored ninety-seven percent on one
+split. Model B scored ninety-one percent
+
+156
+00:10:16,449 --> 00:10:20,701
+on average, with five-fold
+cross-validation. Which result do you
+
+157
+00:10:20,701 --> 00:10:21,432
+trust more?
+
+158
+00:10:21,881 --> 00:10:24,676
+Pause the video, and think about it for a
+moment.
+
+159
+00:10:25,126 --> 00:10:30,351
+Model B's result. An average of five tests
+is more trustworthy than one test that may
+
+160
+00:10:30,351 --> 00:10:31,334
+have been lucky.
+
+161
+00:10:31,784 --> 00:10:35,560
+To compare them fairly, cross-validate
+Model A in the same way.
+
+162
+00:10:36,710 --> 00:10:38,630
+Lesson 4. Inside the model.
+
+163
+00:10:39,080 --> 00:10:43,845
+Logistic regression gives every word one
+weight, so we can read exactly what it
+
+164
+00:10:43,845 --> 00:10:44,328
+learned.
+
+165
+00:10:45,478 --> 00:10:49,819
+We fit the pipeline on all the reviews,
+and take out its two parts: the
+
+166
+00:10:49,819 --> 00:10:51,409
+vectorizer, and the model.
+
+167
+00:10:51,859 --> 00:10:57,044
+Coef holds one weight per word. A negative
+weight pushes towards happy, and a
+
+168
+00:10:57,044 --> 00:11:02,163
+positive weight pushes towards unhappy,
+because unhappy is the second label.
+
+169
+00:11:02,613 --> 00:11:06,346
+The five happiest words are great, good,
+happy, works and well.
+
+170
+00:11:06,796 --> 00:11:11,747
+And the five unhappiest are poor, hard,
+bad, unhappy and broke. That's very
+
+171
+00:11:11,747 --> 00:11:15,180
+sensible, and nobody gave the model a list
+of words.
+
+172
+00:11:16,330 --> 00:11:20,831
+Now let's test some reviews with the word
+not. Not great should be unhappy.
+
+173
+00:11:21,281 --> 00:11:25,875
+But the model says happy, eighty-six
+percent sure. It sees the word great,
+
+174
+00:11:25,875 --> 00:11:29,537
+which is very happy, and the word not
+hardly matters to it.
+
+175
+00:11:29,987 --> 00:11:34,781
+And not bad, I like it, should be happy.
+The model says unhappy, eighty-eight
+
+176
+00:11:34,781 --> 00:11:38,329
+percent sure, because bad is one of its
+unhappiest words.
+
+177
+00:11:38,779 --> 00:11:43,982
+The problem is that each word is judged on
+its own. The model has no idea that not
+
+178
+00:11:43,982 --> 00:11:46,203
+flips the meaning of the next word.
+
+179
+00:11:47,353 --> 00:11:51,679
+Let's work through an example. A
+simplified version of the model adds up
+
+180
+00:11:51,679 --> 00:11:53,902
+the weights of the words in a review.
+
+181
+00:11:54,352 --> 00:11:59,127
+Here are three made-up weights: not is
+plus point four, bad is plus three point
+
+182
+00:11:59,127 --> 00:12:01,243
+two, and like is minus point three.
+
+183
+00:12:02,393 --> 00:12:03,374
+Step by step.
+
+184
+00:12:03,824 --> 00:12:08,647
+First, list the words that the model
+knows: not, bad, and like. The words I and
+
+185
+00:12:08,647 --> 00:12:09,563
+it are ignored.
+
+186
+00:12:10,013 --> 00:12:14,950
+Next, add their weights: point four, plus
+three point two, minus point three, which
+
+187
+00:12:14,950 --> 00:12:16,199
+is three point three.
+
+188
+00:12:16,649 --> 00:12:20,767
+The total is positive, so the model leans
+strongly towards unhappy.
+
+189
+00:12:21,217 --> 00:12:26,395
+But a person reads not bad as mildly
+happy. The word bad dominates the sum, and
+
+190
+00:12:26,395 --> 00:12:31,115
+the not in front of it can't flip it.
+That's exactly the mistake we saw.
+
+191
+00:12:32,265 --> 00:12:37,087
+The result is plus three point three, so
+the model says unhappy, which is wrong.
+
+192
+00:12:37,537 --> 00:12:42,003
+A tip: whenever you use a linear model
+like logistic regression, read its
+
+193
+00:12:42,003 --> 00:12:46,347
+weights. They show you exactly what it
+learned, including its mistakes.
+
+194
+00:12:46,797 --> 00:12:51,459
+And look out for words that flip the
+meaning of other words, like not, never
+
+195
+00:12:51,459 --> 00:12:55,139
+and no. A word-by-word model can't handle
+them without help.
+
+196
+00:12:56,289 --> 00:12:57,206
+Your turn now.
+
+197
+00:12:57,656 --> 00:13:02,234
+Using the same weights, plus great at
+minus three point five, what does the
+
+198
+00:13:02,234 --> 00:13:03,821
+model say about not great?
+
+199
+00:13:04,271 --> 00:13:06,151
+Pause the video, and work it out.
+
+200
+00:13:06,601 --> 00:13:11,507
+Point four minus three point five is minus
+three point one, so it says happy.
+
+201
+00:13:11,957 --> 00:13:16,521
+Wrong again, because the word not can't
+flip the meaning of the word that comes
+
+202
+00:13:16,521 --> 00:13:17,041
+after it.
+
+203
+00:13:18,191 --> 00:13:20,132
+Lesson 5. Not, and not sure.
+
+204
+00:13:20,582 --> 00:13:25,190
+Two small changes will make our detector
+both more accurate and more honest.
+
+205
+00:13:26,340 --> 00:13:31,486
+The fix for not is a classic trick: glue
+the word not onto the next word, so that
+
+206
+00:13:31,486 --> 00:13:34,916
+not bad becomes a single new word, not
+underscore bad.
+
+207
+00:13:35,366 --> 00:13:40,928
+The mark function lowercases the text, and
+then uses a regular expression. It finds
+
+208
+00:13:40,928 --> 00:13:46,557
+not, no or never, followed by a word, and
+replaces both with not, an underscore, and
+
+209
+00:13:46,557 --> 00:13:47,228
+that word.
+
+210
+00:13:47,678 --> 00:13:52,214
+Now not bad and bad are completely
+different words to the model, and it can
+
+211
+00:13:52,214 --> 00:13:53,907
+learn that not bad is happy.
+
+212
+00:13:54,357 --> 00:13:59,042
+We pass mark to the vectorizer as its
+preprocessor, so that every review is
+
+213
+00:13:59,042 --> 00:14:01,290
+marked before its words are counted.
+
+214
+00:14:02,440 --> 00:14:07,098
+Let's cross-validate the new pipeline,
+with exactly the same five folds as
+
+215
+00:14:07,098 --> 00:14:07,539
+before.
+
+216
+00:14:07,989 --> 00:14:11,424
+The average goes up from point nine one to
+point nine two.
+
+217
+00:14:11,874 --> 00:14:17,051
+And the two reviews that fooled us before:
+not great is now unhappy, at seventy-seven
+
+218
+00:14:17,051 --> 00:14:21,741
+percent, and not bad, I like it, is now
+happy, at fifty-eight percent. That's
+
+219
+00:14:21,741 --> 00:14:25,762
+correct, though not very sure, and that
+leads us to the last idea.
+
+220
+00:14:26,912 --> 00:14:31,036
+Our mood function answers not sure
+whenever the model is less than
+
+221
+00:14:31,036 --> 00:14:33,973
+seventy-five percent sure, instead of
+guessing.
+
+222
+00:14:34,423 --> 00:14:39,374
+It arrived on Tuesday says nothing about
+the mood, and the program says not sure,
+
+223
+00:14:39,374 --> 00:14:40,780
+at seventy-one percent.
+
+224
+00:14:41,230 --> 00:14:45,633
+I like it is happy, but like hardly
+appears in our data, so the model is
+
+225
+00:14:45,633 --> 00:14:49,486
+unsure. That's a sign that we need more
+reviews with that word.
+
+226
+00:14:49,936 --> 00:14:55,016
+And never again is unhappy, though only
+sixty-one percent sure, so it also gets a
+
+227
+00:14:55,016 --> 00:14:59,845
+not sure. A shop could send all the not
+sure reviews to a person, and let the
+
+228
+00:14:59,845 --> 00:15:01,350
+program handle the rest.
+
+229
+00:15:02,500 --> 00:15:06,649
+Let's work through an example. Where
+should the not sure line go? It's a
+
+230
+00:15:06,649 --> 00:15:08,954
+trade-off, so let's look at the numbers.
+
+231
+00:15:09,404 --> 00:15:14,520
+With a threshold of point seven five, the
+program answers eighty-five reviews and
+
+232
+00:15:14,520 --> 00:15:19,004
+gets three wrong. With point nine, it
+answers sixty and gets one wrong.
+
+233
+00:15:20,154 --> 00:15:21,135
+Step by step.
+
+234
+00:15:21,585 --> 00:15:26,490
+With point seven five, fifteen reviews go
+to a person, and three of the program's
+
+235
+00:15:26,490 --> 00:15:27,580
+answers are wrong.
+
+236
+00:15:28,030 --> 00:15:32,702
+With point nine, forty reviews go to a
+person, and only one answer is wrong.
+
+237
+00:15:33,152 --> 00:15:37,380
+So the higher threshold saves two
+mistakes, but costs twenty-five more
+
+238
+00:15:37,380 --> 00:15:38,890
+reviews of human reading.
+
+239
+00:15:39,340 --> 00:15:44,483
+For a busy shop, point seven five is the
+better deal. For something serious, like
+
+240
+00:15:44,483 --> 00:15:49,499
+spotting reviews that report a safety
+problem, you'd choose point nine, or even
+
+241
+00:15:49,499 --> 00:15:49,943
+higher.
+
+242
+00:15:51,093 --> 00:15:53,824
+The result: point seven five, for a busy
+shop.
+
+243
+00:15:54,274 --> 00:15:59,343
+A tip: not sure is a useful answer. A
+program that knows when it doesn't know is
+
+244
+00:15:59,343 --> 00:16:00,674
+much easier to trust.
+
+245
+00:16:01,124 --> 00:16:05,691
+And choose the threshold for the job. The
+more a mistake costs, the higher the
+
+246
+00:16:05,691 --> 00:16:06,862
+threshold should be.
+
+247
+00:16:08,012 --> 00:16:12,172
+Before we put it all together, here are
+four common mistakes to avoid.
+
+248
+00:16:12,622 --> 00:16:17,145
+Trusting one lucky split on a small
+dataset, instead of cross-validating.
+
+249
+00:16:17,595 --> 00:16:22,267
+Ignoring words like not, never and no,
+which flip the meaning of the next word.
+
+250
+00:16:22,717 --> 00:16:27,539
+Forcing an answer on every review, even
+when the model is barely better than a
+
+251
+00:16:27,539 --> 00:16:28,157
+coin toss.
+
+252
+00:16:28,607 --> 00:16:33,274
+And never reading the model's weights,
+which is the easiest way to find out what
+
+253
+00:16:33,274 --> 00:16:34,324
+it really learned.
+
+254
+00:16:35,474 --> 00:16:36,392
+Your turn now.
+
+255
+00:16:36,842 --> 00:16:41,988
+After marking, not working becomes one
+word, not underscore working. But the data
+
+256
+00:16:41,988 --> 00:16:45,610
+has only one review that contains it. What
+should you do?
+
+257
+00:16:46,060 --> 00:16:48,854
+Pause the video, and think about it for a
+moment.
+
+258
+00:16:49,304 --> 00:16:50,968
+Add more reviews that use it.
+
+259
+00:16:51,418 --> 00:16:56,276
+Every new joined word is brand new to the
+model, so it needs its own examples to
+
+260
+00:16:56,276 --> 00:16:56,944
+learn from.
+
+261
+00:16:58,094 --> 00:17:02,839
+Now let's put everything together into one
+complete program: your review mood
+
+262
+00:17:02,839 --> 00:17:04,750
+detector, from start to finish.
+
+263
+00:17:05,200 --> 00:17:10,080
+It loads the reviews, cross-validates the
+model, shows the words it learned, and
+
+264
+00:17:10,080 --> 00:17:12,581
+then answers any review that you type in.
+
+265
+00:17:13,731 --> 00:17:15,374
+The program has four parts.
+
+266
+00:17:15,824 --> 00:17:17,466
+Part one loads the reviews.
+
+267
+00:17:17,916 --> 00:17:20,924
+Part two builds the pipeline, with marking
+for not.
+
+268
+00:17:21,374 --> 00:17:25,022
+Part three cross-validates it, and prints
+the strongest words.
+
+269
+00:17:25,472 --> 00:17:30,069
+And part four is the tool: a mood
+function, and a loop that answers whatever
+
+270
+00:17:30,069 --> 00:17:30,614
+you type.
+
+271
+00:17:31,764 --> 00:17:36,738
+Parts one to three. We load the reviews,
+build the pipeline with the mark function,
+
+272
+00:17:36,738 --> 00:17:39,316
+and cross-validate it: point nine two
+four.
+
+273
+00:17:39,766 --> 00:17:44,814
+Then we fit on all the reviews, and print
+the four happiest and the four unhappiest
+
+274
+00:17:44,814 --> 00:17:49,801
+words. Not bad isn't on either list, but
+bad is still one of the unhappiest words,
+
+275
+00:17:49,801 --> 00:17:50,774
+as it should be.
+
+276
+00:17:51,924 --> 00:17:56,788
+Part four. The mood function, and a loop
+that keeps asking for reviews until you
+
+277
+00:17:56,788 --> 00:17:58,004
+enter an empty line.
+
+278
+00:17:58,454 --> 00:18:03,679
+Let's type three. Not worth it, it broke:
+unhappy, eighty-five percent sure, helped
+
+279
+00:18:03,679 --> 00:18:06,198
+by the joined word not underscore worth.
+
+280
+00:18:06,648 --> 00:18:10,616
+Really good value, I love it: happy, and
+ninety-eight percent sure.
+
+281
+00:18:11,066 --> 00:18:15,931
+And an empty line ends the program. That's
+a complete mood detector, and it even
+
+282
+00:18:15,931 --> 00:18:17,572
+knows when to say not sure.
+
+283
+00:18:18,722 --> 00:18:21,197
+Let's collect the whole unit in one table.
+
+284
+00:18:21,647 --> 00:18:26,255
+The data: one hundred and seventy short
+reviews, half happy and half unhappy.
+
+285
+00:18:26,705 --> 00:18:31,810
+The model: TF-IDF word weights and
+logistic regression, glued together in a
+
+286
+00:18:31,810 --> 00:18:32,422
+pipeline.
+
+287
+00:18:32,872 --> 00:18:37,917
+The test: five-fold cross-validation,
+point nine one at first, and point nine
+
+288
+00:18:37,917 --> 00:18:39,358
+two after marking not.
+
+289
+00:18:39,808 --> 00:18:45,120
+And use: a mood function that says happy,
+unhappy, or not sure, with a threshold of
+
+290
+00:18:45,120 --> 00:18:46,464
+seventy-five percent.
+
+291
+00:18:47,614 --> 00:18:52,113
+That's Unit 4 of AI Projects for
+Beginners. You've built a review mood
+
+292
+00:18:52,113 --> 00:18:57,255
+detector, measured it honestly, fixed how
+it reads not, and taught it to say not
+
+293
+00:18:57,255 --> 00:18:57,576
+sure.
+
+294
+00:18:58,026 --> 00:19:00,906
+If this helped, subscribe to Sigma AI
+Academy.
+
+295
+00:19:01,356 --> 00:19:06,409
+Next time, you'll predict exam scores from
+study habits, and your model will answer
+
+296
+00:19:06,409 --> 00:19:08,418
+with a number instead of a label.
+
