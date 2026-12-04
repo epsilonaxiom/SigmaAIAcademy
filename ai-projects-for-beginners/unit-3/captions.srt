@@ -1,0 +1,1415 @@
+1
+00:00:00,000 --> 00:00:05,234
+Meet Gus. He's rated four films. He loved
+Space Raiders, and he didn't enjoy Magic
+
+2
+00:00:05,234 --> 00:00:08,107
+Academy at all. So what should he watch
+next?
+
+3
+00:00:08,557 --> 00:00:13,329
+Our program answers in one line. Robot
+Rebellion, which it predicts he'll rate
+
+4
+00:00:13,329 --> 00:00:18,284
+five stars out of five. And Elves of the
+North, which it predicts he'll rate only
+
+5
+00:00:18,284 --> 00:00:19,202
+one and a half.
+
+6
+00:00:19,652 --> 00:00:24,236
+Nobody told the program that Gus likes
+science fiction. It worked it out from
+
+7
+00:00:24,236 --> 00:00:28,820
+other viewers whose ratings look like his.
+In this video you'll build it from
+
+8
+00:00:28,820 --> 00:00:33,820
+scratch, and then test whether its guesses
+are any good, against a simple rival that
+
+9
+00:00:33,820 --> 00:00:34,713
+it has to beat.
+
+10
+00:00:35,863 --> 00:00:37,911
+Welcome to Sigma AI Academy.
+
+11
+00:00:38,361 --> 00:00:42,777
+This is AI Projects for Beginners, Unit 3:
+a movie recommender.
+
+12
+00:00:43,227 --> 00:00:47,238
+First, you'll plan the project, and
+explore a table of star ratings.
+
+13
+00:00:47,688 --> 00:00:52,040
+Then you'll build a simple rival, which
+recommends the most popular films.
+
+14
+00:00:52,490 --> 00:00:55,740
+Next, you'll measure how similar two
+viewers' tastes are.
+
+15
+00:00:56,190 --> 00:00:59,844
+Then you'll predict ratings, and turn them
+into recommendations.
+
+16
+00:01:00,294 --> 00:01:04,796
+And finally, you'll test the recommender
+fairly, and handle brand-new users.
+
+17
+00:01:05,246 --> 00:01:09,363
+After each lesson, we work through an
+example together, step by step.
+
+18
+00:01:10,513 --> 00:01:12,561
+Lesson 1. A table of ratings.
+
+19
+00:01:13,011 --> 00:01:18,154
+Recommenders choose what you see next on
+almost every video and music app, so let's
+
+20
+00:01:18,154 --> 00:01:20,136
+find out how a simple one works.
+
+21
+00:01:21,286 --> 00:01:23,282
+Here's the plan, in our five steps.
+
+22
+00:01:23,732 --> 00:01:28,503
+The goal: for one viewer, list the films
+they haven't seen, with a predicted star
+
+23
+00:01:28,503 --> 00:01:30,388
+rating for each one, best first.
+
+24
+00:01:30,838 --> 00:01:36,021
+The data: a table of star ratings from one
+to five, given by ten viewers to six
+
+25
+00:01:36,021 --> 00:01:39,563
+films. A blank means the viewer hasn't
+seen that film.
+
+26
+00:01:40,013 --> 00:01:44,662
+The model: find the viewers whose ratings
+look most like yours, and use their
+
+27
+00:01:44,662 --> 00:01:46,051
+ratings to guess yours.
+
+28
+00:01:46,501 --> 00:01:51,625
+And the test: hide ratings that we already
+know, predict them, and check how far off
+
+29
+00:01:51,625 --> 00:01:53,882
+we are, compared with a simple rival.
+
+30
+00:01:55,032 --> 00:01:59,596
+Here are our six films. They're made up
+for this lesson, and they come in three
+
+31
+00:01:59,596 --> 00:01:59,943
+pairs.
+
+32
+00:02:00,393 --> 00:02:04,105
+Two science fiction films, Space Raiders
+and Robot Rebellion.
+
+33
+00:02:04,555 --> 00:02:08,096
+Two fantasy films, Elves of the North and
+Magic Academy.
+
+34
+00:02:08,546 --> 00:02:13,956
+And two comedies, Laugh Camp and Pizza
+Panic. In the code, each film has a short
+
+35
+00:02:13,956 --> 00:02:15,714
+name, like Space or Pizza.
+
+36
+00:02:16,864 --> 00:02:22,718
+The ratings are saved in a CSV file, with
+one row for each viewer. Index col equals
+
+37
+00:02:22,718 --> 00:02:26,315
+zero makes the viewer's name the label of
+each row.
+
+38
+00:02:26,765 --> 00:02:31,639
+And here's the whole table. Every NaN,
+which means not a number, is a film that
+
+39
+00:02:31,639 --> 00:02:36,514
+the viewer hasn't seen. Those are the gaps
+that our recommender has to fill in.
+
+40
+00:02:36,964 --> 00:02:42,184
+Notice the patterns you can already see.
+Ana, Ben and Ivy give high marks to
+
+41
+00:02:42,184 --> 00:02:47,609
+science fiction, Cara, Dev and Jon love
+fantasy, and Eli and Fay prefer comedy.
+
+42
+00:02:48,759 --> 00:02:54,300
+Let's work through an example. Real rating
+tables are mostly empty, so let's see how
+
+43
+00:02:54,300 --> 00:02:55,223
+empty ours is.
+
+44
+00:02:55,673 --> 00:02:59,599
+Ten viewers and six films, with forty-five
+ratings in the table.
+
+45
+00:03:00,749 --> 00:03:01,730
+Step by step.
+
+46
+00:03:02,180 --> 00:03:06,233
+First, count the cells: ten viewers times
+six films is sixty cells.
+
+47
+00:03:06,683 --> 00:03:11,355
+Next, the gaps: sixty cells minus
+forty-five ratings leaves fifteen gaps.
+
+48
+00:03:11,805 --> 00:03:16,477
+Then the share that's filled: forty-five
+out of sixty is seventy-five percent.
+
+49
+00:03:16,927 --> 00:03:22,059
+Real services are far emptier than that.
+Someone might have rated fifty films out
+
+50
+00:03:22,059 --> 00:03:27,443
+of a hundred thousand, which is well under
+one percent of the row. Filling in gaps is
+
+51
+00:03:27,443 --> 00:03:29,407
+the whole job of a recommender.
+
+52
+00:03:30,557 --> 00:03:34,824
+The result is fifteen gaps, and the table
+is seventy-five percent full.
+
+53
+00:03:35,274 --> 00:03:40,328
+A tip: a gap is not a zero. A blank means
+we don't know, and that's very different
+
+54
+00:03:40,328 --> 00:03:45,320
+from one star, which means they didn't
+like it. That's why we keep blanks as NaN,
+
+55
+00:03:45,320 --> 00:03:46,367
+and not as zeros.
+
+56
+00:03:46,817 --> 00:03:51,976
+And remember that real rating tables are
+almost completely empty, so recommenders
+
+57
+00:03:51,976 --> 00:03:55,607
+must work with very little information
+about each person.
+
+58
+00:03:56,757 --> 00:03:57,674
+Your turn now.
+
+59
+00:03:58,124 --> 00:04:03,292
+Someone fills every gap with zero, before
+computing each film's average rating. What
+
+60
+00:04:03,292 --> 00:04:03,969
+goes wrong?
+
+61
+00:04:04,419 --> 00:04:07,214
+Pause the video, and think about it for a
+moment.
+
+62
+00:04:07,664 --> 00:04:12,336
+Every film's average drops, and films that
+few people have seen drop the most.
+
+63
+00:04:12,786 --> 00:04:17,735
+Unknown is not the same as zero stars, so
+a gap must never count as a rating.
+
+64
+00:04:18,885 --> 00:04:21,125
+Lesson 2. A popularity baseline.
+
+65
+00:04:21,575 --> 00:04:26,243
+Before building anything clever, we build
+the simplest thing that could work, so
+
+66
+00:04:26,243 --> 00:04:28,402
+that we know what clever has to beat.
+
+67
+00:04:29,552 --> 00:04:34,881
+The simplest recommender suggests the
+films that everyone likes the most. Let's
+
+68
+00:04:34,881 --> 00:04:39,536
+find each film's average rating. Pandas
+skips the gaps automatically.
+
+69
+00:04:39,986 --> 00:04:45,434
+Magic Academy has the highest average, at
+three point three. Space Raiders, Robot
+
+70
+00:04:45,434 --> 00:04:48,796
+Rebellion and Elves of the North all sit
+at three.
+
+71
+00:04:49,246 --> 00:04:54,211
+And we can count how many people rated
+each film. Every film has seven or eight
+
+72
+00:04:54,211 --> 00:04:58,548
+ratings, so none of these averages comes
+from just one or two people.
+
+73
+00:04:59,698 --> 00:05:04,526
+So for Gus, the popularity recommender
+looks at his two unseen films, Robot
+
+74
+00:05:04,526 --> 00:05:09,418
+Rebellion and Elves of the North. Both
+have an average of three, so it can't
+
+75
+00:05:09,418 --> 00:05:10,706
+choose between them.
+
+76
+00:05:11,156 --> 00:05:15,828
+And it gives exactly the same advice to
+every viewer, no matter what they like.
+
+77
+00:05:16,278 --> 00:05:21,141
+On the other side is what we want: a
+recommender that knows that Gus loved
+
+78
+00:05:21,141 --> 00:05:26,596
+Space Raiders, and that viewers who love
+Space Raiders tend to love Robot Rebellion
+
+79
+00:05:26,596 --> 00:05:26,859
+too.
+
+80
+00:05:27,309 --> 00:05:31,998
+The popularity recommender is still
+useful. It's our baseline, the simple
+
+81
+00:05:31,998 --> 00:05:37,459
+rival that the real model has to beat. And
+as we'll see, it's also the best we can do
+
+82
+00:05:37,459 --> 00:05:38,872
+for someone brand new.
+
+83
+00:05:40,022 --> 00:05:44,864
+Let's work through an example. Popularity
+sounds simple, but there's a trap in it.
+
+84
+00:05:45,314 --> 00:05:50,673
+Film A has one single rating of five
+stars. Film B has forty ratings, with an
+
+85
+00:05:50,673 --> 00:05:52,482
+average of four point six.
+
+86
+00:05:53,632 --> 00:05:54,614
+Step by step.
+
+87
+00:05:55,064 --> 00:05:59,032
+At first sight, Film A wins: five is
+bigger than four point six.
+
+88
+00:05:59,482 --> 00:06:04,475
+But Film A's five comes from one person.
+One more viewer with a two would drop its
+
+89
+00:06:04,475 --> 00:06:06,180
+average to three and a half.
+
+90
+00:06:06,630 --> 00:06:11,452
+Film B's average comes from forty people,
+so one new rating barely moves it.
+
+91
+00:06:11,902 --> 00:06:16,742
+So a sensible recommender puts Film B
+first, and only trusts an average once
+
+92
+00:06:16,742 --> 00:06:20,627
+enough people have rated the film, for
+example at least five.
+
+93
+00:06:21,777 --> 00:06:26,428
+The result: Film B goes first, because its
+average is backed by forty people.
+
+94
+00:06:26,878 --> 00:06:32,313
+A tip: require a minimum number of ratings
+before you trust an average. Many real
+
+95
+00:06:32,313 --> 00:06:33,790
+sites do exactly this.
+
+96
+00:06:34,240 --> 00:06:38,968
+And always build the baseline first. If
+your clever model can't beat the simple
+
+97
+00:06:38,968 --> 00:06:43,157
+one, you've learned something important,
+before wasting any more time.
+
+98
+00:06:44,307 --> 00:06:45,224
+Your turn now.
+
+99
+00:06:45,674 --> 00:06:50,902
+A new film has three ratings, all fives.
+An old favourite has two hundred ratings,
+
+100
+00:06:50,902 --> 00:06:56,003
+with an average of four point four. With a
+minimum of five ratings, which one is
+
+101
+00:06:56,003 --> 00:06:56,768
+recommended?
+
+102
+00:06:57,218 --> 00:07:00,012
+Pause the video, and think about it for a
+moment.
+
+103
+00:07:00,462 --> 00:07:05,125
+The old favourite. The new film is left
+out for now, because it has fewer than
+
+104
+00:07:05,125 --> 00:07:05,902
+five ratings.
+
+105
+00:07:06,352 --> 00:07:11,152
+Once two more people rate it, it can join
+the list, if its average is still high.
+
+106
+00:07:12,302 --> 00:07:14,052
+Lesson 3. Similar viewers.
+
+107
+00:07:14,502 --> 00:07:20,149
+The idea behind a personal recommender is
+simple: people who agreed in the past tend
+
+108
+00:07:20,149 --> 00:07:21,158
+to agree again.
+
+109
+00:07:22,308 --> 00:07:27,042
+To compare two viewers, we only look at
+the films that both of them have rated.
+
+110
+00:07:27,042 --> 00:07:31,716
+Films that only one of them has seen tell
+us nothing about whether they agree.
+
+111
+00:07:32,166 --> 00:07:37,431
+On those shared films, we work out how
+many stars apart they are, on average. If
+
+112
+00:07:37,431 --> 00:07:40,656
+they always give the same stars, the gap
+is zero.
+
+113
+00:07:41,106 --> 00:07:46,489
+Then we turn the gap into a similarity
+between zero and one. A gap of zero gives
+
+114
+00:07:46,489 --> 00:07:50,728
+a similarity of one, and a gap of two
+stars or more gives zero.
+
+115
+00:07:51,178 --> 00:07:56,426
+The formula is one minus the gap divided
+by two. It's simple enough to work out by
+
+116
+00:07:56,426 --> 00:08:00,202
+hand, which is exactly what we'll do in
+the worked example.
+
+117
+00:08:01,352 --> 00:08:06,313
+Here's the similarity function. It takes
+two viewers' names, and gets their rows of
+
+118
+00:08:06,313 --> 00:08:06,792
+ratings.
+
+119
+00:08:07,242 --> 00:08:12,234
+Both marks the films that both viewers
+have rated. Not NA means that the value
+
+120
+00:08:12,234 --> 00:08:13,130
+isn't missing.
+
+121
+00:08:13,580 --> 00:08:17,963
+Then we take the difference on those
+films, make it positive with abs, and
+
+122
+00:08:17,963 --> 00:08:18,614
+average it.
+
+123
+00:08:19,064 --> 00:08:24,603
+And we turn that gap into a similarity,
+with one minus the gap over two. Max with
+
+124
+00:08:24,603 --> 00:08:27,064
+zero stops it from going below zero.
+
+125
+00:08:28,214 --> 00:08:30,611
+Let's compare Gus with every other viewer.
+
+126
+00:08:31,061 --> 00:08:35,928
+Ana, Ben and Ivy have the highest
+similarity with Gus, at point five. Like
+
+127
+00:08:35,928 --> 00:08:38,165
+Gus, they're science fiction fans.
+
+128
+00:08:38,615 --> 00:08:43,580
+Dev comes next, at point three three.
+Everyone else scores zero, because on the
+
+129
+00:08:43,580 --> 00:08:47,980
+films they share with Gus, they're two
+stars or more apart on average.
+
+130
+00:08:49,130 --> 00:08:53,773
+Let's work through an example. We'll
+compute the similarity of Gus and Ana by
+
+131
+00:08:53,773 --> 00:08:56,426
+hand, and check that it matches the
+program.
+
+132
+00:08:56,876 --> 00:09:00,524
+Ana hasn't seen Magic Academy, so that
+film doesn't count.
+
+133
+00:09:01,674 --> 00:09:02,655
+Step by step.
+
+134
+00:09:03,105 --> 00:09:07,308
+First, the shared films are Space Raiders,
+Laugh Camp and Pizza Panic.
+
+135
+00:09:07,758 --> 00:09:12,497
+Next, the gaps: four and five are one
+apart, two and one are one apart, and one
+
+136
+00:09:12,497 --> 00:09:13,817
+and two are one apart.
+
+137
+00:09:14,267 --> 00:09:19,557
+The average gap is one plus one plus one,
+divided by three, which is one star.
+
+138
+00:09:20,007 --> 00:09:25,270
+So the similarity is one minus one half,
+which is point five. That's exactly what
+
+139
+00:09:25,270 --> 00:09:27,090
+the program printed for Ana.
+
+140
+00:09:28,240 --> 00:09:30,629
+The result is a similarity of point five.
+
+141
+00:09:31,079 --> 00:09:36,079
+A tip: always check a program against a
+small example that you've worked out by
+
+142
+00:09:36,079 --> 00:09:38,738
+hand. It's the fastest way to catch a bug.
+
+143
+00:09:39,188 --> 00:09:44,591
+And remember that two viewers with only
+one shared film can look identical just by
+
+144
+00:09:44,591 --> 00:09:48,873
+luck, so similarities based on very few
+films deserve less trust.
+
+145
+00:09:50,023 --> 00:09:50,941
+Your turn now.
+
+146
+00:09:51,391 --> 00:09:56,440
+Eli and Fay share four films, and their
+gaps are one, zero, one and zero. What's
+
+147
+00:09:56,440 --> 00:09:57,513
+their similarity?
+
+148
+00:09:57,963 --> 00:09:59,843
+Pause the video, and work it out.
+
+149
+00:10:00,293 --> 00:10:05,755
+The average gap is two divided by four,
+which is a half. So the similarity is one
+
+150
+00:10:05,755 --> 00:10:08,655
+minus a quarter, which is point seven
+five.
+
+151
+00:10:09,105 --> 00:10:11,537
+Two comedy fans, with very similar taste.
+
+152
+00:10:12,687 --> 00:10:14,757
+Lesson 4. Predict, and recommend.
+
+153
+00:10:15,207 --> 00:10:20,407
+Now we can guess how Gus would rate a film
+he hasn't seen, by asking the viewers who
+
+154
+00:10:20,407 --> 00:10:21,521
+are most like him.
+
+155
+00:10:22,671 --> 00:10:24,490
+Here's how one prediction works.
+
+156
+00:10:24,940 --> 00:10:27,500
+First, take everyone who has rated the
+film.
+
+157
+00:10:27,950 --> 00:10:32,858
+Then keep the two who are most similar to
+our viewer. That's k equal to two, just
+
+158
+00:10:32,858 --> 00:10:35,160
+like the nearest neighbours in Unit 2.
+
+159
+00:10:35,610 --> 00:10:39,862
+And take a weighted average of their
+stars, where the more similar viewer
+
+160
+00:10:39,862 --> 00:10:40,794
+counts for more.
+
+161
+00:10:41,244 --> 00:10:46,202
+If nobody similar has rated the film at
+all, we fall back to the film's average
+
+162
+00:10:46,202 --> 00:10:46,642
+rating.
+
+163
+00:10:47,792 --> 00:10:52,464
+Here's the predict function. Raters lists
+every viewer who has rated the film.
+
+164
+00:10:52,914 --> 00:10:57,878
+For each of them, except the viewer we're
+predicting for, we compute the similarity,
+
+165
+00:10:57,878 --> 00:11:00,124
+and keep pairs of similarity and name.
+
+166
+00:11:00,574 --> 00:11:05,673
+Sorted with reverse equals true puts the
+most similar first, and we keep the top k.
+
+167
+00:11:06,123 --> 00:11:11,370
+W is the total weight. If it's zero,
+nobody similar has rated the film, so we
+
+168
+00:11:11,370 --> 00:11:13,142
+return the film's average.
+
+169
+00:11:13,592 --> 00:11:18,989
+Otherwise, we return the weighted average:
+each rating times its viewer's similarity,
+
+170
+00:11:18,989 --> 00:11:21,656
+added up, and divided by the total weight.
+
+171
+00:11:22,806 --> 00:11:25,024
+Let's predict Gus's two unseen films.
+
+172
+00:11:25,474 --> 00:11:31,090
+Robot Rebellion gets five stars. Ana, Ben
+and Ivy all have a similarity of point
+
+173
+00:11:31,090 --> 00:11:36,777
+five, so the tie is broken by name, and
+Ivy and Ben are picked. They both gave it
+
+174
+00:11:36,777 --> 00:11:37,549
+five stars.
+
+175
+00:11:37,999 --> 00:11:43,224
+Elves of the North gets one and a half
+stars. Ivy rated it one, and Ana rated it
+
+176
+00:11:43,224 --> 00:11:48,187
+two. Gus's science fiction friends don't
+like fantasy, so Gus probably won't
+
+177
+00:11:48,187 --> 00:11:48,644
+either.
+
+178
+00:11:49,794 --> 00:11:54,823
+Recommend wraps it all up. It finds the
+films that the viewer hasn't rated, which
+
+179
+00:11:54,823 --> 00:11:56,685
+are the NaN gaps in their row.
+
+180
+00:11:57,135 --> 00:12:01,124
+It predicts a rating for each one, rounded
+to one decimal place.
+
+181
+00:12:01,574 --> 00:12:04,995
+And it sorts them from the highest
+prediction to the lowest.
+
+182
+00:12:05,445 --> 00:12:10,778
+For Gus, it's Robot Rebellion at five,
+then Elves of the North at one and a half.
+
+183
+00:12:10,778 --> 00:12:16,045
+And Eli, a comedy fan, has only one unseen
+film: Robot Rebellion, at three and a
+
+184
+00:12:16,045 --> 00:12:19,205
+half. That's a fair match, but not a
+strong one.
+
+185
+00:12:20,355 --> 00:12:24,152
+Let's work through an example. We'll make
+one prediction by hand.
+
+186
+00:12:24,602 --> 00:12:29,885
+Hana's two most similar viewers who rated
+Laugh Camp are Cara, with a similarity of
+
+187
+00:12:29,885 --> 00:12:32,176
+point nine, and Dev, with point six.
+
+188
+00:12:33,326 --> 00:12:34,307
+Step by step.
+
+189
+00:12:34,757 --> 00:12:39,838
+First, multiply each rating by its
+similarity. Cara gives point nine times
+
+190
+00:12:39,838 --> 00:12:45,400
+two, which is one point eight. Dev gives
+point six times four, which is two point
+
+191
+00:12:45,400 --> 00:12:45,744
+four.
+
+192
+00:12:46,194 --> 00:12:50,631
+Next, add them up: one point eight plus
+two point four is four point two.
+
+193
+00:12:51,081 --> 00:12:56,304
+Then divide by the total weight, point
+nine plus point six, which is one point
+
+194
+00:12:56,304 --> 00:13:00,724
+five. Four point two divided by one point
+five is two point eight.
+
+195
+00:13:01,174 --> 00:13:06,092
+So the prediction is two point eight
+stars. That's closer to Cara's two than to
+
+196
+00:13:06,092 --> 00:13:08,768
+Dev's four, because Cara is more like
+Hana.
+
+197
+00:13:09,918 --> 00:13:11,961
+The result is two point eight stars.
+
+198
+00:13:12,411 --> 00:13:17,609
+A tip: the weighted average lets closer
+viewers count for more. A plain average
+
+199
+00:13:17,609 --> 00:13:21,819
+would say three, which ignores that Cara
+is much more like Hana.
+
+200
+00:13:22,269 --> 00:13:26,591
+And in a real app, only show
+recommendations with a high prediction.
+
+201
+00:13:26,591 --> 00:13:31,485
+Suggesting a film someone will rate two
+point eight does more harm than good.
+
+202
+00:13:32,635 --> 00:13:33,553
+Your turn now.
+
+203
+00:13:34,003 --> 00:13:39,176
+Two similar viewers rated a film. The one
+with similarity one gave it five stars,
+
+204
+00:13:39,176 --> 00:13:43,901
+and the one with similarity point five
+gave it two. What's the prediction?
+
+205
+00:13:44,351 --> 00:13:46,231
+Pause the video, and work it out.
+
+206
+00:13:46,681 --> 00:13:52,660
+One times five, plus point five times two,
+is six. Divided by one point five, that's
+
+207
+00:13:52,660 --> 00:13:53,443
+four stars.
+
+208
+00:13:53,894 --> 00:13:58,267
+Closer to five than to two, because the
+first viewer counts twice as much.
+
+209
+00:13:59,417 --> 00:14:01,188
+Lesson 5. Test it fairly.
+
+210
+00:14:01,638 --> 00:14:06,508
+Our recommendations look sensible, but
+looking sensible isn't a test. We need a
+
+211
+00:14:06,508 --> 00:14:08,912
+number, and a rival to compare it with.
+
+212
+00:14:10,062 --> 00:14:14,454
+Here's the trick for testing a
+recommender. We already know some ratings,
+
+213
+00:14:14,454 --> 00:14:18,425
+so we hide them, one at a time, and ask
+the model to predict them.
+
+214
+00:14:18,875 --> 00:14:23,426
+We hide one rating from each of our ten
+viewers, and the model never sees the
+
+215
+00:14:23,426 --> 00:14:25,318
+hidden rating while it predicts.
+
+216
+00:14:25,768 --> 00:14:30,398
+For each one, we measure the error: how
+many stars the prediction is off by,
+
+217
+00:14:30,398 --> 00:14:32,957
+ignoring whether it's too high or too low.
+
+218
+00:14:33,407 --> 00:14:38,334
+The average of those errors is called the
+mean absolute error. Smaller is better,
+
+219
+00:14:38,334 --> 00:14:42,836
+and we compute the same number for the
+popularity baseline, so that we can
+
+220
+00:14:42,836 --> 00:14:44,052
+compare them fairly.
+
+221
+00:14:45,202 --> 00:14:48,801
+Here are the ten ratings that we'll hide,
+one from each viewer.
+
+222
+00:14:49,250 --> 00:14:53,880
+For each one, we remember the true rating,
+and then we blank it out in the table.
+
+223
+00:14:54,330 --> 00:14:58,865
+Then we predict it with our model, and
+also with the baseline, which is the
+
+224
+00:14:58,865 --> 00:15:02,735
+film's average from the remaining ratings.
+We store both errors.
+
+225
+00:15:03,185 --> 00:15:07,947
+And then we put the true rating back, so
+that the table is unchanged for the next
+
+226
+00:15:07,947 --> 00:15:08,241
+test.
+
+227
+00:15:08,691 --> 00:15:13,920
+Our model is off by one point two six
+stars on average. The popularity baseline
+
+228
+00:15:13,920 --> 00:15:19,413
+is off by two point zero one stars. So the
+personal recommender's guesses are about
+
+229
+00:15:19,413 --> 00:15:22,259
+forty percent closer, which is a clear
+win.
+
+230
+00:15:23,409 --> 00:15:27,546
+One problem is left: what about a
+brand-new viewer, who hasn't rated
+
+231
+00:15:27,546 --> 00:15:28,337
+anything yet?
+
+232
+00:15:28,787 --> 00:15:34,043
+They share no films with anyone, so every
+similarity is zero, and our model has
+
+233
+00:15:34,043 --> 00:15:37,769
+nothing to go on. This is called the cold
+start problem.
+
+234
+00:15:38,219 --> 00:15:43,305
+The fix is to fall back to the baseline. A
+new viewer sees the most popular films
+
+235
+00:15:43,305 --> 00:15:48,266
+first. Our predict function already does
+this, because when the total weight is
+
+236
+00:15:48,266 --> 00:15:50,464
+zero it returns the film's average.
+
+237
+00:15:50,914 --> 00:15:55,778
+Many apps also ask new users to rate a few
+films when they sign up, to get the
+
+238
+00:15:55,778 --> 00:15:59,021
+personal recommender started as quickly as
+possible.
+
+239
+00:16:00,171 --> 00:16:04,565
+Let's work through an example. We'll
+compute a mean absolute error by hand.
+
+240
+00:16:05,015 --> 00:16:09,296
+There are three hidden ratings, with their
+true values and our predictions.
+
+241
+00:16:10,446 --> 00:16:11,428
+Step by step.
+
+242
+00:16:11,878 --> 00:16:16,635
+First, the errors without signs. Five and
+four and a half are half a star apart.
+
+243
+00:16:17,085 --> 00:16:22,012
+One and two and a half are one and a half
+stars apart. We ignore that the guess was
+
+244
+00:16:22,012 --> 00:16:22,546
+too high.
+
+245
+00:16:22,996 --> 00:16:25,876
+Three and three are zero apart, a perfect
+guess.
+
+246
+00:16:26,326 --> 00:16:31,158
+Then the average: a half plus one and a
+half plus zero is two, and divided by
+
+247
+00:16:31,158 --> 00:16:33,793
+three, that's about point six seven stars.
+
+248
+00:16:34,943 --> 00:16:39,167
+The result is a mean absolute error of
+about point six seven stars.
+
+249
+00:16:39,617 --> 00:16:45,148
+A tip: always report the baseline's error
+next to your model's. One point two six
+
+250
+00:16:45,148 --> 00:16:50,680
+means little on its own, but one point two
+six against two point zero one tells a
+
+251
+00:16:50,680 --> 00:16:51,500
+clear story.
+
+252
+00:16:51,950 --> 00:16:56,383
+And test brand-new users separately,
+because the cold start case is where
+
+253
+00:16:56,383 --> 00:16:57,902
+recommenders are weakest.
+
+254
+00:16:59,052 --> 00:17:03,212
+Before we put it all together, here are
+four common mistakes to avoid.
+
+255
+00:17:03,662 --> 00:17:08,291
+Treating gaps as zero stars, which makes
+every unseen film look terrible.
+
+256
+00:17:08,741 --> 00:17:13,283
+Skipping the baseline, so you never find
+out whether the model is actually any
+
+257
+00:17:13,283 --> 00:17:13,690
+better.
+
+258
+00:17:14,140 --> 00:17:18,407
+Testing on ratings that the model can see,
+instead of hiding them first.
+
+259
+00:17:18,857 --> 00:17:23,123
+And ignoring brand-new users, who are the
+first people to try your app.
+
+260
+00:17:24,274 --> 00:17:25,191
+Your turn now.
+
+261
+00:17:25,641 --> 00:17:31,138
+Your recommender's error is one point five
+stars, and the popularity baseline's error
+
+262
+00:17:31,138 --> 00:17:33,918
+is one point four. What does that tell
+you?
+
+263
+00:17:34,368 --> 00:17:37,163
+Pause the video, and think about it for a
+moment.
+
+264
+00:17:37,613 --> 00:17:41,647
+Your model is worse than the simple
+baseline, even though it's more
+
+265
+00:17:41,647 --> 00:17:42,370
+complicated.
+
+266
+00:17:42,820 --> 00:17:47,428
+So use the baseline for now, and only
+switch once the model clearly beats it.
+
+267
+00:17:48,578 --> 00:17:53,732
+Now let's put everything together into one
+complete program: your movie recommender,
+
+268
+00:17:53,732 --> 00:17:55,021
+from start to finish.
+
+269
+00:17:55,471 --> 00:18:00,370
+It loads the ratings, tests the model
+fairly, and then makes recommendations for
+
+270
+00:18:00,370 --> 00:18:01,167
+every viewer.
+
+271
+00:18:02,317 --> 00:18:03,959
+The program has four parts.
+
+272
+00:18:04,409 --> 00:18:06,073
+Part one loads the ratings.
+
+273
+00:18:06,523 --> 00:18:10,214
+Part two holds the model: similarity,
+predict and recommend.
+
+274
+00:18:10,664 --> 00:18:13,011
+Part three tests it against the baseline.
+
+275
+00:18:13,461 --> 00:18:18,005
+And part four recommends a film to every
+viewer, including a brand-new one.
+
+276
+00:18:19,155 --> 00:18:23,772
+Parts one and two. We load the ratings,
+and define the three functions of the
+
+277
+00:18:23,772 --> 00:18:25,811
+model: sim, predict and recommend.
+
+278
+00:18:26,261 --> 00:18:31,457
+About twenty-five lines in total, with no
+machine learning library at all. Just
+
+279
+00:18:31,457 --> 00:18:33,365
+pandas, and careful thinking.
+
+280
+00:18:34,515 --> 00:18:39,972
+Part three, the test, using the same ten
+hidden ratings: one point two six stars of
+
+281
+00:18:39,972 --> 00:18:43,325
+error, against two point zero one for the
+baseline.
+
+282
+00:18:43,775 --> 00:18:48,611
+Part four. We add a brand-new viewer
+called Zoe, with no ratings at all, and
+
+283
+00:18:48,611 --> 00:18:50,965
+recommend for everyone who has a gap.
+
+284
+00:18:51,415 --> 00:18:56,036
+Each viewer gets their best unseen film.
+Gus gets Robot Rebellion at five stars,
+
+285
+00:18:56,036 --> 00:19:00,830
+and Eli gets it at three and a half. Zoe
+gets Magic Academy, the most popular film,
+
+286
+00:19:00,830 --> 00:19:05,046
+because of the cold start fallback. And
+many viewers' best unseen film is
+
+287
+00:19:05,046 --> 00:19:09,898
+predicted below three stars, so a real app
+would only show the strong ones, and say:
+
+288
+00:19:09,898 --> 00:19:11,978
+you've seen all of our best matches.
+
+289
+00:19:13,128 --> 00:19:15,602
+Let's collect the whole unit in one table.
+
+290
+00:19:16,052 --> 00:19:21,249
+The data: ten viewers, six films, and
+forty-five star ratings, with gaps kept as
+
+291
+00:19:21,249 --> 00:19:21,834
+unknowns.
+
+292
+00:19:22,284 --> 00:19:27,245
+The model: the similarity of two viewers'
+tastes, and a weighted average of the two
+
+293
+00:19:27,245 --> 00:19:28,918
+most similar viewers' stars.
+
+294
+00:19:29,368 --> 00:19:34,625
+The test: ten hidden ratings, with an
+error of one point two six stars, against
+
+295
+00:19:34,625 --> 00:19:37,752
+two point zero one for the popularity
+baseline.
+
+296
+00:19:38,202 --> 00:19:43,031
+And use: a ranked list for every viewer,
+with the most popular films for anyone
+
+297
+00:19:43,031 --> 00:19:43,642
+brand new.
+
+298
+00:19:44,792 --> 00:19:48,846
+That's Unit 3 of AI Projects for
+Beginners. You've built a movie
+
+299
+00:19:48,846 --> 00:19:53,027
+recommender from scratch, and proved that
+it beats a simple rival.
+
+300
+00:19:53,477 --> 00:19:56,357
+If this helped, subscribe to Sigma AI
+Academy.
+
+301
+00:19:56,807 --> 00:20:01,628
+Next time, you'll build a review mood
+detector, which reads a product review and
+
+302
+00:20:01,628 --> 00:20:06,450
+tells you whether the writer was happy or
+unhappy, and which words gave it away.
+

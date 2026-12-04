@@ -1,0 +1,67 @@
+Build a movie recommender that suggests films someone is likely to enjoy, using nothing but a small table of star ratings. You start with a popularity baseline, measure how similar two viewers' tastes are, predict the rating a viewer would give a film they haven't seen, and turn those predictions into a ranked list of recommendations. Then you test it fairly by hiding ratings you already know, compare it with the baseline, and handle brand-new users who haven't rated anything yet. Every lesson is followed by a step-by-step worked example with a results table, tips and a practice question, and the video ends with one complete program you can run yourself. Every program shown has been run, and the output on screen is its real output.
+
+Course: AI Projects for Beginners · Unit 3: A Movie Recommender
+Previous: AI Projects for Beginners, Unit 2: A Handwritten Digit Reader
+Next: AI Projects for Beginners, Unit 4: A Review Mood Detector
+
+0:00 What you'll build
+0:35 Introduction
+1:10 Lesson 1: A table of ratings
+1:21 The plan
+1:55 The films
+2:16 Load the ratings
+2:48 Worked example: count the gaps
+3:00 Step by step
+3:30 Result and tips
+3:56 Your turn
+4:18 Lesson 2: A popularity baseline
+4:29 Average ratings
+4:59 Popular, or personal?
+5:40 Worked example: a fair average
+5:53 Step by step
+6:21 Result and tips
+6:44 Your turn
+7:12 Lesson 3: Similar viewers
+7:22 Measuring similar taste
+8:01 The similarity function
+8:28 Who is like Gus?
+8:49 Worked example: similarity by hand
+9:01 Step by step
+9:28 Result and tips
+9:50 Your turn
+10:12 Lesson 4: Predict and recommend
+10:47 The predict function
+11:22 Predict for Gus
+11:49 Recommend
+12:20 Worked example: a weighted average
+12:33 Step by step
+13:09 Result and tips
+13:32 Your turn
+13:59 Lesson 5: Test it fairly
+14:10 How to test it
+14:45 Hide and predict
+15:23 Brand-new viewers
+16:00 Worked example: mean absolute error
+16:10 Step by step
+16:34 Result and tips
+16:59 Common mistakes
+17:24 Your turn
+17:48 Putting it all together: the complete program
+18:02 The plan
+18:19 Parts 1 and 2
+18:34 Parts 3 and 4
+19:13 The unit in one table
+
+AI Projects for Beginners, the complete course (8 units):
+• Unit 1: Your First AI Project: A Spam Detector
+• Unit 2: A Handwritten Digit Reader
+▶ Unit 3: A Movie Recommender  (you are here)
+• Unit 4: A Review Mood Detector
+• Unit 5: Predicting Exam Scores
+• Unit 6: A Homework Help Chatbot
+• Unit 7: A Shape Sorter with a Neural Network
+• Unit 8: Your Own AI App, Start to Finish
+Follow the whole course in order in the "AI Projects for Beginners (Full Course)" playlist.
+
+Sigma AI Academy teaches artificial intelligence from the ground up: what AI is, how machine learning and neural networks work, large language models, and how to build with AI.
+#AIProjects #Python #RecommenderSystems
