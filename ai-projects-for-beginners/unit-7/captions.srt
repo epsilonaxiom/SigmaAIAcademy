@@ -1,0 +1,1366 @@
+1
+00:00:00,000 --> 00:00:04,803
+We typed three little drawings, with
+hashes for ink. A triangle, a filled-in
+
+2
+00:00:04,803 --> 00:00:08,405
+square, and a circle. Our neural network
+names all three.
+
+3
+00:00:08,855 --> 00:00:13,820
+Triangle, a hundred percent sure. Square,
+ninety-nine percent. Circle, a hundred
+
+4
+00:00:13,820 --> 00:00:14,317
+percent.
+
+5
+00:00:14,767 --> 00:00:19,608
+The first version of this network scored
+ninety-three percent on its test, and it
+
+6
+00:00:19,608 --> 00:00:24,689
+still called almost every filled-in square
+a circle. In this video you'll build it in
+
+7
+00:00:24,689 --> 00:00:28,036
+PyTorch, watch it learn, and find out why
+that happened.
+
+8
+00:00:29,186 --> 00:00:31,234
+Welcome to Sigma AI Academy.
+
+9
+00:00:31,684 --> 00:00:37,017
+This is AI Projects for Beginners, Unit 7:
+a shape sorter with a neural network.
+
+10
+00:00:37,467 --> 00:00:41,920
+First, you'll plan the project, and make
+your own training pictures with code.
+
+11
+00:00:42,370 --> 00:00:47,164
+Then you'll build a small neural network
+in PyTorch, and see what it does before
+
+12
+00:00:47,164 --> 00:00:47,703
+training.
+
+13
+00:00:48,154 --> 00:00:51,802
+Next, you'll write a training loop, and
+watch the network learn.
+
+14
+00:00:52,252 --> 00:00:55,213
+Then you'll test it properly, and read its
+mistakes.
+
+15
+00:00:55,663 --> 00:01:00,502
+And finally, you'll find a kind of drawing
+that fools it, and fix it with better
+
+16
+00:01:00,502 --> 00:01:00,804
+data.
+
+17
+00:01:01,254 --> 00:01:05,372
+After each lesson, we work through an
+example together, step by step.
+
+18
+00:01:06,522 --> 00:01:08,612
+Lesson 1. Plan, and make the data.
+
+19
+00:01:09,062 --> 00:01:13,800
+Sometimes you can't find the data you
+need, so you make it. Here, code will draw
+
+20
+00:01:13,800 --> 00:01:15,932
+thousands of practice shapes for us.
+
+21
+00:01:17,082 --> 00:01:19,077
+Here's the plan, in our five steps.
+
+22
+00:01:19,527 --> 00:01:24,664
+The goal: look at a twelve by twelve pixel
+drawing, and say whether it's a circle, a
+
+23
+00:01:24,664 --> 00:01:25,949
+square or a triangle.
+
+24
+00:01:26,399 --> 00:01:31,762
+The data: shapes drawn by a small helper
+file that we wrote, called shapes.py.
+
+25
+00:01:31,762 --> 00:01:36,340
+Each shape gets a random size and
+position, and a little random noise.
+
+26
+00:01:36,790 --> 00:01:42,780
+The model: a small neural network, built
+with PyTorch, the library behind many real
+
+27
+00:01:42,780 --> 00:01:43,574
+AI systems.
+
+28
+00:01:44,024 --> 00:01:49,073
+And the test: five hundred new shapes the
+network never trained on, and then our own
+
+29
+00:01:49,073 --> 00:01:50,275
+hand-typed drawings.
+
+30
+00:01:51,425 --> 00:01:56,494
+Here are six shapes that our helper drew.
+Each one is twelve pixels wide and twelve
+
+31
+00:01:56,494 --> 00:01:57,227
+pixels tall.
+
+32
+00:01:57,677 --> 00:02:02,514
+The shapes are outlines, in different
+sizes and in different places. Some are
+
+33
+00:02:02,514 --> 00:02:05,592
+big and some are small, and some sit in a
+corner.
+
+34
+00:02:06,042 --> 00:02:10,769
+And every picture has a little speckle of
+random noise, like a slightly dirty
+
+35
+00:02:10,769 --> 00:02:14,575
+scanner. That makes the task more
+realistic, and a bit harder.
+
+36
+00:02:15,725 --> 00:02:20,869
+Our helper file gives us make set. We ask
+for fifteen hundred training shapes, using
+
+37
+00:02:20,869 --> 00:02:23,747
+seed one, so we get the same shapes every
+time.
+
+38
+00:02:24,197 --> 00:02:29,364
+X n holds the pictures: fifteen hundred
+rows, each with a hundred and forty-four
+
+39
+00:02:29,364 --> 00:02:34,466
+numbers, because twelve times twelve is a
+hundred and forty-four. Y n holds the
+
+40
+00:02:34,466 --> 00:02:38,213
+labels: zero for circle, one for square,
+two for triangle.
+
+41
+00:02:38,663 --> 00:02:43,626
+We turn them into PyTorch tensors, which
+are PyTorch's version of arrays. And we
+
+42
+00:02:43,626 --> 00:02:47,473
+make five hundred separate test shapes,
+with a different seed.
+
+43
+00:02:48,623 --> 00:02:53,146
+Let's work through an example. Our
+training pictures are made by code, not
+
+44
+00:02:53,146 --> 00:02:55,407
+drawn by people. Is that a good idea?
+
+45
+00:02:55,857 --> 00:02:58,204
+Let's find one advantage, and one risk.
+
+46
+00:02:59,354 --> 00:03:00,335
+Step by step.
+
+47
+00:03:00,785 --> 00:03:05,882
+The advantage: it's free and unlimited. We
+can make a million shapes in seconds, and
+
+48
+00:03:05,882 --> 00:03:08,188
+every label is guaranteed to be right.
+
+49
+00:03:08,638 --> 00:03:14,047
+The risk: the code only draws what we told
+it to draw. Ours draws thin outlines, with
+
+50
+00:03:14,047 --> 00:03:16,083
+the triangle always pointing up.
+
+51
+00:03:16,533 --> 00:03:21,399
+Real people draw differently. They fill
+shapes in, tilt them, and leave gaps.
+
+52
+00:03:21,399 --> 00:03:24,811
+Anything our code never draws, the network
+never sees.
+
+53
+00:03:25,261 --> 00:03:30,508
+So made-up data is a great way to start,
+but you must test on real drawings too.
+
+54
+00:03:30,508 --> 00:03:34,967
+Keep that in mind, because it's exactly
+what goes wrong in Lesson 5.
+
+55
+00:03:36,117 --> 00:03:40,843
+The result: made-up data is free and
+unlimited, but limited to what the code
+
+56
+00:03:40,843 --> 00:03:41,216
+draws.
+
+57
+00:03:41,666 --> 00:03:46,914
+A tip: when you make data, vary everything
+you can, like size, position, noise and
+
+58
+00:03:46,914 --> 00:03:51,970
+style. Every kind of variety you add is
+something the network learns to ignore.
+
+59
+00:03:52,420 --> 00:03:57,559
+And always test on some real examples,
+made by real people, before you trust the
+
+60
+00:03:57,559 --> 00:03:58,073
+results.
+
+61
+00:03:59,223 --> 00:04:00,141
+Your turn now.
+
+62
+00:04:00,591 --> 00:04:05,760
+Your code draws digits for a digit reader,
+always in the same computer font. What
+
+63
+00:04:05,760 --> 00:04:08,185
+will happen when people write by hand?
+
+64
+00:04:08,635 --> 00:04:11,430
+Pause the video, and think about it for a
+moment.
+
+65
+00:04:11,880 --> 00:04:16,524
+It will probably do badly, because it
+never saw messy, slanted, handwritten
+
+66
+00:04:16,524 --> 00:04:16,957
+digits.
+
+67
+00:04:17,407 --> 00:04:21,674
+Add as much variety as you can, and then
+test on real handwriting.
+
+68
+00:04:22,824 --> 00:04:24,189
+Lesson 2. The network.
+
+69
+00:04:24,639 --> 00:04:29,260
+Let's build the network, and look at what
+it does before it has learned anything.
+
+70
+00:04:30,410 --> 00:04:32,138
+Our network has three stages.
+
+71
+00:04:32,588 --> 00:04:36,876
+The input is the hundred and forty-four
+pixel values of one picture.
+
+72
+00:04:37,326 --> 00:04:42,684
+The hidden layer has thirty-two neurons.
+Each one takes a weighted sum of all the
+
+73
+00:04:42,684 --> 00:04:48,175
+pixels, and the ReLU step keeps only the
+positive results. Each neuron can learn to
+
+74
+00:04:48,175 --> 00:04:51,086
+spot one pattern, like a corner, or a
+curve.
+
+75
+00:04:51,536 --> 00:04:57,011
+The output layer combines those thirty-two
+signals into three scores: one for circle,
+
+76
+00:04:57,011 --> 00:05:01,520
+one for square, and one for triangle. The
+highest score is the answer.
+
+77
+00:05:01,970 --> 00:05:06,360
+Training will tune all the weights, so
+that the right score comes out on top.
+
+78
+00:05:07,510 --> 00:05:12,660
+In PyTorch, nn.Sequential stacks
+layers in order. A Linear layer from a
+
+79
+00:05:12,660 --> 00:05:17,742
+hundred and forty-four inputs to
+thirty-two, then ReLU, then a Linear layer
+
+80
+00:05:17,742 --> 00:05:19,436
+from thirty-two to three.
+
+81
+00:05:19,886 --> 00:05:24,268
+How many numbers does it have to learn?
+The first layer has a hundred and
+
+82
+00:05:24,268 --> 00:05:28,952
+forty-four times thirty-two weights, plus
+thirty-two extras called biases. The
+
+83
+00:05:28,952 --> 00:05:33,755
+second layer has thirty-two times three,
+plus three. That's four thousand, seven
+
+84
+00:05:33,755 --> 00:05:35,736
+hundred and thirty-nine in total.
+
+85
+00:05:36,186 --> 00:05:41,191
+And before any training, we feed it the
+first training picture, and turn the three
+
+86
+00:05:41,191 --> 00:05:46,134
+scores into probabilities with softmax.
+It's about one third each: it has no idea
+
+87
+00:05:46,134 --> 00:05:48,026
+yet. The true answer is square.
+
+88
+00:05:49,176 --> 00:05:53,929
+Let's work through an example. Counting
+the numbers a network has to learn is a
+
+89
+00:05:53,929 --> 00:05:55,854
+good way to understand its size.
+
+90
+00:05:56,304 --> 00:06:01,232
+This network takes sixty-four inputs, has
+ten hidden neurons, and four outputs.
+
+91
+00:06:02,382 --> 00:06:03,363
+Step by step.
+
+92
+00:06:03,813 --> 00:06:08,676
+Layer one: every one of the sixty-four
+inputs connects to every one of the ten
+
+93
+00:06:08,676 --> 00:06:13,538
+hidden neurons. That's six hundred and
+forty weights, plus ten biases, one per
+
+94
+00:06:13,538 --> 00:06:15,845
+neuron, making six hundred and fifty.
+
+95
+00:06:16,295 --> 00:06:21,649
+Layer two: ten hidden neurons connect to
+four outputs. That's forty weights, plus
+
+96
+00:06:21,649 --> 00:06:23,698
+four biases, making forty-four.
+
+97
+00:06:24,148 --> 00:06:28,393
+ReLU has nothing to learn. It just
+switches off the negative values.
+
+98
+00:06:28,843 --> 00:06:34,091
+So the total is six hundred and fifty plus
+forty-four: six hundred and ninety-four
+
+99
+00:06:34,091 --> 00:06:35,179
+numbers to learn.
+
+100
+00:06:36,329 --> 00:06:39,358
+The result: six hundred and ninety-four
+parameters.
+
+101
+00:06:39,808 --> 00:06:45,093
+A tip: for each Linear layer, the count is
+inputs times outputs, plus one bias for
+
+102
+00:06:45,093 --> 00:06:45,867
+each output.
+
+103
+00:06:46,317 --> 00:06:50,989
+And before training, the weights are
+random, so the network's probabilities are
+
+104
+00:06:50,989 --> 00:06:53,058
+close to equal. It's just guessing.
+
+105
+00:06:54,208 --> 00:06:55,126
+Your turn now.
+
+106
+00:06:55,576 --> 00:07:00,370
+Our network goes from a hundred and
+forty-four, to thirty-two, to three. If we
+
+107
+00:07:00,370 --> 00:07:05,410
+use sixty-four hidden neurons instead, how
+many weights does the first layer have?
+
+108
+00:07:05,860 --> 00:07:07,740
+Pause the video, and work it out.
+
+109
+00:07:08,190 --> 00:07:13,365
+A hundred and forty-four times sixty-four
+is nine thousand, two hundred and sixteen
+
+110
+00:07:13,365 --> 00:07:13,864
+weights.
+
+111
+00:07:14,314 --> 00:07:19,460
+Add sixty-four biases, and the first layer
+has nine thousand, two hundred and eighty
+
+112
+00:07:19,460 --> 00:07:20,501
+numbers to learn.
+
+113
+00:07:21,651 --> 00:07:23,038
+Lesson 3. Training.
+
+114
+00:07:23,488 --> 00:07:28,285
+Training is a loop. The network guesses,
+we measure how wrong it is, and we nudge
+
+115
+00:07:28,285 --> 00:07:30,890
+every weight to make it a little less
+wrong.
+
+116
+00:07:32,040 --> 00:07:34,201
+Each round of the loop has four steps.
+
+117
+00:07:34,651 --> 00:07:38,726
+First, the network makes guesses for a
+small batch of fifty pictures.
+
+118
+00:07:39,175 --> 00:07:44,217
+Next, the loss function measures how wrong
+those guesses are, as a single number.
+
+119
+00:07:44,217 --> 00:07:45,213
+Lower is better.
+
+120
+00:07:45,663 --> 00:07:50,231
+Then backward works out, for every weight,
+which direction would lower the loss.
+
+121
+00:07:50,681 --> 00:07:55,369
+And the optimizer takes a small step in
+that direction. One pass through all
+
+122
+00:07:55,369 --> 00:07:58,084
+fifteen hundred pictures is called an
+epoch.
+
+123
+00:07:59,234 --> 00:08:04,197
+Here's the whole training function. It
+builds a fresh network, an Adam optimizer
+
+124
+00:08:04,197 --> 00:08:09,284
+with a learning rate of point zero one,
+and a cross-entropy loss, the usual choice
+
+125
+00:08:09,284 --> 00:08:11,394
+for picking one of several labels.
+
+126
+00:08:11,844 --> 00:08:16,856
+Each epoch, we shuffle the pictures, and
+walk through them in batches of fifty. For
+
+127
+00:08:16,856 --> 00:08:21,807
+each batch: guess and measure the loss,
+clear the old gradients, run backward, and
+
+128
+00:08:21,807 --> 00:08:22,532
+take a step.
+
+129
+00:08:22,982 --> 00:08:27,291
+And every five epochs, it prints the loss,
+so that we can watch it learn.
+
+130
+00:08:28,441 --> 00:08:30,297
+Let's train for fifteen epochs.
+
+131
+00:08:30,747 --> 00:08:36,532
+After five epochs, the loss is point two.
+After ten, it's point zero two. And after
+
+132
+00:08:36,532 --> 00:08:39,878
+fifteen, it's under point zero one, almost
+zero.
+
+133
+00:08:40,328 --> 00:08:45,381
+Then we measure accuracy. On the training
+pictures, it's a perfect one point zero.
+
+134
+00:08:45,381 --> 00:08:50,127
+On the five hundred test pictures, it's
+point nine three. That gap is worth a
+
+135
+00:08:50,127 --> 00:08:50,866
+closer look.
+
+136
+00:08:52,016 --> 00:08:55,728
+Let's work through an example, using the
+numbers we just got.
+
+137
+00:08:56,178 --> 00:09:01,922
+The training accuracy is one point zero,
+the test accuracy is point nine three, and
+
+138
+00:09:01,922 --> 00:09:04,690
+the final loss is point zero zero seven.
+
+139
+00:09:05,840 --> 00:09:06,822
+Step by step.
+
+140
+00:09:07,272 --> 00:09:12,167
+First, the training accuracy of one point
+zero: the network gets every single
+
+141
+00:09:12,167 --> 00:09:13,629
+training picture right.
+
+142
+00:09:14,079 --> 00:09:19,083
+Next, the test accuracy of point nine
+three: on new pictures, it gets about one
+
+143
+00:09:19,083 --> 00:09:20,223
+in fourteen wrong.
+
+144
+00:09:20,673 --> 00:09:25,628
+The gap between them means the network has
+partly memorised its training pictures,
+
+145
+00:09:25,628 --> 00:09:30,462
+including their random noise, instead of
+only learning what circles, squares and
+
+146
+00:09:30,462 --> 00:09:33,302
+triangles look like. That's called
+overfitting.
+
+147
+00:09:33,752 --> 00:09:38,656
+The tiny loss confirms it: the network is
+extremely sure about pictures it has
+
+148
+00:09:38,656 --> 00:09:43,622
+already seen. Ninety-three percent is
+still good, but the test score is the one
+
+149
+00:09:43,622 --> 00:09:44,376
+that counts.
+
+150
+00:09:45,526 --> 00:09:48,381
+The result: a good network, with some
+overfitting.
+
+151
+00:09:48,831 --> 00:09:54,288
+A tip: the test score is the real score. A
+perfect training score only shows that the
+
+152
+00:09:54,288 --> 00:09:55,637
+network can memorise.
+
+153
+00:09:56,087 --> 00:10:00,963
+And the best cure for overfitting is
+usually more, and more varied, training
+
+154
+00:10:00,963 --> 00:10:04,556
+data. Fewer epochs, or a smaller network,
+can also help.
+
+155
+00:10:05,706 --> 00:10:06,623
+Your turn now.
+
+156
+00:10:07,073 --> 00:10:12,083
+A network scores point nine nine on
+training data, and point six on test data.
+
+157
+00:10:12,083 --> 00:10:13,174
+What's happening?
+
+158
+00:10:13,625 --> 00:10:16,419
+Pause the video, and think about it for a
+moment.
+
+159
+00:10:16,869 --> 00:10:21,114
+It's strong overfitting. The network has
+memorised the training pictures.
+
+160
+00:10:21,564 --> 00:10:26,253
+Get more varied data, use a smaller
+network, or train for fewer epochs, and
+
+161
+00:10:26,253 --> 00:10:26,940
+test again.
+
+162
+00:10:28,090 --> 00:10:29,456
+Lesson 4. Testing.
+
+163
+00:10:29,906 --> 00:10:34,719
+Ninety-three percent tells us how often
+the network is wrong. Now let's find out
+
+164
+00:10:34,719 --> 00:10:35,922
+where it goes wrong.
+
+165
+00:10:37,072 --> 00:10:41,730
+We get the network's answers for all five
+hundred test pictures, and build a
+
+166
+00:10:41,730 --> 00:10:46,571
+confusion matrix, like in Unit 1. Rows are
+the true shapes, and columns are the
+
+167
+00:10:46,571 --> 00:10:47,674
+network's answers.
+
+168
+00:10:48,124 --> 00:10:53,095
+The diagonal holds the right answers: a
+hundred and fifty-four circles, a hundred
+
+169
+00:10:53,095 --> 00:10:57,084
+and fifty-three squares, and a hundred and
+fifty-eight triangles.
+
+170
+00:10:57,534 --> 00:11:02,312
+The mistakes are spread out. Eight squares
+were called circles, and eight circles
+
+171
+00:11:02,312 --> 00:11:06,324
+were called triangles. There's no single
+shape that it can't handle.
+
+172
+00:11:07,474 --> 00:11:11,831
+Let's look at the wrong answers more
+closely. We collect the sizes of the
+
+173
+00:11:11,831 --> 00:11:13,682
+shapes that were misclassified.
+
+174
+00:11:14,132 --> 00:11:19,438
+Our helper doesn't save sizes, so we count
+the ink pixels in each picture instead.
+
+175
+00:11:19,438 --> 00:11:21,897
+More ink usually means a bigger shape.
+
+176
+00:11:22,347 --> 00:11:27,206
+The wrong answers have seventeen ink
+pixels on average, and the right ones have
+
+177
+00:11:27,206 --> 00:11:32,310
+twenty-three. So the mistakes lean towards
+smaller shapes, where a circle, a square
+
+178
+00:11:32,310 --> 00:11:34,955
+and a triangle are only a few pixels
+apart.
+
+179
+00:11:36,105 --> 00:11:39,540
+Let's work through an example, using our
+confusion matrix.
+
+180
+00:11:39,990 --> 00:11:44,853
+Out of all the true triangles, how many
+did the network find, and what was it most
+
+181
+00:11:44,853 --> 00:11:45,920
+often wrong about?
+
+182
+00:11:47,070 --> 00:11:48,052
+Step by step.
+
+183
+00:11:48,502 --> 00:11:53,234
+First, read along the triangle row: eight
+were called circles, three were called
+
+184
+00:11:53,234 --> 00:11:56,843
+squares, and a hundred and fifty-eight
+were called triangles.
+
+185
+00:11:57,293 --> 00:12:02,005
+So the total number of true triangles is
+eight, plus three, plus a hundred and
+
+186
+00:12:02,005 --> 00:12:04,845
+fifty-eight, which is a hundred and
+sixty-nine.
+
+187
+00:12:05,295 --> 00:12:09,197
+The network found a hundred and
+fifty-eight of them. That's about
+
+188
+00:12:09,197 --> 00:12:10,458
+ninety-three percent.
+
+189
+00:12:10,908 --> 00:12:15,747
+And when it missed a triangle, it most
+often said circle. Small triangles and
+
+190
+00:12:15,747 --> 00:12:19,014
+small circles can look like the same blob
+of pixels.
+
+191
+00:12:20,164 --> 00:12:25,073
+The result: a hundred and fifty-eight of a
+hundred and sixty-nine triangles, about
+
+192
+00:12:25,073 --> 00:12:26,330
+ninety-three percent.
+
+193
+00:12:26,780 --> 00:12:31,673
+A tip: read each row of a confusion matrix
+as one true class, and see where its
+
+194
+00:12:31,673 --> 00:12:32,540
+pictures went.
+
+195
+00:12:32,990 --> 00:12:37,626
+And look for a pattern in the mistakes,
+like small shapes. A pattern tells you
+
+196
+00:12:37,626 --> 00:12:39,112
+what kind of data to add.
+
+197
+00:12:40,262 --> 00:12:41,180
+Your turn now.
+
+198
+00:12:41,630 --> 00:12:46,747
+Using the same matrix: of all the pictures
+that the network called circles, how many
+
+199
+00:12:46,747 --> 00:12:47,966
+really were circles?
+
+200
+00:12:48,416 --> 00:12:50,295
+Pause the video, and work it out.
+
+201
+00:12:50,745 --> 00:12:55,816
+Read down the circle column: a hundred and
+fifty-four, plus eight, plus eight, is a
+
+202
+00:12:55,816 --> 00:12:57,038
+hundred and seventy.
+
+203
+00:12:57,488 --> 00:13:02,210
+A hundred and fifty-four of them were real
+circles, so that's about ninety-one
+
+204
+00:13:02,210 --> 00:13:02,694
+percent.
+
+205
+00:13:03,844 --> 00:13:05,977
+Lesson 5. Fixing a blind spot.
+
+206
+00:13:06,427 --> 00:13:11,132
+Let's test the network on something new:
+shapes that are filled in, instead of
+
+207
+00:13:11,132 --> 00:13:11,675
+outlines.
+
+208
+00:13:12,825 --> 00:13:17,755
+Our helper can also draw filled shapes.
+Here are three of them: a circle, a square
+
+209
+00:13:17,755 --> 00:13:19,438
+and a triangle, coloured in.
+
+210
+00:13:19,888 --> 00:13:24,758
+To a person, these are obviously the same
+shapes as before. But to our network,
+
+211
+00:13:24,758 --> 00:13:29,751
+they're very different pictures. Most of
+the pixels that used to be empty are now
+
+212
+00:13:29,751 --> 00:13:30,491
+full of ink.
+
+213
+00:13:30,941 --> 00:13:35,800
+And our network has never seen a single
+filled shape. Let's find out what it makes
+
+214
+00:13:35,800 --> 00:13:36,274
+of them.
+
+215
+00:13:37,424 --> 00:13:42,371
+We make three hundred filled shapes, and
+measure the accuracy: just point six two.
+
+216
+00:13:42,371 --> 00:13:44,784
+That's a big drop from point nine three.
+
+217
+00:13:45,234 --> 00:13:50,318
+The confusion matrix shows where. Look at
+the middle row: of a hundred true squares,
+
+218
+00:13:50,318 --> 00:13:54,493
+the network called eighty-one of them
+circles. It only got ten right.
+
+219
+00:13:54,943 --> 00:14:00,107
+A filled square is a big, solid blob of
+ink, and the network never learned that a
+
+220
+00:14:00,107 --> 00:14:05,207
+blob can have corners. This is a blind
+spot, caused by the training data, not by
+
+221
+00:14:05,207 --> 00:14:05,972
+the network.
+
+222
+00:14:07,122 --> 00:14:11,457
+The fix isn't a bigger network. It's
+better data. We make fifteen hundred
+
+223
+00:14:11,457 --> 00:14:15,674
+filled shapes, and join them to the
+fifteen hundred outlines, for three
+
+224
+00:14:15,674 --> 00:14:17,277
+thousand training pictures.
+
+225
+00:14:17,727 --> 00:14:21,716
+We train a fresh network on the mixture,
+with exactly the same code.
+
+226
+00:14:22,166 --> 00:14:27,096
+Now the filled shapes score point nine
+one, up from point six two. And the
+
+227
+00:14:27,096 --> 00:14:32,559
+outlines still score point nine one, close
+to before. One network now handles both
+
+228
+00:14:32,559 --> 00:14:33,025
+styles.
+
+229
+00:14:34,175 --> 00:14:38,548
+Let's work through an example. Here's
+another blind spot, found by a user.
+
+230
+00:14:38,998 --> 00:14:43,009
+Someone draws a triangle pointing down,
+and the network says circle.
+
+231
+00:14:44,159 --> 00:14:45,140
+Step by step.
+
+232
+00:14:45,590 --> 00:14:50,674
+First, find the cause. Our code only draws
+triangles pointing up, so an upside-down
+
+233
+00:14:50,674 --> 00:14:53,676
+triangle is something the network has
+never seen.
+
+234
+00:14:54,126 --> 00:14:59,550
+Next, add the missing variety. Change the
+drawing code so that shapes are sometimes
+
+235
+00:14:59,550 --> 00:15:03,406
+flipped or rotated. This trick is called
+data augmentation.
+
+236
+00:15:03,856 --> 00:15:08,058
+Then retrain, with exactly the same
+network and the same training code.
+
+237
+00:15:08,508 --> 00:15:13,483
+And finally, retest on everything: the old
+test set, the filled shapes, and the new
+
+238
+00:15:13,483 --> 00:15:17,319
+upside-down triangles, to make sure that
+nothing else got worse.
+
+239
+00:15:18,469 --> 00:15:22,992
+The result: add flipped and rotated
+shapes, retrain, and retest everything.
+
+240
+00:15:23,442 --> 00:15:28,401
+A tip: when a network fails on a whole
+kind of input, the cause is almost always
+
+241
+00:15:28,401 --> 00:15:30,695
+missing data, not the network itself.
+
+242
+00:15:31,145 --> 00:15:35,942
+And keep every old test. Each time you fix
+one problem, check that you haven't
+
+243
+00:15:35,942 --> 00:15:36,926
+created another.
+
+244
+00:15:38,076 --> 00:15:42,236
+Before we put it all together, here are
+four common mistakes to avoid.
+
+245
+00:15:42,686 --> 00:15:47,166
+Trusting the training accuracy. Ours was
+perfect, and it meant very little.
+
+246
+00:15:47,616 --> 00:15:52,749
+Testing only on data that looks just like
+the training data, which hides blind spots
+
+247
+00:15:52,749 --> 00:15:53,910
+like filled shapes.
+
+248
+00:15:54,360 --> 00:15:58,114
+Making the network bigger when the real
+problem is missing data.
+
+249
+00:15:58,564 --> 00:16:01,359
+And forgetting to retest everything after
+a fix.
+
+250
+00:16:02,509 --> 00:16:03,426
+Your turn now.
+
+251
+00:16:03,876 --> 00:16:08,923
+After adding filled shapes, the accuracy
+on outlines dropped from point nine three
+
+252
+00:16:08,923 --> 00:16:11,876
+to point nine one. Is the change still
+worth it?
+
+253
+00:16:12,326 --> 00:16:15,121
+Pause the video, and think about it for a
+moment.
+
+254
+00:16:15,571 --> 00:16:20,638
+Yes, it is. Filled shapes went from point
+six two to point nine one, and outlines
+
+255
+00:16:20,638 --> 00:16:22,014
+dropped only slightly.
+
+256
+00:16:22,464 --> 00:16:27,245
+Overall, the network is far better, though
+you could train a little longer to win
+
+257
+00:16:27,245 --> 00:16:28,544
+back those two points.
+
+258
+00:16:29,694 --> 00:16:34,819
+Now let's put everything together into one
+complete program: your shape sorter, from
+
+259
+00:16:34,819 --> 00:16:35,795
+start to finish.
+
+260
+00:16:36,245 --> 00:16:41,116
+It makes the data, trains the network on
+both styles of shape, tests it, and then
+
+261
+00:16:41,116 --> 00:16:42,560
+reads your own drawings.
+
+262
+00:16:43,710 --> 00:16:45,352
+The program has four parts.
+
+263
+00:16:45,802 --> 00:16:50,090
+Part one makes outlines and filled shapes,
+for training and for testing.
+
+264
+00:16:50,540 --> 00:16:54,103
+Part two is the training function, with
+the network inside it.
+
+265
+00:16:54,553 --> 00:16:58,033
+Part three trains on the mixture, and
+prints the test scores.
+
+266
+00:16:58,483 --> 00:17:03,347
+And part four reads our own typed drawings
+from a text file, and names each shape.
+
+267
+00:17:04,497 --> 00:17:09,562
+Parts one and three. The imports, then the
+data: outlines and filled shapes for
+
+268
+00:17:09,562 --> 00:17:14,883
+training, and both kinds for testing. The
+train and accuracy functions from earlier
+
+269
+00:17:14,883 --> 00:17:16,550
+sit in between, unchanged.
+
+270
+00:17:16,1000 --> 00:17:22,015
+We train on all three thousand pictures,
+and print the two test scores: point nine
+
+271
+00:17:22,015 --> 00:17:25,256
+one on outlines, and point nine one on
+filled shapes.
+
+272
+00:17:26,406 --> 00:17:31,766
+Part four. Load mine reads our text file:
+each drawing is a label line, then twelve
+
+273
+00:17:31,766 --> 00:17:37,190
+rows of hashes and dots. And guess turns a
+drawing into probabilities, and names the
+
+274
+00:17:37,190 --> 00:17:38,353
+most likely shape.
+
+275
+00:17:38,803 --> 00:17:43,300
+Here are our three drawings again.
+Triangle, a hundred percent. The filled
+
+276
+00:17:43,300 --> 00:17:48,162
+square, ninety-nine percent, which the
+first network would almost certainly have
+
+277
+00:17:48,162 --> 00:17:51,261
+called a circle. And the circle, a hundred
+percent.
+
+278
+00:17:51,711 --> 00:17:56,570
+That's a complete shape sorter, built and
+trained by you, and tested on drawings
+
+279
+00:17:56,570 --> 00:17:57,663
+that no code made.
+
+280
+00:17:58,813 --> 00:18:01,288
+Let's collect the whole unit in one table.
+
+281
+00:18:01,738 --> 00:18:06,529
+The data: shapes drawn by code, first
+outlines only, then outlines and filled
+
+282
+00:18:06,529 --> 00:18:06,965
+shapes.
+
+283
+00:18:07,415 --> 00:18:12,547
+The model: a neural network with a hundred
+and forty-four inputs, thirty-two hidden
+
+284
+00:18:12,547 --> 00:18:15,329
+neurons and three outputs, trained with
+Adam.
+
+285
+00:18:15,779 --> 00:18:20,963
+The test: point nine three on outlines,
+but point six two on filled shapes, until
+
+286
+00:18:20,963 --> 00:18:23,971
+we fixed the data. Then point nine one on
+both.
+
+287
+00:18:24,421 --> 00:18:28,645
+And use: it reads our own typed drawings,
+and names all three correctly.
+
+288
+00:18:29,795 --> 00:18:34,470
+That's Unit 7 of AI Projects for
+Beginners. You've built and trained a
+
+289
+00:18:34,470 --> 00:18:39,545
+neural network, tested it properly, and
+fixed a blind spot with better data.
+
+290
+00:18:39,995 --> 00:18:42,875
+If this helped, subscribe to Sigma AI
+Academy.
+
+291
+00:18:43,325 --> 00:18:48,415
+Next time, in the final unit, you'll plan
+and build your own AI app, from start to
+
+292
+00:18:48,415 --> 00:18:48,850
+finish.
+

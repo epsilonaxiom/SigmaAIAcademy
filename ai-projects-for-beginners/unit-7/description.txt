@@ -1,0 +1,62 @@
+Build a shape sorter: a small neural network in PyTorch that looks at a tiny drawing and says whether it's a circle, a square or a triangle. You generate your own training pictures with code, build a network with two layers, write a training loop and watch the loss fall, and then test it properly, with a confusion matrix and a look at its mistakes. Then you find out why a network that sorts outlines perfectly well calls almost every filled-in square a circle, and you fix it with better training data. Every lesson is followed by a step-by-step worked example with a results table, tips and a practice question, and the video ends with one complete program you can run yourself. Every program shown has been run, and the output on screen is its real output.
+
+Course: AI Projects for Beginners · Unit 7: A Shape Sorter with a Neural Network
+Previous: AI Projects for Beginners, Unit 6: A Homework Help Chatbot
+Next: AI Projects for Beginners, Unit 8: Your Own AI App, Start to Finish
+
+0:00 What you'll build
+0:29 Introduction
+1:06 Lesson 1: Plan and make data
+1:17 The plan
+1:51 Six practice shapes
+2:15 Make the data
+2:48 Worked example: is made-up data OK?
+2:59 Step by step
+3:36 Result and tips
+3:59 Your turn
+4:22 Lesson 2: The network
+5:07 Build it in PyTorch
+5:49 Worked example: count the weights
+6:02 Step by step
+6:36 Result and tips
+6:54 Your turn
+7:21 Lesson 3: Training
+7:32 The training loop
+7:59 The training function
+8:28 Watch it learn
+8:52 Worked example: read the numbers
+9:05 Step by step
+9:45 Result and tips
+10:05 Your turn
+10:28 Lesson 4: Testing
+11:07 Where are the mistakes?
+11:36 Worked example: read a confusion matrix
+11:47 Step by step
+12:20 Result and tips
+12:40 Your turn
+13:03 Lesson 5: Fixing a blind spot
+13:37 Test on filled shapes
+14:07 Fix it with data
+14:34 Worked example: what data would you add?
+15:18 Result and tips
+15:38 Common mistakes
+16:02 Your turn
+16:29 Putting it all together: the complete program
+16:43 The plan
+17:04 Parts 1 and 3
+17:26 Part 4: your drawings
+17:58 The unit in one table
+
+AI Projects for Beginners, the complete course (8 units):
+• Unit 1: Your First AI Project: A Spam Detector
+• Unit 2: A Handwritten Digit Reader
+• Unit 3: A Movie Recommender
+• Unit 4: A Review Mood Detector
+• Unit 5: Predicting Exam Scores
+• Unit 6: A Homework Help Chatbot
+▶ Unit 7: A Shape Sorter with a Neural Network  (you are here)
+• Unit 8: Your Own AI App, Start to Finish
+Follow the whole course in order in the "AI Projects for Beginners (Full Course)" playlist.
+
+Sigma AI Academy teaches artificial intelligence from the ground up: what AI is, how machine learning and neural networks work, large language models, and how to build with AI.
+#AIProjects #PyTorch #NeuralNetworks
