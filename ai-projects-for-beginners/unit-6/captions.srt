@@ -1,0 +1,1339 @@
+1
+00:00:00,000 --> 00:00:04,863
+A student types: how do plants make food
+from sunlight? Our chatbot answers
+
+2
+00:00:04,863 --> 00:00:10,309
+straight from the class notes: plants use
+sunlight, water and carbon dioxide to make
+
+3
+00:00:10,309 --> 00:00:11,541
+glucose and oxygen.
+
+4
+00:00:11,991 --> 00:00:16,813
+Now a question that has nothing to do with
+school: how do I bake a cake? The bot
+
+5
+00:00:16,813 --> 00:00:20,610
+doesn't invent an answer. It says that it
+has no notes on that.
+
+6
+00:00:21,060 --> 00:00:25,594
+This bot never makes things up, because
+every answer comes from notes that a
+
+7
+00:00:25,594 --> 00:00:30,426
+teacher wrote. In this video you'll build
+it, test it on real-sounding questions,
+
+8
+00:00:30,426 --> 00:00:34,244
+and more than double the number it gets
+right on brand-new ones.
+
+9
+00:00:35,394 --> 00:00:37,442
+Welcome to Sigma AI Academy.
+
+10
+00:00:37,892 --> 00:00:42,649
+This is AI Projects for Beginners, Unit 6:
+a homework help chatbot.
+
+11
+00:00:43,099 --> 00:00:47,663
+First, you'll plan the project, and look
+at the notes that the bot answers from.
+
+12
+00:00:48,113 --> 00:00:51,704
+Then you'll match a question to a note by
+the words they share.
+
+13
+00:00:52,154 --> 00:00:57,573
+Next, you'll measure how close two texts
+are, with TF-IDF and cosine similarity.
+
+14
+00:00:58,023 --> 00:01:02,567
+Then you'll test the bot on questions
+written the way students really ask them.
+
+15
+00:01:03,017 --> 00:01:07,732
+And finally, you'll improve it, and check
+the improvement on brand-new questions.
+
+16
+00:01:08,182 --> 00:01:12,299
+After each lesson, we work through an
+example together, step by step.
+
+17
+00:01:13,449 --> 00:01:15,092
+Lesson 1. Plan, and notes.
+
+18
+00:01:15,542 --> 00:01:20,438
+There are two kinds of chatbot. One writes
+new text, like a large language model.
+
+19
+00:01:20,438 --> 00:01:24,608
+Ours looks up answers, which is simpler,
+and it can't make things up.
+
+20
+00:01:25,758 --> 00:01:27,401
+Let's compare the two kinds.
+
+21
+00:01:27,851 --> 00:01:33,271
+A generating chatbot writes a brand-new
+answer, word by word. It can answer almost
+
+22
+00:01:33,271 --> 00:01:37,238
+anything, but it can also sound confident
+while being wrong.
+
+23
+00:01:37,688 --> 00:01:42,405
+A retrieval chatbot, which is what we're
+building, picks the best answer from a
+
+24
+00:01:42,405 --> 00:01:47,181
+fixed set of notes. It can only answer
+what's in the notes, but every answer was
+
+25
+00:01:47,181 --> 00:01:48,376
+checked by a person.
+
+26
+00:01:48,826 --> 00:01:54,291
+For homework help in one class, retrieval
+is a great start: it's fast, free, runs on
+
+27
+00:01:54,291 --> 00:01:57,935
+any laptop, and needs no internet
+connection or account.
+
+28
+00:01:59,085 --> 00:02:01,081
+Here's the plan, in our five steps.
+
+29
+00:02:01,531 --> 00:02:06,297
+The goal: a student types a question, and
+the bot replies with the best matching
+
+30
+00:02:06,297 --> 00:02:09,872
+answer from the notes, or says that it has
+no notes on that.
+
+31
+00:02:10,322 --> 00:02:14,896
+The data: thirty-six short notes that we
+wrote for this course, each with a
+
+32
+00:02:14,896 --> 00:02:19,837
+question and an answer, across science,
+maths, English, history and study skills.
+
+33
+00:02:20,287 --> 00:02:25,796
+The model: TF-IDF, which you met in Unit
+4, plus a way of measuring how close two
+
+34
+00:02:25,796 --> 00:02:28,244
+texts are, called cosine similarity.
+
+35
+00:02:28,694 --> 00:02:33,286
+And the test: twenty-five questions
+phrased the way students really type them,
+
+36
+00:02:33,286 --> 00:02:36,523
+each with the number of the note that
+should answer it.
+
+37
+00:02:37,673 --> 00:02:42,632
+We load the notes with pandas. Fill N A
+turns any empty cells into empty text,
+
+38
+00:02:42,632 --> 00:02:44,095
+which we'll need later.
+
+39
+00:02:44,545 --> 00:02:49,381
+There are thirty-six notes. Here are the
+first two questions, and the answer to the
+
+40
+00:02:49,381 --> 00:02:49,963
+first one.
+
+41
+00:02:50,413 --> 00:02:54,988
+Notice that the questions are written
+neatly, like a textbook. Students won't
+
+42
+00:02:54,988 --> 00:02:58,968
+type them like that, and that's the main
+challenge of this project.
+
+43
+00:03:00,118 --> 00:03:05,002
+Let's work through an example. A retrieval
+bot can only hand back one of its notes,
+
+44
+00:03:05,002 --> 00:03:07,179
+so let's think about what that means.
+
+45
+00:03:07,629 --> 00:03:11,171
+Here are three questions. Which ones can
+our bot answer well?
+
+46
+00:03:12,321 --> 00:03:13,302
+Step by step.
+
+47
+00:03:13,752 --> 00:03:18,490
+Question A: what is a prime number?
+There's a note with exactly that question,
+
+48
+00:03:18,490 --> 00:03:20,131
+so the bot answers it well.
+
+49
+00:03:20,581 --> 00:03:25,450
+Question B: is ninety-one a prime number?
+The bot will find the prime number note
+
+50
+00:03:25,450 --> 00:03:30,380
+and explain what a prime is. But it can't
+do the calculation, so the student still
+
+51
+00:03:30,380 --> 00:03:32,485
+has to check ninety-one themselves.
+
+52
+00:03:32,935 --> 00:03:37,893
+Question C: what's the weather tomorrow?
+There's no note about forecasts. The best
+
+53
+00:03:37,893 --> 00:03:40,977
+the bot can do is say that it has no notes
+on that.
+
+54
+00:03:41,427 --> 00:03:46,022
+So A is answered fully, B is answered
+partly, and C can't be answered. A
+
+55
+00:03:46,022 --> 00:03:48,766
+retrieval bot is only as good as its
+notes.
+
+56
+00:03:49,916 --> 00:03:53,521
+The result: A is answered fully, B partly,
+and C not at all.
+
+57
+00:03:53,971 --> 00:03:59,037
+A tip: for a retrieval bot, the notes are
+its whole knowledge. Improving the notes
+
+58
+00:03:59,037 --> 00:04:01,694
+improves the bot more than any clever
+code.
+
+59
+00:04:02,144 --> 00:04:07,044
+And be honest about gaps. A bot that says
+I have no notes on that is much more
+
+60
+00:04:07,044 --> 00:04:10,059
+useful than one that answers the wrong
+question.
+
+61
+00:04:11,209 --> 00:04:12,126
+Your turn now.
+
+62
+00:04:12,576 --> 00:04:17,222
+A student asks: what's the capital of
+Australia? Can the bot answer? And what
+
+63
+00:04:17,222 --> 00:04:18,912
+about the capital of France?
+
+64
+00:04:19,362 --> 00:04:22,156
+Pause the video, and think about it for a
+moment.
+
+65
+00:04:22,607 --> 00:04:25,347
+Australia, yes, because there's a note
+about it.
+
+66
+00:04:25,797 --> 00:04:30,460
+France, no. There's no note, so the bot
+should say that it has no notes on that.
+
+67
+00:04:30,460 --> 00:04:33,840
+Keep that question in mind, because we'll
+come back to it.
+
+68
+00:04:34,990 --> 00:04:36,611
+Lesson 2. Matching words.
+
+69
+00:04:37,061 --> 00:04:41,963
+The simplest way to find the right note is
+to count the words that the question and
+
+70
+00:04:41,963 --> 00:04:43,440
+each note have in common.
+
+71
+00:04:44,590 --> 00:04:46,467
+Here's the idea, in three steps.
+
+72
+00:04:46,917 --> 00:04:51,141
+First, split the student's question and
+each note's question into words.
+
+73
+00:04:51,591 --> 00:04:55,702
+Next, count how many words each note
+shares with the student's question.
+
+74
+00:04:56,152 --> 00:05:00,355
+Then pick the note with the most shared
+words, and reply with its answer.
+
+75
+00:05:00,805 --> 00:05:05,468
+It's simple, and it often works. But, as
+we'll see, some words are much better
+
+76
+00:05:05,468 --> 00:05:06,544
+clues than others.
+
+77
+00:05:07,694 --> 00:05:11,939
+Let's work through an example. A student
+types: how do I find the mean.
+
+78
+00:05:12,389 --> 00:05:15,754
+Let's count how many words it shares with
+two of our notes.
+
+79
+00:05:16,904 --> 00:05:17,885
+Step by step.
+
+80
+00:05:18,335 --> 00:05:23,388
+Note eight, about the area of a triangle,
+shares how, do, I, find and the. That's
+
+81
+00:05:23,388 --> 00:05:24,074
+five words.
+
+82
+00:05:24,524 --> 00:05:29,601
+Note ten, about the mean, shares how, do,
+I, find, the, and mean. That's six words.
+
+83
+00:05:30,051 --> 00:05:35,521
+So note ten wins, but only by one word.
+Five of its six shared words, how, do, I,
+
+84
+00:05:35,521 --> 00:05:40,249
+find and the, appear in lots of notes, so
+they tell us almost nothing.
+
+85
+00:05:40,699 --> 00:05:45,621
+Only one word, mean, really points to the
+right note. We need a way to make rare
+
+86
+00:05:45,621 --> 00:05:49,744
+words like mean count for more than
+everyday words like how and do.
+
+87
+00:05:50,894 --> 00:05:54,393
+The result: note ten wins, by six shared
+words to five.
+
+88
+00:05:54,843 --> 00:05:59,656
+A tip: common words like how, do and the
+are weak clues, because almost every
+
+89
+00:05:59,656 --> 00:06:01,093
+question contains them.
+
+90
+00:06:01,543 --> 00:06:07,449
+And rare words, like mean or triangle,
+should count for more. That's exactly what
+
+91
+00:06:07,449 --> 00:06:09,927
+TF-IDF does, as you saw in Unit 4.
+
+92
+00:06:11,077 --> 00:06:11,995
+Your turn now.
+
+93
+00:06:12,445 --> 00:06:17,295
+A student types: what is the mean. The
+percentage note shares the words what and
+
+94
+00:06:17,295 --> 00:06:21,661
+is. The mean note shares the words the and
+mean. Which wins by counting?
+
+95
+00:06:22,111 --> 00:06:24,905
+Pause the video, and think about it for a
+moment.
+
+96
+00:06:25,355 --> 00:06:26,998
+It's a tie, two words each.
+
+97
+00:06:27,448 --> 00:06:32,056
+Plain counting can't tell that mean
+matters much more than what. That's why we
+
+98
+00:06:32,056 --> 00:06:32,824
+need weights.
+
+99
+00:06:33,974 --> 00:06:36,150
+Lesson 3. Cosine similarity.
+
+100
+00:06:36,600 --> 00:06:42,205
+TF-IDF turns each text into a list of word
+weights. Now we need a way to say how
+
+101
+00:06:42,205 --> 00:06:44,237
+close two of those lists are.
+
+102
+00:06:45,387 --> 00:06:50,123
+Cosine similarity gives a score between
+zero and one for any two texts.
+
+103
+00:06:50,573 --> 00:06:54,953
+A score of one means that the two texts
+use the same words, in the same
+
+104
+00:06:54,953 --> 00:06:55,693
+proportions.
+
+105
+00:06:56,143 --> 00:07:00,388
+A score of zero means that they share no
+words at all, after weighting.
+
+106
+00:07:00,838 --> 00:07:06,349
+Because TF-IDF weights rare words more,
+sharing a rare word like mean raises the
+
+107
+00:07:06,349 --> 00:07:09,862
+score far more than sharing a common word
+like how.
+
+108
+00:07:11,012 --> 00:07:16,389
+We fit a TF-IDF vectorizer on the
+questions in the notes. M holds one row of
+
+109
+00:07:16,389 --> 00:07:17,946
+weights for each note.
+
+110
+00:07:18,396 --> 00:07:23,037
+Our scores function turns the student's
+question into weights, and compares it
+
+111
+00:07:23,037 --> 00:07:26,012
+with every note at once, giving thirty-six
+scores.
+
+112
+00:07:26,462 --> 00:07:31,261
+For how do I find the mean, we print the
+three best notes. The mean note wins, with
+
+113
+00:07:31,261 --> 00:07:35,713
+point six two, thanks to the rare word
+mean. The circumference and area notes
+
+114
+00:07:35,713 --> 00:07:40,280
+score point four seven, because they share
+how, do, I and find. Those words are
+
+115
+00:07:40,280 --> 00:07:45,021
+common in questions, so they still pull
+the scores up, and we'll deal with that in
+
+116
+00:07:45,021 --> 00:07:45,542
+Lesson 5.
+
+117
+00:07:46,692 --> 00:07:51,477
+Let's work through an example. Here are
+made-up scores for the question: what does
+
+118
+00:07:51,477 --> 00:07:52,644
+thirty percent mean.
+
+119
+00:07:53,094 --> 00:07:56,170
+Which note will the bot pick, and is it
+the right one?
+
+120
+00:07:57,320 --> 00:07:58,301
+Step by step.
+
+121
+00:07:58,751 --> 00:08:03,530
+First, find the highest score. It's note
+ten, the mean note, with point two nine.
+
+122
+00:08:03,980 --> 00:08:09,005
+So the bot replies with the answer about
+the mean: add all the numbers, then divide
+
+123
+00:08:09,005 --> 00:08:10,337
+by how many there are.
+
+124
+00:08:10,787 --> 00:08:15,043
+But the student wanted the percentage
+note. The word mean appeared in the
+
+125
+00:08:15,043 --> 00:08:18,424
+question, but it meant what does it mean,
+not the average.
+
+126
+00:08:18,874 --> 00:08:24,058
+And look how close the scores are: point
+two nine against point two five. A low,
+
+127
+00:08:24,058 --> 00:08:27,557
+close score is a warning sign that the bot
+isn't sure.
+
+128
+00:08:28,707 --> 00:08:31,903
+The result: the bot picks the mean note,
+which is wrong.
+
+129
+00:08:32,353 --> 00:08:36,989
+A tip: the same word can mean different
+things. Word matching can't tell the
+
+130
+00:08:36,989 --> 00:08:38,881
+average from what does it mean.
+
+131
+00:08:39,331 --> 00:08:44,202
+And when the best scores are low and close
+together, the bot is unsure. We'll use
+
+132
+00:08:44,202 --> 00:08:46,307
+that later, to make it more honest.
+
+133
+00:08:47,457 --> 00:08:48,374
+Your turn now.
+
+134
+00:08:48,824 --> 00:08:52,920
+Two texts share no words at all. What is
+their cosine similarity?
+
+135
+00:08:53,370 --> 00:08:56,165
+Pause the video, and think about it for a
+moment.
+
+136
+00:08:56,615 --> 00:08:57,468
+It's zero.
+
+137
+00:08:57,918 --> 00:09:02,757
+With no words in common, the two lists of
+weights never overlap, so the score is
+
+138
+00:09:02,757 --> 00:09:03,059
+zero.
+
+139
+00:09:04,209 --> 00:09:05,575
+Lesson 4. Test it.
+
+140
+00:09:06,025 --> 00:09:10,793
+Our notes are written neatly. Students
+type quickly, with different words. Let's
+
+141
+00:09:10,793 --> 00:09:12,105
+see how the bot copes.
+
+142
+00:09:13,255 --> 00:09:17,930
+We wrote twenty-five test questions, each
+with the number of the note that should
+
+143
+00:09:17,930 --> 00:09:18,507
+answer it.
+
+144
+00:09:18,957 --> 00:09:23,995
+Some are close to the notes, like area of
+a triangle formula, which should find the
+
+145
+00:09:23,995 --> 00:09:24,845
+triangle note.
+
+146
+00:09:25,295 --> 00:09:30,184
+Others use different words, like why is it
+hot in summer and cold in winter, which
+
+147
+00:09:30,184 --> 00:09:33,999
+should find the seasons note, even though
+it never says seasons.
+
+148
+00:09:34,449 --> 00:09:39,150
+And some are very short, like their or
+there. A good test set includes all of
+
+149
+00:09:39,150 --> 00:09:40,615
+these kinds of question.
+
+150
+00:09:41,765 --> 00:09:46,531
+Our check function counts how many test
+questions get their right note as the top
+
+151
+00:09:46,531 --> 00:09:46,885
+score.
+
+152
+00:09:47,335 --> 00:09:52,326
+Matching on the note questions alone, the
+bot gets sixteen out of twenty-five right.
+
+153
+00:09:52,326 --> 00:09:55,356
+That's sixty-four percent, which isn't
+good enough.
+
+154
+00:09:55,806 --> 00:10:00,428
+Next we match on the question and the
+answer together, so the bot also sees
+
+155
+00:10:00,428 --> 00:10:05,235
+words like sunlight, average and rain.
+That gives eighteen out of twenty-five.
+
+156
+00:10:06,385 --> 00:10:11,176
+As always, let's read the mistakes. We
+print each test question that went wrong,
+
+157
+00:10:11,176 --> 00:10:12,913
+with the note the bot picked.
+
+158
+00:10:13,363 --> 00:10:18,467
+Why is it hot in summer: the bot picked a
+programming note. Why do things fall down:
+
+159
+00:10:18,467 --> 00:10:22,963
+it picked the seasons note, just because
+both questions start with why do.
+
+160
+00:10:23,413 --> 00:10:28,032
+And how do I work out the average: it
+picked the vaccines note, because both
+
+161
+00:10:28,032 --> 00:10:33,137
+contain the words how, do and work. Little
+words are still causing trouble, and some
+
+162
+00:10:33,137 --> 00:10:35,872
+questions use words that the notes never
+use.
+
+163
+00:10:37,022 --> 00:10:40,435
+Let's work through an example, using one
+of those mistakes.
+
+164
+00:10:40,885 --> 00:10:44,917
+The question how do I work out the average
+went to the vaccines note.
+
+165
+00:10:46,067 --> 00:10:47,049
+Step by step.
+
+166
+00:10:47,499 --> 00:10:52,620
+First, the words that matched the vaccines
+note: how, do and work. How and do are in
+
+167
+00:10:52,620 --> 00:10:57,376
+many notes, so they're weak. But work is
+fairly rare, so it carried the score.
+
+168
+00:10:57,826 --> 00:11:02,541
+Next, the right note, about the mean,
+never uses the word average. So the most
+
+169
+00:11:02,541 --> 00:11:05,805
+important word in the question matched
+nothing at all.
+
+170
+00:11:06,255 --> 00:11:11,247
+Fix one: ignore little words like how and
+do completely, with a list of skip words.
+
+171
+00:11:11,697 --> 00:11:16,875
+Fix two: add the word average to the mean
+note, as an extra keyword. That's how real
+
+172
+00:11:16,875 --> 00:11:20,635
+help desks work: they add the words that
+people actually use.
+
+173
+00:11:21,785 --> 00:11:25,206
+The result: skip little words, and add the
+missing keywords.
+
+174
+00:11:25,656 --> 00:11:30,557
+A tip: read every mistake, one by one.
+With only seven mistakes, that takes a
+
+175
+00:11:30,557 --> 00:11:33,421
+minute, and it tells you exactly what to
+fix.
+
+176
+00:11:33,871 --> 00:11:38,662
+And use your users' words. Students say
+average, not mean, so the notes should
+
+177
+00:11:38,662 --> 00:11:39,460
+contain both.
+
+178
+00:11:40,610 --> 00:11:41,528
+Your turn now.
+
+179
+00:11:41,978 --> 00:11:46,810
+Where does rain come from went to the
+electricity note. What extra keyword would
+
+180
+00:11:46,810 --> 00:11:48,442
+you add, and to which note?
+
+181
+00:11:48,892 --> 00:11:51,686
+Pause the video, and think about it for a
+moment.
+
+182
+00:11:52,136 --> 00:11:55,955
+Add the word rain, or rain and clouds, to
+the water cycle note.
+
+183
+00:11:56,405 --> 00:12:01,344
+Its answer does say rain, but the word is
+easily outweighed, so an extra keyword
+
+184
+00:12:01,344 --> 00:12:02,826
+makes the link stronger.
+
+185
+00:12:03,976 --> 00:12:06,045
+Lesson 5. Improve it, honestly.
+
+186
+00:12:06,495 --> 00:12:11,267
+We'll make both fixes. Then we'll check
+them on questions the bot has never seen,
+
+187
+00:12:11,267 --> 00:12:13,151
+so that we don't fool ourselves.
+
+188
+00:12:14,301 --> 00:12:19,296
+Fix one: a list of skip words. The
+vectorizer ignores every word in it, like
+
+189
+00:12:19,296 --> 00:12:20,808
+what, how, do and does.
+
+190
+00:12:21,258 --> 00:12:25,825
+Fix two: our notes file has a third
+column, called extra, with keywords that
+
+191
+00:12:25,825 --> 00:12:30,331
+students use, like average for the mean
+note, and summer and winter for the
+
+192
+00:12:30,331 --> 00:12:34,357
+seasons note. We join the question, the
+answer and the extra words.
+
+193
+00:12:34,807 --> 00:12:39,691
+With both fixes, the bot gets twenty-one
+of the twenty-five test questions right,
+
+194
+00:12:39,691 --> 00:12:40,716
+up from eighteen.
+
+195
+00:12:41,866 --> 00:12:46,593
+But there's a trap here. We read those
+twenty-five mistakes, and then we added
+
+196
+00:12:46,593 --> 00:12:51,138
+keywords to fix them. So the test
+questions have now been used to build the
+
+197
+00:12:51,138 --> 00:12:51,381
+bot.
+
+198
+00:12:51,831 --> 00:12:56,669
+That makes twenty-one out of twenty-five
+an optimistic score, a bit like marking
+
+199
+00:12:56,669 --> 00:12:59,511
+your own homework after looking at the
+answers.
+
+200
+00:12:59,961 --> 00:13:04,965
+The honest way is to write a fresh set of
+questions, after the changes, and test on
+
+201
+00:13:04,965 --> 00:13:07,257
+those, without changing anything else.
+
+202
+00:13:07,707 --> 00:13:12,781
+We wrote ten new questions. Let's see how
+the first version and the improved version
+
+203
+00:13:12,781 --> 00:13:13,445
+do on them.
+
+204
+00:13:14,595 --> 00:13:17,881
+We load the ten fresh questions, and check
+both versions.
+
+205
+00:13:18,331 --> 00:13:22,576
+The first version, matching note questions
+only, gets five out of ten.
+
+206
+00:13:23,026 --> 00:13:28,039
+The improved version gets nine out of ten.
+So the fixes really do help on questions
+
+207
+00:13:28,039 --> 00:13:32,327
+that we never looked at while building it.
+That's the number we report.
+
+208
+00:13:33,477 --> 00:13:38,551
+Last, the reply function. If even the best
+score is below point one five, the bot
+
+209
+00:13:38,551 --> 00:13:43,248
+says that it has no notes on that, instead
+of answering the wrong question.
+
+210
+00:13:43,698 --> 00:13:48,484
+Otherwise it replies with the best note's
+answer, wrapped to forty characters a
+
+211
+00:13:48,484 --> 00:13:50,119
+line, so it's easy to read.
+
+212
+00:13:50,569 --> 00:13:55,369
+How big is the moon scores zero against
+every note, so the bot says so. And who
+
+213
+00:13:55,369 --> 00:14:00,107
+won the world cup scores just over the
+line, but the bot answers with the note
+
+214
+00:14:00,107 --> 00:14:04,664
+about rivers, because of the word world. A
+threshold catches a lot, but not
+
+215
+00:14:04,664 --> 00:14:05,332
+everything.
+
+216
+00:14:06,482 --> 00:14:11,043
+Let's work through an example. Where
+should the threshold go? Let's look at the
+
+217
+00:14:11,043 --> 00:14:11,736
+real scores.
+
+218
+00:14:12,186 --> 00:14:17,385
+The lowest score that a right answer got
+in our tests was point one nine. Six
+
+219
+00:14:17,385 --> 00:14:22,583
+off-topic questions scored zero, zero,
+zero, point two seven, point three and
+
+220
+00:14:22,583 --> 00:14:23,663
+point three six.
+
+221
+00:14:24,813 --> 00:14:25,795
+Step by step.
+
+222
+00:14:26,245 --> 00:14:30,775
+With the line at point one five: every
+right answer passes, and the three
+
+223
+00:14:30,775 --> 00:14:33,754
+off-topic questions that scored zero are
+caught.
+
+224
+00:14:34,204 --> 00:14:39,047
+But the off-topic questions that scored
+point two seven, point three and point
+
+225
+00:14:39,047 --> 00:14:44,199
+three six still get through, because they
+share a word with a note, like capital or
+
+226
+00:14:44,199 --> 00:14:44,572
+world.
+
+227
+00:14:45,022 --> 00:14:49,680
+With the line at point four: all six
+off-topic questions are caught, but many
+
+228
+00:14:49,680 --> 00:14:54,700
+right answers, which scored between point
+one nine and point four, would be refused
+
+229
+00:14:54,700 --> 00:14:54,942
+too.
+
+230
+00:14:55,392 --> 00:15:00,652
+So no line separates them perfectly. We
+choose point one five, which never refuses
+
+231
+00:15:00,652 --> 00:15:05,077
+a good question, and we accept that a few
+odd questions slip through.
+
+232
+00:15:06,227 --> 00:15:10,217
+The result: a threshold of point one five,
+accepting a few slips.
+
+233
+00:15:10,667 --> 00:15:15,727
+A tip: our bot matches words, not meaning.
+It thinks the capital of France is close
+
+234
+00:15:15,727 --> 00:15:19,691
+to the capital of Australia, because they
+share the word capital.
+
+235
+00:15:20,141 --> 00:15:24,827
+And the next step up is meaning-based
+search, using embeddings from a language
+
+236
+00:15:24,827 --> 00:15:28,973
+model, which you can learn about in our
+Large Language Models course.
+
+237
+00:15:30,123 --> 00:15:34,283
+Before we put it all together, here are
+four common mistakes to avoid.
+
+238
+00:15:34,733 --> 00:15:39,703
+Testing only on neat, textbook questions,
+instead of the way students really type.
+
+239
+00:15:40,153 --> 00:15:44,591
+Fixing the mistakes, and then reporting
+the score on the same test questions.
+
+240
+00:15:45,041 --> 00:15:49,724
+Answering even when the best score is
+tiny, so the student gets an answer to a
+
+241
+00:15:49,724 --> 00:15:50,865
+different question.
+
+242
+00:15:51,315 --> 00:15:56,357
+And blaming the code when the real problem
+is thin notes. Often the best fix is to
+
+243
+00:15:56,357 --> 00:15:57,587
+write a better note.
+
+244
+00:15:58,737 --> 00:15:59,654
+Your turn now.
+
+245
+00:16:00,104 --> 00:16:04,938
+After more changes, the bot gets all
+twenty-five old test questions right. What
+
+246
+00:16:04,938 --> 00:16:07,080
+should you do before announcing it?
+
+247
+00:16:07,530 --> 00:16:10,325
+Pause the video, and think about it for a
+moment.
+
+248
+00:16:10,775 --> 00:16:13,975
+Write a new set of fresh questions, and
+test on those.
+
+249
+00:16:14,425 --> 00:16:18,896
+The old questions have been used to tune
+the bot, so a perfect score on them
+
+250
+00:16:18,896 --> 00:16:20,014
+doesn't prove much.
+
+251
+00:16:21,164 --> 00:16:25,972
+Now let's put everything together into one
+complete program: your homework help
+
+252
+00:16:25,972 --> 00:16:27,799
+chatbot, from start to finish.
+
+253
+00:16:28,249 --> 00:16:33,262
+It loads the notes, builds the search, and
+then chats with you until you say goodbye.
+
+254
+00:16:34,412 --> 00:16:36,055
+The program has four parts.
+
+255
+00:16:36,505 --> 00:16:38,041
+Part one loads the notes.
+
+256
+00:16:38,491 --> 00:16:43,632
+Part two sets the skip words, joins the
+text, and builds the TF-IDF search.
+
+257
+00:16:44,082 --> 00:16:47,197
+Part three is the reply function, with its
+threshold.
+
+258
+00:16:47,647 --> 00:16:51,977
+And part four is the chat loop, which
+keeps answering until you type bye.
+
+259
+00:16:53,127 --> 00:16:58,557
+Parts one to three. We load the notes, set
+the skip words, join the question, answer
+
+260
+00:16:58,557 --> 00:17:01,725
+and extra columns, and fit the TF-IDF
+vectorizer.
+
+261
+00:17:02,175 --> 00:17:06,996
+Then come the scores function and the
+reply function. Together they're the whole
+
+262
+00:17:06,996 --> 00:17:09,407
+brain of the bot, in under twenty lines.
+
+263
+00:17:10,557 --> 00:17:15,497
+Part four. The bot greets you, and then
+keeps asking for questions until you type
+
+264
+00:17:15,497 --> 00:17:15,741
+bye.
+
+265
+00:17:16,191 --> 00:17:21,124
+Let's ask: what eats what in a food chain?
+The bot replies that a food chain shows
+
+266
+00:17:21,124 --> 00:17:25,215
+who eats whom, starting with a plant and
+ending with a top predator.
+
+267
+00:17:25,665 --> 00:17:30,507
+Now: how do I add a half and a third? It
+finds the fractions note: give them a
+
+268
+00:17:30,507 --> 00:17:33,238
+common denominator, then add the
+numerators.
+
+269
+00:17:33,688 --> 00:17:38,568
+And bye ends the chat. That's a complete
+homework help chatbot, which answers only
+
+270
+00:17:38,568 --> 00:17:41,603
+from checked notes, and says so when it
+can't help.
+
+271
+00:17:42,753 --> 00:17:45,227
+Let's collect the whole unit in one table.
+
+272
+00:17:45,677 --> 00:17:50,172
+The data: thirty-six notes, each with a
+question, an answer, and some extra
+
+273
+00:17:50,172 --> 00:17:50,712
+keywords.
+
+274
+00:17:51,162 --> 00:17:56,626
+The model: TF-IDF with skip words, and
+cosine similarity to find the closest
+
+275
+00:17:56,626 --> 00:17:56,986
+note.
+
+276
+00:17:57,436 --> 00:18:02,577
+The test: twenty-one of twenty-five tuned
+questions, and nine of ten fresh ones, up
+
+277
+00:18:02,577 --> 00:18:03,196
+from five.
+
+278
+00:18:03,646 --> 00:18:08,495
+And use: a chat loop that answers from the
+notes, and says when it has no notes on
+
+279
+00:18:08,495 --> 00:18:09,086
+something.
+
+280
+00:18:10,236 --> 00:18:14,922
+That's Unit 6 of AI Projects for
+Beginners. You've built a homework help
+
+281
+00:18:14,922 --> 00:18:19,153
+chatbot that answers from real notes, and
+you tested it honestly.
+
+282
+00:18:19,603 --> 00:18:22,483
+If this helped, subscribe to Sigma AI
+Academy.
+
+283
+00:18:22,933 --> 00:18:27,660
+Next time, you'll build a neural network
+that sorts drawings of shapes, and you'll
+
+284
+00:18:27,660 --> 00:18:28,524
+watch it learn.
+
