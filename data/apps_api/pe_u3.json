@@ -1,0 +1,91 @@
+{
+ "__vars__": {
+  "plan": "1. When the power goes out in the toy shop, little robot Bolt panics because his glowing eyes flicker off and he can't see a thing.\n2. A firefly named Pip finds Bolt trembling and leads him around the shop, showing him that the dark is full of gentle sounds and twinkling friends.\n3. Bolt discovers he can turn his chest light on by himself, and now he helps other scared toys feel brave whenever night falls."
+ },
+ "One example, exact pattern": [
+  "I rise every morning but never get out of",
+  "bed. What am I?",
+  "I fall without a sound, dress the world in",
+  "white, and melt away when the sun comes out.",
+  "What am I?"
+ ],
+ "Describing the pattern": [
+  "***Wide Awake at 3 A.M.*** by Ann Somnia"
+ ],
+ "Showing one example": [
+  "Book: **Why Am I So Tired? by Eileen Dover**",
+  "",
+  "A few more options:",
+  "- **The Long Nap by Ima Sleepyhead**",
+  "- **Can't Sleep at Night by Constance Tossin**",
+  "- **Forty Winks by Dee Zee**",
+  "- **Sweet Dreams by Mattie Ress**"
+ ],
+ "No examples": [
+  "**URGENT**",
+  "**FYI.** It's informational only, with n",
+  "**NORMAL**",
+  "**URGENT**"
+ ],
+ "Three examples": [
+  "URGENT",
+  "FYI",
+  "NORMAL",
+  "URGENT"
+ ],
+ "Steps you can check": [
+  "1. Bus cost per student: $240 ÷ 30 = **$8**.",
+  "2. Students who pay for lunch: 30 − 4 =",
+  "**26**.",
+  "3. Lunch total: 26 × $6 = **$156**.",
+  "4. Class total: $240 (bus) + $156 (lunch) =",
+  "**$396**.",
+  "5. Each lunch-paying student pays: $8 (bus)",
+  "+ $6 (lunch) = **$14**.",
+  "6. Each free-lunch student pays only the bus",
+  "share: **$8**.",
+  "7. Check: 26 × $14 + 4 × $8 = $364 + $32 =",
+  "$396. ✓",
+  "",
+  "Answer: The class pays $396 in total, and",
+  "each lunch-paying student pays $14."
+ ],
+ "Questions first": [
+  "1. How old is she turning, and what is she",
+  "really into right now (characters, hobbies,",
+  "colors, etc.)?",
+  "2. Roughly how many guests, and what's your",
+  "budget?",
+  "3. Where are you thinking of holding it",
+  "(home, park, venue), and what time of year",
+  "is it?"
+ ],
+ "Step 1: the plan": [
+  "1. When the power goes out in the toy shop,",
+  "little robot Bolt panics because his glowing",
+  "eyes flicker off and he can't see a thing.",
+  "2. A firefly named Pip finds Bolt trembling",
+  "and leads him around the shop, showing him",
+  "that the dark is full of gentle sounds and",
+  "twinkling friends.",
+  "3. Bolt discovers he can turn his chest",
+  "light on by himself, and now he helps other",
+  "scared toys feel brave whenever night falls."
+ ],
+ "Step 2: part 1": [
+  "One stormy night, all the lights in the toy",
+  "shop went out with a big *click*. Little",
+  "robot Bolt felt his glowing blue eyes",
+  "flicker, flicker, and then go dark. \"Help! I",
+  "can't see a thing!\" he beeped, shaking so",
+  "hard his wheels rattled."
+ ],
+ "The copier: the results": [
+  "Heads up! Library's closing at 3pm today.",
+  "  facts kept: NO",
+  "Two more slides by Monday. Almost done!",
+  "  facts kept: YES",
+  "Sara's up first. Over to her!",
+  "  facts kept: YES"
+ ]
+}

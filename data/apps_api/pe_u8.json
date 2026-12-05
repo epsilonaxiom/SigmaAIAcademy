@@ -1,0 +1,54 @@
+{
+ "__vars__": {},
+ "Fail, fix, pass": [
+  "explain FAIL",
+  "quiz FAIL",
+  "summary FAIL",
+  "v1: 0 of 3",
+  "explain PASS",
+  "quiz PASS",
+  "summary PASS",
+  "v2: 3 of 3"
+ ],
+ "First try": [
+  "396 words",
+  "headings: True",
+  "# Photosynthesis: How Plants Make Their Own",
+  "Food 🌱☀️",
+  "",
+  "## The Big Idea",
+  "Animals like us have to **eat** food to get",
+  "energy. Plants can't go to the store"
+ ],
+ "Version 1": [
+  "explain FAIL",
+  "quiz FAIL",
+  "summary FAIL",
+  "0 of 3 passed"
+ ],
+ "Version 2: the tests": [
+  "explain PASS",
+  "quiz PASS",
+  "summary PASS",
+  "3 of 3 passed"
+ ],
+ "Three rounds": [
+  "explain PASS",
+  "quiz PASS",
+  "summary PASS",
+  "explain PASS",
+  "quiz PASS",
+  "summary PASS",
+  "explain PASS",
+  "quiz PASS",
+  "summary PASS",
+  "9 of 9 passed"
+ ],
+ "Using the helper": [
+  "- Plants make their own food in their",
+  "leaves.",
+  "- They use sunlight, water and carbon",
+  "dioxide, and give out oxygen.",
+  "- Chlorophyll is what makes leaves green."
+ ]
+}

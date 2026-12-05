@@ -29,7 +29,7 @@ V5 = ("You are a science teacher. Write a speech for a school assembly, for stud
       "End with one simple action students can take today.")
 
 # ---------------- Hook
-api("Four words vs five parts", ["@@hook 1", "@@hook 2", "@@hook 3",
+api("Four words vs five parts", ["Here's a four word prompt: write about recycling. The reply is three hundred twenty nine words long: an essay, about recycling in general.", "Now the same job, with all five parts of a good prompt: a role, an audience, the real problem at this school, a length, and a clear ending. Here's the reply. Our recycling bins keep filling up with leftover food. That food soaks into the paper and ruins it.", "One soggy sandwich can spoil a whole bin of good paper. And it ends with one thing to do today. Short, specific, and ready to read out at an assembly.",
  "In this video, you'll learn the five parts that made the difference, and a checklist you can use on any prompt, in any A I tool."],
  [AB, 'a = ask("Write about recycling.")', 'print(len(a.split()), "words")', "# full: the same task, with all 5 parts", "show(ask(full))"], [],
  [{"hl": [1, 2], "out": 1}, {"hl": [3, 4], "out": 99}, {"hl": [3, 4], "out": 99}, {}], ch="Four words vs five parts", pre=BASE + [f"full = {V5!r}"])
@@ -67,19 +67,27 @@ add("compare", ["Here are three vague tasks, and a clear version of each.",
  ch="Vague to clear", head="Vague tasks, clear tasks",
  left=("Vague", ["Help me with my essay", "Write about volcanoes", "Do something with this data"]),
  right=("Clear", ["Suggest 3 stronger openings", "Explain an eruption in 4 steps", "Find the best sales month"]), at=[1, 2, 3])
+add("table", ["Here are some strong action words, and what each one asks for.",
+ "Explain asks for how or why something works. Summarize asks for the main points, shorter than the original.",
+ "Compare asks for similarities and differences, often best as a table. List asks for separate items, usually with a number.",
+ "Rewrite keeps the meaning, and changes the style or the level. Check asks the model to look for mistakes, and to say what they are.",
+ "And plan asks for steps in order, with times or dates. Pick the word that matches the job, and the reply starts in the right direction."],
+ ch="Action words", head="Strong action words", cols=["Word", "Asks for"], widths=[3.2, 9.0],
+ rows=[["Explain", "How or why something works"], ["Summarize", "The main points, shorter"], ["Compare", "Similarities and differences"], ["List", "Separate items, with a number"],
+       ["Rewrite", "Same meaning, new style or level"], ["Check", "Mistakes, named one by one"], ["Plan", "Steps in order, with times"]], at=[1, 1, 2, 2, 3, 3, 4])
 worked(1, "a vague task, a clear task", "Ask about a poem with 'help me with\nthis poem', then with one clear job:\nexplain one line's meaning.", "one clear main job",
  ["Let's work through an example. A student is reading a short poem, and is stuck on one line.",
   "First, we'll use a vague task. Then a clear one."])
 POEM = ['poem = ("The lighthouse keeps its single "', '  "eye\\non ships it never gets to meet;"', '  "\\nit lights the way and stays "', '  "behind,\\na guard with stone instead "', '  "of feet.")']
-api("Help me with this poem", ["@@t1 1", "@@t1 2"],
+api("Help me with this poem", ["Here's the poem: four lines about a lighthouse that keeps watch over ships, but never gets to meet them. And the vague prompt: help me with this poem.", "The reply is two hundred thirty three words, and it starts: this is a strong start. Here's what's working. The model thought we had written the poem, and wanted feedback. That's a fair guess, but it's the wrong job."],
  [AB] + POEM + ['a = ask("Help me with this poem.\\n" + poem)', 'print(len(a.split()), "words")', "show(a.split(\"\\n\")[0])"], [],
  [{"hl": [1, 2, 3, 4, 5]}, {"hl": [6, 7, 8], "out": 99}], ch="Help me with this poem")
-api("One clear job", ["@@t2 1", "@@t2 2", "@@t2 3"],
+api("One clear job", ["Now one clear job: explain what the last line of this poem means, in two sentences.", "Here's the reply. The last line casts the lighthouse as a guard, whose feet are its stone foundation. So it can watch over and protect ships, but never move or follow them.", "And then the meaning: the steadiness that makes it a reliable guide also keeps it rooted, and alone. Exactly the line we were stuck on, and nothing else."],
  ["# ask(), show() and poem as before", 'show(ask("Explain what the last line of "', '    "this poem means, in 2 sentences.\\n"', '    + poem))'], [],
  [{"hl": [1, 2, 3]}, {"hl": [1, 2, 3], "out": 99}, {"hl": [1, 2, 3], "out": 99}], ch="One clear job", pre=BASE + POEM)
-add("table", ["Step by step.", "@@t1tab 1", "@@t1tab 2", "@@t1tab 3"],
+add("table", ["Step by step.", "The vague prompt got two hundred thirty three words. The clear one got two sentences.", "The vague prompt answered a question we didn't ask: feedback on our writing.", "The clear prompt answered the real question. A strong action word, explain, and one target, the last line, made the difference."],
  ch="Step by step", head="Step by step: vague vs clear task", cols=["", "Help me with", "Explain the last line"], widths=[3.0, 4.6, 4.6],
- rows=[["Length", "@@", "@@"], ["Answered the real question?", "@@", "@@"]])
+ rows=[["Length", "233 words", "2 sentences"], ["Answered the real question?", "No: gave feedback", "Yes"]])
 tips(["Result: a clear verb gets a focused reply", "Tip: name the one thing you're stuck on", "Tip: split big jobs into several prompts"],
  ["The result: a clear action word, and one main job, gets a focused reply.",
   "A tip. Name the exact thing you're stuck on: this line, this step, this paragraph.",
@@ -102,15 +110,21 @@ add("bullets", ["A role tells the model what kind of expert to be: a science tea
  "Of the two, the audience usually matters more. Explain it to a ten year old changes the words, the examples and the length, all at once."],
  ch="Role and audience", head="Role and audience",
  items=["Role: what kind of expert to be", "A role brings a style and a focus", "Audience: who reads, what they know", "The audience often matters most"])
+add("bullets", ["Which roles actually help? The ones that bring a clear way of working.",
+ "A strict exam marker checks every step, and doesn't give easy marks. A friendly coach encourages, and suggests one next step at a time.",
+ "A careful editor looks for unclear sentences, and leaves your ideas alone. A science teacher explains with examples, and checks understanding.",
+ "Fancy titles add little. You are a world class genius doesn't tell the model how to work. A role with a job description does."],
+ ch="Roles that help", head="Roles that help",
+ items=["A role brings a way of working", "Exam marker, coach, editor, teacher", "Each one checks for different things", "Skip fancy titles; describe the job"])
 worked(2, "one question, two audiences", "Explain what a vaccine does for a\n7-year-old, then for a medical student.\nSame question, two audiences.", "the audience changes everything",
  ["Let's work through an example. We'll ask what a vaccine does.",
   "Once for a seven year old, and once for a medical student. Both in two sentences."])
-api("Two audiences", ["@@aud 1", "@@aud 2", "@@aud 3", "@@aud 4"],
- [AB, 'q = ("Explain what a vaccine does, "', '     "in 2 sentences, ")', 'for who in ["for a 7-year-old.",', '            "for a medical student."]:', "    show(ask(q + who))", '    print()'], [],
- [{"hl": [1, 2]}, {"hl": [3, 4, 5], "out": 99}, {"hl": [3, 4, 5], "out": 99}, {"hl": [3, 4, 5], "out": 99}], ch="Two audiences")
-add("table", ["Step by step.", "@@audtab 1", "@@audtab 2", "@@audtab 3"],
+api("Two audiences", ["The question, q, is: explain what a vaccine does, in two sentences. Then we add an audience: for a seven year old, and for a medical student.", "We print the number of words, and the start of each reply. For the seven year old: fifty words. A vaccine is like a practice drill for your body. It shows your body's germ fighters a harmless picture of a germ.", "For the medical student: sixty words. A vaccine presents antigens from a pathogen, live attenuated, inactivated, subunit, toxoid, viral vector or m R N A.", "Almost the same length, and the same two sentences. But a completely different vocabulary, and a completely different picture."],
+ [AB, 'q = ("Explain what a vaccine does, "', '     "in 2 sentences, ")', 'for who in ["for a 7-year-old.",', '            "for a medical student."]:', "    a = ask(q + who)", '    print(len(a.split()), "words:")', "    show(a[:130])"], [],
+ [{"hl": [1, 2]}, {"hl": [3, 4, 5, 6, 7], "out": 99}, {"hl": [3, 4, 5, 6, 7], "out": 99}, {"hl": [3, 4, 5, 6, 7], "out": 99}], ch="Two audiences")
+add("table", ["Step by step.", "For the seven year old, the key words were practice drill and germ fighters.", "For the medical student: antigens, pathogens and vaccine types.", "One picture is a game, and the other is the immune system itself. The audience changed everything except the facts."],
  ch="Step by step", head="Step by step: two audiences", cols=["", "7-year-old", "Medical student"], widths=[3.0, 4.6, 4.6],
- rows=[["Key words", "@@", "@@"], ["Picture used", "@@", "@@"]])
+ rows=[["Key words", "Drill, germ-fighters", "Antigens, pathogens"], ["Picture used", "A practice drill", "The immune system"]])
 tips(["Result: the audience sets the level", "Tip: give an age or a level", "Tip: add a role for a point of view"],
  ["The result: the audience set the words, the level and the picture, all from one short phrase.",
   "A tip. Give a concrete age or level, like, a fourteen year old, or, someone who has never coded. That works better than, simple.",
@@ -133,19 +147,25 @@ add("bullets", ["Context is the background: the facts about your situation that 
  "A good test: imagine giving the prompt to a smart stranger. What would they need to ask you before they could do a great job? Put those answers in."],
  ch="What is context?", head="What is context?",
  items=["Facts about your situation", "Numbers, dates, needs, limits", "Missing context means generic answers", "The smart stranger test"])
+add("bullets", ["Where should context go in a prompt? A simple order works well.",
+ "First, the background: who you are, and the situation. Then the facts: the numbers, the dates, and the materials, like your notes.",
+ "Then the task itself, with the format and the limits.",
+ "When you paste a long document, put it first, and put your question at the end. The model reads everything, but a request at the end is clear and easy to follow."],
+ ch="Where context goes", head="Where context goes",
+ items=["Background first: who and where", "Then the facts and materials", "Then the task, format and limits", "Long documents first, question last"])
 worked(3, "planning with and without context", "Ask for a weekend study plan, then\nadd the facts: the test, the date,\nthe weak topic and the time free.", "the smart stranger test",
  ["Let's work through an example. A student wants a study plan for the weekend.",
   "We'll ask with no context first, and then with the facts a smart stranger would need."])
 CTX = ['p = ("Make me a study plan for this "', '     "weekend. My biology test is on "', '     "Monday. I am fine on cells but weak "', '     "on genetics. I can study 2 hours on "', '     "Saturday and 1 hour on Sunday. "', '     "Plain text, at most 6 lines.")']
-api("No context", ["@@c0 1", "@@c0 2"],
+api("No context", ["First, with no context: make me a study plan for this weekend.", "The reply is three hundred forty two words, and starts with a big heading: weekend study plan. A general plan for any student, any subject."],
  [AB, 'a = ask("Make me a study plan for this "', '        "weekend.")', 'print(len(a.split()), "words")', "show(a.split(\"\\n\")[0])"], [],
  [{"hl": [1, 2]}, {"hl": [3, 4], "out": 99}], ch="No context")
-api("With context", ["@@c1 1", "@@c1 2", "@@c1 3"],
+api("With context", ["Now with the facts a smart stranger would need. The biology test is on Monday. I'm fine on cells, but weak on genetics. I can study two hours on Saturday, and one hour on Sunday. Plain text, at most six lines.", "Here's the plan. Saturday starts with the genetics basics, then Punnett squares, then a one page summary from memory.", "Sunday has mixed genetics practice, a quick cells refresher, and a final read of the summary sheet. The times add up to exactly two hours, and one hour."],
  [AB] + CTX + ["show(ask(p))"], [],
  [{"hl": [1, 2, 3, 4, 5, 6]}, {"hl": [7], "out": 99}, {"hl": [7], "out": 99}], ch="With context", maxh=6.2)
-add("table", ["Step by step.", "@@ctab 1", "@@ctab 2", "@@ctab 3"],
+add("table", ["Step by step.", "Without context, the plan was about studying in general. With context, it was about genetics, with a short cells refresher.", "Without context, it couldn't know our time. With context, it fit two hours and one hour exactly.", "And only one of them is a plan you could follow this weekend."],
  ch="Step by step", head="Step by step: the effect of context", cols=["", "No context", "With context"], widths=[3.0, 4.6, 4.6],
- rows=[["Subject", "@@", "@@"], ["Fits the time?", "@@", "@@"], ["Usable today?", "@@", "@@"]])
+ rows=[["Subject", "Any", "Genetics, then cells"], ["Fits the time?", "Unknown", "2 h + 1 h"], ["Usable today?", "Not really", "Yes"]])
 tips(["Result: context turns generic into personal", "Tip: numbers, dates and needs", "Tip: the smart stranger test"],
  ["The result: context turned a generic plan into one that fits this student, this test, and this weekend.",
   "A tip. The most useful context is usually concrete: numbers, dates, names of topics, and special needs.",
@@ -175,16 +195,22 @@ add("table", ["Here are some formats that work well, and when to use them.",
  "And one line, for a single fact, a title, or a label."],
  ch="Useful formats", head="Useful formats", cols=["Format", "Best for"], widths=[4.4, 7.8],
  rows=[["Numbered list", "Steps to follow in order"], ["Table", "Comparing things on the same points"], ["Q and A pairs", "Flashcards and revision"], ["One line", "A fact, a title or a label"]])
+add("bullets", ["One more thing about format: chat tools and plain text are different places.",
+ "A chat tool turns symbols like hash signs and stars into headings and bold text. That looks good on screen.",
+ "But paste that reply into a message, a form, or a program, and the symbols come with it.",
+ "So if the text is going anywhere other than the chat window, ask for plain text, and say where it's going."],
+ ch="Plain text", head="Formatting vs plain text",
+ items=["Chat tools show headings and bold", "The symbols come with a paste", "Elsewhere? Ask for plain text", "Say where it's going"])
 worked(4, "notes into flashcards", "Turn a short text about the water\ncycle into exactly 3 flashcards, in\na fixed Q: / A: format.", "a format you can use straight away",
  ["Let's work through an example. We have a short text about the water cycle.",
   "We'll ask for exactly three flashcards, each as a question line and an answer line."])
 WATER = ['notes = ("Water evaporates from oceans when "', '  "the sun heats it. The vapour cools and "', '  "condenses into clouds. Water falls as "', '  "rain or snow, and flows back to the sea.")']
-api("Three flashcards", ["@@fc 1", "@@fc 2", "@@fc 3", "@@fc 4"],
+api("Three flashcards", ["Here are the notes about the water cycle: water evaporates, condenses into clouds, falls as rain or snow, and flows back to the sea.", "The prompt asks for exactly three flashcards. Each one is two lines: Q colon, and A colon, with a blank line between cards, and no other text.", "Here are the cards. What causes water to evaporate from the oceans? Heat from the sun. How do clouds form? Water vapour cools and condenses into clouds.", "And what happens to water after it falls as rain or snow? It flows back to the sea. Three cards, in our format, with nothing else."],
  [AB] + WATER + ['show(ask("Turn these notes into exactly 3 "', '    "flashcards. Format each as two lines: "', '    "Q: ... and A: ..., with a blank line "', '    "between cards. No other text.\\n\\n"', "    + notes))"], [],
  [{"hl": [1, 2, 3, 4]}, {"hl": [5, 6, 7, 8, 9]}, {"hl": [5, 6, 7, 8, 9], "out": 99}, {"hl": [5, 6, 7, 8, 9], "out": 99}], ch="Three flashcards", maxh=6.2)
-add("table", ["Step by step.", "@@fctab 1", "@@fctab 2", "@@fctab 3"],
+add("table", ["Step by step.", "Exactly three cards: yes.", "Every card has a Q line and an A line: yes.", "And no extra text before or after: yes. It's ready to paste into a flashcard app."],
  ch="Step by step", head="Step by step: did it follow the format?", cols=["Check", "Result"], widths=[7.0, 5.2],
- rows=[["Exactly 3 cards?", "@@"], ["Q: and A: lines?", "@@"], ["No extra text?", "@@"]])
+ rows=[["Exactly 3 cards?", "Yes"], ["Q: and A: lines?", "Yes"], ["No extra text?", "Yes"]])
 tips(["Result: a shape you can paste and use", "Tip: show the exact layout you want", "Tip: numbers beat 'short'"],
  ["The result: a precise format gave us cards we could paste straight into a flashcard app.",
   "A tip. Show the exact layout you want, like Q colon and A colon, rather than describing it.",
@@ -207,20 +233,27 @@ add("bullets", ["Limits are rules about what the answer must, or must not, conta
  "And keep limits few and important. Ten small rules compete with each other, and with the task."],
  ch="Setting limits", head="Setting limits",
  items=["Rules for what's in and what's out", "Say what to do, not only what not to do", "A target beats a ban", "Few, important limits"])
+add("table", ["Here are some common don'ts, turned into dos.",
+ "Don't be long, becomes: at most three sentences.",
+ "Don't use jargon, becomes: use words a twelve year old knows.",
+ "Don't make things up, becomes: use only the facts in my notes, and say, not in my notes, if something is missing.",
+ "And don't give the answer, becomes: give one hint, as a question. Each do gives the model a clear target to aim at."],
+ ch="Don'ts into dos", head="Don'ts into dos", cols=["Instead of", "Say"], widths=[4.6, 7.6],
+ rows=[["Don't be long", "At most 3 sentences"], ["Don't use jargon", "Words a 12-year-old knows"], ["Don't make things up", "Only facts from my notes"], ["Don't give the answer", "One hint, as a question"]])
 worked(5, "a hint, not the answer", "A tutor must help with 3x + 5 = 20\nwithout solving it. Try 'don't give\nthe answer', then a positive version.", "positive limits",
  ["Let's work through an example. A tutor must help with the equation three x plus five equals twenty, without solving it for the student.",
   "First, a negative limit: don't give the answer. Then a positive one: give exactly one hint, as a question."])
-api("A negative limit", ["@@neg 1", "@@neg 2", "@@neg 3"],
- [AB, 'show(ask("Help me solve 3x + 5 = 20. "', '          "Don\'t give me the answer."))'], [],
- [{"hl": [1, 2]}, {"hl": [1, 2], "out": 99}, {"hl": [1, 2], "out": 99}], ch="A negative limit")
-api("A positive limit", ["@@pos 1", "@@pos 2", "@@pos 3"],
+api("A negative limit", ["First, the negative limit: help me solve three x plus five equals twenty. Don't give me the answer.", "The reply is one hundred forty five words. It starts: let's work through it step by step. It never states the answer.", "But it lays out every step, with headings and bullet points: undo the plus five, then undo the times three, then check. The student only has to do the arithmetic. Most of the thinking was done for them."],
+ [AB, 'a = ask("Help me solve 3x + 5 = 20. "', '        "Don\'t give me the answer.")', 'print(len(a.split()), "words")', "show(a.split(\"\\n\")[0])"], [],
+ [{"hl": [1, 2]}, {"hl": [3, 4], "out": 99}, {"hl": [3, 4], "out": 99}], ch="A negative limit")
+api("A positive limit", ["Now the positive limit: I'm solving three x plus five equals twenty. Give me exactly one hint, as a question, that helps me take the first step.", "Here's the reply: what could you do to both sides of the equation, to get the term with x by itself?", "One question. The student still has to think: subtract five from both sides. That's what a good tutor does."],
  [AB, 'show(ask("I am solving 3x + 5 = 20. "', '    "Give me exactly one hint, as a "', '    "question, that helps me take the "', '    "first step."))'], [],
  [{"hl": [1, 2, 3, 4]}, {"hl": [1, 2, 3, 4], "out": 99}, {"hl": [1, 2, 3, 4], "out": 99}], ch="A positive limit")
-add("table", ["Step by step.", "@@limtab 1", "@@limtab 2", "@@limtab 3"],
+add("table", ["Step by step.", "The negative limit got one hundred forty five words. The positive one got one sentence.", "With only a ban, the model worked out the whole method, and left just the arithmetic.", "With a target, one hint as a question, the student still does the thinking."],
  ch="Step by step", head="Step by step: negative vs positive", cols=["", "Don't give the answer", "One hint, as a question"], widths=[3.0, 4.6, 4.6],
- rows=[["Length", "@@", "@@"], ["Student still thinks?", "@@", "@@"]])
+ rows=[["Length", "145 words", "1 question"], ["Student still thinks?", "Only arithmetic", "Yes"]])
 tips(["Result: a target beats a ban", "Tip: turn every 'don't' into a 'do'", "Tip: keep only limits that matter"],
- ["@@lim result",
+ ["The result: the ban stopped the answer, but not the over-helping. The target gave exactly the help we wanted.",
   "A tip. Turn every don't into a do. Instead of, don't be long, say, two sentences.",
   "Another tip. Keep only the limits that really matter, and give the reason for each one, as you'll see again later in the course."])
 mistakes(["Only bans, no target", "Too many small rules", "Limits that fight the task"],
@@ -253,18 +286,31 @@ code("The ladder: the code", ["Here is the code. The ladder list holds six promp
  [AB, "ladder = [", ' "Write about recycling.",', ' "Write a speech asking students to "', ' "recycle more.",', " # ...three more steps...", " V5]  # all five parts",
   "for i, p in enumerate(ladder):", "    a = ask(p)", '    first = a.strip().split("\\n")[0]', '    print(i, len(a.split()), "words")', "    show(first[:130])"], [],
  [{"hl": [1, 2, 3, 4, 5, 6]}, {"hl": [3, 4, 5, 6]}, {"hl": [7, 8, 9, 10, 11]}], ch="The ladder: the code", run=False, maxh=6.2)
-api("The ladder: the results", ["@@lad 1", "@@lad 2", "@@lad 3", "@@lad 4", "@@lad 5"],
+api("The ladder: the results", ["Here are the results. Step zero, write about recycling: three hundred sixty two words, starting with a big heading. An article, not a speech.", "Step one adds a clear task, a speech asking students to recycle more: four hundred sixty three words. Better aimed, but even longer.", "Steps two and three add the role and audience, and then the context. The replies are still over four hundred words, with headings. Look at step three's title, though: the banana peel problem. The context about food waste is now the center of the speech.", "Step four adds the format and length: four short sentences, read aloud in twenty seconds, plain text. Now it's seventy two words, and starts: our recycling bins can turn old paper into new paper, but only if we keep them clean.", "And step five adds the limit, end with one simple action. Fifty one words: good morning, everyone. Our recycling bins keep filling up with food scraps."],
  ["# ask(), show() and ladder as before", "for i, p in enumerate(ladder):", "    a = ask(p)", '    first = a.strip().split("\\n")[0]', '    print(i, len(a.split()), "words")', "    show(first[:130])"], [],
- [{"hl": [1, 2, 3, 4, 5], "out": 99}] * 5, ch="The ladder: the results", pre=BASE + [f"ladder = {LADDER!r}"], maxh=6.4)
-add("table", ["Let's read the ladder together.", "@@ladtab 1", "@@ladtab 2", "@@ladtab 3"],
+ [{"hl": [1, 2, 3, 4, 5], "out": n} for n in (2, 5, 10, 14, 18)], ch="The ladder: the results", pre=BASE + [f"ladder = {LADDER!r}"], maxh=6.4)
+add("table", ["Let's read the ladder together.", "The first steps didn't make the reply shorter. The clear task, the role and the audience actually made it longer, because the model had more to say.", "The context changed what the speech was about: from recycling in general, to food in our bins.", "And the format and length turned it into something you could actually read at an assembly. Each part did a different job. That's why a strong prompt needs all five."],
  ch="Reading the ladder", head="Reading the ladder", cols=["Step", "Added", "Words"], widths=[1.6, 6.6, 4.0],
- rows=[["0", "Nothing", "@@"], ["1", "A clear task", "@@"], ["2", "Role and audience", "@@"], ["3", "Context", "@@"], ["4", "Format and length", "@@"], ["5", "A limit: end with an action", "@@"]])
+ rows=[["0", "Nothing", "362"], ["1", "A clear task", "463"], ["2", "Role and audience", "425"], ["3", "Context", "454"], ["4", "Format and length", "72"], ["5", "A limit: end with an action", "51"]], at=[1, 1, 1, 2, 3, 3])
+add("bullets", ["What does the ladder teach us?",
+ "First, adding parts doesn't always make a reply shorter or better on its own. The clear task and the audience made the speech longer, because the model had more ideas about what to say.",
+ "Second, each part has its own job. The context changed what the speech was about. The format and length changed its size and its shape. The limit changed how it ends.",
+ "And third, you can't judge a prompt from its first step. Keep adding the missing parts, and look at the real reply each time."],
+ ch="What the ladder teaches", head="What the ladder teaches",
+ items=["More parts can mean a longer reply", "Each part does its own job", "Context: what; format: shape", "Keep going until it fits"])
 add("bullets", ["How could you take this further?",
  "Climb your own ladder with a real task from this week: homework, a message, or a plan.",
  "Add the parts in a different order, and see which one makes the biggest jump for your task.",
  "And keep the final prompt. A good prompt is worth saving and reusing. In the next unit, you'll add examples and step by step thinking."],
  ch="Going further", head="Going further",
  items=["Climb a ladder with your own task", "Try a different order", "Save prompts that work", "Next unit: examples and steps"])
+add("big", ["Here's a template you can copy for almost any prompt.",
+ "You are a role. Write a task, for an audience.",
+ "Here is the context.",
+ "Make it a format, of a length. And the limit, said as what to do.",
+ "Fill in each blank, delete the ones you don't need, and you have a strong prompt in under a minute."],
+ ch="A prompt template", head="A prompt template",
+ text="You are [ROLE]. [TASK] for [AUDIENCE].\nContext: [FACTS IT CAN'T GUESS].\nFormat: [SHAPE], [LENGTH].\nLimit: [WHAT TO DO].", sub="fill in the blanks, delete what you don't need", sc=0.8)
 add("table", ["Before we sum up, here is a checklist you can use before you press send.",
  "Does the task start with a clear action word, and have one main job?",
  "Does the model know who it is, and who the answer is for?",

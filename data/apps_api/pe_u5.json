@@ -1,0 +1,133 @@
+{
+ "__vars__": {
+  "hist": [
+   {
+    "role": "user",
+    "content": "Write a fun invitation to my 11th birthday party. Include: Saturday 14 June, 3pm, 12 Oak Road, reply by 7 June. Under 50 words."
+   },
+   {
+    "role": "assistant",
+    "content": "🎉 **Calling All Party Legends!** 🎉\n\nI'm turning 11, and you're invited to celebrate!\n\n📅 Saturday 14 June\n⏰ 3pm\n📍 12 Oak Road\n\nExpect games, cake and loads of fun!\n\nPlease reply by 7 June so I can save you a slice! 🍰\n\nLove, [Your Name]"
+   },
+   {
+    "role": "user",
+    "content": "Check your invitation against each rule. List each rule with OK or MISSING, nothing else."
+   },
+   {
+    "role": "assistant",
+    "content": "- Fun invitation: OK\n- 11th birthday party: OK\n- Saturday 14 June: OK\n- 3pm: OK\n- 12 Oak Road: OK\n- Reply by 7 June: OK\n- Under 50 words: OK"
+   }
+  ]
+ },
+ "The second draft": [
+  "first draft: 3",
+  "second draft: 8"
+ ],
+ "Three follow-ups": [
+  "340 words",
+  "A black hole is a place in space where",
+  "gravity pulls so hard that nothing can",
+  "escape, not even light, which is why it",
+  "looks totally black. Most black holes form",
+  "when a giant star runs out of fuel and gets",
+  "squished into a tiny space, kind of like",
+  "crushing a mountain down to the size of a",
+  "marble. It's like when you throw a ball up",
+  "and gravity pulls it back down, except a",
+  "black hole's gravity is so strong that even",
+  "light gets pulled back."
+ ],
+ "Is this good?": [
+  "It's a solid start. Your main idea is clear:",
+  "plastic harms the ocean, so we should use",
+  "less. Here's what works and what could be",
+  "better.",
+  "",
+  "**What's good:**",
+  "- The message is easy to understand.",
+  "- The order makes sense: pro"
+ ],
+ "Feedback with criteria": [
+  "**1. No evidence.** Claims like \"fish eat",
+  "it\" need support. Fix: add a fact or",
+  "example, such as a statistic about ocean",
+  "plastic or a specific animal harmed.",
+  "",
+  "**2. Repetitive wording.** \"Bad\" appears",
+  "three times. Fix: replace it with precise",
+  "words showing *how* plastic causes harm, and",
+  "vary sentence length."
+ ],
+ "Draft and review": [
+  "47 words",
+  "- Fun invitation: OK",
+  "- 11th birthday party: OK",
+  "- Saturday 14 June: OK",
+  "- 3pm: OK",
+  "- 12 Oak Road: OK",
+  "- Reply by 7 June: OK",
+  "- Under 50 words: OK"
+ ],
+ "Improve": [
+  "🎉 **Calling All Party Legends!** 🎉",
+  "",
+  "I'm turning 11, and you're invited to",
+  "celebrate!",
+  "",
+  "📅 Saturday 14 June",
+  "⏰ 3pm",
+  "📍 12 Oak Road",
+  "",
+  "Expect games, cake and loads of fun!",
+  "",
+  "Please reply by 7 June so I can save you a",
+  "slice! 🍰",
+  "",
+  "Love, [Your Name]",
+  "47 words"
+ ],
+ "Push back": [
+  "Earth is slightly bigger. Its diameter is",
+  "about 12,742 km, compared with Venus's",
+  "roughly 12,104 km, making Venus about 95% of",
+  "Earth's size.",
+  "Venus is actually slightly smaller than",
+  "Earth, with a diameter of about 12,104 km",
+  "compared to Earth's 12,742 km, so the two",
+  "are near-twins in size rather than one being",
+  "twice as big."
+ ],
+ "A hand-over summary": [
+  "Fun invitation for my 11th birthday party,",
+  "under 50 words.",
+  "Details: Saturday 14 June, 3pm, 12 Oak Road,",
+  "reply by 7 June.",
+  "Final version opens \"Calling All Party",
+  "Legends!\", promises games and cake, and is",
+  "signed \"Love, [Your Name]\"."
+ ],
+ "The loop: the results": [
+  "draft 1: [3, 3, 3]",
+  "1. **Avoid repetition.** \"Bad\" appears three",
+  "times, and the last sentence restates the",
+  "first. Use more precise words like",
+  "*harmful*, *toxic*, or *damaging*, and cut",
+  "the redundant ending.",
+  "",
+  "2. **Combine short sentences.** The choppy",
+  "sentences can be joined to show cause and",
+  "effect, e.g., *\"Plastic often ends up in the",
+  "ocean, where fish mistake it for food.\"*",
+  "",
+  "3. **Add specific details.** Support your",
+  "point with a fact or example, such as how",
+  "much plastic enters the ocean each year or",
+  "how it harms marine life, to make your",
+  "argument more convincing.",
+  "draft 2: [7, 7, 7]",
+  "Plastic harms marine life. Much of it ends",
+  "up in the ocean, where fish mistake it for",
+  "food. With roughly 11 million metric tons",
+  "entering the sea yearly, we should use less."
+ ]
+}

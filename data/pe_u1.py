@@ -18,7 +18,7 @@ def api(*a, **k):
 AB = "# ask() and show() as before"
 
 # ---------------- Hook
-api("Two prompts, one task", ["@@hook vague", "@@hook specific", "@@hook payoff",
+api("Two prompts, one task", ["Here's the same job, asked two ways. First: explain gravity. The reply is four hundred forty one words long. It's probably accurate, but who is it for, and where would you even start reading?", "Now: explain gravity to a ten year old, in two sentences, using a football. Here's the reply. When you kick a football high into the air, it always comes back down, because the Earth pulls everything toward it, like an invisible magnet.", "Two sentences, at the right level, with the football in them. Same model, same topic. The only thing that changed was the prompt.",
  "In this video, you'll find out what actually happens to your words inside an AI chat tool, and why knowing that makes every prompt you write better."],
  [AB, 'a = ask("Explain gravity.")', 'print(len(a.split()), "words")',
   'show(ask("Explain gravity to a 10-year-old "', '         "in 2 sentences, using a football."))'], [],
@@ -66,12 +66,12 @@ code("The ask function", ["Here is the setup we'll use in every unit. We import 
 worked(1, "a continuation", "Give the model the start of a sentence\nand ask it to continue with one word.\nThen with a longer start.", "the text so far shapes the next piece",
  ["Let's work through an example. We'll give the model the start of a sentence, and ask it for just the next word.",
   "Then we'll give it a longer start, and see how the extra words change what comes next."])
-api("The next word", ["@@cont 1", "@@cont 2", "@@cont 3"],
+api("The next word", ["The rule says: reply with one word only. Then we ask it to continue: I opened the. The model says: door. With nothing else to go on, that's the most likely next word.", "Now a longer start: it was raining, so I opened the. This time, the model says: umbrella.", "The extra words, it was raining, changed what was most likely to come next. That's what happens in every reply. Each new piece depends on all the text before it, and that includes your prompt."],
  [AB, 'rule = "Reply with one word only. "', 'print(ask(rule + "Continue: I opened the"))', 'print(ask(rule + "Continue: It was raining, "', '          "so I opened the"))'], [],
  [{"hl": [1, 2], "out": 1}, {"hl": [3, 4], "out": 2}, {"hl": [3, 4], "out": 2}], ch="The next word")
-add("table", ["Step by step.", "@@cont table 1", "@@cont table 2", "@@cont table 3"],
+add("table", ["Step by step.", "With just, I opened the, the likely next word was door.", "With the reason, it was raining, the next word became umbrella.", "Same model, same rule. The context made the difference."],
  ch="Step by step", head="Step by step: more text, better guesses", cols=["Start of the sentence", "Next word"], widths=[7.6, 4.6],
- rows=[["I opened the", "@@"], ["It was raining, so I opened the", "@@"]])
+ rows=[["I opened the", "door"], ["It was raining, so I opened the", "umbrella"]])
 tips(["Result: context changes the next word", "Tip: put the important facts in the prompt", "Tip: the model can't read your mind"],
  ["The result: the words before decide the words after. More useful context means better guesses.",
   "A tip. Put the important facts in the prompt. The model can only use what it is given, plus what it learned in training.",
@@ -101,19 +101,25 @@ add("table", ["Here are a few rough rules of thumb for English text.",
  "And other languages, and code, often need more tokens for the same meaning. These are rough numbers, and every model family counts a little differently."],
  ch="Rules of thumb", head="Tokens: rules of thumb", cols=["Text", "About"], widths=[7.0, 5.2],
  rows=[["1 token", "4 characters"], ["100 tokens", "75 words"], ["1 page of a book", "500 tokens"], ["Other languages, code", "Often more"]])
+add("bullets", ["Tokens also set the size of a model's context window. That's the most text it can read at once: your prompt, any files you attach, the whole conversation so far, and the reply it writes.",
+ "Modern context windows are very large, often hundreds of thousands of tokens. That's several long books. So for most everyday chats, you won't hit the limit.",
+ "But a bigger prompt isn't always a better prompt. When the important instruction is buried in pages of extra text, it's easier for it to get less attention.",
+ "So a good habit is to give the model what it needs, and to put your main request where it's easy to find, often at the very end, after any long documents."],
+ ch="The context window", head="The context window",
+ items=["The most text a model reads at once", "Often hundreds of thousands of tokens", "Bigger isn't always better", "Long documents first, request last"])
 worked(2, "counting tokens", "Ask the API how many tokens a few\nshort texts use, without generating\nany reply.", "count_tokens",
  ["Let's work through an example. The A P I can count the tokens in a message without writing any reply.",
   "We'll count a few short texts, and compare."])
-api("Counting tokens", ["@@tok 1", "@@tok 2", "@@tok 3", "@@tok 4"],
+api("Counting tokens", ["The tokens function asks the A P I to count the tokens in a message. It returns the number of input tokens, and no reply is written at all.", "Here are the counts. Hi uses eleven tokens. And, hi there, how are you, uses seventeen.", "The long word, antidisestablishmentarianism, uses nineteen. That's one word, split into many pieces.", "And ten digits use twelve. But why would Hi use eleven tokens? Because every message comes with a small fixed overhead, the wrapping that marks who is speaking. Take that away, and Hi is about one token."],
  ["# client and MODEL as before", "def tokens(text):", "    r = client.messages.count_tokens(", "        model=MODEL, messages=[{",
   '            "role": "user", "content": text}])', "    return r.input_tokens", "for t in [\"Hi\", \"Hi there, how are you?\",",
   '          "antidisestablishmentarianism",', '          "1234567890"]:', "    print(tokens(t), t)"], [],
  [{"hl": [1, 2, 3, 4, 5]}, {"hl": [6, 7, 8, 9], "out": 99}, {"hl": [9], "out": 99}, {"hl": [9], "out": 99}], ch="Counting tokens", pre=SETUP)
-add("table", ["Step by step.", "@@toktab 1", "@@toktab 2", "@@toktab 3"],
+add("table", ["Step by step.", "Hi there, how are you, is five short words: about seven tokens once you take away the overhead.", "The one long word costs about nine, more than the whole friendly sentence.", "And the ten digits cost just a couple. Rare, long words are expensive, and common words are cheap."],
  ch="Step by step", head="Step by step: token counts", cols=["Text", "Tokens"], widths=[8.6, 3.6],
- rows=[["@@", "@@"]])
+ rows=[["Hi", "11"], ["Hi there, how are you?", "17"], ["antidisestablishmentarianism", "19"], ["1234567890", "12"]], at=[0, 1, 2, 3])
 tips(["Result: counts include a small overhead", "Tip: long chats use more tokens", "Tip: paste only what's needed"],
- ["@@tok result",
+ ["The result: every message has a small fixed overhead, and a rare, long word can cost more tokens than a whole short sentence.",
   "A tip. Every message in a chat is sent again with each new reply, so a very long chat uses more and more tokens, and can reach the limit.",
   "Another tip. Paste only the part of a document that matters for your question. It's cheaper, and the model focuses better."])
 mistakes(["Pasting whole books 'just in case'", "Asking a model to count letters", "Ignoring the length limit"],
@@ -140,18 +146,24 @@ add("compare", ["So when is variety good, and when is it a problem?",
  "For those jobs, a clear and specific prompt is what makes the answer steady. You'll learn how in the next units."],
  ch="Good or bad?", head="Is variety good or bad?",
  left=("Good for", ["Names and titles", "Story ideas", "Brainstorming"]), right=("A problem for", ["Facts", "Calculations", "Labels and yes/no"]), at=[1, 2, 3])
+add("bullets", ["How can you use variety on purpose? Here are three good habits.",
+ "When you want ideas, ask for several at once, and ask for them to be different from each other. You can even say how: one funny, one serious, one surprising.",
+ "When you want one reliable answer, make the prompt so clear that there's only one sensible reply. We'll practice that in the next units.",
+ "And when a reply surprises you, try the same prompt again before you change it. That tells you whether the problem was bad luck, or the prompt."],
+ ch="Using variety", head="Using variety on purpose",
+ items=["Ideas: ask for several, all different", "Say how they should differ", "One answer: make the prompt clear", "Surprised? Try again before changing"])
 worked(3, "same prompt, three times", "Ask for a pet goldfish name three\ntimes with the same prompt. Then ask\nonce for five names in a list.", "variety as a feature",
  ["Let's work through an example. We'll ask for a name for a pet goldfish, three times, with exactly the same prompt.",
   "Then we'll use the variety on purpose, and ask for five ideas at once."])
-api("Three tries", ["@@gold 1", "@@gold 2", "@@gold 3"],
+api("Three tries", ["The prompt: suggest a name for a pet goldfish. Reply with the name only. We send it three times, in a loop.", "Here are the results. Bubbles. Bubbles. And Bubbles. The same name, three times!", "So replies don't always vary. When one answer is much more likely than all the others, a model will often give it every time. Variety shows up when many answers are equally good, and, as you'll see next, when you ask for it."],
  [AB, 'p = ("Suggest a name for a pet goldfish. "', '     "Reply with the name only.")', "for i in range(3):", "    print(ask(p))"], [],
  [{"hl": [1, 2]}, {"hl": [3, 4], "out": 99}, {"hl": [3, 4], "out": 99}], ch="Three tries")
-api("Five at once", ["@@five 1", "@@five 2", "@@five 3"],
+api("Five at once", ["Now we ask once, for five different names, one per line, with names only.", "Here they are: Bubbles, Finnegan, Goldie, Nemo, and Sunny.", "Five different ideas from one prompt, and Bubbles is still the first. If you want choices, ask for choices."],
  [AB, 'show(ask("Suggest five different names "', '          "for a pet goldfish, one per line, "', '          "names only."))'], [],
  [{"hl": [1, 2, 3]}, {"hl": [1, 2, 3], "out": 99}, {"hl": [1, 2, 3], "out": 99}], ch="Five at once")
-add("table", ["Step by step.", "@@goldtab 1", "@@goldtab 2", "@@goldtab 3"],
+add("table", ["Step by step.", "Asking the same thing three times gave the same name, three times.", "Asking once for five different names gave five.", "So the way to get variety is to ask for it, in one prompt, where the model can make sure every idea is different."],
  ch="Step by step", head="Step by step: variety on purpose", cols=["Prompt", "What came back"], widths=[5.4, 6.8],
- rows=[["Same prompt, 3 tries", "@@"], ["5 names in one prompt", "@@"]])
+ rows=[["Same prompt, 3 tries", "Bubbles, 3 times"], ["5 names in one prompt", "5 different names"]])
 tips(["Result: ask for options when you want choice", "Tip: try a prompt 3 times before trusting it", "Tip: regenerate a weak reply"],
  ["The result: when you want choices, ask for several options in one prompt. You get variety you can compare side by side.",
   "A tip. Before you trust a prompt for something important, try it at least three times.",
@@ -174,21 +186,27 @@ add("bullets", ["The first gap is time. A model learned from text up to a certai
  "Some chat tools add features on top, like web search, saved memories or uploaded files. But underneath, they all work by putting more text into the prompt."],
  ch="Three gaps", head="Three gaps in what a model knows",
  items=["Time: nothing after its training cutoff", "Memory: each request starts fresh", "You: only what's in the prompt", "Tool features add text to the prompt"])
+add("bullets", ["Many chat tools add features to fill these gaps. It helps to know what each one really does.",
+ "Web search finds pages, and puts the text it found into the prompt. The answer is only as good as the pages it found, so look at the sources it shows.",
+ "Saved memory stores short notes about you, and adds them to future chats. You can usually read and delete them in the settings.",
+ "And uploaded files are read, and their text is added to the prompt. In every case, it's more text in the prompt. The model itself hasn't changed."],
+ ch="Tool features", head="What chat-tool features really do",
+ items=["Web search: found text added to the prompt", "Check the sources it shows", "Saved memory: notes added to new chats", "Files: their text is added too"])
 worked(4, "two separate requests", "Tell the model a name in one request.\nAsk for the name in a second request.\nThen send both messages together.", "memory lives in the messages",
  ["Let's work through an example. In one request, we'll tell the model our name.",
   "In a second, separate request, we'll ask what our name is. Then we'll send the conversation together, the way a chat tool does."])
-api("Two separate requests", ["@@mem 1", "@@mem 2", "@@mem 3"],
- [AB, 'print(ask("Hi! My name is Sam."))', 'print(ask("What is my name?"))'], [],
- [{"hl": [1], "out": 99}, {"hl": [2], "out": 99}, {"hl": [2], "out": 99}], ch="Two separate requests")
-api("One conversation", ["@@conv 1", "@@conv 2", "@@conv 3"],
+api("Two separate requests", ["First request: hi, my name is Sam. The model replies: hi Sam, nice to meet you! What can I help you with today?", "Then a second, separate request: what is my name? The reply: I don't know your name. You haven't mentioned it in our conversation.", "For the model, the second request was a brand new conversation. The first one was gone. Nothing was remembered between them."],
+ [AB, 'show(ask("Hi! My name is Sam."))', 'show(ask("What is my name?"))'], [],
+ [{"hl": [1], "out": 2}, {"hl": [2], "out": 7}, {"hl": [2], "out": 7}], ch="Two separate requests")
+api("One conversation", ["Now we send the conversation the way a chat tool does: our first message, the model's reply, hi Sam, and then our question, all in one list.", "The reply: your name is Sam!", "The model didn't remember anything. It read the name in the messages we sent. That's how memory works in every chat tool."],
  ["# client, MODEL and show() as before", "chat = [", '  {"role": "user",', '   "content": "Hi! My name is Sam."},',
   '  {"role": "assistant",', '   "content": "Hi Sam!"},', '  {"role": "user",', '   "content": "What is my name?"}]',
   "r = client.messages.create(model=MODEL,", "    max_tokens=1000, messages=chat)",
   'show("".join(b.text for b in r.content', '              if b.type == "text"))'], [],
  [{"hl": [1, 2, 3, 4, 5, 6, 7]}, {"hl": [8, 9, 10, 11], "out": 99}, {"hl": [8, 9, 10, 11], "out": 99}], ch="One conversation", maxh=6.2)
-add("table", ["Step by step.", "@@memtab 1", "@@memtab 2", "@@memtab 3"],
+add("table", ["Step by step.", "When we sent only the question, the model had no way to know.", "When we sent the whole conversation, it found the name in the text.", "A model's memory is just text that gets sent again."],
  ch="Step by step", head="Step by step: where memory lives", cols=["What was sent", "Knew the name?"], widths=[8.0, 4.2],
- rows=[["Only 'What is my name?'", "@@"], ["The whole conversation", "@@"]])
+ rows=[["Only 'What is my name?'", "No"], ["The whole conversation", "Yes: Sam"]])
 tips(["Result: memory is the text that gets sent", "Tip: restate key facts in a new chat", "Tip: give dates and news yourself"],
  ["The result: a model's memory is simply the text that gets sent with the request.",
   "A tip. When you start a new chat, restate the key facts: who you are, what you're working on, and what you've decided so far.",
@@ -218,19 +236,25 @@ add("table", ["Here is what usually goes in a system prompt, and what goes in yo
  "And the task itself, this question, this text, goes in your message, because it changes every time."],
  ch="System or message?", head="System prompt or message?", cols=["Part", "Where", "Example"], widths=[2.8, 2.8, 6.6],
  rows=[["Role", "System", "A patient science tutor"], ["Audience", "System", "Students aged 12 to 14"], ["Style", "System", "Two short sentences, plain text"], ["Task", "Message", "Why is the sky blue?"]])
+add("bullets", ["Here's how to write your own custom instructions, if your tool has them.",
+ "Start with who you are: your age or school year, and what you're learning. That sets the level of every reply.",
+ "Then how you like answers: short or detailed, with examples or without, in plain text or with headings.",
+ "And keep it short. A few clear sentences work better than a long list of rules. You can always change them later, if replies aren't quite right."],
+ ch="Your own settings", head="Writing your custom instructions",
+ items=["Who you are: age, school year, subjects", "How you like answers", "Short and clear", "Adjust when replies aren't right"])
 worked(5, "one question, two settings", "Ask why the sky is blue with no system\nprompt, then with a tutor system prompt\nfor 12-year-olds.", "same question, different settings",
  ["Let's work through an example. We'll ask the same question twice: why is the sky blue?",
   "Once with no system prompt, and once with a system prompt for a patient tutor."])
-api("No system prompt", ["@@sys 1", "@@sys 2"],
+api("No system prompt", ["With no system prompt, the reply is two hundred ninety words long.", "Here's its first paragraph: Rayleigh scattering, and how sunlight interacts with the gases in Earth's atmosphere, with bold text for a chat screen. It's correct, but heavy going for a younger student."],
  [AB, 'a = ask("Why is the sky blue?")', 'print(len(a.split()), "words")', "show(a.split(\"\\n\")[0])"], [],
  [{"hl": [1, 2], "out": 1}, {"hl": [3], "out": 99}], ch="No system prompt")
-api("A tutor system prompt", ["@@tut 1", "@@tut 2", "@@tut 3"],
+api("A tutor system prompt", ["Now the tutor system prompt: a patient science tutor for students aged twelve to fourteen. Answer in two short sentences, in plain text, with one everyday example.", "Here's the reply. Sunlight contains all colors, and the tiny gas molecules in the air scatter the short blue waves much more than red or yellow, so blue reaches your eyes from every direction.", "Then the everyday example: a red shirt splashed with water. Two sentences, plain text, and no bold. They're long sentences, though. If we wanted them shorter, we'd add a number of words. Still, one system prompt changed the length, the level and the style."],
  [AB, 'TUTOR = ("You are a patient science tutor "', '  "for students aged 12 to 14. Answer in "', '  "two short sentences, in plain text, "', '  "with one everyday example.")',
   'show(ask("Why is the sky blue?", TUTOR))'], [],
  [{"hl": [1, 2, 3, 4]}, {"hl": [5], "out": 99}, {"hl": [5], "out": 99}], ch="A tutor system prompt")
-add("table", ["Step by step.", "@@systab 1", "@@systab 2", "@@systab 3"],
+add("table", ["Step by step.", "Without settings, we got a long, technical answer.", "With the tutor prompt, two sentences.", "In plain text, with an everyday picture, made for a twelve year old."],
  ch="Step by step", head="Step by step: the effect of a system prompt", cols=["", "No system prompt", "Tutor prompt"], widths=[3.0, 4.6, 4.6],
- rows=[["Length", "@@", "@@"], ["Style", "@@", "@@"]])
+ rows=[["Length", "290 words", "2 sentences"], ["Style", "Bold, technical", "Plain, everyday example"]])
 tips(["Result: same model, very different replies", "Tip: set your custom instructions once", "Tip: role + audience + style"],
  ["The result: the same model, with the same question, gave very different replies. Only the instructions changed.",
   "A tip. If your chat tool has custom instructions, fill them in once: your level, your interests, and how long you like replies to be.",
@@ -261,14 +285,14 @@ code("The tester: the code", ["Here is the tester. The prompts list holds two pr
   ' "about the printing press. Give me 3 "', ' "possible opening sentences, each "', ' "under 25 words, numbered."]',
   "for p in prompts:", "    a = ask(p)", '    print(len(a.split()), "words:")', "    show(a[:200])", '    print("-" * 44)'], [],
  [{"hl": [1]}, {"hl": [2, 3]}, {"hl": [4, 5, 6, 7]}, {"hl": [8, 9, 10, 11, 12]}], ch="The tester: the code", run=False, maxh=6.2)
-api("The tester: the results", ["@@test 1", "@@test 2", "@@test 3", "@@test 4"],
+api("The tester: the results", ["Here are the results. The vague prompt got a reply of two hundred thirty one words. And look at how it starts: it asks us questions. What's the assignment? Where are you in the process?", "That's actually sensible. Without more context, the model couldn't really help, so it asked. But it means another round of messages before we get anything useful.", "The specific prompt got sixty words: three numbered opening sentences. The first one: around fourteen forty, a German goldsmith named Johannes Gutenberg built a machine that would change how the world shared ideas forever.", "That's exactly what we asked for, ready to use. We only print the first two hundred characters of each reply here, but the word counts tell the story."],
  ["# ask(), show(), prompts as before", "for p in prompts:", "    a = ask(p)", '    print(len(a.split()), "words:")', "    show(a[:200])", '    print("-" * 44)'], [],
- [{"hl": [1, 2, 3, 4], "out": 99}, {"hl": [1, 2, 3, 4], "out": 99}, {"hl": [1, 2, 3, 4], "out": 99}, {"hl": [1, 2, 3, 4], "out": 99}],
+ [{"hl": [1, 2, 3, 4], "out": 8}, {"hl": [1, 2, 3, 4], "out": 8}, {"hl": [1, 2, 3, 4], "out": 99}, {"hl": [1, 2, 3, 4], "out": 99}],
  ch="The tester: the results", pre=BASE + ["prompts = [", ' "Help me with my essay about the "', ' "printing press.",', ' "I am 14 and writing a history essay "',
   ' "about the printing press. Give me 3 "', ' "possible opening sentences, each "', ' "under 25 words, numbered."]'], maxh=6.2)
-add("table", ["Let's read the results together.", "@@testtab 1", "@@testtab 2", "@@testtab 3"],
+add("table", ["Let's read the results together.", "The vague prompt: two hundred thirty one words, mostly questions back to us.", "The specific prompt: sixty words, and every one of them useful.", "The model was the same. Our prompt did the work."],
  ch="Reading the results", head="Reading the results", cols=["", "Vague", "Specific"], widths=[3.2, 4.5, 4.5],
- rows=[["Words", "@@", "@@"], ["Useful right away?", "@@", "@@"]])
+ rows=[["Words", "231", "60"], ["Useful right away?", "No: it asked questions", "Yes: 3 openings"]])
 add("bullets", ["How could you take this further?",
  "Add a third prompt, and see if you can beat the second one.",
  "Run each prompt three times, because, as we saw in lesson three, one reply proves very little.",

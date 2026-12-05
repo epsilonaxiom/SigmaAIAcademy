@@ -1,0 +1,86 @@
+{
+ "__vars__": {},
+ "Two prompts, one task": [
+  "441 words",
+  "When you kick a football high into the air,",
+  "it always comes back down because the Earth",
+  "is so huge that it pulls everything toward",
+  "it, like an invisible magnet. That pull is",
+  "called gravity, and it's the same force that",
+  "keeps your feet on the ground and stops the",
+  "ball from floating off into space!"
+ ],
+ "The next word": [
+  "door",
+  "Umbrella"
+ ],
+ "Counting tokens": [
+  "11 Hi",
+  "17 Hi there, how are you?",
+  "19 antidisestablishmentarianism",
+  "12 1234567890"
+ ],
+ "Three tries": [
+  "Bubbles",
+  "Bubbles",
+  "Bubbles"
+ ],
+ "Five at once": [
+  "Bubbles",
+  "Finnegan",
+  "Goldie",
+  "Nemo",
+  "Sunny"
+ ],
+ "Two separate requests": [
+  "Hi Sam, nice to meet you! What can I help",
+  "you with today?",
+  "I don't know your name. I don't have access",
+  "to personal information about you, and you",
+  "haven't mentioned it in our conversation. If",
+  "you'd like me to call you by a name, just",
+  "let me know what it is!"
+ ],
+ "One conversation": [
+  "Your name is Sam!"
+ ],
+ "No system prompt": [
+  "290 words",
+  "The sky is blue because of **Rayleigh",
+  "scattering**, which is how sunlight",
+  "interacts with the gases in Earth's",
+  "atmosphere."
+ ],
+ "A tutor system prompt": [
+  "Sunlight contains all colors, and when it",
+  "hits the tiny gas molecules in our air, the",
+  "short blue waves get bounced around",
+  "(scattered) much more than red or yellow, so",
+  "blue light reaches your eyes from every",
+  "direction in the sky. It's a bit like a",
+  "bright red shirt splashed with water: the",
+  "red waves of sunlight mostly travel straight",
+  "through the air, while the blue ones get",
+  "\"splashed\" all over the place, painting the",
+  "whole sky blue."
+ ],
+ "The tester: the results": [
+  "231 words:",
+  "I'd be glad to help! To give you the most",
+  "useful feedback, it would help to know:",
+  "",
+  "1. **What's the assignment?** (Prompt,",
+  "length, grade level, required sources)",
+  "2. **Where are you in the process?** (B",
+  "--------------------------------------------",
+  "60 words:",
+  "1. Around 1440, a German goldsmith named",
+  "Johannes Gutenberg built a machine that",
+  "would change how the world shared ideas",
+  "forever.",
+  "",
+  "2. Imagine a world where every book had to",
+  "be copied by hand, one let",
+  "--------------------------------------------"
+ ]
+}

@@ -1,0 +1,50 @@
+{
+ "__vars__": {},
+ "Straight into a spreadsheet": [
+  "Mercury -> 0",
+  "Venus -> 0",
+  "Earth -> 1",
+  "Mars -> 2",
+  "4 rows read"
+ ],
+ "At most 40 words": [
+  "34 words: Marie Curie (1867–1934), a Pol",
+  "39 words: Marie Curie (1867–1934), Polis",
+  "39 words: Marie Curie (1867–1934), Polis"
+ ],
+ "A table with your columns": [
+  "```",
+  "Way   | Time      | Cost       | Exercise",
+  "------+-----------+------------+---------",
+  "Walk  | 35-40 min | Free       | Moderate",
+  "Bus   | 15-25 min | Daily fare | Little",
+  "Bike  | 10-15 min | Low upkeep | Good",
+  "```"
+ ],
+ "Three tones": [
+  "Hey, the football match got rained off, so",
+  "it's cancelled! ☔",
+  "Please be advised that today's football",
+  "match has been cancelled due to inclement",
+  "weather.",
+  "\"It's raining too much, so we can't play",
+  "football today.\""
+ ],
+ "A JSON list": [
+  "1952 Charlotte's Web - E. B. White",
+  "1963 Where the Wild Things Are - Maurice Sendak",
+  "1947 Goodnight Moon - Margaret Wise Brown"
+ ],
+ "Plain vs only the title": [
+  "40 words in reply",
+  "One Giant Leap: Apollo 11"
+ ],
+ "The maker: the results": [
+  "4 To move armies fast",
+  "6 In 122 AD, in northern Britain",
+  "1 Latin",
+  "1 Emperors",
+  "5 They carried water into cities",
+  "5 short cards: True"
+ ]
+}

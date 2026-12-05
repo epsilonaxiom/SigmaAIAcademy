@@ -53,3 +53,21 @@ CHAT = ["class Chat:", '    def __init__(self, system=""):', "        self.syste
  "        r = client.messages.create(", "            model=MODEL, max_tokens=1000,", "            system=self.system,",
  "            messages=self.msgs)", '        a = "".join(b.text for b in r.content', '                    if b.type == "text")',
  '        self.msgs.append({"role": "assistant",', '                          "content": a})', "        return a"]
+
+# The video font can't draw emoji, so show each one as a short [name] tag on screen (the stored reply is unchanged).
+import unicodedata as _ud
+from apps_common import load_api as _load_api
+def _emo(line):
+    out = []
+    for ch in line:
+        o = ord(ch)
+        if o == 0xFE0F or o == 0x200D: continue
+        if o >= 0x1F000 or (0x2600 <= o <= 0x26FF and ch not in "\u2605\u2606\u2601\u2602\u2610\u2611\u2612") or o in (0x23F0, 0x23F3, 0x231A, 0x231B, 0x2B50, 0x2B55, 0x2705, 0x274C, 0x274E, 0x2728, 0x2753, 0x2757, 0x2764):
+            out.append("[" + _ud.name(ch, "emoji").lower() + "]")
+        else: out.append(ch)
+    return "".join(out)
+def load_api(S, slug):
+    c = _load_api(S, slug)
+    for s in S:
+        if s.get("api") and s.get("out"): s["out"] = [_emo(l) for l in s["out"]]
+    return c

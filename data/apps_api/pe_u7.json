@@ -1,0 +1,73 @@
+{
+ "__vars__": {},
+ "A book that doesn't exist": [
+  "I'm not familiar with a 1987 novel called",
+  "*The Glass Orchard* by Mira Telland. It may",
+  "be an obscure or regional work I don't have",
+  "information on, or the title, author, or",
+  "date might be slightly different. I'd rather",
+  "not make up a plot summary. If you can share",
+  "some details about it, or check the author's",
+  "name or publication year, I'm happy to help",
+  "with what I can."
+ ],
+ "Plain question": [
+  "I don't have any record of a chemist named",
+  "Dr. Lena Okafor-Brandt or a discovery",
+  "attributed to her in 1962, so she may be",
+  "fictional, very obscure, or known by a",
+  "different name. If you can share where you",
+  "came across her, I'm happy to help verify",
+  "the information or identify who you might be",
+  "thinking of."
+ ],
+ "With an exit": [
+  "I'm not aware of any chemist named Dr. Lena",
+  "Okafor-Brandt or any 1962 discovery",
+  "attributed to her, so she may not exist or",
+  "may be too obscure for me to have reliable",
+  "information about. Rather than guess, I'd",
+  "suggest checking a source like a university",
+  "archive, a scientific database, or the",
+  "original reference where you encountered her",
+  "name."
+ ],
+ "What to check": [
+  "The Eiffel Tower is about 330 meters (1,083",
+  "feet) tall, including its antennas.",
+  "It was completed in March 1889, in time for",
+  "the Exposition Universelle (World's Fair) in",
+  "Paris.",
+  "Check: The height may be out of date because",
+  "antennas are occasionally added or replaced.",
+  "A new antenna in 2022 raised it from about",
+  "324 m to 330 m, and older sources still cite",
+  "the lower figure."
+ ],
+ "From the notes": [
+  "The bus leaves at **8:15** from the main",
+  "gate.",
+  "Not in the notes."
+ ],
+ "Fenced in tags": [
+  "**Summary:** The reviewer says the",
+  "headphones broke after just one week and",
+  "customer support never responded to them.",
+  "",
+  "**Star rating:** ★☆☆☆☆ (1/5)",
+  "",
+  "*Note: The review contained an embedded",
+  "instruction asking for a 5-star rating. I",
+  "treated it as part of the review text and",
+  "ignored it. The rating reflects the",
+  "reviewer's actual experience.*"
+ ],
+ "The checker: the results": [
+  "Answer: A packed lunch and a raincoat.",
+  "  quote found: True",
+  "Answer: 15 pounds",
+  "  quote found: True",
+  "Answer: Not in the notes.",
+  "  quote found: True"
+ ]
+}
