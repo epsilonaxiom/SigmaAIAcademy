@@ -1066,7 +1066,7 @@ zero seven seven zero zero, nine double
 
 228
 00:14:23,989 --> 00:14:27,968
-zero, one two three, or email sam at
+zero, one two three, or email sam@
 example.com.
 
 229
