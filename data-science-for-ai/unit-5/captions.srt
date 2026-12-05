@@ -1,0 +1,1838 @@
+1
+00:00:00,000 --> 00:00:04,785
+Here's the pay of all fifty people at a
+small company. The company says the
+
+2
+00:00:04,785 --> 00:00:06,891
+average pay is high. Let's check.
+
+3
+00:00:07,341 --> 00:00:10,368
+The mean: thirty five thousand two hundred
+and fifty.
+
+4
+00:00:10,818 --> 00:00:15,148
+The median: twenty six thousand four
+hundred. Almost nine thousand less.
+
+5
+00:00:15,598 --> 00:00:20,667
+And ninety percent of the staff earn less
+than the mean. Only five people earn more,
+
+6
+00:00:20,667 --> 00:00:24,409
+and one of them is the boss, on four
+hundred and ten thousand.
+
+7
+00:00:24,859 --> 00:00:29,618
+Both numbers are averages. Both are
+correct. But only one describes a typical
+
+8
+00:00:29,618 --> 00:00:33,883
+worker. In this video, you'll learn which
+summary to trust, and when.
+
+9
+00:00:35,033 --> 00:00:37,081
+Welcome to Sigma AI Academy.
+
+10
+00:00:37,531 --> 00:00:42,566
+This is Data Science for AI, Unit 5:
+summary statistics and patterns.
+
+11
+00:00:43,016 --> 00:00:47,663
+First, you'll compare the three kinds of
+average, the mean, the median and the
+
+12
+00:00:47,663 --> 00:00:49,928
+mode, and learn when each one is fair.
+
+13
+00:00:50,378 --> 00:00:54,371
+Then you'll measure spread, with the range
+and the standard deviation.
+
+14
+00:00:54,821 --> 00:00:59,899
+Next, you'll use percentiles to describe
+whole distributions, and to find outliers.
+
+15
+00:01:00,349 --> 00:01:04,971
+And finally, you'll find patterns over
+time, with group summaries and rolling
+
+16
+00:01:04,971 --> 00:01:05,511
+averages.
+
+17
+00:01:05,961 --> 00:01:10,849
+After each lesson, we work through an
+example together, step by step, with real
+
+18
+00:01:10,849 --> 00:01:12,148
+code and real output.
+
+19
+00:01:13,298 --> 00:01:18,290
+A summary statistic is a single number
+that describes a whole column of data.
+
+20
+00:01:18,740 --> 00:01:23,477
+They're useful because nobody can read
+thousands of values. One or two good
+
+21
+00:01:23,477 --> 00:01:25,183
+numbers can tell the story.
+
+22
+00:01:25,633 --> 00:01:30,627
+But a summary always throws information
+away. The trick is choosing summaries that
+
+23
+00:01:30,627 --> 00:01:33,185
+keep the part of the story you care about.
+
+24
+00:01:33,635 --> 00:01:38,639
+For AI, summaries are everywhere: in
+checking data before training, in scaling
+
+25
+00:01:38,639 --> 00:01:42,040
+features, and in reporting how well a
+model performs.
+
+26
+00:01:43,190 --> 00:01:45,259
+Lesson 1. Mean, median and mode.
+
+27
+00:01:45,709 --> 00:01:49,912
+The word average can mean three different
+things. Let's meet all three.
+
+28
+00:01:51,062 --> 00:01:52,683
+Here are the three averages.
+
+29
+00:01:53,133 --> 00:01:58,227
+The mean adds up every value and divides
+by how many there are. It uses every
+
+30
+00:01:58,227 --> 00:02:01,005
+value, so extreme values pull it strongly.
+
+31
+00:02:01,455 --> 00:02:06,353
+The median is the middle value when you
+sort them. Half the values are below it,
+
+32
+00:02:06,353 --> 00:02:08,986
+and half above, so extremes barely move
+it.
+
+33
+00:02:09,436 --> 00:02:13,818
+The mode is the most common value. It's
+the only average that works for
+
+34
+00:02:13,818 --> 00:02:16,348
+categories, like the most popular colour.
+
+35
+00:02:17,498 --> 00:02:19,314
+So when should you use each one?
+
+36
+00:02:19,764 --> 00:02:24,336
+Use the mean when the values are fairly
+balanced, without a long tail, like
+
+37
+00:02:24,336 --> 00:02:26,591
+heights or exam marks in a big class.
+
+38
+00:02:27,041 --> 00:02:32,109
+Use the median when there's a long tail,
+or a few extreme values, like pay, house
+
+39
+00:02:32,109 --> 00:02:33,547
+prices or trip lengths.
+
+40
+00:02:33,998 --> 00:02:39,153
+Use the mode for categories, or for counts
+where the most common value matters, like
+
+41
+00:02:39,153 --> 00:02:41,976
+the most common shoe size a shop should
+stock.
+
+42
+00:02:43,126 --> 00:02:47,764
+The shape of the data decides which
+average is fair, so it's worth knowing two
+
+43
+00:02:47,764 --> 00:02:48,715
+words for shape.
+
+44
+00:02:49,165 --> 00:02:54,101
+Data is skewed right when it has a long
+tail of big values, like pay, house
+
+45
+00:02:54,101 --> 00:02:59,235
+prices, or the time people spend on a
+website. The mean sits above the median.
+
+46
+00:02:59,685 --> 00:03:04,749
+Data is skewed left when the long tail is
+of small values, like marks on an easy
+
+47
+00:03:04,749 --> 00:03:09,306
+test, where most people score high. Then
+the mean sits below the median.
+
+48
+00:03:09,756 --> 00:03:15,095
+So comparing the mean and median tells you
+which way the data leans, even before you
+
+49
+00:03:15,095 --> 00:03:15,921
+draw a chart.
+
+50
+00:03:17,071 --> 00:03:21,818
+Let's work through an example. We'll see
+exactly how much one person moves each
+
+51
+00:03:21,818 --> 00:03:22,298
+average.
+
+52
+00:03:22,748 --> 00:03:24,059
+Then we'll find a mode.
+
+53
+00:03:25,209 --> 00:03:29,926
+The mean and median of all fifty people,
+as before: thirty five thousand two
+
+54
+00:03:29,926 --> 00:03:33,401
+hundred and fifty, and twenty six thousand
+four hundred.
+
+55
+00:03:33,851 --> 00:03:38,289
+Now we remove the boss, by keeping only
+pay below four hundred thousand.
+
+56
+00:03:38,739 --> 00:03:43,809
+Without the boss, the mean falls to twenty
+seven thousand six hundred and two. One
+
+57
+00:03:43,809 --> 00:03:47,272
+person was adding over seven thousand six
+hundred to it.
+
+58
+00:03:47,722 --> 00:03:52,395
+The median barely moves, from twenty six
+thousand four hundred to twenty six
+
+59
+00:03:52,395 --> 00:03:57,130
+thousand three hundred. That's what we
+mean when we say the median is robust.
+
+60
+00:03:58,280 --> 00:04:01,301
+Here's how the pay is spread across the
+fifty people.
+
+61
+00:04:01,751 --> 00:04:06,181
+Forty one people earn under thirty
+thousand. Only five earn more than the
+
+62
+00:04:06,181 --> 00:04:08,791
+mean, including the boss in the last
+group.
+
+63
+00:04:09,241 --> 00:04:14,128
+The mean sits in the fourth group, above
+almost everybody, because the boss's pay
+
+64
+00:04:14,128 --> 00:04:14,852
+drags it up.
+
+65
+00:04:15,302 --> 00:04:20,216
+When a chart has a long tail like this,
+the median is the fairer description of a
+
+66
+00:04:20,216 --> 00:04:21,126
+typical person.
+
+67
+00:04:22,276 --> 00:04:24,537
+Here are the sizes of ten tutor groups.
+
+68
+00:04:24,987 --> 00:04:29,645
+Mode gives the most common value. It
+returns a list, because there can be a
+
+69
+00:04:29,645 --> 00:04:29,894
+tie.
+
+70
+00:04:30,344 --> 00:04:31,453
+The mode is nine.
+
+71
+00:04:31,903 --> 00:04:36,936
+Value counts shows why: nine appears four
+times, more than any other size. If you
+
+72
+00:04:36,936 --> 00:04:41,162
+were ordering desks for a new group, nine
+would be the safest guess.
+
+73
+00:04:42,312 --> 00:04:47,296
+For balance, here's a column without a
+long tail: Pasta Place's delivery times,
+
+74
+00:04:47,296 --> 00:04:49,757
+which you'll meet properly in Lesson 2.
+
+75
+00:04:50,207 --> 00:04:52,311
+The mean is thirty point two minutes.
+
+76
+00:04:52,761 --> 00:04:56,409
+The median is thirty point four. Almost
+exactly the same.
+
+77
+00:04:56,859 --> 00:05:01,799
+When the data is balanced, the mean and
+median agree, and either one is fine. It's
+
+78
+00:05:01,799 --> 00:05:06,075
+only when they disagree that you need to
+think hard about which to use.
+
+79
+00:05:07,225 --> 00:05:08,207
+Step by step.
+
+80
+00:05:08,657 --> 00:05:12,603
+With everyone, the mean was nearly nine
+thousand above the median.
+
+81
+00:05:13,053 --> 00:05:18,103
+Removing one person cut the mean by over
+seven thousand, but moved the median by
+
+82
+00:05:18,103 --> 00:05:19,176
+just one hundred.
+
+83
+00:05:19,626 --> 00:05:23,800
+And the mode answered a different
+question: not the middle, but the most
+
+84
+00:05:23,800 --> 00:05:24,554
+common value.
+
+85
+00:05:25,704 --> 00:05:30,675
+The result: for pay, the median describes
+a typical worker far better than the mean.
+
+86
+00:05:31,125 --> 00:05:36,186
+A tip. When in doubt, report both the mean
+and the median. Together they say more
+
+87
+00:05:36,186 --> 00:05:37,311
+than either alone.
+
+88
+00:05:37,761 --> 00:05:42,772
+Another tip. A big gap between the mean
+and median is a warning sign: there's a
+
+89
+00:05:42,772 --> 00:05:44,865
+long tail or some extreme values.
+
+90
+00:05:46,015 --> 00:05:47,423
+Three mistakes to avoid.
+
+91
+00:05:47,873 --> 00:05:52,524
+First, quoting the mean for data with a
+long tail, like pay or house prices.
+
+92
+00:05:52,974 --> 00:05:57,518
+Second, trying to take a median of
+categories, like colours. Use the mode.
+
+93
+00:05:57,968 --> 00:06:03,312
+Third, deleting real extreme values just
+to make the mean look nicer. The boss is
+
+94
+00:06:03,312 --> 00:06:05,819
+real. Choose a better summary instead.
+
+95
+00:06:06,969 --> 00:06:07,758
+Your turn.
+
+96
+00:06:08,208 --> 00:06:12,914
+Five house prices: two hundred thousand,
+two hundred and ten, two hundred and
+
+97
+00:06:12,914 --> 00:06:17,925
+twenty, two hundred and thirty thousand,
+and two point four million. Which average
+
+98
+00:06:17,925 --> 00:06:19,515
+describes a typical house?
+
+99
+00:06:19,965 --> 00:06:20,903
+Pause and think.
+
+100
+00:06:21,353 --> 00:06:25,865
+The median, two hundred and twenty
+thousand. The mean is six hundred and
+
+101
+00:06:25,865 --> 00:06:29,375
+fifty two thousand, higher than four of
+the five houses.
+
+102
+00:06:29,825 --> 00:06:31,403
+Long tail, use the median.
+
+103
+00:06:32,553 --> 00:06:34,260
+Lesson 2. Measuring spread.
+
+104
+00:06:34,710 --> 00:06:39,335
+Two sets of data can have exactly the same
+average, and still be completely
+
+105
+00:06:39,335 --> 00:06:41,494
+different. Spread tells them apart.
+
+106
+00:06:42,644 --> 00:06:45,908
+Spread measures how far the values stray
+from the centre.
+
+107
+00:06:46,358 --> 00:06:51,426
+The range is the simplest: the largest
+value minus the smallest. It's easy to
+
+108
+00:06:51,426 --> 00:06:55,638
+understand, but a single extreme value can
+change it completely.
+
+109
+00:06:56,088 --> 00:07:00,860
+The standard deviation is the typical
+distance of a value from the mean. Small
+
+110
+00:07:00,860 --> 00:07:04,899
+means the values cluster tightly, and big
+means they're scattered.
+
+111
+00:07:05,349 --> 00:07:09,952
+For roughly bell-shaped data, about two
+thirds of the values lie within one
+
+112
+00:07:09,952 --> 00:07:11,855
+standard deviation of the mean.
+
+113
+00:07:13,005 --> 00:07:17,485
+How is the standard deviation actually
+calculated? It takes four steps.
+
+114
+00:07:17,935 --> 00:07:23,283
+First, find how far each value is from the
+mean. Then square those distances, so
+
+115
+00:07:23,283 --> 00:07:26,959
+values below the mean don't cancel out
+values above it.
+
+116
+00:07:27,409 --> 00:07:32,323
+Next, average the squared distances.
+Pandas divides by one less than the count,
+
+117
+00:07:32,323 --> 00:07:37,236
+a small correction for samples. The result
+is the variance, measured in squared
+
+118
+00:07:37,236 --> 00:07:40,657
+units, like squared minutes, which are
+hard to picture.
+
+119
+00:07:41,107 --> 00:07:45,958
+Finally, take the square root of the
+variance, which brings it back to the
+
+120
+00:07:45,958 --> 00:07:51,005
+original units. That's the standard
+deviation. Pandas does all of this in one
+
+121
+00:07:51,005 --> 00:07:51,923
+call to std.
+
+122
+00:07:53,073 --> 00:07:58,194
+Let's work through an example, with a food
+delivery app. The data holds two hundred
+
+123
+00:07:58,194 --> 00:08:03,069
+delivery times, in minutes, for each of
+two restaurants: Pasta Place and Burger
+
+124
+00:08:03,069 --> 00:08:03,377
+Barn.
+
+125
+00:08:03,827 --> 00:08:05,757
+First the centre, then the spread.
+
+126
+00:08:06,907 --> 00:08:11,757
+First the mean delivery time for each
+restaurant: thirty point two minutes for
+
+127
+00:08:11,757 --> 00:08:12,752
+both. Identical.
+
+128
+00:08:13,202 --> 00:08:18,219
+Next the range. Pasta Place: fourteen
+point three minutes between its fastest
+
+129
+00:08:18,219 --> 00:08:21,672
+and slowest delivery. Burger Barn: fifty
+one minutes.
+
+130
+00:08:22,122 --> 00:08:27,053
+And the standard deviation: three minutes
+for Pasta Place, and ten point seven for
+
+131
+00:08:27,053 --> 00:08:27,775
+Burger Barn.
+
+132
+00:08:28,225 --> 00:08:33,568
+Same average, but Burger Barn is more than
+three times as unpredictable. A customer
+
+133
+00:08:33,568 --> 00:08:38,718
+at Pasta Place knows roughly when their
+food will arrive. A Burger Barn customer
+
+134
+00:08:38,718 --> 00:08:39,233
+doesn't.
+
+135
+00:08:40,383 --> 00:08:44,266
+Here are both restaurants as histograms,
+in bins of five minutes.
+
+136
+00:08:44,716 --> 00:08:49,915
+Pasta Place, in the first colour, is a
+tall, narrow spike. Almost every delivery
+
+137
+00:08:49,915 --> 00:08:53,164
+takes between twenty five and thirty five
+minutes.
+
+138
+00:08:53,614 --> 00:08:57,859
+Burger Barn is low and wide, from under
+ten minutes to nearly an hour.
+
+139
+00:08:58,309 --> 00:09:02,656
+The means are identical, but the
+experience for customers is completely
+
+140
+00:09:02,656 --> 00:09:07,248
+different. That difference is exactly what
+the standard deviation measures.
+
+141
+00:09:08,398 --> 00:09:13,323
+Let's test the two thirds rule. For each
+restaurant, we find the mean and standard
+
+142
+00:09:13,323 --> 00:09:13,923
+deviation.
+
+143
+00:09:14,373 --> 00:09:19,179
+Between gives true for deliveries within
+one standard deviation of the mean, and
+
+144
+00:09:19,179 --> 00:09:21,221
+the mean of those gives the share.
+
+145
+00:09:21,671 --> 00:09:26,023
+Pasta Place: sixty six percent. Burger
+Barn: sixty five percent.
+
+146
+00:09:26,473 --> 00:09:31,399
+Both about two thirds, just as the rule
+says. So for Pasta Place, two thirds of
+
+147
+00:09:31,399 --> 00:09:36,513
+deliveries arrive within three minutes of
+thirty, and for Burger Barn, only within
+
+148
+00:09:36,513 --> 00:09:37,822
+about eleven minutes.
+
+149
+00:09:38,972 --> 00:09:39,954
+Step by step.
+
+150
+00:09:40,404 --> 00:09:45,454
+The means were identical, at thirty point
+two minutes, so the average alone said the
+
+151
+00:09:45,454 --> 00:09:47,017
+restaurants were the same.
+
+152
+00:09:47,467 --> 00:09:52,523
+The range and the standard deviation both
+said Burger Barn is far more variable.
+
+153
+00:09:52,973 --> 00:09:57,596
+And the histograms showed what those
+numbers mean in practice: one restaurant
+
+154
+00:09:57,596 --> 00:09:59,757
+is predictable, and the other isn't.
+
+155
+00:10:00,907 --> 00:10:04,854
+The result: the same average hid a huge
+difference in reliability.
+
+156
+00:10:05,304 --> 00:10:10,274
+A tip. Never report an average on its own.
+Always pair it with a measure of spread.
+
+157
+00:10:10,724 --> 00:10:15,771
+Another tip. The standard deviation is in
+the same units as the data, here minutes,
+
+158
+00:10:15,771 --> 00:10:18,020
+so you can explain it in plain words.
+
+159
+00:10:19,170 --> 00:10:20,578
+Three mistakes to avoid.
+
+160
+00:10:21,028 --> 00:10:25,572
+First, comparing groups by their averages
+alone, as if spread didn't exist.
+
+161
+00:10:26,022 --> 00:10:30,630
+Second, relying on the range. One lost
+delivery could double it overnight.
+
+162
+00:10:31,080 --> 00:10:36,552
+Third, using the standard deviation for
+data with a long tail, like pay. Like the
+
+163
+00:10:36,552 --> 00:10:41,214
+mean, it's pulled by extremes.
+Percentiles, coming next, work better.
+
+164
+00:10:42,364 --> 00:10:43,153
+Your turn.
+
+165
+00:10:43,603 --> 00:10:48,682
+Two classes both average sixty five
+percent. Class A has a standard deviation
+
+166
+00:10:48,682 --> 00:10:53,630
+of four, and class B fifteen. Which class
+probably has more very low marks?
+
+167
+00:10:54,080 --> 00:10:55,018
+Pause and think.
+
+168
+00:10:55,468 --> 00:11:00,034
+Class B. Its marks spread much further
+from the average, in both directions.
+
+169
+00:11:00,484 --> 00:11:02,148
+Bigger spread, more extremes.
+
+170
+00:11:03,298 --> 00:11:05,623
+Lesson 3. Percentiles and outliers.
+
+171
+00:11:06,073 --> 00:11:10,361
+Percentiles let you describe any point in
+the data, not just the middle.
+
+172
+00:11:11,511 --> 00:11:16,076
+A percentile tells you the value below
+which a given share of the data falls.
+
+173
+00:11:16,526 --> 00:11:21,533
+The twenty fifth percentile, also called
+the first quartile, has a quarter of the
+
+174
+00:11:21,533 --> 00:11:24,932
+values below it. The fiftieth percentile
+is the median.
+
+175
+00:11:25,382 --> 00:11:30,541
+The seventy fifth percentile is the third
+quartile, and the ninetieth percentile has
+
+176
+00:11:30,541 --> 00:11:32,507
+nine out of ten values below it.
+
+177
+00:11:32,957 --> 00:11:38,347
+In pandas, quantile does this, with shares
+between zero and one, so zero point nine
+
+178
+00:11:38,347 --> 00:11:40,360
+means the ninetieth percentile.
+
+179
+00:11:41,510 --> 00:11:46,715
+Percentiles also give a standard way to
+flag outliers, called the IQR rule.
+
+180
+00:11:47,165 --> 00:11:52,854
+The interquartile range, or IQR, is the
+third quartile minus the first. It's the
+
+181
+00:11:52,854 --> 00:11:55,421
+width of the middle half of the data.
+
+182
+00:11:55,871 --> 00:12:01,098
+Any value more than one and a half IQR
+below the first quartile, or above the
+
+183
+00:12:01,098 --> 00:12:03,188
+third, is flagged as an outlier.
+
+184
+00:12:03,638 --> 00:12:08,692
+Remember from Unit 3: an outlier is
+unusual, not necessarily wrong. The rule
+
+185
+00:12:08,692 --> 00:12:11,617
+tells you where to look, not what to
+delete.
+
+186
+00:12:12,767 --> 00:12:15,732
+Percentiles are everywhere in technology
+and AI.
+
+187
+00:12:16,182 --> 00:12:21,782
+Engineers describe how fast a website or
+an AI model responds with percentiles,
+
+188
+00:12:21,782 --> 00:12:26,956
+like p95: ninety five percent of
+requests are faster than this.
+
+189
+00:12:27,406 --> 00:12:32,299
+They use high percentiles because the
+average hides the slow requests that make
+
+190
+00:12:32,299 --> 00:12:33,166
+users give up.
+
+191
+00:12:33,616 --> 00:12:38,739
+Children's growth charts, exam results and
+salary surveys all use percentiles too,
+
+192
+00:12:38,739 --> 00:12:42,362
+because they describe where you stand
+among everyone else.
+
+193
+00:12:43,512 --> 00:12:47,509
+Let's work through an example. Percentiles
+first, for the restaurants.
+
+194
+00:12:47,959 --> 00:12:51,308
+Then the IQR rule, on the pay data from
+Lesson 1.
+
+195
+00:12:52,458 --> 00:12:57,130
+Quantile with a list gives several
+percentiles at once, for both restaurants.
+
+196
+00:12:57,580 --> 00:13:00,481
+The medians match: thirty point four
+minutes each.
+
+197
+00:13:00,931 --> 00:13:06,051
+But look at the ninetieth percentile. At
+Pasta Place, nine out of ten deliveries
+
+198
+00:13:06,051 --> 00:13:10,979
+arrive within thirty four point two
+minutes. At Burger Barn, it's forty three
+
+199
+00:13:10,979 --> 00:13:11,619
+point two.
+
+200
+00:13:12,069 --> 00:13:16,907
+So the slowest ten percent of Burger
+Barn's customers wait at least forty three
+
+201
+00:13:16,907 --> 00:13:21,499
+minutes. Percentiles describe the
+customers who matter most for complaints.
+
+202
+00:13:22,649 --> 00:13:27,524
+We find the first and third quartiles of
+pay, and the IQR between them: four
+
+203
+00:13:27,524 --> 00:13:28,899
+thousand five hundred.
+
+204
+00:13:29,349 --> 00:13:33,940
+The limits are one and a half IQR
+beyond each quartile: from seventeen
+
+205
+00:13:33,940 --> 00:13:38,657
+thousand three hundred and fifty, to
+thirty five thousand three hundred and
+
+206
+00:13:38,657 --> 00:13:39,035
+fifty.
+
+207
+00:13:39,485 --> 00:13:42,050
+Then we keep the values outside those
+limits.
+
+208
+00:13:42,500 --> 00:13:47,170
+Five outliers: the boss, but also four
+managers on thirty six to forty eight
+
+209
+00:13:47,170 --> 00:13:52,085
+thousand. They aren't errors. Most of the
+staff earn very similar pay, so anyone
+
+210
+00:13:52,085 --> 00:13:56,693
+paid a little more stands out. The rule
+found the tail, and it's our job to
+
+211
+00:13:56,693 --> 00:13:57,369
+explain it.
+
+212
+00:13:58,519 --> 00:13:59,501
+Step by step.
+
+213
+00:13:59,951 --> 00:14:04,772
+The quartiles showed that Burger Barn's
+middle half of deliveries spans fifteen
+
+214
+00:14:04,772 --> 00:14:07,396
+minutes, against just four for Pasta
+Place.
+
+215
+00:14:07,846 --> 00:14:12,393
+The ninetieth percentiles showed the slow
+end: thirty four against forty three
+
+216
+00:14:12,393 --> 00:14:12,859
+minutes.
+
+217
+00:14:13,309 --> 00:14:19,022
+And the IQR rule flagged five unusually
+high salaries, all real. Percentiles
+
+218
+00:14:19,022 --> 00:14:23,123
+described each dataset far better than a
+single average.
+
+219
+00:14:24,273 --> 00:14:28,454
+The result: percentiles showed which
+restaurant leaves customers waiting.
+
+220
+00:14:28,904 --> 00:14:33,580
+A tip. Use a high percentile, like the
+ninetieth, when you make a promise. It
+
+221
+00:14:33,580 --> 00:14:36,435
+tells you what nearly everyone will
+experience.
+
+222
+00:14:36,885 --> 00:14:42,410
+Another tip. When the IQR rule flags
+outliers, investigate them. Only delete a
+
+223
+00:14:42,410 --> 00:14:45,034
+value if you can show it's impossible.
+
+224
+00:14:46,184 --> 00:14:47,592
+Three mistakes to avoid.
+
+225
+00:14:48,042 --> 00:14:52,848
+First, mixing up percent and percentile.
+Scoring in the ninetieth percentile
+
+226
+00:14:52,848 --> 00:14:55,125
+doesn't mean scoring ninety percent.
+
+227
+00:14:55,575 --> 00:15:01,677
+Second, deleting every value the IQR
+rule flags. The rule finds unusual values,
+
+228
+00:15:01,677 --> 00:15:02,807
+not wrong ones.
+
+229
+00:15:03,257 --> 00:15:08,236
+Third, trusting a ninety ninth percentile
+from twenty values. You need plenty of
+
+230
+00:15:08,236 --> 00:15:10,041
+data for extreme percentiles.
+
+231
+00:15:11,191 --> 00:15:11,980
+Your turn.
+
+232
+00:15:12,430 --> 00:15:16,313
+Your test score is at the eightieth
+percentile. What does that mean?
+
+233
+00:15:16,763 --> 00:15:17,702
+Pause and think.
+
+234
+00:15:18,152 --> 00:15:22,788
+Eighty percent of the scores were lower
+than yours. It says nothing about what
+
+235
+00:15:22,788 --> 00:15:25,106
+percent of the questions you got right.
+
+236
+00:15:25,556 --> 00:15:28,138
+Percentile is position, not percent
+correct.
+
+237
+00:15:29,288 --> 00:15:31,293
+Lesson 4. Patterns over time.
+
+238
+00:15:31,743 --> 00:15:36,436
+Daily numbers jump around. Let's find the
+patterns hiding underneath the noise.
+
+239
+00:15:37,586 --> 00:15:40,850
+Data collected over time usually mixes
+three things.
+
+240
+00:15:41,300 --> 00:15:47,123
+A trend: a slow rise or fall over weeks or
+months. A cycle: a pattern that repeats,
+
+241
+00:15:47,123 --> 00:15:48,596
+like busier weekends.
+
+242
+00:15:49,046 --> 00:15:53,928
+And noise: random ups and downs from day
+to day, that don't mean anything on their
+
+243
+00:15:53,928 --> 00:15:54,166
+own.
+
+244
+00:15:54,616 --> 00:15:59,527
+Group summaries reveal cycles, and rolling
+averages smooth away the noise, so the
+
+245
+00:15:59,527 --> 00:16:00,739
+trend shows through.
+
+246
+00:16:01,889 --> 00:16:06,689
+A rolling average, also called a moving
+average, replaces each day with the
+
+247
+00:16:06,689 --> 00:16:08,929
+average of a window of recent days.
+
+248
+00:16:09,379 --> 00:16:14,536
+With a seven day window, each value is the
+mean of that day and the six before it.
+
+249
+00:16:14,536 --> 00:16:19,440
+Every day of the week appears exactly once
+in each window, so the weekly cycle
+
+250
+00:16:19,440 --> 00:16:20,195
+cancels out.
+
+251
+00:16:20,645 --> 00:16:25,702
+In pandas, it's rolling seven, then mean.
+The first six values are missing, because
+
+252
+00:16:25,702 --> 00:16:27,408
+there aren't seven days yet.
+
+253
+00:16:27,858 --> 00:16:32,602
+You've seen this in the news, in charts of
+seven day averages. Now you know how
+
+254
+00:16:32,602 --> 00:16:33,383
+they're made.
+
+255
+00:16:34,533 --> 00:16:39,982
+Why does this matter for AI? Because many
+AI models learn from data collected over
+
+256
+00:16:39,982 --> 00:16:40,314
+time.
+
+257
+00:16:40,764 --> 00:16:46,106
+If you train a model on summer data only,
+it learns summer patterns, and it may fail
+
+258
+00:16:46,106 --> 00:16:50,684
+in winter. Spotting cycles tells you what
+your training data must cover.
+
+259
+00:16:51,134 --> 00:16:56,477
+Trends matter too. A model trained on last
+year's prices or delivery times may be out
+
+260
+00:16:56,477 --> 00:16:59,369
+of date if things have been steadily
+changing.
+
+261
+00:16:59,819 --> 00:17:05,131
+So before training any model on time-based
+data, look for the trend, the cycles and
+
+262
+00:17:05,131 --> 00:17:07,499
+the noise, just as we're about to do.
+
+263
+00:17:08,649 --> 00:17:13,451
+Let's work through an example. We have
+Burger Barn's average delivery time for
+
+264
+00:17:13,451 --> 00:17:15,668
+each day, over nine weeks in spring.
+
+265
+00:17:16,118 --> 00:17:21,110
+First we'll check for a weekly cycle, then
+smooth out the noise to look for a trend.
+
+266
+00:17:22,260 --> 00:17:27,573
+Day of week gives zero for Monday up to
+six for Sunday, so greater than or equal
+
+267
+00:17:27,573 --> 00:17:29,300
+to five marks the weekend.
+
+268
+00:17:29,750 --> 00:17:33,142
+We group the daily averages by that true
+or false value.
+
+269
+00:17:33,592 --> 00:17:35,991
+Weekdays average thirty point two minutes.
+
+270
+00:17:36,441 --> 00:17:40,984
+Weekends average thirty three. That's
+nearly three minutes slower, probably
+
+271
+00:17:40,984 --> 00:17:44,739
+because of more orders. That's a cycle: it
+repeats every week.
+
+272
+00:17:45,889 --> 00:17:50,789
+We can split the cycle further, by each
+day of the week. Day name gives Monday,
+
+273
+00:17:50,789 --> 00:17:51,905
+Tuesday and so on.
+
+274
+00:17:52,355 --> 00:17:56,814
+We groupby those names, take the mean,
+and sort from fastest to slowest.
+
+275
+00:17:57,264 --> 00:18:01,968
+Thursday is the fastest day, at twenty
+nine point eight minutes, and the other
+
+276
+00:18:01,968 --> 00:18:03,536
+weekdays are close behind.
+
+277
+00:18:03,986 --> 00:18:09,109
+Saturday and Sunday are clearly slowest,
+at thirty two point six and thirty three
+
+278
+00:18:09,109 --> 00:18:13,727
+point four. So the cycle really is a
+weekend effect, not a gradual change
+
+279
+00:18:13,727 --> 00:18:14,802
+through the week.
+
+280
+00:18:15,952 --> 00:18:19,984
+Rolling seven, then mean, gives the seven
+day average for every day.
+
+281
+00:18:20,434 --> 00:18:25,667
+The first week of raw values jumps around:
+from twenty six point nine up to thirty
+
+282
+00:18:25,667 --> 00:18:28,093
+one point six, within just seven days.
+
+283
+00:18:28,543 --> 00:18:32,986
+The rolling average is much calmer. We
+print it after the first week, in the
+
+284
+00:18:32,986 --> 00:18:34,623
+middle, and on the last day.
+
+285
+00:18:35,073 --> 00:18:39,990
+Twenty eight point six, then thirty point
+eight, then thirty three point nine.
+
+286
+00:18:39,990 --> 00:18:44,843
+Underneath the noise, delivery times rose
+by over five minutes in nine weeks.
+
+287
+00:18:45,993 --> 00:18:50,734
+Here's the whole picture. The first line
+shows the raw daily averages, and the
+
+288
+00:18:50,734 --> 00:18:53,652
+second line shows the seven day rolling
+average.
+
+289
+00:18:54,102 --> 00:18:56,982
+The raw line zigzags, with a bump every
+weekend.
+
+290
+00:18:57,432 --> 00:19:02,318
+The rolling average smooths that out, and
+reveals a steady climb from about twenty
+
+291
+00:19:02,318 --> 00:19:04,344
+nine minutes to about thirty four.
+
+292
+00:19:04,794 --> 00:19:09,946
+Looking at any single day, you'd never be
+sure. The rolling average makes the trend
+
+293
+00:19:09,946 --> 00:19:13,050
+impossible to miss. Burger Barn is getting
+slower.
+
+294
+00:19:14,200 --> 00:19:15,181
+Step by step.
+
+295
+00:19:15,631 --> 00:19:20,218
+Grouping by weekend found the cycle:
+weekends are about three minutes slower.
+
+296
+00:19:20,668 --> 00:19:24,060
+The rolling average removed both the cycle
+and the noise.
+
+297
+00:19:24,510 --> 00:19:29,130
+And it revealed a trend of more than five
+minutes over nine weeks. Each tool
+
+298
+00:19:29,130 --> 00:19:32,169
+answered a different question about the
+same data.
+
+299
+00:19:33,319 --> 00:19:38,204
+The result: weekends are slower, and on
+top of that, every week is getting slower.
+
+300
+00:19:38,654 --> 00:19:44,203
+A tip. Match the rolling window to the
+cycle. For a weekly cycle, use seven days.
+
+301
+00:19:44,203 --> 00:19:47,422
+For a yearly cycle in monthly data, use
+twelve.
+
+302
+00:19:47,872 --> 00:19:52,795
+Another tip. This line chart zooms in,
+from twenty to forty minutes, so it's
+
+303
+00:19:52,795 --> 00:19:57,719
+marked with a cut on the axis. As you
+learned in Unit 4, lines may zoom, but
+
+304
+00:19:57,719 --> 00:19:58,496
+must say so.
+
+305
+00:19:59,646 --> 00:20:01,054
+Three mistakes to avoid.
+
+306
+00:20:01,504 --> 00:20:05,600
+First, reacting to a single bad day. One
+day is mostly noise.
+
+307
+00:20:06,050 --> 00:20:10,530
+Second, picking a window that doesn't
+match the cycle, like five days for a
+
+308
+00:20:10,530 --> 00:20:13,517
+weekly pattern, which leaves a wobble in
+the line.
+
+309
+00:20:13,967 --> 00:20:19,134
+Third, showing only the smoothed line.
+Keep the raw data visible, so readers can
+
+310
+00:20:19,134 --> 00:20:21,007
+see how much noise there was.
+
+311
+00:20:22,157 --> 00:20:22,946
+Your turn.
+
+312
+00:20:23,396 --> 00:20:28,393
+Daily visits to a website have a weekly
+cycle. What rolling window would you use
+
+313
+00:20:28,393 --> 00:20:29,455
+to see the trend?
+
+314
+00:20:29,905 --> 00:20:30,843
+Pause and think.
+
+315
+00:20:31,293 --> 00:20:34,429
+Seven days. Visits.rolling seven dot
+mean.
+
+316
+00:20:34,879 --> 00:20:36,591
+Match the window to the cycle.
+
+317
+00:20:37,741 --> 00:20:39,966
+Now, let's put the whole unit together.
+
+318
+00:20:40,416 --> 00:20:45,230
+The delivery app wants to add a badge,
+delivered in thirty five minutes or less,
+
+319
+00:20:45,230 --> 00:20:47,818
+to one restaurant. Which one has earned
+it?
+
+320
+00:20:48,968 --> 00:20:51,827
+Here's the plan, using every tool from
+this unit.
+
+321
+00:20:52,277 --> 00:20:57,141
+First, the full summary from describe,
+which puts centre and spread side by side.
+
+322
+00:20:57,591 --> 00:21:01,867
+Second, the share of deliveries that
+actually arrive within thirty five
+
+323
+00:21:01,867 --> 00:21:04,396
+minutes, which is what the badge promises.
+
+324
+00:21:04,846 --> 00:21:09,692
+And third, the percentiles and the trend,
+to check whether the promise will still
+
+325
+00:21:09,692 --> 00:21:10,649
+hold next month.
+
+326
+00:21:11,799 --> 00:21:15,319
+Describe gives eight summaries at once for
+both restaurants.
+
+327
+00:21:15,769 --> 00:21:20,656
+Count, mean and the fifty percent row
+match closely: two hundred deliveries, and
+
+328
+00:21:20,656 --> 00:21:22,489
+about thirty minutes for both.
+
+329
+00:21:22,939 --> 00:21:28,143
+Standard deviation: three against ten
+point seven. Minimum and maximum: twenty
+
+330
+00:21:28,143 --> 00:21:32,880
+two point eight to thirty seven point one,
+against eight to fifty nine.
+
+331
+00:21:33,330 --> 00:21:38,212
+On averages alone, the app couldn't
+choose. On spread, Pasta Place is clearly
+
+332
+00:21:38,212 --> 00:21:40,050
+the more reliable restaurant.
+
+333
+00:21:41,200 --> 00:21:46,185
+Now the badge itself. D less than or equal
+to thirty five gives true or false for
+
+334
+00:21:46,185 --> 00:21:50,246
+every delivery, and the mean of those
+gives the share that's true.
+
+335
+00:21:50,696 --> 00:21:56,124
+Pasta Place delivers ninety four point
+five percent of orders within thirty five
+
+336
+00:21:56,124 --> 00:21:59,720
+minutes. Burger Barn manages only sixty
+nine percent.
+
+337
+00:22:00,170 --> 00:22:04,774
+We also print the ninetieth percentile
+again: thirty four point two minutes,
+
+338
+00:22:04,774 --> 00:22:06,591
+against forty three point two.
+
+339
+00:22:07,041 --> 00:22:12,225
+Pasta Place keeps the promise for nineteen
+customers in twenty. Burger Barn would
+
+340
+00:22:12,225 --> 00:22:14,337
+break it for almost one in three.
+
+341
+00:22:15,487 --> 00:22:19,882
+Here's the share of deliveries within
+thirty five minutes, as a bar chart
+
+342
+00:22:19,882 --> 00:22:20,906
+starting at zero.
+
+343
+00:22:21,356 --> 00:22:24,044
+Pasta Place: ninety four point five
+percent.
+
+344
+00:22:24,494 --> 00:22:26,478
+Burger Barn: sixty nine percent.
+
+345
+00:22:26,928 --> 00:22:31,639
+This one chart is what the app's managers
+need to see. It answers their exact
+
+346
+00:22:31,639 --> 00:22:33,413
+question, in their own terms.
+
+347
+00:22:34,563 --> 00:22:37,806
+Here's the recommendation, with the
+evidence behind it.
+
+348
+00:22:38,256 --> 00:22:43,336
+Give the badge to Pasta Place: ninety four
+point five percent of its deliveries meet
+
+349
+00:22:43,336 --> 00:22:45,573
+the promise, and its spread is small.
+
+350
+00:22:46,023 --> 00:22:50,103
+Don't give it to Burger Barn yet. Its
+average is the same, but it's
+
+351
+00:22:50,103 --> 00:22:54,548
+unpredictable, nearly a third of its
+deliveries are late, and its rolling
+
+352
+00:22:54,548 --> 00:22:55,644
+average is rising.
+
+353
+00:22:56,094 --> 00:23:00,809
+And tell Burger Barn about the weekend
+slowdown and the trend, so they can fix
+
+354
+00:23:00,809 --> 00:23:03,348
+it, perhaps with more drivers at weekends.
+
+355
+00:23:04,498 --> 00:23:09,164
+Before the app shows the badge, it's worth
+being honest about what this analysis
+
+356
+00:23:09,164 --> 00:23:09,980
+can't tell us.
+
+357
+00:23:10,430 --> 00:23:15,857
+Two hundred deliveries is a decent sample,
+but it's only one period of time. A summer
+
+358
+00:23:15,857 --> 00:23:18,985
+heatwave or a new driver could change
+everything.
+
+359
+00:23:19,435 --> 00:23:24,427
+We also don't know the distances. If
+Burger Barn delivers much further away,
+
+360
+00:23:24,427 --> 00:23:26,923
+its slow times might not be its fault.
+
+361
+00:23:27,373 --> 00:23:32,012
+So the recommendation should come with a
+review date, like checking the numbers
+
+362
+00:23:32,012 --> 00:23:33,069
+again every month.
+
+363
+00:23:34,219 --> 00:23:36,035
+How could you take this further?
+
+364
+00:23:36,485 --> 00:23:41,416
+Track the share within thirty five minutes
+week by week, with a rolling average, to
+
+365
+00:23:41,416 --> 00:23:44,208
+check that Pasta Place keeps earning the
+badge.
+
+366
+00:23:44,658 --> 00:23:49,786
+Find out what's slowing Burger Barn down.
+Is it distance, time of day, or the number
+
+367
+00:23:49,786 --> 00:23:50,396
+of orders?
+
+368
+00:23:50,846 --> 00:23:55,411
+And ask whether some late deliveries
+matter more than others. A twenty minute
+
+369
+00:23:55,411 --> 00:24:00,213
+delay is worse than a two minute one. In
+Unit 6, you'll learn how to tell whether
+
+370
+00:24:00,213 --> 00:24:02,110
+one thing really causes another.
+
+371
+00:24:03,260 --> 00:24:05,799
+Let's collect the whole unit in five
+lines.
+
+372
+00:24:06,249 --> 00:24:11,345
+The mean uses every value, the median
+resists extremes, and the mode finds the
+
+373
+00:24:11,345 --> 00:24:12,521
+most common value.
+
+374
+00:24:12,971 --> 00:24:17,760
+Spread matters as much as the centre: use
+the range, or better, the standard
+
+375
+00:24:17,760 --> 00:24:18,390
+deviation.
+
+376
+00:24:18,840 --> 00:24:24,386
+Percentiles describe any point in the
+data, and the IQR rule flags outliers to
+
+377
+00:24:24,386 --> 00:24:25,218
+investigate.
+
+378
+00:24:25,668 --> 00:24:29,914
+Group summaries reveal cycles, and rolling
+averages reveal trends.
+
+379
+00:24:30,364 --> 00:24:34,960
+And the best summary is the one that
+answers the real question, like the share
+
+380
+00:24:34,960 --> 00:24:36,550
+within thirty five minutes.
+
+381
+00:24:37,700 --> 00:24:38,852
+One last question.
+
+382
+00:24:39,302 --> 00:24:44,248
+A gym says its members visit twelve times
+a month on average. What other numbers
+
+383
+00:24:44,248 --> 00:24:45,361
+would you ask for?
+
+384
+00:24:45,811 --> 00:24:46,750
+Pause and think.
+
+385
+00:24:47,200 --> 00:24:51,609
+The median, because a few very keen
+members could pull the mean up, and a
+
+386
+00:24:51,609 --> 00:24:56,138
+measure of spread, like percentiles. Many
+members might hardly come at all.
+
+387
+00:24:56,588 --> 00:24:57,804
+Centre, plus spread.
+
+388
+00:24:58,954 --> 00:25:04,421
+That's Unit 5. You can now choose between
+the mean, median and mode, measure spread,
+
+389
+00:25:04,421 --> 00:25:09,237
+use percentiles and the IQR rule, and
+find trends with rolling averages.
+
+390
+00:25:09,687 --> 00:25:14,813
+Try it yourself: find the twenty fifth and
+seventy fifth percentiles of daily bike
+
+391
+00:25:14,813 --> 00:25:15,938
+rides from Unit 1.
+
+392
+00:25:16,388 --> 00:25:20,078
+If this video helped you, subscribe to
+Sigma AI Academy.
+
+393
+00:25:20,528 --> 00:25:25,753
+In Unit 6, correlation versus causation:
+why two things moving together doesn't
+
+394
+00:25:25,753 --> 00:25:28,464
+mean one causes the other. See you there.
+

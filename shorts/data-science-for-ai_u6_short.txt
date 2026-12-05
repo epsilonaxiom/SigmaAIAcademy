@@ -1,0 +1,4 @@
+Title: Do Bike Lanes Cause Accidents? The Data Flips #shorts
+Related video: (add after the Unit 6 lesson is uploaded)
+Description: More bike lanes go with more accidents, r = 0.8. Per cyclist, the link turns negative. Watch the full lesson, with real code and real output: Correlation vs Causation: Do Bike Lanes Cause Accidents? | Data Science for AI Unit 6
+#shorts #datascience #statistics #correlation #sigmaaiacademy

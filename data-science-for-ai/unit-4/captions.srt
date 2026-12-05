@@ -1,0 +1,1817 @@
+1
+00:00:00,000 --> 00:00:05,317
+Here's a chart of average daily bike rides
+in July and August. It looks like rides
+
+2
+00:00:05,317 --> 00:00:06,613
+collapsed in August.
+
+3
+00:00:07,063 --> 00:00:11,842
+The August bar is barely there. July's bar
+is more than twelve times taller.
+
+4
+00:00:12,292 --> 00:00:16,985
+But look at the axis. It doesn't start at
+zero. It starts at one thousand and
+
+5
+00:00:16,985 --> 00:00:17,412
+thirty.
+
+6
+00:00:17,862 --> 00:00:23,200
+The real numbers: one thousand and eighty
+rides a day in July, and one thousand and
+
+7
+00:00:23,200 --> 00:00:26,481
+thirty four in August. A drop of just four
+percent.
+
+8
+00:00:27,631 --> 00:00:30,788
+Here's the same data, with the axis
+starting at zero.
+
+9
+00:00:31,238 --> 00:00:36,113
+Now the two bars are almost the same
+height, which is the truth. August was
+
+10
+00:00:36,113 --> 00:00:38,193
+only slightly quieter than July.
+
+11
+00:00:38,643 --> 00:00:43,924
+Same numbers, same chart type, completely
+different story. One small setting changed
+
+12
+00:00:43,924 --> 00:00:44,616
+everything.
+
+13
+00:00:45,066 --> 00:00:49,908
+In this video, you'll learn to make charts
+that tell the truth, and to spot the ones
+
+14
+00:00:49,908 --> 00:00:50,542
+that don't.
+
+15
+00:00:51,692 --> 00:00:53,740
+Welcome to Sigma AI Academy.
+
+16
+00:00:54,190 --> 00:00:58,456
+This is Data Science for AI, Unit 4:
+charts that tell the truth.
+
+17
+00:00:58,906 --> 00:01:03,390
+First, you'll learn which chart fits which
+question, and draw each one with
+
+18
+00:01:03,390 --> 00:01:04,048
+matplotlib.
+
+19
+00:01:04,498 --> 00:01:10,283
+Then you'll see why bar charts must start
+at zero, and how cut axes exaggerate small
+
+20
+00:01:10,283 --> 00:01:10,834
+changes.
+
+21
+00:01:11,284 --> 00:01:16,212
+Next, you'll use histograms to see the
+spread of your data, not just its average.
+
+22
+00:01:16,662 --> 00:01:21,101
+And finally, you'll learn to spot
+misleading comparisons, like unfair
+
+23
+00:01:21,101 --> 00:01:24,768
+totals, incomplete weeks and charts that
+only ever go up.
+
+24
+00:01:25,218 --> 00:01:30,106
+After each lesson, we work through an
+example together, step by step, with real
+
+25
+00:01:30,106 --> 00:01:31,405
+code and real output.
+
+26
+00:01:32,555 --> 00:01:35,243
+Why do charts matter so much in data
+science?
+
+27
+00:01:35,693 --> 00:01:40,711
+People remember a picture far better than
+a table of numbers, and they often look at
+
+28
+00:01:40,711 --> 00:01:42,562
+a chart for only a few seconds.
+
+29
+00:01:43,012 --> 00:01:48,508
+That gives a chart great power to explain,
+and also great power to mislead, sometimes
+
+30
+00:01:48,508 --> 00:01:49,284
+by accident.
+
+31
+00:01:49,734 --> 00:01:54,890
+For AI, charts are also how you check your
+data before training, and how you explain
+
+32
+00:01:54,890 --> 00:01:57,713
+a model's results to people who will use
+them.
+
+33
+00:01:58,863 --> 00:02:00,420
+Lesson 1. The right chart.
+
+34
+00:02:00,870 --> 00:02:05,308
+Every chart type answers a different kind
+of question. Let's match them up.
+
+35
+00:02:06,458 --> 00:02:08,796
+Here are the four charts you'll use most.
+
+36
+00:02:09,246 --> 00:02:14,596
+A bar chart compares categories, like
+rides at each station, or rides on wet and
+
+37
+00:02:14,596 --> 00:02:15,198
+dry days.
+
+38
+00:02:15,648 --> 00:02:20,947
+A line chart shows change over time, like
+rides month by month. The line suggests
+
+39
+00:02:20,947 --> 00:02:23,499
+that the points are connected in order.
+
+40
+00:02:23,949 --> 00:02:28,870
+A scatter plot shows the relationship
+between two numbers, like temperature and
+
+41
+00:02:28,870 --> 00:02:32,482
+rides. And a histogram shows how one
+number is spread out.
+
+42
+00:02:33,632 --> 00:02:39,334
+Matplotlib is the most widely used Python
+library for charts. Pandas and many other
+
+43
+00:02:39,334 --> 00:02:41,739
+libraries use it behind the scenes.
+
+44
+00:02:42,189 --> 00:02:47,917
+We import its plotting part as plt. Each
+chart function takes the values to draw,
+
+45
+00:02:47,917 --> 00:02:50,402
+and you add a title and axis labels.
+
+46
+00:02:50,852 --> 00:02:55,942
+Savefig saves the chart as an image file.
+In a notebook, the chart also appears
+
+47
+00:02:55,942 --> 00:02:57,359
+right below your code.
+
+48
+00:02:57,809 --> 00:03:02,736
+In this video, the code runs for real, and
+the charts on screen are drawn from
+
+49
+00:03:02,736 --> 00:03:04,316
+exactly the same numbers.
+
+50
+00:03:05,466 --> 00:03:08,282
+Whatever chart you choose, less is usually
+more.
+
+51
+00:03:08,732 --> 00:03:13,533
+Use colour to mean something, like one
+colour for wet days and another for dry
+
+52
+00:03:13,533 --> 00:03:15,196
+days, not just to decorate.
+
+53
+00:03:15,646 --> 00:03:20,588
+Avoid three D effects, shadows and heavy
+gridlines. They make values harder to
+
+54
+00:03:20,588 --> 00:03:24,200
+read, and three D bars can even change how
+big they look.
+
+55
+00:03:24,650 --> 00:03:29,928
+And keep the number of lines or categories
+small. A chart with fifteen coloured lines
+
+56
+00:03:29,928 --> 00:03:31,605
+is a puzzle, not an answer.
+
+57
+00:03:32,755 --> 00:03:37,299
+Let's work through an example, with the
+year of daily bike rides from Unit 1.
+
+58
+00:03:37,749 --> 00:03:41,866
+Change over time needs a line chart. Two
+numbers need a scatter plot.
+
+59
+00:03:43,016 --> 00:03:47,774
+We import plt, and calculate the average
+daily rides for each month.
+
+60
+00:03:48,224 --> 00:03:53,155
+Plot draws a line through the twelve
+monthly values, and marker equals o puts a
+
+61
+00:03:53,155 --> 00:03:54,154
+dot on each one.
+
+62
+00:03:54,604 --> 00:03:58,466
+We add a title, start the y axis at zero,
+and save the chart.
+
+63
+00:03:58,916 --> 00:04:04,491
+The averages climb from about four hundred
+in winter to over one thousand in June and
+
+64
+00:04:04,491 --> 00:04:05,934
+July, then fall again.
+
+65
+00:04:07,084 --> 00:04:08,428
+Here's that line chart.
+
+66
+00:04:08,878 --> 00:04:13,754
+The shape is clear at a glance: a smooth
+rise through spring, a peak in June and
+
+67
+00:04:13,754 --> 00:04:15,705
+July, and a fall through autumn.
+
+68
+00:04:16,155 --> 00:04:21,062
+A line works here because months come in
+order, and each month leads into the next.
+
+69
+00:04:21,512 --> 00:04:26,733
+The same numbers in a pie chart would be
+almost impossible to read. Always ask what
+
+70
+00:04:26,733 --> 00:04:28,935
+kind of question the chart answers.
+
+71
+00:04:30,086 --> 00:04:34,160
+Figure starts a new, empty chart, so the
+line isn't drawn on top.
+
+72
+00:04:34,610 --> 00:04:39,658
+Scatter puts one.for each day:
+temperature across, rides up. S sets the
+
+73
+00:04:39,658 --> 00:04:40,264
+dot size.
+
+74
+00:04:40,714 --> 00:04:43,103
+We label both axes and save the chart.
+
+75
+00:04:43,553 --> 00:04:48,264
+Then we measure the relationship. The
+correlation is zero point eight eight.
+
+76
+00:04:48,264 --> 00:04:52,975
+That's a strong link: warmer days have
+more rides. You'll learn exactly what
+
+77
+00:04:52,975 --> 00:04:54,710
+correlation means in Unit 6.
+
+78
+00:04:55,860 --> 00:05:00,453
+Here's the scatter plot, with three
+hundred and sixty five dots, one for each
+
+79
+00:05:00,453 --> 00:05:01,407
+day of the year.
+
+80
+00:05:01,857 --> 00:05:06,882
+The dots rise from left to right. Cold
+days at the left have few rides, and warm
+
+81
+00:05:06,882 --> 00:05:08,641
+days at the right have many.
+
+82
+00:05:09,091 --> 00:05:13,967
+But the dots also spread out up and down.
+Two days with the same temperature can
+
+83
+00:05:13,967 --> 00:05:18,051
+have very different numbers of rides,
+because of rain and weekends.
+
+84
+00:05:18,501 --> 00:05:23,348
+A scatter plot shows both the pattern and
+the noise around it. A single average
+
+85
+00:05:23,348 --> 00:05:24,453
+can't show either.
+
+86
+00:05:25,603 --> 00:05:26,584
+Step by step.
+
+87
+00:05:27,034 --> 00:05:31,960
+The question about change over time got a
+line chart, which showed a clear yearly
+
+88
+00:05:31,960 --> 00:05:32,325
+cycle.
+
+89
+00:05:32,775 --> 00:05:37,388
+The question about two numbers got a
+scatter plot, which showed a strong link,
+
+90
+00:05:37,388 --> 00:05:40,050
+with a correlation of zero point eight
+eight.
+
+91
+00:05:40,500 --> 00:05:45,005
+Each chart answered its question in
+seconds. The wrong chart would have hidden
+
+92
+00:05:45,005 --> 00:05:45,641
+the answer.
+
+93
+00:05:46,791 --> 00:05:51,523
+The result: rides follow the seasons, and
+temperature is a strong part of the
+
+94
+00:05:51,523 --> 00:05:51,953
+reason.
+
+95
+00:05:52,403 --> 00:05:57,122
+A tip. Always start from the question,
+then choose the chart. Not the other way
+
+96
+00:05:57,122 --> 00:05:57,481
+round.
+
+97
+00:05:57,931 --> 00:06:02,773
+Another tip. Give your chart a title that
+states the finding, like rides peak in
+
+98
+00:06:02,773 --> 00:06:05,376
+summer. Readers then know what to look
+for.
+
+99
+00:06:06,526 --> 00:06:07,934
+Three mistakes to avoid.
+
+100
+00:06:08,384 --> 00:06:13,124
+First, joining categories with a line,
+like stations, which suggests an order
+
+101
+00:06:13,124 --> 00:06:14,293
+that doesn't exist.
+
+102
+00:06:14,743 --> 00:06:19,830
+Second, pie charts with many slices.
+People are bad at comparing angles, so
+
+103
+00:06:19,830 --> 00:06:21,933
+bars are almost always clearer.
+
+104
+00:06:22,383 --> 00:06:27,054
+Third, charts with no axis labels or
+units, which leave readers guessing what
+
+105
+00:06:27,054 --> 00:06:28,207
+they're looking at.
+
+106
+00:06:29,357 --> 00:06:30,146
+Your turn.
+
+107
+00:06:30,596 --> 00:06:34,777
+Which chart would you use to compare the
+number of trips at six stations?
+
+108
+00:06:35,227 --> 00:06:36,166
+Pause and think.
+
+109
+00:06:36,616 --> 00:06:42,009
+A bar chart. Stations are categories, so
+plt.bar, with the stations and the
+
+110
+00:06:42,009 --> 00:06:42,419
+trips.
+
+111
+00:06:42,869 --> 00:06:44,170
+Categories get bars.
+
+112
+00:06:45,320 --> 00:06:47,005
+Lesson 2. Honest axes.
+
+113
+00:06:47,455 --> 00:06:52,339
+The opening chart fooled us with one
+setting. Let's see exactly how, and how to
+
+114
+00:06:52,339 --> 00:06:52,895
+avoid it.
+
+115
+00:06:54,045 --> 00:06:59,382
+In a bar chart, we judge values by the
+length of the bars. A bar twice as long
+
+116
+00:06:59,382 --> 00:07:01,640
+should mean a value twice as big.
+
+117
+00:07:02,090 --> 00:07:06,867
+That only works if every bar starts at
+zero. If the axis starts higher, the
+
+118
+00:07:06,867 --> 00:07:10,943
+bottom of every bar is cut off, and small
+differences look huge.
+
+119
+00:07:11,393 --> 00:07:16,402
+Line charts are different. We judge them
+by their shape and slope, so a line chart
+
+120
+00:07:16,402 --> 00:07:20,311
+can zoom in on a range, as long as the
+axis is clearly labelled.
+
+121
+00:07:20,761 --> 00:07:25,966
+So the rule is simple: bars start at zero,
+and lines may zoom in, but must say so.
+
+122
+00:07:27,116 --> 00:07:30,529
+Here's an example of a line chart that
+zooms in honestly.
+
+123
+00:07:30,979 --> 00:07:36,403
+A chart of body temperature might run from
+thirty six to forty degrees. Starting at
+
+124
+00:07:36,403 --> 00:07:41,369
+zero would squash every change into a flat
+line, and hide a dangerous fever.
+
+125
+00:07:41,819 --> 00:07:46,522
+That zoom is fine, because the axis is
+clearly labelled, and we're reading the
+
+126
+00:07:46,522 --> 00:07:49,115
+shape of the line, not the length of a
+bar.
+
+127
+00:07:49,565 --> 00:07:54,397
+The test is always the same: does the
+chart make the reader understand the real
+
+128
+00:07:54,397 --> 00:07:55,559
+size of the change?
+
+129
+00:07:56,709 --> 00:08:00,933
+Let's work through an example, and rebuild
+the opening charts ourselves.
+
+130
+00:08:01,383 --> 00:08:04,839
+Then we'll put a number on how misleading
+the first one was.
+
+131
+00:08:05,989 --> 00:08:09,851
+We take the monthly averages for July and
+August, and round them.
+
+132
+00:08:10,301 --> 00:08:13,735
+One thousand and eighty, and one thousand
+and thirty four.
+
+133
+00:08:14,185 --> 00:08:17,535
+The change: minus four point three
+percent. A small dip.
+
+134
+00:08:17,985 --> 00:08:22,911
+Then the misleading chart: a bar chart,
+with y lim starting the axis at one
+
+135
+00:08:22,911 --> 00:08:27,969
+thousand and thirty. Nothing in the code
+looks dishonest. It's a single line.
+
+136
+00:08:29,119 --> 00:08:34,064
+Now the honest chart: the same bars, with
+the axis from zero to one thousand two
+
+137
+00:08:34,064 --> 00:08:34,559
+hundred.
+
+138
+00:08:35,009 --> 00:08:40,529
+How much did the cut axis exaggerate? On
+the cut chart, July's bar is fifty units
+
+139
+00:08:40,529 --> 00:08:42,710
+tall, and August's is just four.
+
+140
+00:08:43,160 --> 00:08:46,403
+So July's bar looked twelve point five
+times taller.
+
+141
+00:08:46,853 --> 00:08:52,377
+In reality, July was only one point zero
+four times bigger. The cut axis turned a
+
+142
+00:08:52,377 --> 00:08:55,514
+four percent dip into a picture of a
+collapse.
+
+143
+00:08:56,664 --> 00:08:57,645
+Step by step.
+
+144
+00:08:58,095 --> 00:09:01,039
+The data showed a dip of four point three
+percent.
+
+145
+00:09:01,489 --> 00:09:06,328
+The cut axis made the dip look like a
+twelve times difference, using one line of
+
+146
+00:09:06,328 --> 00:09:06,631
+code.
+
+147
+00:09:07,081 --> 00:09:11,902
+And the honest axis, starting at zero,
+showed what really happened. The numbers
+
+148
+00:09:11,902 --> 00:09:14,099
+never changed. Only the picture did.
+
+149
+00:09:15,249 --> 00:09:19,324
+The result: a cut axis turned a tiny dip
+into an apparent collapse.
+
+150
+00:09:19,774 --> 00:09:24,740
+A tip. Whenever you see a bar chart, check
+where the axis starts before you believe
+
+151
+00:09:24,740 --> 00:09:25,278
+the bars.
+
+152
+00:09:25,728 --> 00:09:30,592
+Another tip. Write the values on the bars,
+or next to them. Readers can then check
+
+153
+00:09:30,592 --> 00:09:32,491
+the picture against the numbers.
+
+154
+00:09:33,641 --> 00:09:35,049
+Three mistakes to avoid.
+
+155
+00:09:35,499 --> 00:09:40,404
+First, trusting the default. Some
+libraries start the axis near the smallest
+
+156
+00:09:40,404 --> 00:09:43,115
+value automatically, so check every chart.
+
+157
+00:09:43,565 --> 00:09:48,180
+Second, removing the axis numbers, which
+hides the trick from your readers, and
+
+158
+00:09:48,180 --> 00:09:48,706
+from you.
+
+159
+00:09:49,156 --> 00:09:54,497
+Third, zooming in on bars to make a change
+visible. If the change is small, say so,
+
+160
+00:09:54,497 --> 00:09:56,943
+or show the percentage change instead.
+
+161
+00:09:58,093 --> 00:09:58,882
+Your turn.
+
+162
+00:09:59,332 --> 00:10:04,299
+A bar chart shows test scores of seventy
+one and seventy four, with the axis
+
+163
+00:10:04,299 --> 00:10:06,521
+starting at seventy. What's wrong?
+
+164
+00:10:06,971 --> 00:10:07,910
+Pause and think.
+
+165
+00:10:08,360 --> 00:10:13,318
+The bars are one and four units tall, so
+they look four times different, but the
+
+166
+00:10:13,318 --> 00:10:15,549
+real gap is only about four percent.
+
+167
+00:10:15,999 --> 00:10:17,343
+Bars start at zero.
+
+168
+00:10:18,493 --> 00:10:20,584
+Lesson 3. Histograms and spread.
+
+169
+00:10:21,034 --> 00:10:25,685
+An average is a single number. A histogram
+shows you every value at once.
+
+170
+00:10:26,835 --> 00:10:32,058
+A histogram splits a number into ranges,
+called bins, and counts how many values
+
+171
+00:10:32,058 --> 00:10:33,299
+fall into each bin.
+
+172
+00:10:33,749 --> 00:10:37,973
+The bars touch, because the bins follow
+one after another with no gaps.
+
+173
+00:10:38,423 --> 00:10:43,048
+The shape tells you a lot: where most
+values sit, how spread out they are, and
+
+174
+00:10:43,048 --> 00:10:45,420
+whether there's a long tail on one side.
+
+175
+00:10:45,870 --> 00:10:50,570
+Choosing the bin width matters. Too few
+bins hide the shape, and too many bins
+
+176
+00:10:50,570 --> 00:10:51,715
+make it look noisy.
+
+177
+00:10:52,865 --> 00:10:57,434
+A box plot is a compact cousin of the
+histogram, and you'll often see it in
+
+178
+00:10:57,434 --> 00:10:57,921
+reports.
+
+179
+00:10:58,371 --> 00:11:02,848
+The box covers the middle half of the
+values, from the twenty fifth to the
+
+180
+00:11:02,848 --> 00:11:06,478
+seventy fifth percentile, and the line
+inside is the median.
+
+181
+00:11:06,928 --> 00:11:12,056
+Whiskers stretch out towards the smallest
+and largest typical values, and dots
+
+182
+00:11:12,056 --> 00:11:14,160
+beyond them mark unusual values.
+
+183
+00:11:14,610 --> 00:11:19,904
+Box plots are great for comparing many
+groups side by side, but they hide details
+
+184
+00:11:19,904 --> 00:11:23,826
+like two peaks, so a histogram is still
+the best first look.
+
+185
+00:11:24,976 --> 00:11:28,901
+Let's work through an example. First, the
+whole year of daily rides.
+
+186
+00:11:29,351 --> 00:11:33,341
+Then we'll split the days into wet and
+dry, and compare their shapes.
+
+187
+00:11:34,491 --> 00:11:39,645
+Plt.hist takes the rides, and bins
+from zero to one thousand eight hundred,
+
+188
+00:11:39,645 --> 00:11:41,211
+in steps of two hundred.
+
+189
+00:11:41,661 --> 00:11:46,674
+It returns the count in each bin, which we
+print, along with the mean and the median.
+
+190
+00:11:47,124 --> 00:11:51,797
+Most days fall between four hundred and
+one thousand two hundred rides. The
+
+191
+00:11:51,797 --> 00:11:55,721
+busiest bin, six hundred to eight hundred,
+has eighty one days.
+
+192
+00:11:56,171 --> 00:12:01,267
+The mean is seven hundred and thirty five,
+and the median is seven hundred and twenty
+
+193
+00:12:01,267 --> 00:12:04,385
+one. They're close, so the shape is fairly
+balanced.
+
+194
+00:12:05,535 --> 00:12:09,439
+Here's the histogram. Each bar is one bin
+of two hundred rides.
+
+195
+00:12:09,889 --> 00:12:14,817
+The tallest bar is six hundred to eight
+hundred rides a day, with eighty one days.
+
+196
+00:12:15,267 --> 00:12:20,416
+On the left, fifteen days had fewer than
+two hundred rides: cold, rainy winter
+
+197
+00:12:20,416 --> 00:12:25,037
+days. On the right, only five days had
+over one thousand four hundred.
+
+198
+00:12:25,487 --> 00:12:30,226
+One average of seven hundred and thirty
+five can't tell you any of this. The
+
+199
+00:12:30,226 --> 00:12:32,719
+histogram shows the whole range of days.
+
+200
+00:12:33,869 --> 00:12:38,904
+Now we split the days. Wet keeps the rides
+on rainy days, and dry keeps the rest.
+
+201
+00:12:39,354 --> 00:12:44,261
+There were one hundred and three wet days,
+and two hundred and sixty two dry days.
+
+202
+00:12:44,711 --> 00:12:49,284
+We count both with the same bins, three
+hundred rides wide, so the counts are
+
+203
+00:12:49,284 --> 00:12:49,937
+comparable.
+
+204
+00:12:50,387 --> 00:12:55,764
+The wet days pile up at the low end, and
+the dry days sit higher. The medians: five
+
+205
+00:12:55,764 --> 00:13:01,075
+hundred and six rides on wet days, against
+eight hundred and fourteen on dry days.
+
+206
+00:13:02,225 --> 00:13:05,617
+Here are both histograms side by side, in
+the same bins.
+
+207
+00:13:06,067 --> 00:13:10,163
+Wet days, in the first colour, are mostly
+below nine hundred rides.
+
+208
+00:13:10,613 --> 00:13:14,432
+Dry days spread higher, up to one thousand
+five hundred and more.
+
+209
+00:13:14,882 --> 00:13:19,814
+But be careful: there are far more dry
+days than wet ones, so dry bars are taller
+
+210
+00:13:19,814 --> 00:13:24,319
+partly because there are more days. To
+compare shapes fairly, you can show
+
+211
+00:13:24,319 --> 00:13:26,146
+percentages instead of counts.
+
+212
+00:13:27,296 --> 00:13:31,861
+To compare fairly, we turn each group's
+counts into percentages of that group.
+
+213
+00:13:32,311 --> 00:13:37,346
+We divide each count by the number of days
+in the group, and multiply by one hundred.
+
+214
+00:13:37,796 --> 00:13:42,855
+Wet days: twenty five percent below three
+hundred rides, and almost none above nine
+
+215
+00:13:42,855 --> 00:13:43,343
+hundred.
+
+216
+00:13:43,793 --> 00:13:48,658
+Dry days: only two percent below three
+hundred, and forty two percent above nine
+
+217
+00:13:48,658 --> 00:13:53,401
+hundred. Now both groups add up to one
+hundred, and the difference in shape is
+
+218
+00:13:53,401 --> 00:13:54,374
+fair to compare.
+
+219
+00:13:55,524 --> 00:13:56,505
+Step by step.
+
+220
+00:13:56,955 --> 00:14:01,731
+The full histogram showed a balanced
+shape, with most days between four hundred
+
+221
+00:14:01,731 --> 00:14:03,846
+and one thousand two hundred rides.
+
+222
+00:14:04,296 --> 00:14:08,541
+Splitting by rain showed two different
+shapes, with wet days much lower.
+
+223
+00:14:08,991 --> 00:14:14,285
+And the group sizes reminded us to compare
+fairly. Counts depend on how many days are
+
+224
+00:14:14,285 --> 00:14:15,157
+in each group.
+
+225
+00:14:16,307 --> 00:14:21,029
+The result: rain doesn't just lower the
+average, it shifts the whole shape of a
+
+226
+00:14:21,029 --> 00:14:21,747
+day's rides.
+
+227
+00:14:22,197 --> 00:14:27,349
+A tip. When you compare two histograms,
+always use exactly the same bins, or the
+
+228
+00:14:27,349 --> 00:14:28,959
+shapes can't be compared.
+
+229
+00:14:29,409 --> 00:14:34,578
+Another tip. Try a few bin widths before
+you choose one. A shape that only appears
+
+230
+00:14:34,578 --> 00:14:37,729
+with one particular bin width probably
+isn't real.
+
+231
+00:14:38,879 --> 00:14:40,287
+Three mistakes to avoid.
+
+232
+00:14:40,737 --> 00:14:45,712
+First, drawing a histogram like a bar
+chart with gaps. The bins are continuous,
+
+233
+00:14:45,712 --> 00:14:47,287
+so the bars should touch.
+
+234
+00:14:47,737 --> 00:14:52,677
+Second, comparing counts from groups of
+very different sizes, without converting
+
+235
+00:14:52,677 --> 00:14:53,603
+to percentages.
+
+236
+00:14:54,053 --> 00:14:58,695
+Third, reporting only the mean, when the
+histogram shows a long tail or two
+
+237
+00:14:58,695 --> 00:14:59,685
+separate groups.
+
+238
+00:15:00,835 --> 00:15:01,625
+Your turn.
+
+239
+00:15:02,075 --> 00:15:07,131
+A histogram of exam marks has two clear
+peaks, one low and one high. What might
+
+240
+00:15:07,131 --> 00:15:07,771
+that mean?
+
+241
+00:15:08,221 --> 00:15:09,159
+Pause and think.
+
+242
+00:15:09,609 --> 00:15:14,536
+There may be two different groups mixed
+together, like two classes or two versions
+
+243
+00:15:14,536 --> 00:15:17,780
+of the exam. One average would describe
+neither group.
+
+244
+00:15:18,230 --> 00:15:19,574
+Two peaks, two groups.
+
+245
+00:15:20,724 --> 00:15:23,007
+Lesson 4. Misleading comparisons.
+
+246
+00:15:23,457 --> 00:15:28,278
+A chart can have perfect axes and still
+mislead, if it compares the wrong things.
+
+247
+00:15:29,428 --> 00:15:31,092
+Here are three common traps.
+
+248
+00:15:31,542 --> 00:15:36,181
+Unfair totals: comparing totals across
+groups of different sizes, like months
+
+249
+00:15:36,181 --> 00:15:38,049
+with different numbers of days.
+
+250
+00:15:38,499 --> 00:15:43,501
+Incomplete periods: the last week or month
+in a dataset is often only partly
+
+251
+00:15:43,501 --> 00:15:46,200
+recorded, so it looks like a sudden drop.
+
+252
+00:15:46,650 --> 00:15:51,551
+Running totals: a cumulative chart adds
+everything up, so it can only ever go up,
+
+253
+00:15:51,551 --> 00:15:53,669
+even when things are getting worse.
+
+254
+00:15:54,819 --> 00:15:59,267
+Two more tricks are worth knowing, because
+you'll see them in the news and in
+
+255
+00:15:59,267 --> 00:15:59,729
+adverts.
+
+256
+00:16:00,179 --> 00:16:05,306
+Dual axes put two different scales on the
+left and right of one chart. By stretching
+
+257
+00:16:05,306 --> 00:16:09,640
+either scale, you can make two lines
+appear to move together, or apart,
+
+258
+00:16:09,640 --> 00:16:10,739
+whenever you like.
+
+259
+00:16:11,189 --> 00:16:16,166
+Cherry-picked ranges show only the stretch
+of time that supports a story, like the
+
+260
+00:16:16,166 --> 00:16:19,807
+one week when rides rose, while hiding the
+rest of the year.
+
+261
+00:16:20,257 --> 00:16:24,759
+When you see either one, ask for the full
+range of data, on a single scale.
+
+262
+00:16:25,909 --> 00:16:30,317
+Let's work through an example, with two
+charts that could easily mislead a
+
+263
+00:16:30,317 --> 00:16:30,794
+manager.
+
+264
+00:16:31,244 --> 00:16:33,811
+For each one, we'll find the trap and fix
+it.
+
+265
+00:16:34,961 --> 00:16:39,357
+We groupby month, and build a small
+table: the total rides, the number of
+
+266
+00:16:39,357 --> 00:16:41,020
+days, and the rides per day.
+
+267
+00:16:41,470 --> 00:16:43,283
+We show January and February.
+
+268
+00:16:43,733 --> 00:16:48,683
+In total, February had about ten percent
+fewer rides than January: ten thousand
+
+269
+00:16:48,683 --> 00:16:53,445
+nine hundred and ninety one, against
+twelve thousand two hundred and seventy
+
+270
+00:16:53,445 --> 00:16:53,696
+two.
+
+271
+00:16:54,146 --> 00:16:58,702
+But February has only twenty eight days.
+Per day, the two months are almost
+
+272
+00:16:58,702 --> 00:17:03,319
+identical: three hundred and ninety six,
+and three hundred and ninety three.
+
+273
+00:17:04,469 --> 00:17:09,895
+Here's the trap as a chart. On the left,
+total rides. On the right, rides per day,
+
+274
+00:17:09,895 --> 00:17:13,600
+scaled up to a thirty day month so both
+fit on one axis.
+
+275
+00:17:14,050 --> 00:17:17,762
+The totals suggest February was a worse
+month for the company.
+
+276
+00:17:18,212 --> 00:17:22,628
+Per day, there's no real difference.
+February was just three days shorter.
+
+277
+00:17:23,078 --> 00:17:27,917
+Whenever groups differ in size, like
+months, stations or countries, compare
+
+278
+00:17:27,917 --> 00:17:31,014
+rates such as per day or per person, not
+totals.
+
+279
+00:17:32,164 --> 00:17:37,612
+Next, weekly totals. Resample W groups the
+daily rides into weeks, and agg finds the
+
+280
+00:17:37,612 --> 00:17:40,207
+sum and the number of days in each week.
+
+281
+00:17:40,657 --> 00:17:42,989
+We show the last three weeks of the data.
+
+282
+00:17:43,439 --> 00:17:48,830
+The final week has only nine hundred and
+eighty five rides, a drop of about sixty
+
+283
+00:17:48,830 --> 00:17:51,226
+five percent. A manager might panic.
+
+284
+00:17:51,676 --> 00:17:56,679
+But the size column shows that week has
+only three days, because the data ends on
+
+285
+00:17:56,679 --> 00:18:01,126
+the thirty first of December. It isn't a
+crash. It's an incomplete week.
+
+286
+00:18:02,276 --> 00:18:04,879
+Here are the last eight weeks as a bar
+chart.
+
+287
+00:18:05,329 --> 00:18:10,160
+The weeks bounce around between about two
+thousand eight hundred and three thousand
+
+288
+00:18:10,160 --> 00:18:11,324
+seven hundred rides.
+
+289
+00:18:11,774 --> 00:18:16,019
+Then the final bar falls off a cliff. But
+it covers only three days.
+
+290
+00:18:16,469 --> 00:18:21,721
+The fix: drop incomplete periods from the
+chart, or label them clearly, like partial
+
+291
+00:18:21,721 --> 00:18:22,784
+week, three days.
+
+292
+00:18:23,934 --> 00:18:28,990
+Cumsum gives the running total of rides,
+adding each day to all the days before it.
+
+293
+00:18:29,440 --> 00:18:33,109
+We print it at the end of March, June,
+September and December.
+
+294
+00:18:33,559 --> 00:18:37,762
+From under forty thousand to over two
+hundred and sixty eight thousand.
+
+295
+00:18:38,212 --> 00:18:43,406
+And is monotonic increasing confirms it
+never once goes down, even though rides
+
+296
+00:18:43,406 --> 00:18:48,601
+fell every month from August to December.
+A running total hides every slowdown.
+
+297
+00:18:49,751 --> 00:18:50,732
+Step by step.
+
+298
+00:18:51,182 --> 00:18:56,105
+January against February: totals said ten
+percent down, but per day they were the
+
+299
+00:18:56,105 --> 00:18:56,409
+same.
+
+300
+00:18:56,859 --> 00:19:00,720
+The last week: it looked like a crash, but
+it held only three days.
+
+301
+00:19:01,170 --> 00:19:06,009
+And the running total grew all year,
+hiding a five month decline. In each case,
+
+302
+00:19:06,009 --> 00:19:09,256
+the chart was accurate, but the comparison
+was wrong.
+
+303
+00:19:10,406 --> 00:19:14,987
+The result: three charts that would have
+misled a manager, each fixed with one
+
+304
+00:19:14,987 --> 00:19:15,398
+change.
+
+305
+00:19:15,848 --> 00:19:20,873
+A tip. Before you trust a comparison, ask:
+are these groups the same size, and the
+
+306
+00:19:20,873 --> 00:19:22,098
+same length of time?
+
+307
+00:19:22,548 --> 00:19:27,273
+Another tip. Always check the first and
+last periods of your data. They're the
+
+308
+00:19:27,273 --> 00:19:29,332
+ones most likely to be incomplete.
+
+309
+00:19:30,482 --> 00:19:31,890
+Three mistakes to avoid.
+
+310
+00:19:32,340 --> 00:19:36,778
+First, comparing totals across groups of
+different sizes, instead of rates.
+
+311
+00:19:37,228 --> 00:19:41,750
+Second, plotting the current, unfinished
+week or month next to complete ones.
+
+312
+00:19:42,200 --> 00:19:46,577
+Third, using a running total to show
+whether things are getting better. It
+
+313
+00:19:46,577 --> 00:19:48,174
+always looks like they are.
+
+314
+00:19:49,324 --> 00:19:50,113
+Your turn.
+
+315
+00:19:50,563 --> 00:19:55,848
+Town A had nine hundred accidents, and
+town B had three hundred. But town A has
+
+316
+00:19:55,848 --> 00:19:58,926
+ten times as many people. Which town is
+safer?
+
+317
+00:19:59,376 --> 00:20:00,314
+Pause and think.
+
+318
+00:20:00,764 --> 00:20:05,647
+Town A. Per person, it has ninety
+accidents for every three hundred in town
+
+319
+00:20:05,647 --> 00:20:05,778
+B.
+
+320
+00:20:06,228 --> 00:20:07,849
+Compare rates, not totals.
+
+321
+00:20:08,999 --> 00:20:11,224
+Now, let's put the whole unit together.
+
+322
+00:20:11,674 --> 00:20:16,429
+The bike company wants a one-page chart
+report for its board. We'll make sure
+
+323
+00:20:16,429 --> 00:20:18,159
+every chart tells the truth.
+
+324
+00:20:19,309 --> 00:20:21,019
+The board has three questions.
+
+325
+00:20:21,469 --> 00:20:25,885
+One: how do rides change through the year,
+and was August really a bad month?
+
+326
+00:20:26,335 --> 00:20:28,495
+Two: how much does the weather matter?
+
+327
+00:20:28,945 --> 00:20:33,717
+And three: is the business still growing
+at the end of the year? For each question,
+
+328
+00:20:33,717 --> 00:20:37,684
+we'll choose the right chart, and check it
+against our honesty rules.
+
+329
+00:20:38,834 --> 00:20:43,501
+Question one. A line chart of rides per
+day, month by month, with the axis
+
+330
+00:20:43,501 --> 00:20:44,573
+starting at zero.
+
+331
+00:20:45,023 --> 00:20:50,105
+The yearly cycle is clear. August is a
+normal step down after the July peak, not
+
+332
+00:20:50,105 --> 00:20:50,804
+a collapse.
+
+333
+00:20:51,254 --> 00:20:56,493
+We used rides per day, not monthly totals,
+so short months like February aren't
+
+334
+00:20:56,493 --> 00:20:57,355
+unfairly low.
+
+335
+00:20:57,805 --> 00:21:03,011
+The title states the finding: rides peak
+in June and July, and August is normal.
+
+336
+00:21:04,161 --> 00:21:09,606
+Question two. The weather. A bar chart of
+median rides on wet and dry days, starting
+
+337
+00:21:09,606 --> 00:21:12,523
+at zero, with the values written on the
+bars.
+
+338
+00:21:12,973 --> 00:21:17,752
+Five hundred and six on wet days, eight
+hundred and fourteen on dry days.
+
+339
+00:21:18,202 --> 00:21:23,434
+Rain cuts a typical day's rides by more
+than a third. That's a big effect, and an
+
+340
+00:21:23,434 --> 00:21:25,242
+honest axis shows it fairly.
+
+341
+00:21:25,692 --> 00:21:30,685
+We used medians, because the histograms
+showed the wet and dry days have different
+
+342
+00:21:30,685 --> 00:21:31,111
+shapes.
+
+343
+00:21:32,261 --> 00:21:37,003
+Question three: is the business still
+growing? Here, we refuse to use a running
+
+344
+00:21:37,003 --> 00:21:39,343
+total, because it would always say yes.
+
+345
+00:21:39,793 --> 00:21:45,048
+Instead, the monthly line already answers
+it: rides per day fell every month from
+
+346
+00:21:45,048 --> 00:21:49,265
+July to December. That's the normal winter
+pattern, not a crisis.
+
+347
+00:21:49,715 --> 00:21:54,441
+To know whether the business is really
+growing, the board needs the same months
+
+348
+00:21:54,441 --> 00:21:59,166
+from last year, like December twenty
+twenty four against December twenty twenty
+
+349
+00:21:59,166 --> 00:21:59,465
+five.
+
+350
+00:21:59,915 --> 00:22:03,968
+An honest report says what the data can
+answer, and what it can't yet.
+
+351
+00:22:05,118 --> 00:22:10,115
+Here's the checklist we used for every
+chart. Keep it, and use it on every chart
+
+352
+00:22:10,115 --> 00:22:11,177
+you make or read.
+
+353
+00:22:11,627 --> 00:22:15,339
+Is it the right chart for the question? Do
+bars start at zero?
+
+354
+00:22:15,789 --> 00:22:19,437
+Are we comparing rates, not totals, and
+complete periods only?
+
+355
+00:22:19,887 --> 00:22:24,982
+And does the title state the finding, with
+labelled axes? If a chart fails any of
+
+356
+00:22:24,982 --> 00:22:27,247
+these, fix it before anyone sees it.
+
+357
+00:22:28,397 --> 00:22:30,213
+How could you take this further?
+
+358
+00:22:30,663 --> 00:22:35,415
+Show the weekly chart with the partial
+week marked in a different colour, instead
+
+359
+00:22:35,415 --> 00:22:36,295
+of removing it.
+
+360
+00:22:36,745 --> 00:22:41,735
+Add error ranges, showing how much the
+rides vary within each month, not just the
+
+361
+00:22:41,735 --> 00:22:42,227
+average.
+
+362
+00:22:42,677 --> 00:22:47,842
+And find a chart in the news this week,
+and test it with the checklist. In Unit 5,
+
+363
+00:22:47,842 --> 00:22:52,943
+you'll learn the summary statistics behind
+these charts, and how averages can lie
+
+364
+00:22:52,943 --> 00:22:53,195
+too.
+
+365
+00:22:54,345 --> 00:22:59,315
+When someone else shows you a chart, five
+quick questions will catch most problems.
+
+366
+00:22:59,765 --> 00:23:04,375
+What is the question, and is this the
+right kind of chart for it? Where does the
+
+367
+00:23:04,375 --> 00:23:05,009
+axis start?
+
+368
+00:23:05,459 --> 00:23:09,679
+Are the groups being compared the same
+size, and are the periods complete?
+
+369
+00:23:10,129 --> 00:23:14,693
+And where did the data come from? A
+beautiful chart of bad data is still bad
+
+370
+00:23:14,693 --> 00:23:19,196
+data. These questions take seconds, and
+they protect you from being misled.
+
+371
+00:23:20,346 --> 00:23:22,885
+Let's collect the whole unit in five
+lines.
+
+372
+00:23:23,335 --> 00:23:28,205
+Choose the chart from the question: bars
+for categories, lines for time, scatter
+
+373
+00:23:28,205 --> 00:23:30,823
+for two numbers, and histograms for
+spread.
+
+374
+00:23:31,273 --> 00:23:36,395
+Bar charts start at zero, and a cut axis
+can turn a four percent dip into a twelve
+
+375
+00:23:36,395 --> 00:23:37,331
+times illusion.
+
+376
+00:23:37,781 --> 00:23:42,645
+Histograms show the whole shape of the
+data, and comparisons need the same bins.
+
+377
+00:23:43,095 --> 00:23:47,853
+Compare rates, not totals, and leave out
+incomplete periods and running totals.
+
+378
+00:23:48,303 --> 00:23:51,375
+And give every chart a title that states
+the finding.
+
+379
+00:23:52,525 --> 00:23:53,677
+One last question.
+
+380
+00:23:54,127 --> 00:23:59,207
+A company shows a chart of total sign-ups
+since launch, which always goes up. What
+
+381
+00:23:59,207 --> 00:24:01,252
+chart should you ask for instead?
+
+382
+00:24:01,702 --> 00:24:02,641
+Pause and think.
+
+383
+00:24:03,091 --> 00:24:08,099
+Sign-ups per month, not the running total.
+That shows whether growth is speeding up
+
+384
+00:24:08,099 --> 00:24:09,064
+or slowing down.
+
+385
+00:24:09,514 --> 00:24:11,178
+Running totals always rise.
+
+386
+00:24:12,328 --> 00:24:17,013
+That's Unit 4. You can now choose the
+right chart, keep axes honest, read
+
+387
+00:24:17,013 --> 00:24:19,837
+histograms, and spot misleading
+comparisons.
+
+388
+00:24:20,287 --> 00:24:24,930
+Try it yourself: make a bar chart of rides
+on each day of the week, and run it
+
+389
+00:24:24,930 --> 00:24:26,239
+through the checklist.
+
+390
+00:24:26,689 --> 00:24:30,380
+If this video helped you, subscribe to
+Sigma AI Academy.
+
+391
+00:24:30,830 --> 00:24:35,541
+In Unit 5, summary statistics and
+patterns: means, medians, spread and
+
+392
+00:24:35,541 --> 00:24:37,358
+percentiles. See you there.
+

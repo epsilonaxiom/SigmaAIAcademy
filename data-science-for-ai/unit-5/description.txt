@@ -1,0 +1,76 @@
+The average pay at this company is 35,250, yet 90 percent of the staff earn less than that. In this unit you learn the summary statistics every data scientist uses, and when each one tells the truth. You compare the mean, median and mode, measure spread with the range and standard deviation, use percentiles and the interquartile range to find outliers, and reveal patterns over time with groupby and rolling averages. Every lesson is followed by a step-by-step worked example with a results table, tips and a practice question, and the video ends with a complete comparison of two restaurants' delivery times to decide which one can promise delivery in 35 minutes. Every program shown was run, and the output on screen is real.
+
+Course: Data Science for AI · Unit 5: Summary Statistics and Patterns
+Previous: Data Science for AI, Unit 4: Charts That Tell the Truth
+Next: Data Science for AI, Unit 6: Correlation vs Causation
+
+0:00 The average pay
+0:35 Introduction
+1:13 What summaries do
+1:43 Lesson 1: Mean, median and mode
+2:17 Which average?
+2:43 Skewed data
+3:17 Worked example: the company pay
+3:58 The pay spread
+4:22 The mode
+4:42 When they agree
+5:07 Step by step
+5:25 Result and tips
+5:46 Common mistakes
+6:06 Your turn
+6:32 Lesson 2: Measuring spread
+6:42 What spread means
+7:13 How std works
+7:53 Worked example: two restaurants
+8:06 Same mean, different spread
+8:40 Two shapes
+9:08 Within one std
+9:38 Step by step
+10:00 Result and tips
+10:19 Common mistakes
+10:42 Your turn
+11:03 Lesson 3: Percentiles and outliers
+11:41 The IQR rule
+12:12 Percentiles in practice
+12:43 Worked example: deliveries and pay
+13:22 Outliers in pay
+13:58 Step by step
+14:24 Result and tips
+14:46 Common mistakes
+15:11 Your turn
+15:29 Lesson 4: Patterns over time
+16:01 Rolling averages
+16:34 Time and AI
+17:08 Worked example: Burger Barn over time
+17:22 The weekly cycle
+17:45 Day by day
+18:15 The trend
+18:45 Raw vs rolling
+19:14 Step by step
+19:33 Result and tips
+19:59 Common mistakes
+20:22 Your turn
+20:37 The whole unit: the 35-minute promise
+20:48 The plan
+21:11 The full summary
+21:41 Testing the promise
+22:15 Within 35 minutes
+22:34 Recommendation
+23:04 Limits
+23:34 Going further
+24:03 The unit in five lines
+24:37 Your turn
+
+Data Science for AI, the complete course (8 units):
+• Unit 1: What Data Science Is and Why AI Needs It
+• Unit 2: Loading and Exploring a Dataset
+• Unit 3: Cleaning Messy Data
+• Unit 4: Charts That Tell the Truth
+▶ Unit 5: Summary Statistics and Patterns  (you are here)
+• Unit 6: Correlation vs Causation
+• Unit 7: Preparing Data for a Model
+• Unit 8: A Complete Data Science Project
+Follow the whole course in order in the "Data Science for AI (Full Course)" playlist.
+
+Sigma AI Academy teaches artificial intelligence from the ground up: what AI is, how machine learning and neural networks work, large language models, and how to build with AI.
+#DataScience #Statistics #Python

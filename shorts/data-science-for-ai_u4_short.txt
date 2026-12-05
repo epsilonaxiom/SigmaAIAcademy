@@ -1,0 +1,4 @@
+Title: This Chart Makes a 4% Dip Look Like a Collapse #shorts
+Related video: (add after the Unit 4 lesson is uploaded)
+Description: Bike rides fell just 4% from July to August, but one chart setting makes it look like they collapsed. Watch the full lesson, with real code and real output: How Charts Lie (and How to Make Honest Ones) in Python | Data Science for AI Unit 4
+#shorts #datascience #dataviz #python #sigmaaiacademy

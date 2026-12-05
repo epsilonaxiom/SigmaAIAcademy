@@ -1,0 +1,4 @@
+Title: 90% of Staff Earn Less Than the Average Pay #shorts
+Related video: (add after the Unit 5 lesson is uploaded)
+Description: The average pay is 35,250, yet 9 out of 10 people earn less. Here is which average to trust. Watch the full lesson, with real code and real output: Why the Average Can Lie: Mean, Median and Spread in Python | Data Science for AI Unit 5
+#shorts #datascience #statistics #python #sigmaaiacademy

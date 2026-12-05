@@ -1,0 +1,76 @@
+Cities with more bike lanes have more bike accidents, with a correlation of 0.8. But per cyclist, the link turns negative. In this unit you learn what correlation measures and why it so often misleads. You calculate correlations with pandas, read a correlation matrix, and see why correlation only finds straight-line links. You find hidden confounders, compare rates instead of totals, and meet Simpson's paradox, where a trend in every group reverses when the groups are combined. Then you learn how randomised experiments and A/B tests reveal real causes, and check a result with a permutation test. Every lesson is followed by a step-by-step worked example with a results table, tips and a practice question, and the video ends by testing the claim that a study app raises grades. Every program shown was run, and the output on screen is real.
+
+Course: Data Science for AI · Unit 6: Correlation vs Causation
+Previous: Data Science for AI, Unit 5: Summary Statistics and Patterns
+Next: Data Science for AI, Unit 7: Preparing Data for a Model
+
+0:00 Do bike lanes cause accidents?
+0:47 Introduction
+1:27 Why it matters for AI
+1:56 Lesson 1: Measuring correlation
+2:06 Reading r
+2:35 A strong link
+3:03 How strong is strong?
+3:40 Worked example: the bike data
+4:27 A curve it can't see
+4:55 Chance correlations
+5:31 Step by step
+5:51 Result and tips
+6:12 Common mistakes
+6:36 Your turn
+6:56 Lesson 2: Hidden confounders
+7:38 Dealing with confounders
+8:05 Reverse causation
+8:33 Worked example: the thirty cities
+9:07 Rates
+9:39 Step by step
+9:59 Result and tips
+10:25 Common mistakes
+10:44 Your turn
+11:02 Lesson 3: Simpson's paradox
+11:13 The paradox
+11:43 A real case
+12:16 Worked example: two hospitals
+12:26 Two hospitals
+12:50 The paradox
+13:18 Inside the groups
+13:45 Step by step
+14:06 Result and tips
+14:29 Common mistakes
+14:52 Your turn
+15:15 Lesson 4: Experiments
+15:55 Could it be chance?
+16:28 When you can't experiment
+17:04 Worked example: a new checkout button
+17:17 The A/B result
+17:42 A permutation test
+18:12 Step by step
+18:34 Result and tips
+18:59 Common mistakes
+19:21 Your turn
+19:40 The whole unit: does the study app raise grades?
+19:51 The plan
+20:14 The raw claim
+20:49 Within groups
+21:19 The experiment
+21:46 Three answers
+22:12 The report
+22:35 Causal claim checklist
+23:03 Predict or change?
+23:36 Going further
+24:05 The unit in five lines
+24:37 Your turn
+
+Data Science for AI, the complete course (8 units):
+• Unit 1: What Data Science Is and Why AI Needs It
+• Unit 2: Loading and Exploring a Dataset
+• Unit 3: Cleaning Messy Data
+• Unit 4: Charts That Tell the Truth
+• Unit 5: Summary Statistics and Patterns
+▶ Unit 6: Correlation vs Causation  (you are here)
+• Unit 7: Preparing Data for a Model
+• Unit 8: A Complete Data Science Project
+Follow the whole course in order in the "Data Science for AI (Full Course)" playlist.
+
+Sigma AI Academy teaches artificial intelligence from the ground up: what AI is, how machine learning and neural networks work, large language models, and how to build with AI.
+#DataScience #Statistics #Python

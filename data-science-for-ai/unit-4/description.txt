@@ -1,0 +1,76 @@
+Bike rides fell by just 4 percent from July to August, but one small change to a chart makes it look like they collapsed. In this unit you learn to make charts with matplotlib that show the truth, and to spot charts that don't. You choose the right chart for each question: bar charts for categories, line charts for change over time, scatter plots for relationships and histograms for spread. You learn why bar charts must start at zero, how to read a distribution, and how totals, incomplete periods and cumulative charts can mislead. Every lesson is followed by a step-by-step worked example with a results table, tips and a practice question, and the video ends with an honest chart report for a bike company. Every program shown was run, and the output on screen is real.
+
+Course: Data Science for AI · Unit 4: Charts That Tell the Truth
+Previous: Data Science for AI, Unit 3: Cleaning Messy Data
+Next: Data Science for AI, Unit 5: Summary Statistics and Patterns
+
+0:00 Did rides collapse?
+0:27 The honest version
+0:51 Introduction
+1:32 Why charts matter
+1:58 Lesson 1: The right chart
+2:33 Matplotlib
+3:05 Less is more
+3:32 Worked example: the bike year
+3:43 A line chart
+4:07 Rides through the year
+4:30 A scatter plot
+4:55 Temperature and rides
+5:25 Step by step
+5:46 Result and tips
+6:06 Common mistakes
+6:29 Your turn
+6:45 Lesson 2: Honest axes
+7:27 Honest zooming
+7:56 Worked example: July and August
+8:29 Measuring the trick
+8:56 Step by step
+9:15 Result and tips
+9:33 Common mistakes
+9:58 Your turn
+10:18 Lesson 3: Histograms and spread
+10:52 Box plots
+11:24 Worked example: daily rides
+12:05 Daily rides histogram
+12:33 Wet and dry days
+13:02 Wet vs dry
+13:27 Percentages, not counts
+13:55 Step by step
+14:16 Result and tips
+14:38 Common mistakes
+15:00 Your turn
+15:20 Lesson 4: Misleading comparisons
+15:54 Two more tricks
+16:25 Worked example: months and weeks
+17:04 Totals vs per day
+17:32 The last week
+18:02 Eight weeks
+18:23 Running totals
+18:49 Step by step
+19:10 Result and tips
+19:30 Common mistakes
+19:49 Your turn
+20:08 The whole unit: an honest chart report
+20:19 The brief
+20:38 Report: the year
+21:04 Report: the weather
+21:32 Report: growth
+22:05 Honest chart checklist
+22:28 Going further
+22:54 Reading others' charts
+23:20 The unit in five lines
+23:52 Your turn
+
+Data Science for AI, the complete course (8 units):
+• Unit 1: What Data Science Is and Why AI Needs It
+• Unit 2: Loading and Exploring a Dataset
+• Unit 3: Cleaning Messy Data
+▶ Unit 4: Charts That Tell the Truth  (you are here)
+• Unit 5: Summary Statistics and Patterns
+• Unit 6: Correlation vs Causation
+• Unit 7: Preparing Data for a Model
+• Unit 8: A Complete Data Science Project
+Follow the whole course in order in the "Data Science for AI (Full Course)" playlist.
+
+Sigma AI Academy teaches artificial intelligence from the ground up: what AI is, how machine learning and neural networks work, large language models, and how to build with AI.
+#DataScience #DataVisualization #Python
