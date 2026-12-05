@@ -1,0 +1,73 @@
+How can a model be 98% accurate and still fail half the time for some people? In this unit you build a small medical-style model that works perfectly for the group it saw most and no better than a coin flip for a group that made up only 5% of its data. You learn the main sources of bias: who is in the data, averages that hide groups, measurement and label bias, and stereotypes in text, and you measure each one in Python. Then you try three fixes, more weight for the smaller group, giving the model the information it was missing, and testing every group separately. Every lesson is followed by a step-by-step worked example with a results table, tips and a practice question, and the video ends with a data report that flags the biased model and passes the fixed one. Every program shown was run, and the output on screen is real.
+
+Course: AI Ethics and Safety in Practice · Unit 2: Bias in Data and Models
+Previous: AI Ethics and Safety in Practice, Unit 1: Why AI Ethics Matters: Real Cases
+Next: AI Ethics and Safety in Practice, Unit 3: Fairness: Testing a Model on Different Groups
+
+0:00 98% accurate
+0:43 Introduction
+1:21 Lesson 1: Who is in the data?
+2:03 Examples
+2:38 Missing completely
+3:14 The patients
+3:54 How much is enough?
+4:31 Worked example: counting the groups
+4:44 Counting
+5:07 Step by step
+5:24 Result and tips
+5:45 Common mistakes
+6:06 Your turn
+6:28 Lesson 2: Hidden by averages
+7:01 The arithmetic
+7:28 Two kinds of mistake
+7:59 Worked example: accuracy by group
+8:12 Splitting the score
+8:40 Step by step
+8:56 Result and tips
+9:12 Common mistakes
+9:35 Your turn
+9:59 Lesson 3: Measurements and text
+10:44 Label bias
+11:14 Bias in text
+11:44 Kinds of bias
+12:18 Worked example: counting words
+12:31 Jobs and pronouns
+13:05 Step by step
+13:27 Reducing it
+13:57 Result and tips
+14:20 Common mistakes
+14:41 Your turn
+15:01 Lesson 4: Fixing it
+15:39 Using the group?
+16:15 When to fix
+16:44 Worked example: three models
+17:00 Three fixes
+17:43 Step by step
+18:03 Trade-offs
+18:36 Result and tips
+18:59 Common mistakes
+19:19 Your turn
+19:42 The whole unit: a data report
+20:18 The report: the code
+20:40 The report: the results
+21:11 Reading the results
+21:38 Balanced tests
+22:09 Keep checking
+22:42 Going further
+23:05 Who sees it
+23:29 The unit in five lines
+23:58 Your turn
+
+AI Ethics and Safety in Practice, the complete course (8 units):
+• Unit 1: Why AI Ethics Matters: Real Cases
+▶ Unit 2: Bias in Data and Models  (you are here)
+• Unit 3: Fairness: Testing a Model on Different Groups
+• Unit 4: Privacy: Personal Data and Anonymising
+• Unit 5: Explainability: Why Did the Model Decide That?
+• Unit 6: AI Mistakes, Hallucinations and Misinformation
+• Unit 7: Safe AI Tools: Guardrails, Testing and Human Review
+• Unit 8: A Complete Project: Auditing an AI System
+Follow the whole course in order in the "AI Ethics and Safety in Practice (Full Course)" playlist.
+
+Sigma AI Academy teaches artificial intelligence from the ground up: what AI is, how machine learning and neural networks work, large language models, and how to build with AI.
+#AI #AIBias #AIEthics
