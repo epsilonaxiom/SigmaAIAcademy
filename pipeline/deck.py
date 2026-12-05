@@ -255,6 +255,76 @@ class Deck(Scene):
                 fitw(nn, 4.0); nn.move_to([s.get("lx", 4.3), s.get("ny", -2.2), 0])
                 an += ([FadeOut(note)] if note else []) + [FadeIn(nn)]; note = nn
             if an: self.play(*an, run_time=0.7)
+    def k_chart(self, s):
+        """chart: bar|scatter|line; xr/yr [min, max, tick]; cats [labels] (bar, at x=1..n); series [{y, x?, label?, col?}];
+        vals: show values on bars; steps[i]: {series: [idx], note: text, hl: [bar idx], segs: [idx]}; segs [{a, b, col?}]"""
+        self.head(s)
+        xr, yr = s["xr"], s["yr"]; kind = s.get("chart", "bar")
+        ax = Axes(x_range=xr, y_range=yr, x_length=s.get("xl", 8.0), y_length=s.get("yl", 4.6), tips=False,
+                  axis_config=dict(color=MUTED, stroke_width=3, include_numbers=False, tick_size=0.07 if kind != "bar" else 0))
+        ax.move_to([s.get("x", -2.2), s.get("y", -0.75), 0])
+        fmt = lambda v: str(int(round(v))) if abs(v - round(v)) < 1e-9 else f"{v:g}"
+        deco = VGroup()
+        ys = [round(float(v), 6) for v in np.arange(yr[0], yr[1] + 1e-9, yr[2])]
+        for v in ys:
+            deco.add(txt(fmt(v), 0.32, MUTED).next_to(ax.c2p(xr[0], v), LEFT, buff=0.14))
+            deco.add(Line(ax.c2p(xr[0], v), ax.c2p(xr[1], v), color=MUTED, stroke_width=1, stroke_opacity=0.22))
+        if kind == "bar":
+            for i, c in enumerate(s.get("cats", [])):
+                deco.add(para(c, 0.32, MUTED, 14).next_to(ax.c2p(i + 1, yr[0]), DOWN, buff=0.14))
+        else:
+            for v in [round(float(v), 6) for v in np.arange(xr[0], xr[1] + 1e-9, xr[2])]:
+                deco.add(txt(fmt(v), 0.32, MUTED).next_to(ax.c2p(v, yr[0]), DOWN, buff=0.14))
+        if s.get("xlabel"): deco.add(txt(s["xlabel"], 0.36, INK).next_to(ax.c2p(xr[1], yr[0]), DOWN, buff=0.5).shift(LEFT * 0.6))
+        if s.get("ylabel"): deco.add(txt(s["ylabel"], 0.36, INK).next_to(ax.c2p(xr[0], yr[1]), UP, buff=0.15))
+        if s.get("cut"):  # zig-zag mark: the y axis does not start at zero
+            p0 = np.array(ax.c2p(xr[0], yr[0])) + UP * 0.25
+            deco.add(VMobject(color=RED, stroke_width=4).set_points_as_corners([p0 + LEFT * 0.15, p0 + UP * 0.08, p0 + DOWN * 0.08 + RIGHT * 0.0, p0 + RIGHT * 0.15 + UP * 0.04]))
+        SE = []; leg = VGroup(); ns = len(s.get("series", []))
+        for k, se in enumerate(s.get("series", [])):
+            col = PAL[se.get("col", k) % len(PAL)]; g = VGroup()
+            if kind == "bar":
+                w = s.get("bw", 0.6) / max(1, ns); off = (k - (ns - 1) / 2) * w
+                base = max(yr[0], 0) if yr[0] <= 0 else yr[0]
+                for i, v in enumerate(se["y"]):
+                    x0 = i + 1 + off - w / 2; x1 = x0 + w
+                    r = Polygon(ax.c2p(x0, base), ax.c2p(x1, base), ax.c2p(x1, v), ax.c2p(x0, v), color=col, fill_color=col, fill_opacity=0.85, stroke_width=0)
+                    bar = VGroup(r)
+                    if s.get("vals"): bar.add(txt(se.get("fmt", "{:g}").format(v), 0.3, INK).next_to(ax.c2p(i + 1 + off, v), UP, buff=0.08))
+                    g.add(bar)
+            elif kind == "scatter":
+                for x, y in zip(se["x"], se["y"]): g.add(Dot(ax.c2p(x, y), radius=se.get("r", 0.07), color=col, fill_opacity=0.9))
+            else:
+                pts = [ax.c2p(x, y) for x, y in zip(se["x"], se["y"])]
+                g.add(VMobject(color=col, stroke_width=5).set_points_as_corners(pts))
+                for p in pts: g.add(Dot(p, radius=0.06, color=col))
+            SE.append(g)
+            if se.get("label"): leg.add(VGroup(Square(0.22, color=col, fill_color=col, fill_opacity=1, stroke_width=0), para(se["label"], 0.42, INK, 22)).arrange(RIGHT, buff=0.2))
+        leg.arrange(DOWN, aligned_edge=LEFT, buff=0.3)
+        if len(leg): fitw(leg, 3.6); leg.move_to([s.get("lx", 4.4), s.get("ly", 1.2), 0])
+        Sg = [DashedLine(ax.c2p(*sg["a"]), ax.c2p(*sg["b"]), color=PAL[sg.get("col", 4) % len(PAL)], stroke_width=4, dash_length=0.1) for sg in s.get("segs", [])]
+        self.play(Create(ax), FadeIn(deco), run_time=0.8)
+        note = None; shown = set()
+        def grow(k):
+            if kind == "bar": return [GrowFromEdge(b[0], DOWN) for b in SE[k]] + [FadeIn(b[1]) for b in SE[k] if len(b) > 1]
+            return [Create(SE[k])] if kind == "line" else [FadeIn(SE[k], lag_ratio=0.02)]
+        for k in s.get("show0", []):
+            self.play(*grow(k), *([FadeIn(leg[k])] if k < len(leg) else []), run_time=0.8); shown.add(k)
+        for i, st in enumerate(s.get("steps", [])):
+            if not st or i >= len(self.cue): continue
+            self.until(max(0.0, self.cue[i] - 0.1)); an = []
+            for k in st.get("series", []):
+                if k not in shown: an += grow(k) + ([FadeIn(leg[k])] if k < len(leg) else []); shown.add(k)
+            for j in st.get("hl", []):
+                for g in SE:
+                    if j < len(g): an.append(g[j][0].animate.set_stroke(ON, width=5))
+            for k in st.get("segs", []): an.append(Create(Sg[k]))
+            if st.get("note"):
+                nn = para(st["note"], 0.46, ON, 24)
+                fitw(nn, 3.8); nn.move_to([s.get("lx", 4.4), s.get("ny", -2.0), 0])
+                an += ([FadeOut(note)] if note else []) + [FadeIn(nn)]; note = nn
+            if an: self.play(*an, run_time=0.8)
+
     def k_matrix(self, s):
         """items: operator strings or {rows: [[..]], label?, hide?}; steps[i] at sentence i:
         {hl: [[m, r, c]], rows: [[m, r]], cols: [[m, c]], show: [[m, r, c]], showall: [m], note}"""
