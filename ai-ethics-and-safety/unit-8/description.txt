@@ -1,0 +1,70 @@
+A scholarship model passes six of seven audit checks. The one it fails means that deserving students from state schools are picked far less often than deserving students from private schools. In this final unit you audit a complete AI system from start to finish, using every skill from the course. You write an audit plan, describe the data, measure performance and fairness group by group, check privacy with k-anonymity, look inside the model with permutation importance, and test robustness. Then you turn every check into one automatic audit function, fix the problem, show the before and after scorecard, and write a model card. Every lesson is followed by a step-by-step worked example with a results table, tips and a practice question. Every program shown was run, and the output on screen is real.
+
+Course: AI Ethics and Safety in Practice · Unit 8: A Complete Project: Auditing an AI System
+Previous: AI Ethics and Safety in Practice, Unit 7: Safe AI Tools: Guardrails, Testing and Human Review
+Next: This is the final unit of the course
+
+0:00 Six of seven
+0:37 Introduction
+1:15 Lesson 1: Planning the audit
+2:04 The system
+2:43 Who takes part?
+3:14 The audit plan
+3:50 Worked example: knowing the data
+4:02 The applicants
+4:27 Describing the data
+4:59 Step by step
+5:22 Result and tips
+5:44 Common mistakes
+6:03 Your turn
+6:21 Lesson 2: Performance and fairness
+7:03 Worked example: accuracy and fairness
+7:35 Fairness by group
+8:20 Step by step
+8:47 Combinations
+9:20 Result and tips
+9:43 Common mistakes
+10:04 Your turn
+10:25 Lesson 3: Privacy and explanations
+10:36 Two checks
+11:11 Worked example: k and importance
+11:36 What the model uses
+12:03 Step by step
+12:33 Small but unfair
+13:05 Consent and keeping data
+13:34 Result and tips
+13:55 Common mistakes
+14:14 Your turn
+14:36 Lesson 4: Robustness and reporting
+15:12 Worked example: a robustness test
+15:46 Monitoring
+16:20 The model card
+16:48 Datasheets
+17:21 Step by step
+17:47 Result and tips
+18:10 Common mistakes
+18:31 Your turn
+18:53 The whole unit: the automatic audit
+19:28 The audit function
+20:01 Before and after
+20:31 Reading the results
+20:58 Recommendations
+21:40 Presenting the audit
+22:11 The course checklist
+22:36 The unit in five lines
+23:06 Your toolkit
+23:40 Your turn
+
+AI Ethics and Safety in Practice, the complete course (8 units):
+• Unit 1: Why AI Ethics Matters: Real Cases
+• Unit 2: Bias in Data and Models
+• Unit 3: Fairness: Testing a Model on Different Groups
+• Unit 4: Privacy: Personal Data and Anonymising
+• Unit 5: Explainability: Why Did the Model Decide That?
+• Unit 6: AI Mistakes, Hallucinations and Misinformation
+• Unit 7: Safe AI Tools: Guardrails, Testing and Human Review
+▶ Unit 8: A Complete Project: Auditing an AI System  (you are here)
+Follow the whole course in order in the "AI Ethics and Safety in Practice (Full Course)" playlist.
+
+Sigma AI Academy teaches artificial intelligence from the ground up: what AI is, how machine learning and neural networks work, large language models, and how to build with AI.
+#AI #AIEthics #ResponsibleAI

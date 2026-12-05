@@ -1,0 +1,4 @@
+Title: It Only Learned True Facts, and Still Made Things Up #shorts
+Related video: (add after the Unit 6 lesson is uploaded)
+Description: A tiny AI trained only on true sentences invents new false ones about Einstein. This is how hallucinations start. Watch the full lesson, with real code and real output: Why AI Makes Things Up: Hallucinations and How to Catch Them | AI Ethics and Safety Unit 6
+#shorts #ai #aiethics #hallucination #sigmaaiacademy

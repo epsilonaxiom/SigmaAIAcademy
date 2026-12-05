@@ -1,0 +1,72 @@
+A loan model refuses Sam, and nobody at the bank can say why. In this unit you learn how to open up a model's decisions. You compare a glass-box decision tree you can read with a black-box random forest, measure which inputs matter most with permutation importance, and explain one person's decision with what-if tests and the smallest change that would flip it. Then you build plain-language reason codes from a logistic regression, the kind of explanation lenders are required to give, and use them to catch a model that refuses people because of where they live. Every lesson is followed by a step-by-step worked example with a results table, tips and a practice question, and the video ends with an explanation report that compares models, writes reason letters, flags a proxy and tests a fix. Every program shown was run, and the output on screen is real.
+
+Course: AI Ethics and Safety in Practice · Unit 5: Explainability: Why Did the Model Decide That?
+Previous: AI Ethics and Safety in Practice, Unit 4: Privacy: Personal Data and Anonymising
+Next: AI Ethics and Safety in Practice, Unit 6: AI Mistakes, Hallucinations and Misinformation
+
+0:00 Refused, but why?
+0:40 Introduction
+1:22 Lesson 1: Glass box or black box
+2:12 Glass box, black box
+2:46 The asthma rule
+3:22 Worked example: a tree you can read
+3:34 The loan data
+4:04 A tree you can read
+4:33 Step by step
+5:01 Result and tips
+5:26 Common mistakes
+5:49 Your turn
+6:13 Lesson 2: What matters most?
+6:54 Worked example: ranking the inputs
+7:07 What matters most?
+7:45 Why does area matter?
+8:05 Step by step
+8:29 Result and tips
+8:51 Common mistakes
+9:17 Your turn
+9:37 Lesson 3: Why this decision?
+10:20 Explaining images
+10:58 Worked example: explaining Sam
+11:09 What if...?
+11:42 The smallest change
+12:20 Step by step
+12:49 Result and tips
+13:13 Common mistakes
+13:35 Your turn
+13:58 Lesson 4: Reasons people can use
+14:08 Reason codes
+14:44 Who needs what?
+15:12 Worked example: reasons for Sam
+15:24 The weights
+15:55 Sam's reasons
+16:26 Step by step
+16:54 Limits of reasons
+17:37 Explanations can be gamed
+18:12 Result and tips
+18:34 Common mistakes
+18:53 Your turn
+19:17 The whole unit: an explanation report
+19:30 The plan
+20:01 The report: letters
+20:42 The report: a fix
+21:16 The report: fair comparison
+21:47 Reading the results
+22:12 Beyond code
+22:43 Going further
+23:08 A checklist
+23:34 The unit in five lines
+24:09 Your turn
+
+AI Ethics and Safety in Practice, the complete course (8 units):
+• Unit 1: Why AI Ethics Matters: Real Cases
+• Unit 2: Bias in Data and Models
+• Unit 3: Fairness: Testing a Model on Different Groups
+• Unit 4: Privacy: Personal Data and Anonymising
+▶ Unit 5: Explainability: Why Did the Model Decide That?  (you are here)
+• Unit 6: AI Mistakes, Hallucinations and Misinformation
+• Unit 7: Safe AI Tools: Guardrails, Testing and Human Review
+• Unit 8: A Complete Project: Auditing an AI System
+Follow the whole course in order in the "AI Ethics and Safety in Practice (Full Course)" playlist.
+
+Sigma AI Academy teaches artificial intelligence from the ground up: what AI is, how machine learning and neural networks work, large language models, and how to build with AI.
+#AI #ExplainableAI #AIEthics

@@ -1,0 +1,71 @@
+A tiny AI trained only on true sentences tells you that Albert Einstein was born in Warsaw. In this unit you find out why language models make things up, see real cases where AI mistakes reached courts and customers, and learn how to catch them. You build a classifier that is 100% sure an elephant is a dog, then add a guard that says unsure when an input is outside its training data. You test a real AI model with a trap question, check its arithmetic with Python, and ground its answers in a document so it says NOT IN DOCUMENT instead of guessing. Then you look at AI misinformation and deepfakes, and fact-check claims against trusted sources in code. Every lesson is followed by a step-by-step worked example with a results table, tips and a practice question, and the video ends with an answer checker that tests every number an AI gives you. Every program shown was run, and the output on screen is real.
+
+Course: AI Ethics and Safety in Practice · Unit 6: AI Mistakes, Hallucinations and Misinformation
+Previous: AI Ethics and Safety in Practice, Unit 5: Explainability: Why Did the Model Decide That?
+Next: AI Ethics and Safety in Practice, Unit 7: Safe AI Tools: Guardrails, Testing and Human Review
+
+0:00 Born in Warsaw?
+0:44 Introduction
+1:27 Lesson 1: Why AI makes things up
+2:14 Real cases
+2:47 Why guess?
+3:24 Worked example: a tiny next-word model
+3:37 The next-word table
+4:00 Writing a sentence
+4:37 Step by step
+5:04 Result and tips
+5:27 Common mistakes
+5:50 Your turn
+6:14 Lesson 2: Confident and wrong
+6:25 Out of distribution
+7:01 Calibration
+7:39 Worked example: a cat or dog model
+7:50 Cats, dogs... elephants?
+8:29 A guard: am I sure?
+9:01 Step by step
+9:28 Result and tips
+9:48 Common mistakes
+10:09 Your turn
+10:32 Lesson 3: Checking chat tools
+11:12 Asking for sources
+11:45 Worked example: testing a real model
+11:57 A trap question
+12:39 Check it with code
+13:14 Grounding: the setup
+13:39 Grounding: two questions
+14:07 Step by step
+14:30 Result and tips
+14:53 Common mistakes
+15:12 Your turn
+15:34 Lesson 4: Misinformation
+16:23 Spotting fakes
+17:04 Three words
+17:38 Worked example: checking claims
+17:51 Checking claims
+18:35 Step by step
+19:01 Result and tips
+19:19 Common mistakes
+19:37 Your turn
+19:56 The whole unit: an answer checker
+20:34 The answer checker
+21:16 Reading the results
+21:42 Without grounding
+22:16 Beyond code
+22:45 Going further
+23:09 A checklist
+23:35 The unit in five lines
+24:08 Your turn
+
+AI Ethics and Safety in Practice, the complete course (8 units):
+• Unit 1: Why AI Ethics Matters: Real Cases
+• Unit 2: Bias in Data and Models
+• Unit 3: Fairness: Testing a Model on Different Groups
+• Unit 4: Privacy: Personal Data and Anonymising
+• Unit 5: Explainability: Why Did the Model Decide That?
+▶ Unit 6: AI Mistakes, Hallucinations and Misinformation  (you are here)
+• Unit 7: Safe AI Tools: Guardrails, Testing and Human Review
+• Unit 8: A Complete Project: Auditing an AI System
+Follow the whole course in order in the "AI Ethics and Safety in Practice (Full Course)" playlist.
+
+Sigma AI Academy teaches artificial intelligence from the ground up: what AI is, how machine learning and neural networks work, large language models, and how to build with AI.
+#AI #AIHallucination #AISafety

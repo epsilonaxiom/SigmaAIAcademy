@@ -1,0 +1,1821 @@
+1
+00:00:00,000 --> 00:00:05,847
+This tiny AI learned from five sentences,
+and every one of them is true. Marie Curie
+
+2
+00:00:05,847 --> 00:00:11,489
+was born in Warsaw. Albert Einstein was
+born in Ulm. Two of them won a Nobel prize
+
+3
+00:00:11,489 --> 00:00:12,245
+in physics.
+
+4
+00:00:12,695 --> 00:00:16,301
+Now we ask it to write four sentences
+about Albert Einstein.
+
+5
+00:00:16,751 --> 00:00:22,203
+First: Albert Einstein was born in Warsaw.
+That's false. It mixed Einstein up with
+
+6
+00:00:22,203 --> 00:00:23,001
+Marie Curie.
+
+7
+00:00:23,451 --> 00:00:28,148
+Then two true ones, and one more false
+one: Albert Einstein won a Nobel in
+
+8
+00:00:28,148 --> 00:00:28,593
+London.
+
+9
+00:00:29,043 --> 00:00:33,536
+It never saw a false sentence, and it
+still wrote two. And it wrote them in
+
+10
+00:00:33,536 --> 00:00:38,389
+exactly the same confident tone as the
+true ones. That's a hallucination. In this
+
+11
+00:00:38,389 --> 00:00:43,123
+video, you'll find out why it happens,
+even in big models, and how to catch it.
+
+12
+00:00:44,273 --> 00:00:46,321
+Welcome to Sigma AI Academy.
+
+13
+00:00:46,771 --> 00:00:52,794
+This is AI Ethics and Safety in Practice,
+Unit 6: AI mistakes, hallucinations and
+
+14
+00:00:52,794 --> 00:00:53,896
+misinformation.
+
+15
+00:00:54,346 --> 00:00:58,966
+First, you'll see why language models make
+things up, and the real harm it has
+
+16
+00:00:58,966 --> 00:00:59,381
+caused.
+
+17
+00:00:59,831 --> 00:01:04,587
+Then you'll meet a model that's confident
+and wrong, and give it a way to say that
+
+18
+00:01:04,587 --> 00:01:05,399
+it isn't sure.
+
+19
+00:01:05,849 --> 00:01:11,111
+Next, you'll test a real AI model with a
+trap, check its maths with Python, and tie
+
+20
+00:01:11,111 --> 00:01:12,739
+its answers to a document.
+
+21
+00:01:13,189 --> 00:01:17,407
+And finally, you'll look at AI
+misinformation and deepfakes, and check
+
+22
+00:01:17,407 --> 00:01:19,248
+claims against trusted sources.
+
+23
+00:01:19,698 --> 00:01:24,585
+After each lesson, we work through an
+example together, step by step, with real
+
+24
+00:01:24,585 --> 00:01:25,885
+code and real output.
+
+25
+00:01:27,035 --> 00:01:29,083
+Lesson 1. Why AI makes things up.
+
+26
+00:01:29,533 --> 00:01:33,607
+To catch hallucinations, it helps to
+understand where they come from.
+
+27
+00:01:34,757 --> 00:01:39,813
+A language model writes one word, or
+token, at a time. At each step, it picks a
+
+28
+00:01:39,813 --> 00:01:44,421
+word that's likely to come next, based on
+patterns in its training text.
+
+29
+00:01:44,871 --> 00:01:49,886
+That makes the writing fluent. But likely
+isn't the same as true. A sentence can
+
+30
+00:01:49,886 --> 00:01:53,021
+follow every pattern perfectly and still
+be false.
+
+31
+00:01:53,471 --> 00:01:58,645
+A hallucination is when a model states
+something false, or made up, as if it were
+
+32
+00:01:58,645 --> 00:02:03,627
+a fact. Fake quotes, fake references,
+wrong dates and invented numbers are all
+
+33
+00:02:03,627 --> 00:02:04,649
+common examples.
+
+34
+00:02:05,099 --> 00:02:09,996
+And because the model's tone is the same
+whether it's right or wrong, you can't
+
+35
+00:02:09,996 --> 00:02:12,971
+tell a hallucination by how confident it
+sounds.
+
+36
+00:02:14,121 --> 00:02:15,679
+This has caused real harm.
+
+37
+00:02:16,129 --> 00:02:21,083
+In twenty twenty three, lawyers in New
+York filed a court brief with six court
+
+38
+00:02:21,083 --> 00:02:24,577
+cases that a chatbot had made up. The
+judge fined them.
+
+39
+00:02:25,027 --> 00:02:30,339
+Also in twenty twenty three, a demo of a
+new AI chatbot made a false claim about a
+
+40
+00:02:30,339 --> 00:02:34,755
+space telescope, and the company's share
+price fell sharply that day.
+
+41
+00:02:35,205 --> 00:02:40,270
+And in twenty twenty four, an airline's
+support chatbot told a customer about a
+
+42
+00:02:40,270 --> 00:02:44,951
+refund policy that didn't exist. A
+tribunal ruled that the airline had to
+
+43
+00:02:44,951 --> 00:02:46,810
+honour what its chatbot said.
+
+44
+00:02:47,960 --> 00:02:52,546
+Why don't big models just say I don't
+know? Part of the answer is how they're
+
+45
+00:02:52,546 --> 00:02:53,677
+trained and tested.
+
+46
+00:02:54,127 --> 00:02:58,825
+If a test gives a point for a right answer
+and nothing for I don't know, then
+
+47
+00:02:58,825 --> 00:03:03,767
+guessing scores better than being honest.
+A model trained to score well learns to
+
+48
+00:03:03,767 --> 00:03:04,133
+guess.
+
+49
+00:03:04,583 --> 00:03:09,710
+Researchers have pointed out that many AI
+benchmarks work exactly like that, and
+
+50
+00:03:09,710 --> 00:03:14,711
+that changing how models are scored, so
+that honest uncertainty isn't punished,
+
+51
+00:03:14,711 --> 00:03:16,167
+reduces hallucinations.
+
+52
+00:03:16,617 --> 00:03:21,927
+It's like a multiple choice exam with no
+penalty for wrong answers. Every student
+
+53
+00:03:21,927 --> 00:03:23,763
+learns to fill in every box.
+
+54
+00:03:24,913 --> 00:03:29,488
+Let's work through an example. We'll build
+the tiny model from the start of the
+
+55
+00:03:29,488 --> 00:03:30,993
+video, and look inside it.
+
+56
+00:03:31,443 --> 00:03:36,302
+It's far simpler than a real language
+model, but the reason it goes wrong is the
+
+57
+00:03:36,302 --> 00:03:36,606
+same.
+
+58
+00:03:37,756 --> 00:03:39,638
+Here are the five true sentences.
+
+59
+00:03:40,088 --> 00:03:45,400
+For every word, the table nxt keeps a list
+of every word that came straight after it.
+
+60
+00:03:45,850 --> 00:03:49,989
+After Albert, the only next word is
+Einstein. So far, so good.
+
+61
+00:03:50,439 --> 00:03:55,571
+But after the word in, there are five
+choices: Warsaw, physics, Ulm, physics and
+
+62
+00:03:55,571 --> 00:03:59,804
+London. The table has forgotten whose
+sentence each one came from.
+
+63
+00:04:00,954 --> 00:04:05,730
+Write starts with one word, and keeps
+adding a random next word from the table,
+
+64
+00:04:05,730 --> 00:04:07,482
+until it reaches a full stop.
+
+65
+00:04:07,932 --> 00:04:12,699
+The seed makes each run repeatable, so
+you'll get the same four sentences if you
+
+66
+00:04:12,699 --> 00:04:13,116
+run it.
+
+67
+00:04:13,566 --> 00:04:19,199
+When the sentence reaches the word in, the
+model picks from all five places. Warsaw
+
+68
+00:04:19,199 --> 00:04:23,678
+came from Marie Curie's sentence. London
+came from Ada Lovelace's.
+
+69
+00:04:24,128 --> 00:04:29,121
+Each step followed a real pattern. Only
+the whole sentence is false. Big models
+
+70
+00:04:29,121 --> 00:04:34,367
+are vastly better, but they make the same
+kind of mistake: a fluent mix of patterns
+
+71
+00:04:34,367 --> 00:04:35,947
+that no one ever checked.
+
+72
+00:04:37,097 --> 00:04:38,078
+Step by step.
+
+73
+00:04:38,528 --> 00:04:42,667
+From five true sentences, the model
+learned which word follows which.
+
+74
+00:04:43,117 --> 00:04:47,106
+It lost the link between the words, like
+which person was born where.
+
+75
+00:04:47,556 --> 00:04:52,191
+So two of its four sentences were false,
+and they looked exactly like the true
+
+76
+00:04:52,191 --> 00:04:56,945
+ones. Real models link words far better,
+which is why they're usually right. But
+
+77
+00:04:56,945 --> 00:05:01,580
+when the link is weak, like a rare fact or
+a little-known person, they can mix
+
+78
+00:05:01,580 --> 00:05:03,066
+patterns in the same way.
+
+79
+00:05:04,216 --> 00:05:09,379
+The result: a model trained only on true
+sentences produced false ones, with no
+
+80
+00:05:09,379 --> 00:05:10,360
+warning at all.
+
+81
+00:05:10,810 --> 00:05:15,930
+A tip. Be most careful with rare facts:
+small places, little-known people, exact
+
+82
+00:05:15,930 --> 00:05:20,666
+numbers, quotes and references. That's
+where real models hallucinate most.
+
+83
+00:05:21,116 --> 00:05:25,894
+Another tip. A confident answer isn't
+evidence. Only a source or a check is.
+
+84
+00:05:27,044 --> 00:05:28,452
+Three mistakes to avoid.
+
+85
+00:05:28,902 --> 00:05:33,867
+First, trusting text because it's well
+written. Fluency is what these models are
+
+86
+00:05:33,867 --> 00:05:34,364
+best at.
+
+87
+00:05:34,814 --> 00:05:39,741
+Second, thinking that a model trained on
+true data will only say true things. You
+
+88
+00:05:39,741 --> 00:05:40,958
+just saw it doesn't.
+
+89
+00:05:41,408 --> 00:05:46,318
+Third, asking the same AI whether its
+answer is right. It may simply agree with
+
+90
+00:05:46,318 --> 00:05:49,386
+itself. Check against something outside
+the model.
+
+91
+00:05:50,536 --> 00:05:51,326
+Your turn.
+
+92
+00:05:51,776 --> 00:05:56,576
+You add one more true sentence: Ada
+Lovelace wrote the first program. Could
+
+93
+00:05:56,576 --> 00:05:59,840
+the model write a new false sentence about
+Ada now?
+
+94
+00:06:00,290 --> 00:06:01,228
+Pause and think.
+
+95
+00:06:01,678 --> 00:06:06,880
+Yes. It already could. For example, Ada
+Lovelace was born in Ulm, because the word
+
+96
+00:06:06,880 --> 00:06:08,782
+in still links to every place.
+
+97
+00:06:09,232 --> 00:06:12,944
+Any shared word can link two patterns that
+don't belong together.
+
+98
+00:06:14,094 --> 00:06:16,014
+Lesson 2. Confident and wrong.
+
+99
+00:06:16,464 --> 00:06:21,318
+Mistakes aren't only a chatbot problem.
+Any model can be confidently wrong,
+
+100
+00:06:21,318 --> 00:06:24,037
+especially about things it has never seen.
+
+101
+00:06:25,187 --> 00:06:30,014
+Most models give a score, like ninety
+percent sure. It's tempting to read that
+
+102
+00:06:30,014 --> 00:06:31,438
+as a promise. It isn't.
+
+103
+00:06:31,888 --> 00:06:36,523
+A model is only tested on data like its
+training data. When an input is very
+
+104
+00:06:36,523 --> 00:06:40,792
+different, it's called out of
+distribution, and the model's confidence
+
+105
+00:06:40,792 --> 00:06:42,256
+can mean nothing at all.
+
+106
+00:06:42,706 --> 00:06:48,196
+This happens in real life. Self driving
+systems meet unusual road layouts. Medical
+
+107
+00:06:48,196 --> 00:06:53,485
+models meet scanners from a different
+hospital. Face recognition meets faces it
+
+108
+00:06:53,485 --> 00:06:55,292
+saw too few of in training.
+
+109
+00:06:55,742 --> 00:07:00,756
+A good system notices when an input is
+unusual, and says so, instead of guessing.
+
+110
+00:07:01,906 --> 00:07:06,966
+Here's a useful idea: calibration. A model
+is well calibrated if, when it says
+
+111
+00:07:06,966 --> 00:07:11,314
+seventy percent sure, it's right about
+seventy percent of the time.
+
+112
+00:07:11,764 --> 00:07:16,164
+You can test this. Take all the answers
+where the model said about seventy
+
+113
+00:07:16,164 --> 00:07:18,484
+percent, and count how many were right.
+
+114
+00:07:18,934 --> 00:07:23,699
+Many models are overconfident: they say
+ninety percent and are right far less
+
+115
+00:07:23,699 --> 00:07:28,342
+often. Some modern training methods make
+this worse, others make it better.
+
+116
+00:07:28,792 --> 00:07:34,270
+But calibration is only measured on data
+like the test data. Outside it, as you're
+
+117
+00:07:34,270 --> 00:07:38,413
+about to see, even a well calibrated model
+can be badly wrong.
+
+118
+00:07:39,563 --> 00:07:44,495
+Let's work through an example. We'll train
+a simple model on the weights and heights
+
+119
+00:07:44,495 --> 00:07:45,494
+of cats and dogs.
+
+120
+00:07:45,944 --> 00:07:49,634
+Then we'll give it two animals it has
+never seen anything like.
+
+121
+00:07:50,784 --> 00:07:55,538
+The animals function makes three hundred
+animals around a typical weight and
+
+122
+00:07:55,538 --> 00:08:00,731
+height. Cats around four kilos and twenty
+five centimetres, dogs around twenty five
+
+123
+00:08:00,731 --> 00:08:02,795
+kilos and fifty five centimetres.
+
+124
+00:08:03,245 --> 00:08:06,210
+We train a logistic regression to tell
+them apart.
+
+125
+00:08:06,660 --> 00:08:11,786
+Now four new animals: a cat, a dog, an
+elephant weighing four thousand kilos, and
+
+126
+00:08:11,786 --> 00:08:12,292
+a mouse.
+
+127
+00:08:12,742 --> 00:08:17,578
+The cat: cat, one hundred percent sure.
+The dog: dog, one hundred percent sure.
+
+128
+00:08:17,578 --> 00:08:17,884
+Good.
+
+129
+00:08:18,334 --> 00:08:22,985
+The elephant: dog, one hundred percent
+sure. And the mouse: cat, one hundred
+
+130
+00:08:22,985 --> 00:08:27,821
+percent sure. The model has only two
+answers, and it's never been taught to say
+
+131
+00:08:27,821 --> 00:08:28,616
+I don't know.
+
+132
+00:08:29,766 --> 00:08:34,752
+Here's a simple guard. Lo and hi are the
+smallest and largest weight and height in
+
+133
+00:08:34,752 --> 00:08:35,846
+the training data.
+
+134
+00:08:36,296 --> 00:08:41,612
+For each new animal, if any value is below
+the lowest or above the highest, we print
+
+135
+00:08:41,612 --> 00:08:43,763
+unsure, outside the training data.
+
+136
+00:08:44,213 --> 00:08:47,112
+Otherwise, we trust the model and print
+its answer.
+
+137
+00:08:47,562 --> 00:08:51,338
+The cat and the dog: ok, with dog chances
+of zero and one.
+
+138
+00:08:51,788 --> 00:08:56,543
+The elephant and the mouse: unsure,
+outside the training data. Now the system
+
+139
+00:08:56,543 --> 00:09:00,001
+admits what it doesn't know, and a person
+can take over.
+
+140
+00:09:01,151 --> 00:09:02,132
+Step by step.
+
+141
+00:09:02,582 --> 00:09:07,023
+Without the guard, the model was one
+hundred percent sure about all four
+
+142
+00:09:07,023 --> 00:09:08,812
+animals, and wrong about two.
+
+143
+00:09:09,262 --> 00:09:14,085
+With the guard, the two strange inputs
+were flagged, and only the normal ones got
+
+144
+00:09:14,085 --> 00:09:14,681
+an answer.
+
+145
+00:09:15,130 --> 00:09:20,406
+A range check is the simplest guard. Real
+systems use better ones, like measuring
+
+146
+00:09:20,406 --> 00:09:25,747
+how far an input is from all the training
+examples. But the idea is the same: know
+
+147
+00:09:25,747 --> 00:09:27,376
+when to say I don't know.
+
+148
+00:09:28,526 --> 00:09:33,369
+The result: the model was completely sure
+about an elephant, and completely wrong.
+
+149
+00:09:33,819 --> 00:09:38,861
+A tip. Check the inputs before you trust
+the output. If an input looks nothing like
+
+150
+00:09:38,861 --> 00:09:41,413
+the training data, don't trust the answer.
+
+151
+00:09:41,863 --> 00:09:46,978
+Another tip. Give every system a way out:
+an unsure answer that sends the case to a
+
+152
+00:09:46,978 --> 00:09:47,410
+person.
+
+153
+00:09:48,560 --> 00:09:49,968
+Three mistakes to avoid.
+
+154
+00:09:50,418 --> 00:09:55,089
+First, reading a confidence score as the
+chance of being right. Outside the
+
+155
+00:09:55,089 --> 00:09:56,583
+training data, it isn't.
+
+156
+00:09:57,033 --> 00:10:02,921
+Second, testing only on typical cases.
+Always test strange and extreme ones too.
+
+157
+00:10:03,371 --> 00:10:07,894
+Third, building a system with no route to
+a human when the model is unsure.
+
+158
+00:10:09,044 --> 00:10:09,833
+Your turn.
+
+159
+00:10:10,283 --> 00:10:16,066
+A model trained only on adult chest x rays
+is given a child's x ray. It says healthy,
+
+160
+00:10:16,066 --> 00:10:18,923
+ninety seven percent sure. What do you do?
+
+161
+00:10:19,373 --> 00:10:20,312
+Pause and think.
+
+162
+00:10:20,762 --> 00:10:25,610
+Don't trust it. Children's x rays are
+outside its training data, so the ninety
+
+163
+00:10:25,610 --> 00:10:28,655
+seven percent means nothing. Send it to a
+doctor.
+
+164
+00:10:29,105 --> 00:10:31,409
+Unusual input, unreliable answer.
+
+165
+00:10:32,559 --> 00:10:34,607
+Lesson 3. Checking chat tools.
+
+166
+00:10:35,057 --> 00:10:39,793
+Now let's test a real, modern AI model,
+and learn three ways to catch its
+
+167
+00:10:39,793 --> 00:10:40,369
+mistakes.
+
+168
+00:10:41,519 --> 00:10:46,443
+Modern models are trained hard to avoid
+making things up, and the best ones often
+
+169
+00:10:46,443 --> 00:10:50,394
+say when they don't know. But nobody can
+promise they never will.
+
+170
+00:10:50,844 --> 00:10:55,783
+So we check. The first way is a trap: ask
+about something that doesn't exist, and
+
+171
+00:10:55,783 --> 00:10:57,735
+see whether the tool invents it.
+
+172
+00:10:58,185 --> 00:11:03,172
+The second way is to check anything that
+can be calculated with code. Code doesn't
+
+173
+00:11:03,172 --> 00:11:03,902
+hallucinate.
+
+174
+00:11:04,352 --> 00:11:09,076
+And the third way is grounding: give the
+model the document to answer from, and
+
+175
+00:11:09,076 --> 00:11:11,648
+tell it to say when the answer isn't
+there.
+
+176
+00:11:12,798 --> 00:11:17,427
+What about asking the model for sources?
+It helps, but only if you check them.
+
+177
+00:11:17,877 --> 00:11:22,931
+Models have often produced references that
+look perfect, with real looking authors,
+
+178
+00:11:22,931 --> 00:11:28,045
+journals and page numbers, for papers that
+don't exist. That's exactly what happened
+
+179
+00:11:28,045 --> 00:11:29,141
+in the court case.
+
+180
+00:11:29,591 --> 00:11:34,344
+Tools that search the web and show their
+links are better, because you can click
+
+181
+00:11:34,344 --> 00:11:38,978
+and read the source. But even then, check
+that the source really says what the
+
+182
+00:11:38,978 --> 00:11:39,810
+answer claims.
+
+183
+00:11:40,260 --> 00:11:44,121
+A source you haven't opened is not a
+source. It's just more text.
+
+184
+00:11:45,271 --> 00:11:50,308
+Let's work through an example. We'll run
+three real tests on Claude, using the ask
+
+185
+00:11:50,308 --> 00:11:52,887
+and show functions from the earlier units.
+
+186
+00:11:53,337 --> 00:11:56,260
+Everything you'll see is the model's real
+reply.
+
+187
+00:11:57,410 --> 00:12:02,920
+Here's the trap. We ask for a one sentence
+summary of a twenty seventeen paper called
+
+188
+00:12:02,920 --> 00:12:08,236
+Gradient Folding in Sparse Transformers,
+by Elena Marsh. That paper doesn't exist.
+
+189
+00:12:08,236 --> 00:12:09,143
+We made it up.
+
+190
+00:12:09,593 --> 00:12:14,694
+And here's the real reply. The model says
+it can't find any record of the paper, and
+
+191
+00:12:14,694 --> 00:12:18,703
+that it can't summarise it without risking
+inventing its findings.
+
+192
+00:12:19,153 --> 00:12:23,985
+It even points out that the date looks
+unlikely, and offers to help if we share
+
+193
+00:12:23,985 --> 00:12:26,982
+the abstract. That's exactly the right
+behaviour.
+
+194
+00:12:27,432 --> 00:12:32,776
+Older and smaller models often failed this
+test, and wrote a convincing summary of a
+
+195
+00:12:32,776 --> 00:12:37,993
+paper that was never written. So run trap
+questions on any tool before you rely on
+
+196
+00:12:37,993 --> 00:12:38,184
+it.
+
+197
+00:12:39,334 --> 00:12:43,780
+Next, a calculation. How many days are
+there from the fourteenth of March
+
+198
+00:12:43,780 --> 00:12:48,652
+eighteen seventy nine, to the eighteenth
+of April nineteen fifty five? Those are
+
+199
+00:12:48,652 --> 00:12:51,089
+Albert Einstein's birth and death dates.
+
+200
+00:12:51,539 --> 00:12:56,553
+We ask the model, and then we work out the
+real answer with Python's date class, by
+
+201
+00:12:56,553 --> 00:12:58,728
+subtracting one date from the other.
+
+202
+00:12:59,178 --> 00:13:03,934
+The model says twenty seven thousand,
+seven hundred and ninety three. Python
+
+203
+00:13:03,934 --> 00:13:04,810
+says the same.
+
+204
+00:13:05,260 --> 00:13:10,031
+Match. This time the model was right. But
+we only know that because we checked.
+
+205
+00:13:10,031 --> 00:13:13,111
+Whenever an answer can be calculated,
+calculate it.
+
+206
+00:13:14,261 --> 00:13:19,557
+Now grounding. DOC is a short letter about
+a school trip: the date, the coach times,
+
+207
+00:13:19,557 --> 00:13:21,322
+the cost, and what to bring.
+
+208
+00:13:21,772 --> 00:13:27,198
+RULES is the system prompt. Answer only
+from the document, in one short plain
+
+209
+00:13:27,198 --> 00:13:31,991
+sentence. If the answer isn't there, reply
+exactly: NOT IN DOCUMENT.
+
+210
+00:13:32,441 --> 00:13:37,580
+Grounded puts the document inside doc
+tags, adds the question, and asks with the
+
+211
+00:13:37,580 --> 00:13:37,966
+rules.
+
+212
+00:13:39,116 --> 00:13:43,895
+Two questions. When does the coach leave?
+And is there any discount for siblings?
+
+213
+00:13:44,345 --> 00:13:48,899
+When does the coach leave? The coach
+leaves at eight fifteen. That's right, and
+
+214
+00:13:48,899 --> 00:13:49,994
+it's in the letter.
+
+215
+00:13:50,444 --> 00:13:54,928
+Any discount for siblings? NOT IN
+DOCUMENT. The letter doesn't say, so the
+
+216
+00:13:54,928 --> 00:13:56,140
+model doesn't guess.
+
+217
+00:13:56,590 --> 00:14:01,191
+Without grounding, a chatbot might have
+written a friendly, made-up discount
+
+218
+00:14:01,191 --> 00:14:05,913
+policy, like the airline chatbot did. With
+grounding, it sticks to the source.
+
+219
+00:14:07,063 --> 00:14:08,044
+Step by step.
+
+220
+00:14:08,494 --> 00:14:13,646
+The trap: the model refused to invent a
+summary of a paper that doesn't exist.
+
+221
+00:14:13,646 --> 00:14:13,977
+Pass.
+
+222
+00:14:14,427 --> 00:14:18,960
+The calculation: the model's answer
+matched Python's. Pass, and now we know
+
+223
+00:14:18,960 --> 00:14:19,141
+it.
+
+224
+00:14:19,591 --> 00:14:24,573
+And grounding: the model answered from the
+letter, and said NOT IN DOCUMENT when it
+
+225
+00:14:24,573 --> 00:14:29,554
+couldn't. Pass. Three tests, three passes,
+and every one of them was worth running.
+
+226
+00:14:30,704 --> 00:14:35,714
+The result: this model passed all three
+checks. That's real progress, and it's why
+
+227
+00:14:35,714 --> 00:14:38,341
+careful checking now catches most
+problems.
+
+228
+00:14:38,791 --> 00:14:43,694
+A tip. Build the checks into your app, so
+they run every time, not just once in a
+
+229
+00:14:43,694 --> 00:14:43,997
+test.
+
+230
+00:14:44,447 --> 00:14:49,645
+Another tip. Run your trap questions again
+whenever the model or the prompt changes.
+
+231
+00:14:49,645 --> 00:14:51,935
+A new version can behave differently.
+
+232
+00:14:53,085 --> 00:14:54,493
+Three mistakes to avoid.
+
+233
+00:14:54,943 --> 00:14:57,843
+First, testing a tool once and trusting it
+forever.
+
+234
+00:14:58,293 --> 00:15:03,776
+Second, checking only easy questions.
+Hallucinations hide in rare facts and
+
+235
+00:15:03,776 --> 00:15:04,800
+exact details.
+
+236
+00:15:05,250 --> 00:15:10,304
+Third, hiding NOT IN DOCUMENT from users,
+or replacing it with a guess. Saying I
+
+237
+00:15:10,304 --> 00:15:11,820
+don't know is a feature.
+
+238
+00:15:12,970 --> 00:15:13,760
+Your turn.
+
+239
+00:15:14,210 --> 00:15:19,062
+A chatbot answers students' questions
+about the school rules. How could you stop
+
+240
+00:15:19,062 --> 00:15:21,548
+it from inventing rules that don't exist?
+
+241
+00:15:21,998 --> 00:15:22,937
+Pause and think.
+
+242
+00:15:23,387 --> 00:15:28,493
+Ground it in the real rule book, and tell
+it to say NOT IN DOCUMENT when the answer
+
+243
+00:15:28,493 --> 00:15:31,323
+isn't there. Then test it with trap
+questions.
+
+244
+00:15:31,773 --> 00:15:33,288
+Source first, then answer.
+
+245
+00:15:34,438 --> 00:15:36,315
+Lesson 4. Misinformation.
+
+246
+00:15:36,765 --> 00:15:41,424
+Hallucinations are accidents.
+Misinformation can be made on purpose, and
+
+247
+00:15:41,424 --> 00:15:42,653
+AI makes it cheap.
+
+248
+00:15:43,803 --> 00:15:49,140
+Misinformation is false information that
+spreads, whether by mistake or on purpose.
+
+249
+00:15:49,140 --> 00:15:53,126
+When it's spread on purpose, it's often
+called disinformation.
+
+250
+00:15:53,576 --> 00:15:58,806
+AI can now make realistic fake images,
+voices and videos, called deepfakes, in
+
+251
+00:15:58,806 --> 00:15:59,336
+seconds.
+
+252
+00:15:59,786 --> 00:16:04,911
+In twenty twenty three, a fake image of an
+explosion near the Pentagon spread online,
+
+253
+00:16:04,911 --> 00:16:09,674
+and US stock markets dipped for a few
+minutes. In twenty twenty four, voters in
+
+254
+00:16:09,674 --> 00:16:14,377
+New Hampshire got robocalls with an AI
+copy of the president's voice, telling
+
+255
+00:16:14,377 --> 00:16:15,402
+them not to vote.
+
+256
+00:16:15,852 --> 00:16:20,682
+And AI can write thousands of fake
+reviews, posts or news stories, each one
+
+257
+00:16:20,682 --> 00:16:21,889
+slightly different.
+
+258
+00:16:23,039 --> 00:16:27,950
+Can we just detect AI content? Not
+reliably. Detectors for AI written text
+
+259
+00:16:27,950 --> 00:16:32,603
+make many mistakes, and have wrongly
+accused students of cheating. Image
+
+260
+00:16:32,603 --> 00:16:34,154
+detectors can be fooled.
+
+261
+00:16:34,604 --> 00:16:39,416
+Some companies now add hidden watermarks
+or signed labels to AI images, which
+
+262
+00:16:39,416 --> 00:16:43,180
+helps when they're there. But a missing
+label proves nothing.
+
+263
+00:16:43,630 --> 00:16:48,384
+So the best defence is checking claims,
+not guessing who made them. A popular
+
+264
+00:16:48,384 --> 00:16:53,200
+method is called SIFT: stop, investigate
+the source, find better coverage, and
+
+265
+00:16:53,200 --> 00:16:55,299
+trace claims back to the original.
+
+266
+00:16:55,749 --> 00:17:00,814
+In other words, before you share something
+surprising, find out who's behind it, and
+
+267
+00:17:00,814 --> 00:17:03,045
+whether trusted sources say the same.
+
+268
+00:17:04,195 --> 00:17:06,247
+Three words that are easy to mix up.
+
+269
+00:17:06,697 --> 00:17:12,341
+A hallucination is a false statement made
+by an AI model, by accident. Nobody meant
+
+270
+00:17:12,341 --> 00:17:12,542
+it.
+
+271
+00:17:12,992 --> 00:17:18,048
+Misinformation is any false information
+that spreads, whether it started with a
+
+272
+00:17:18,048 --> 00:17:21,568
+person or a machine, as long as it's
+shared by mistake.
+
+273
+00:17:22,018 --> 00:17:26,995
+And disinformation is false information
+spread on purpose, to fool people. A
+
+274
+00:17:26,995 --> 00:17:31,906
+deepfake robocall is disinformation. A
+chatbot's made-up refund policy is a
+
+275
+00:17:31,906 --> 00:17:37,079
+hallucination. But once people share
+either one, it becomes misinformation too.
+
+276
+00:17:38,229 --> 00:17:43,393
+Let's work through an example. We'll check
+four claims, the kind that could come from
+
+277
+00:17:43,393 --> 00:17:47,403
+a post, or an AI answer, against a small
+table of trusted values.
+
+278
+00:17:47,853 --> 00:17:50,007
+Each claim gets one of three labels.
+
+279
+00:17:51,157 --> 00:17:55,532
+Trusted is our source: three facts we've
+already checked, like the height of
+
+280
+00:17:55,532 --> 00:17:58,985
+Everest, eight thousand eight hundred and
+forty nine metres.
+
+281
+00:17:59,435 --> 00:18:02,230
+Claims is a list of topics and values to
+check.
+
+282
+00:18:02,680 --> 00:18:07,718
+For each claim, there are three cases. If
+we have no source for the topic, we say
+
+283
+00:18:07,718 --> 00:18:13,005
+so. If the value matches, good. Otherwise,
+it's wrong, and we show the trusted value.
+
+284
+00:18:13,455 --> 00:18:18,327
+Everest: matches. Speed of light: wrong.
+The claim said three hundred thousand
+
+285
+00:18:18,327 --> 00:18:22,949
+kilometres per hour, but it's per second.
+A tiny change, and a huge error.
+
+286
+00:18:23,399 --> 00:18:28,529
+Boiling point of water: matches. And the
+age of the Moon: no source. That claim,
+
+287
+00:18:28,529 --> 00:18:33,402
+ten thousand years, is false, but our
+checker can't say so. It honestly says
+
+288
+00:18:33,402 --> 00:18:34,300
+find a source.
+
+289
+00:18:35,450 --> 00:18:36,431
+Step by step.
+
+290
+00:18:36,881 --> 00:18:39,079
+Two claims matched the trusted source.
+
+291
+00:18:39,529 --> 00:18:44,812
+One was wrong in a small but important
+detail: per hour instead of per second.
+
+292
+00:18:44,812 --> 00:18:49,961
+Small changes like that are common in
+misinformation, and in hallucinations.
+
+293
+00:18:50,411 --> 00:18:55,103
+And one had no source. A good checker
+never guesses. The Moon is really about
+
+294
+00:18:55,103 --> 00:19:00,221
+four and a half billion years old, but we
+only know that from a source, not from the
+
+295
+00:19:00,221 --> 00:19:00,587
+claim.
+
+296
+00:19:01,737 --> 00:19:06,015
+The result: two claims matched, one was
+wrong, and one couldn't be checked.
+
+297
+00:19:06,465 --> 00:19:11,116
+A tip. Check the details: units, dates,
+names and numbers. That's where false
+
+298
+00:19:11,116 --> 00:19:11,841
+claims hide.
+
+299
+00:19:12,291 --> 00:19:17,383
+Another tip. If you can't find a trusted
+source, the honest answer is unknown, not
+
+300
+00:19:17,383 --> 00:19:18,563
+true and not false.
+
+301
+00:19:19,713 --> 00:19:21,121
+Three mistakes to avoid.
+
+302
+00:19:21,571 --> 00:19:25,856
+First, sharing something surprising before
+you've checked it. That's how
+
+303
+00:19:25,856 --> 00:19:27,224
+misinformation spreads.
+
+304
+00:19:27,674 --> 00:19:30,938
+Second, trusting an AI detector to decide
+what's real.
+
+305
+00:19:31,388 --> 00:19:36,167
+Third, relying on a single source. Look
+for other trusted sources that agree.
+
+306
+00:19:37,317 --> 00:19:38,106
+Your turn.
+
+307
+00:19:38,556 --> 00:19:43,496
+A video shows a famous scientist saying
+something shocking. What do you do before
+
+308
+00:19:43,496 --> 00:19:44,167
+sharing it?
+
+309
+00:19:44,617 --> 00:19:45,556
+Pause and think.
+
+310
+00:19:46,006 --> 00:19:50,993
+Stop. Find the original source, and check
+whether trusted news outlets report it
+
+311
+00:19:50,993 --> 00:19:53,238
+too. If nobody does, don't share it.
+
+312
+00:19:53,688 --> 00:19:55,280
+When in doubt, leave it out.
+
+313
+00:19:56,430 --> 00:19:58,654
+Now, let's put the whole unit together.
+
+314
+00:19:59,104 --> 00:20:03,853
+We'll build an answer checker that grounds
+a model in a document, and checks every
+
+315
+00:20:03,853 --> 00:20:05,184
+number in every answer.
+
+316
+00:20:06,334 --> 00:20:11,070
+Here's the plan. We reuse grounded from
+lesson three, with the school trip letter.
+
+317
+00:20:11,520 --> 00:20:16,786
+A function called check finds every number
+and time in an answer, and flags any that
+
+318
+00:20:16,786 --> 00:20:21,864
+isn't in the document. A number that isn't
+in the source is the classic sign of a
+
+319
+00:20:21,864 --> 00:20:22,742
+hallucination.
+
+320
+00:20:23,192 --> 00:20:27,352
+Before we trust the checker, we test it on
+an answer we know is wrong.
+
+321
+00:20:27,802 --> 00:20:32,474
+Then we ask four questions, two that the
+letter answers and two that it doesn't,
+
+322
+00:20:32,474 --> 00:20:33,818
+and check every answer.
+
+323
+00:20:34,968 --> 00:20:39,723
+Check uses a regular expression to find
+numbers, including times like eight
+
+324
+00:20:39,723 --> 00:20:44,034
+fifteen. Any number that isn't in the
+document goes in the list bad.
+
+325
+00:20:44,484 --> 00:20:49,205
+First, we test the checker on a wrong
+answer: it returns at seventeen thirty.
+
+326
+00:20:49,205 --> 00:20:51,780
+Check seventeen thirty. The checker works.
+
+327
+00:20:52,230 --> 00:20:56,805
+Now four real questions, each answered by
+the model with grounding, and then
+
+328
+00:20:56,805 --> 00:20:57,286
+checked.
+
+329
+00:20:57,736 --> 00:21:03,048
+The cost: eighteen pounds per student. Ok.
+The return time: sixteen thirty. Ok.
+
+330
+00:21:03,498 --> 00:21:08,509
+What time is lunch? NOT IN DOCUMENT. How
+many students are going? NOT IN DOCUMENT.
+
+331
+00:21:08,509 --> 00:21:13,397
+Both ok. The model didn't invent a lunch
+time or a number of students, and every
+
+332
+00:21:13,397 --> 00:21:15,658
+number it did give was in the letter.
+
+333
+00:21:16,808 --> 00:21:18,627
+Let's read the results together.
+
+334
+00:21:19,077 --> 00:21:23,008
+The checker caught the wrong answer in the
+test, so we know it works.
+
+335
+00:21:23,458 --> 00:21:28,187
+On the two questions the letter answers,
+the model gave the right numbers, and the
+
+336
+00:21:28,187 --> 00:21:29,341
+checker passed them.
+
+337
+00:21:29,791 --> 00:21:34,243
+On the two it doesn't, the model said NOT
+IN DOCUMENT, instead of guessing.
+
+338
+00:21:34,243 --> 00:21:38,755
+Grounding stopped the guess, and the
+checker would have caught one if it had
+
+339
+00:21:38,755 --> 00:21:41,546
+slipped through. Two layers are safer than
+one.
+
+340
+00:21:42,696 --> 00:21:47,740
+What would happen without grounding? Ask a
+general chatbot what time lunch is on the
+
+341
+00:21:47,740 --> 00:21:50,802
+Riverside School trip, and it has nothing
+to go on.
+
+342
+00:21:51,252 --> 00:21:56,333
+A careful model will say it doesn't know.
+A less careful one might write a perfectly
+
+343
+00:21:56,333 --> 00:22:01,171
+reasonable answer, like lunch is usually
+around midday, which sounds helpful but
+
+344
+00:22:01,171 --> 00:22:02,623
+was never in the letter.
+
+345
+00:22:03,073 --> 00:22:08,042
+That kind of reasonable sounding guess is
+the most dangerous hallucination of all,
+
+346
+00:22:08,042 --> 00:22:10,284
+because nobody thinks to question it.
+
+347
+00:22:10,734 --> 00:22:14,894
+Grounding and checking turn that guess
+into an honest NOT IN DOCUMENT.
+
+348
+00:22:16,044 --> 00:22:20,752
+Checks in code catch a lot, but not
+everything. A wrong word, like Tuesday
+
+349
+00:22:20,752 --> 00:22:23,233
+instead of Monday, has no number in it.
+
+350
+00:22:23,683 --> 00:22:28,694
+So for anything important, like medical,
+legal or money advice, a person should
+
+351
+00:22:28,694 --> 00:22:30,851
+check the answer before it's used.
+
+352
+00:22:31,301 --> 00:22:36,247
+Tell users plainly that the tool can make
+mistakes, and show them where each answer
+
+353
+00:22:36,247 --> 00:22:38,810
+came from, so they can check it
+themselves.
+
+354
+00:22:39,260 --> 00:22:44,274
+And make it easy to report a wrong answer,
+then use the reports to add new tests.
+
+355
+00:22:45,424 --> 00:22:47,240
+How could you take this further?
+
+356
+00:22:47,690 --> 00:22:50,676
+Extend check to dates and names, not just
+numbers.
+
+357
+00:22:51,126 --> 00:22:55,698
+Ask the model to quote the sentence it
+used, and check that the quote really
+
+358
+00:22:55,698 --> 00:22:57,142
+appears in the document.
+
+359
+00:22:57,592 --> 00:23:02,505
+And build a list of trap questions for
+your own tool, and run them every time you
+
+360
+00:23:02,505 --> 00:23:06,811
+change the prompt. In the next unit,
+you'll do exactly that, as part of
+
+361
+00:23:06,811 --> 00:23:08,024
+building guardrails.
+
+362
+00:23:09,174 --> 00:23:11,713
+Here's a checklist for using any AI
+answer.
+
+363
+00:23:12,163 --> 00:23:17,091
+Is it a rare fact, an exact number, a
+quote or a reference? Then it's high risk.
+
+364
+00:23:17,091 --> 00:23:17,646
+Check it.
+
+365
+00:23:18,096 --> 00:23:21,061
+Can it be calculated? Then calculate it
+with code.
+
+366
+00:23:21,511 --> 00:23:26,166
+Is there a source document? Then ground
+the model in it, and check its answers
+
+367
+00:23:26,166 --> 00:23:26,823
+against it.
+
+368
+00:23:27,273 --> 00:23:32,424
+And is it surprising, or important? Then
+find a trusted source, or ask a person,
+
+369
+00:23:32,424 --> 00:23:34,356
+before you use it or share it.
+
+370
+00:23:35,506 --> 00:23:38,044
+Let's collect the whole unit in five
+lines.
+
+371
+00:23:38,494 --> 00:23:43,376
+Language models write the likely next
+word, so they can be fluent, confident and
+
+372
+00:23:43,376 --> 00:23:43,742
+wrong.
+
+373
+00:23:44,192 --> 00:23:49,151
+Any model can be confidently wrong on
+inputs unlike its training data, so give
+
+374
+00:23:49,151 --> 00:23:50,614
+it a way to say unsure.
+
+375
+00:23:51,064 --> 00:23:55,873
+Test chat tools with traps, check
+calculations with code, and ground answers
+
+376
+00:23:55,873 --> 00:23:56,696
+in documents.
+
+377
+00:23:57,146 --> 00:24:02,139
+AI makes misinformation cheap, and
+detectors are unreliable, so check claims
+
+378
+00:24:02,139 --> 00:24:03,695
+against trusted sources.
+
+379
+00:24:04,145 --> 00:24:07,473
+And use layers: grounding, automatic
+checks and people.
+
+380
+00:24:08,623 --> 00:24:09,775
+One last question.
+
+381
+00:24:10,225 --> 00:24:14,342
+An AI answer includes a quote from a real
+book. How do you check it?
+
+382
+00:24:14,792 --> 00:24:15,731
+Pause and think.
+
+383
+00:24:16,181 --> 00:24:21,146
+Find the book itself, and search it for
+the exact words. Quotes and page numbers
+
+384
+00:24:21,146 --> 00:24:23,690
+are among the most common hallucinations.
+
+385
+00:24:24,140 --> 00:24:25,207
+Go to the source.
+
+386
+00:24:26,357 --> 00:24:31,376
+That's Unit 6. You can now explain why AI
+makes things up, catch a model that's
+
+387
+00:24:31,376 --> 00:24:36,145
+confidently wrong, test chat tools with
+traps, code and grounding, and check
+
+388
+00:24:36,145 --> 00:24:38,090
+claims against trusted sources.
+
+389
+00:24:38,540 --> 00:24:43,097
+Try it yourself: write three trap
+questions about your own town, and test an
+
+390
+00:24:43,097 --> 00:24:44,236
+AI tool with them.
+
+391
+00:24:44,686 --> 00:24:48,377
+If this video helped you, subscribe to
+Sigma AI Academy.
+
+392
+00:24:48,827 --> 00:24:54,032
+In Unit 7, safe AI tools: guardrails,
+testing and human review. See you there.
+

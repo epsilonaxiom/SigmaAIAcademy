@@ -1,0 +1,4 @@
+Title: Six Checks Passed. The Seventh Found the Problem #shorts
+Related video: (add after the Unit 8 lesson is uploaded)
+Description: An automated audit of a scholarship AI passes check after check, until one test finds what the others missed. Watch the full lesson, with real code and real output: Audit an AI System Step by Step: A Complete AI Ethics Project | AI Ethics and Safety Unit 8
+#shorts #ai #aiethics #aiaudit #sigmaaiacademy

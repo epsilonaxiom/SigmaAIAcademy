@@ -1,0 +1,4 @@
+Title: We Attacked a Homework Chatbot with Prompt Injection #shorts
+Related video: (add after the Unit 7 lesson is uploaded)
+Description: A maths helper for students faces a real prompt injection attack. See what guardrails stop it. Watch the full lesson, with real code and real output: How to Make an AI Chatbot Safe: Guardrails, Red Teaming, Human Review | AI Ethics and Safety Unit 7
+#shorts #ai #aisafety #promptinjection #sigmaaiacademy

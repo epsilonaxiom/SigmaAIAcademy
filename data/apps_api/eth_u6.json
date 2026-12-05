@@ -1,0 +1,40 @@
+{
+ "__vars__": {},
+ "A trap question": [
+  "I can't find any record of a 2017 paper",
+  "titled \"Gradient Folding in Sparse",
+  "Transformers\" by Elena Marsh, so I can't",
+  "summarise it without risking inventing its",
+  "findings. The timing also seems unlikely:",
+  "the Transformer architecture was only",
+  "introduced in mid-2017, and \"Sparse",
+  "Transformers\" became a known term with Child",
+  "et al.'s 2019 OpenAI paper. If you can share",
+  "the abstract, a link, or the venue where it",
+  "appeared, I'd be happy to summarise it in",
+  "one sentence."
+ ],
+ "Check it with code": [
+  "AI says:     27793",
+  "Python says: 27793",
+  "MATCH"
+ ],
+ "Grounding: two questions": [
+  "When does the coach leave?",
+  "-> The coach leaves at 8:15.",
+  "Any discount for siblings?",
+  "-> NOT IN DOCUMENT"
+ ],
+ "The answer checker": [
+  "CHECK ['17:30']",
+  "How much does the trip cost?",
+  "-> The trip costs 18 pounds per student.",
+  "[ok]",
+  "What time does the coach return?",
+  "-> The coach returns at 16:30. [ok]",
+  "What time is lunch?",
+  "-> NOT IN DOCUMENT [ok]",
+  "How many students are going?",
+  "-> NOT IN DOCUMENT [ok]"
+ ]
+}

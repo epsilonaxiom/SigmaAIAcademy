@@ -1,0 +1,4 @@
+Title: The AI Said No. Here's How to Find Out Why #shorts
+Related video: (add after the Unit 5 lesson is uploaded)
+Description: A loan model turned Sam down with a 1% chance of approval. Explainable AI shows which facts drove the decision. Watch the full lesson, with real code and real output: Why Did the AI Say No? Explainable AI in Python | AI Ethics and Safety Unit 5
+#shorts #ai #aiethics #explainableai #sigmaaiacademy

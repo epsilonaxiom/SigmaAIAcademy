@@ -1,0 +1,1746 @@
+1
+00:00:00,000 --> 00:00:05,461
+This is an audit of a real kind of AI
+system: a model that picks students for a
+
+2
+00:00:05,461 --> 00:00:08,533
+scholarship. Seven checks, run
+automatically.
+
+3
+00:00:08,983 --> 00:00:14,153
+Accuracy: pass. Fairness between boys and
+girls: pass and pass. Selection rates
+
+4
+00:00:14,153 --> 00:00:16,770
+between state and private schools: pass.
+
+5
+00:00:17,220 --> 00:00:21,793
+But one check fails. Among students who
+really deserve the scholarship, state
+
+6
+00:00:21,793 --> 00:00:26,009
+school students are picked far less often
+than private school students.
+
+7
+00:00:26,459 --> 00:00:31,899
+Six of seven passed. Many teams would ship
+this. In this final unit, you'll run every
+
+8
+00:00:31,899 --> 00:00:36,699
+check yourself, find out why that one
+failed, fix it, and write the report.
+
+9
+00:00:37,849 --> 00:00:39,897
+Welcome to Sigma AI Academy.
+
+10
+00:00:40,347 --> 00:00:46,064
+This is AI Ethics and Safety in Practice,
+Unit 8: a complete project, auditing an AI
+
+11
+00:00:46,064 --> 00:00:46,683
+ system.
+
+12
+00:00:47,133 --> 00:00:51,587
+First, you'll plan the audit, and get to
+know the data the model learned from.
+
+13
+00:00:52,037 --> 00:00:56,955
+Then you'll check the model's performance
+and fairness, groupby group, like in Unit
+
+14
+00:00:56,955 --> 00:00:57,072
+3.
+
+15
+00:00:57,522 --> 00:01:02,730
+Next, you'll check privacy and look inside
+the model, using the tools from Units 4
+
+16
+00:01:02,730 --> 00:01:03,111
+and 5.
+
+17
+00:01:03,561 --> 00:01:08,411
+And finally, you'll test robustness,
+automate every check, fix the problem, and
+
+18
+00:01:08,411 --> 00:01:09,577
+write a model card.
+
+19
+00:01:10,027 --> 00:01:14,571
+This unit uses every skill from the
+course, so it's the perfect way to finish.
+
+20
+00:01:15,721 --> 00:01:17,577
+Lesson 1. Planning the audit.
+
+21
+00:01:18,027 --> 00:01:20,651
+A good audit starts with questions, not
+code.
+
+22
+00:01:21,801 --> 00:01:26,775
+An AI audit is a structured check of an AI system, to find out whether it works,
+
+23
+00:01:26,775 --> 00:01:31,870
+whether it's fair, and whether it's safe,
+before and after it's used on real people.
+
+24
+00:01:32,320 --> 00:01:37,500
+Audits can be internal, by the team that
+built the system, or external, by an
+
+25
+00:01:37,500 --> 00:01:42,208
+independent group. External audits are
+harder to fool, as you saw with
+
+26
+00:01:42,208 --> 00:01:43,755
+explanations in Unit 5.
+
+27
+00:01:44,205 --> 00:01:49,681
+New York City now requires a yearly bias
+audit of automated tools used in hiring,
+
+28
+00:01:49,681 --> 00:01:54,684
+with the results published. And the
+European Union's AI Act requires risk
+
+29
+00:01:54,684 --> 00:01:59,010
+checks for high risk systems, including
+those used in education.
+
+30
+00:01:59,460 --> 00:02:03,343
+So auditing isn't just good practice. More
+and more, it's the law.
+
+31
+00:02:04,493 --> 00:02:09,284
+Here's the system we'll audit. A charity
+gives scholarships to secondary school
+
+32
+00:02:09,284 --> 00:02:12,984
+students, and it receives three thousand
+applications a year.
+
+33
+00:02:13,434 --> 00:02:18,626
+It trained a model on past decisions, to
+pick the top thirty percent automatically.
+
+34
+00:02:18,626 --> 00:02:23,631
+The inputs are grades, a test score, an
+essay score and the student's home area.
+
+35
+00:02:24,081 --> 00:02:28,747
+We'll also use two things the model
+doesn't see: each student's school type,
+
+36
+00:02:28,747 --> 00:02:33,720
+state or private, and their sex. We need
+those to check fairness, even though the
+
+37
+00:02:33,720 --> 00:02:35,132
+model mustn't use them.
+
+38
+00:02:35,582 --> 00:02:40,147
+And, unusually, we know who really
+deserved an award, from how past winners
+
+39
+00:02:40,147 --> 00:02:42,643
+did. That's the truth we'll test against.
+
+40
+00:02:43,793 --> 00:02:47,216
+Who should be involved in an audit? More
+than the data team.
+
+41
+00:02:47,666 --> 00:02:52,386
+The people affected, or people who
+represent them. Here, that means students,
+
+42
+00:02:52,386 --> 00:02:55,880
+parents and teachers from both state and
+private schools.
+
+43
+00:02:56,330 --> 00:03:01,130
+The people who run the system, like the
+charity's staff, who know how the scores
+
+44
+00:03:01,130 --> 00:03:02,090
+are really used.
+
+45
+00:03:02,540 --> 00:03:07,088
+And someone independent, who can say
+uncomfortable things without worrying
+
+46
+00:03:07,088 --> 00:03:11,759
+about their job. An audit that only asks
+the builders usually finds what the
+
+47
+00:03:11,759 --> 00:03:12,865
+builders expected.
+
+48
+00:03:14,015 --> 00:03:18,644
+An audit plan lists each question, how
+you'll check it, and what counts as a
+
+49
+00:03:18,644 --> 00:03:23,274
+pass. Writing the pass mark first stops
+you from moving the goalposts later.
+
+50
+00:03:23,724 --> 00:03:28,668
+Accuracy: does the model agree with who
+really deserved an award, at least eighty
+
+51
+00:03:28,668 --> 00:03:29,889
+percent of the time?
+
+52
+00:03:30,339 --> 00:03:35,801
+Fairness: for both sex and school type, is
+the selection ratio at least zero point
+
+53
+00:03:35,801 --> 00:03:40,664
+eight, and is the gap in true positive
+rate at most zero point zero five?
+
+54
+00:03:41,114 --> 00:03:46,018
+Privacy: is the smallest group, k, at
+least five? And robustness: does a tiny
+
+55
+00:03:46,018 --> 00:03:49,776
+change in grades flip fewer than five
+percent of decisions?
+
+56
+00:03:50,926 --> 00:03:55,594
+Let's work through an example. Before
+testing any model, an auditor studies the
+
+57
+00:03:55,594 --> 00:03:56,835
+data it learned from.
+
+58
+00:03:57,285 --> 00:04:00,994
+We'll build the data, and compare two
+rates for each school type.
+
+59
+00:04:02,144 --> 00:04:07,218
+Here's how the data is made. A quarter of
+students are at private schools, which are
+
+60
+00:04:07,218 --> 00:04:08,970
+mostly in areas eight to ten.
+
+61
+00:04:09,420 --> 00:04:14,473
+Grades, test and essay scores are the same
+for both school types. Merit combines
+
+62
+00:04:14,473 --> 00:04:15,799
+them, plus some luck.
+
+63
+00:04:16,249 --> 00:04:19,556
+Deserving is the truth: the top thirty
+percent by merit.
+
+64
+00:04:20,006 --> 00:04:24,615
+But the past awards gave a bonus to
+private school students. That's the bias
+
+65
+00:04:24,615 --> 00:04:26,192
+the model will learn from.
+
+66
+00:04:27,342 --> 00:04:31,999
+Three thousand applicants. Two thousand
+two hundred and ninety nine from state
+
+67
+00:04:31,999 --> 00:04:35,342
+schools, and seven hundred and one from
+private schools.
+
+68
+00:04:35,792 --> 00:04:40,599
+Now two rates for each school type.
+Deserving: zero point three for both.
+
+69
+00:04:40,599 --> 00:04:44,155
+Students from both school types are
+equally deserving.
+
+70
+00:04:44,605 --> 00:04:49,885
+Awarded in the past: zero point four six
+for private schools, and only zero point
+
+71
+00:04:49,885 --> 00:04:51,645
+two five for state schools.
+
+72
+00:04:52,095 --> 00:04:56,631
+The past decisions were biased, and a
+model trained on them will learn that
+
+73
+00:04:56,631 --> 00:04:58,687
+bias, unless the audit catches it.
+
+74
+00:04:59,837 --> 00:05:00,818
+Step by step.
+
+75
+00:05:01,268 --> 00:05:05,172
+Most applicants come from state schools:
+about three out of four.
+
+76
+00:05:05,622 --> 00:05:08,822
+Both groups are equally deserving: thirty
+percent each.
+
+77
+00:05:09,272 --> 00:05:14,196
+But past awards went to forty six percent
+of private school applicants, and twenty
+
+78
+00:05:14,196 --> 00:05:19,179
+five percent of state school applicants.
+Before we've even trained a model, we know
+
+79
+00:05:19,179 --> 00:05:20,920
+what the audit must look for.
+
+80
+00:05:22,070 --> 00:05:26,693
+The result: both groups deserve awards
+equally often, but the past decisions
+
+81
+00:05:26,693 --> 00:05:28,214
+favoured private schools.
+
+82
+00:05:28,664 --> 00:05:33,528
+A tip. Write the pass marks in the plan
+before you run any check, so nobody can
+
+83
+00:05:33,528 --> 00:05:35,128
+quietly change them later.
+
+84
+00:05:35,578 --> 00:05:40,968
+Another tip. Always study the labels a
+model learns from. Biased labels make a
+
+85
+00:05:40,968 --> 00:05:43,386
+biased model, as you saw in Unit 2.
+
+86
+00:05:44,536 --> 00:05:45,944
+Three mistakes to avoid.
+
+87
+00:05:46,394 --> 00:05:50,388
+First, starting without a plan, and
+running whichever checks are easy.
+
+88
+00:05:50,838 --> 00:05:54,422
+Second, going straight to the model
+without studying the data.
+
+89
+00:05:54,872 --> 00:05:59,622
+Third, deleting the school type and sex
+columns completely. The model shouldn't
+
+90
+00:05:59,622 --> 00:06:02,808
+use them, but the audit needs them to
+check fairness.
+
+91
+00:06:03,958 --> 00:06:04,748
+Your turn.
+
+92
+00:06:05,198 --> 00:06:08,952
+The model doesn't use school type. So why
+does the audit need it?
+
+93
+00:06:09,402 --> 00:06:10,341
+Pause and think.
+
+94
+00:06:10,791 --> 00:06:15,406
+To compare results between the groups.
+Without it, you can't measure whether
+
+95
+00:06:15,406 --> 00:06:17,895
+state school students are treated fairly.
+
+96
+00:06:18,345 --> 00:06:20,449
+You can't fix what you can't measure.
+
+97
+00:06:21,599 --> 00:06:23,689
+Lesson 2. Performance and fairness.
+
+98
+00:06:24,139 --> 00:06:28,086
+Now we train the model, and check how well
+and how fairly it works.
+
+99
+00:06:29,236 --> 00:06:34,125
+We split the data first. Seventy percent
+trains the model, and thirty percent is
+
+100
+00:06:34,125 --> 00:06:38,953
+kept aside for the audit, because the
+model must be judged on applicants it has
+
+101
+00:06:38,953 --> 00:06:39,625
+never seen.
+
+102
+00:06:40,075 --> 00:06:44,934
+The model is a random forest, with a
+minimum of five students in each leaf,
+
+103
+00:06:44,934 --> 00:06:48,886
+which stops it from memorising single
+students, as in Unit 4.
+
+104
+00:06:49,336 --> 00:06:53,539
+It learns from the past awards, just as
+the charity's real model did.
+
+105
+00:06:53,989 --> 00:06:59,274
+Then we measure two kinds of accuracy: how
+often it agrees with the past awards, and
+
+106
+00:06:59,274 --> 00:07:02,671
+how often it agrees with who really
+deserved an award.
+
+107
+00:07:03,821 --> 00:07:09,117
+Let's work through an example. We'll train
+the model, measure its accuracy, and then
+
+108
+00:07:09,117 --> 00:07:12,205
+reuse the rates idea from Unit 3, groupby
+group.
+
+109
+00:07:13,355 --> 00:07:18,667
+We split the data, and train the forest on
+four inputs: grades, test, essay and area.
+
+110
+00:07:19,117 --> 00:07:21,912
+Then the model picks students from the
+audit set.
+
+111
+00:07:22,362 --> 00:07:26,074
+It matches the past awards zero point
+eight four of the time.
+
+112
+00:07:26,524 --> 00:07:31,249
+And it matches the truth, who really
+deserved an award, zero point eight four
+
+113
+00:07:31,249 --> 00:07:33,948
+of the time. That passes our accuracy
+check.
+
+114
+00:07:35,098 --> 00:07:39,713
+Rates finds two numbers for a group: the
+selection rate, and the true positive
+
+115
+00:07:39,713 --> 00:07:43,440
+rate, which is the share of deserving
+students who were picked.
+
+116
+00:07:43,890 --> 00:07:47,026
+We calculate them for each sex, and each
+school type.
+
+117
+00:07:47,476 --> 00:07:53,866
+By sex: selection zero point two six and
+zero point two nine, and T P R zero point
+
+118
+00:07:53,866 --> 00:07:57,140
+six eight and zero point seven two. Close.
+
+119
+00:07:57,590 --> 00:08:03,273
+By school type: selection zero point three
+two for private and zero point two six for
+
+120
+00:08:03,273 --> 00:08:08,555
+state. That's a ratio of zero point eight
+one, just above the four fifths line.
+
+121
+00:08:09,005 --> 00:08:14,378
+But T P R: zero point eight two for
+private, and zero point six six for state.
+
+122
+00:08:14,378 --> 00:08:18,925
+A deserving state school student is much
+less likely to be picked.
+
+123
+00:08:20,075 --> 00:08:21,056
+Step by step.
+
+124
+00:08:21,506 --> 00:08:23,832
+Accuracy: zero point eight four. Pass.
+
+125
+00:08:24,282 --> 00:08:30,810
+Sex: a selection ratio of about zero point
+nine, and a T P R gap of zero point zero
+
+126
+00:08:30,810 --> 00:08:32,068
+four. Both pass.
+
+127
+00:08:32,518 --> 00:08:37,825
+School type: the selection ratio passes,
+just. But the T P R gap is zero point one
+
+128
+00:08:37,825 --> 00:08:43,003
+six, more than three times our limit.
+Exactly like the loan model in Unit 3, the
+
+129
+00:08:43,003 --> 00:08:45,980
+simple check passed and the deeper one
+failed.
+
+130
+00:08:47,130 --> 00:08:52,100
+One more fairness check: combinations. We
+groupby school type and sex together.
+
+131
+00:08:52,550 --> 00:08:57,372
+Rates gives the selection rate and T P R
+for each of the four combinations.
+
+132
+00:08:57,822 --> 00:09:03,852
+State school girls and boys: a T P R of
+zero point six six each. Private school
+
+133
+00:09:03,852 --> 00:09:06,142
+girls: zero point seven three.
+
+134
+00:09:06,592 --> 00:09:11,552
+And private school boys: zero point nine
+three. Most of the advantage goes to one
+
+135
+00:09:11,552 --> 00:09:16,636
+combination. Checking sex alone, or school
+type alone, would never have shown this.
+
+136
+00:09:16,636 --> 00:09:19,392
+We'll come back to it in the
+recommendations.
+
+137
+00:09:20,542 --> 00:09:25,314
+The result: the model is fair between boys
+and girls, but not between state and
+
+138
+00:09:25,314 --> 00:09:26,280
+private schools.
+
+139
+00:09:26,730 --> 00:09:31,989
+A tip. Test every group you have data for,
+and combinations too, like girls at state
+
+140
+00:09:31,989 --> 00:09:32,490
+schools.
+
+141
+00:09:32,940 --> 00:09:37,627
+Another tip. Where you can, measure
+against the truth, not against the past
+
+142
+00:09:37,627 --> 00:09:42,065
+labels. Matching biased decisions
+perfectly just means copying the bias
+
+143
+00:09:42,065 --> 00:09:42,690
+perfectly.
+
+144
+00:09:43,840 --> 00:09:45,248
+Three mistakes to avoid.
+
+145
+00:09:45,698 --> 00:09:49,175
+First, stopping at overall accuracy. It
+looked fine here.
+
+146
+00:09:49,625 --> 00:09:54,284
+Second, testing only one kind of group,
+like sex, and missing the problem with
+
+147
+00:09:54,284 --> 00:09:55,001
+school type.
+
+148
+00:09:55,451 --> 00:10:01,104
+Third, trusting a near pass. A selection
+ratio of zero point eight one passes, but
+
+149
+00:10:01,104 --> 00:10:02,896
+only just, so look closer.
+
+150
+00:10:04,046 --> 00:10:04,836
+Your turn.
+
+151
+00:10:05,286 --> 00:10:10,620
+A model picks sixty percent of deserving
+girls, and seventy percent of deserving
+
+152
+00:10:10,620 --> 00:10:15,888
+boys. What's the T P R gap, and does it
+pass our limit of zero point zero five?
+
+153
+00:10:16,338 --> 00:10:17,277
+Pause and think.
+
+154
+00:10:17,727 --> 00:10:23,039
+Zero point seven minus zero point six is
+zero point one. That fails.
+
+155
+00:10:23,489 --> 00:10:24,470
+Twice the limit.
+
+156
+00:10:25,620 --> 00:10:28,052
+Lesson 3. Privacy and explanations.
+
+157
+00:10:28,502 --> 00:10:33,642
+Next, two more of the course's tools: the
+k check from Unit 4, and permutation
+
+158
+00:10:33,642 --> 00:10:35,158
+importance from Unit 5.
+
+159
+00:10:36,308 --> 00:10:41,243
+The charity wants to share its training
+data with researchers. So the audit checks
+
+160
+00:10:41,243 --> 00:10:43,711
+whether any student could be singled out.
+
+161
+00:10:44,161 --> 00:10:49,724
+The quasi identifiers are home area, year
+of birth and sex. If any combination is
+
+162
+00:10:49,724 --> 00:10:54,806
+shared by fewer than five students, the
+data isn't safe to share as it is.
+
+163
+00:10:55,256 --> 00:11:00,463
+Then we look inside the model. Permutation
+importance shows which inputs it relies
+
+164
+00:11:00,463 --> 00:11:00,654
+on.
+
+165
+00:11:01,104 --> 00:11:06,108
+We're especially interested in area.
+Private schools are mostly in areas eight
+
+166
+00:11:06,108 --> 00:11:09,893
+to ten, so area could be acting as a proxy
+for school type.
+
+167
+00:11:11,043 --> 00:11:15,950
+Let's work through an example. First the
+privacy check, then the explanation check.
+
+168
+00:11:16,400 --> 00:11:19,308
+Both are tools you've already built in
+this course.
+
+169
+00:11:20,458 --> 00:11:22,676
+The key is area, year of birth and sex.
+
+170
+00:11:23,126 --> 00:11:26,731
+We groupby the key, and find the size of
+the smallest group.
+
+171
+00:11:27,181 --> 00:11:32,174
+k is fifteen. Every student shares their
+area, birth year and sex with at least
+
+172
+00:11:32,174 --> 00:11:35,650
+fourteen others, so this part passes our
+limit of five.
+
+173
+00:11:36,800 --> 00:11:41,468
+We shuffle each input five times, on the
+audit set, and measure how much the
+
+174
+00:11:41,468 --> 00:11:42,880
+model's accuracy drops.
+
+175
+00:11:43,330 --> 00:11:46,525
+Grades matter most, then the essay, then
+the test score.
+
+176
+00:11:46,975 --> 00:11:50,644
+And area: zero point zero zero four.
+Almost nothing.
+
+177
+00:11:51,094 --> 00:11:56,446
+So is area innocent? Not so fast. A small
+average effect can still decide the close
+
+178
+00:11:56,446 --> 00:12:01,539
+cases, which is exactly where unfairness
+lives. We'll test that directly in the
+
+179
+00:12:01,539 --> 00:12:02,764
+whole unit example.
+
+180
+00:12:03,914 --> 00:12:04,895
+Step by step.
+
+181
+00:12:05,345 --> 00:12:10,662
+Privacy: k is fifteen, comfortably above
+five. Pass. The charity should still
+
+182
+00:12:10,662 --> 00:12:15,841
+remove names, and check free text like
+essays before sharing, as in Unit 4.
+
+183
+00:12:16,291 --> 00:12:20,195
+Importance: the three merit scores
+dominate, and area looks tiny.
+
+184
+00:12:20,645 --> 00:12:25,478
+But the fairness check found a big gap.
+When the two disagree, trust the direct
+
+185
+00:12:25,478 --> 00:12:30,250
+measurement of what happens to people.
+Importance measures the average effect.
+
+186
+00:12:30,250 --> 00:12:32,208
+Fairness measures who gets hurt.
+
+187
+00:12:33,358 --> 00:12:38,094
+Why can a small importance hide a big
+unfairness? Think about who area affects.
+
+188
+00:12:38,544 --> 00:12:43,739
+Most students are far from the line:
+clearly in, or clearly out. Shuffling area
+
+189
+00:12:43,739 --> 00:12:47,290
+changes nothing for them, so the average
+drop is tiny.
+
+190
+00:12:47,740 --> 00:12:52,818
+But for students near the line, area can
+push them in or out. And because private
+
+191
+00:12:52,818 --> 00:12:57,959
+school students mostly live in areas eight
+to ten, area pushes them in more often.
+
+192
+00:12:58,409 --> 00:13:03,154
+That's why a good audit never relies on
+one measure. Each tool sees the system
+
+193
+00:13:03,154 --> 00:13:04,553
+from a different angle.
+
+194
+00:13:05,703 --> 00:13:11,283
+Privacy isn't only about k. An audit also
+asks how the data was collected and how
+
+195
+00:13:11,283 --> 00:13:12,316
+long it's kept.
+
+196
+00:13:12,766 --> 00:13:17,595
+Did applicants know their data would train
+a model? Were they told in plain words,
+
+197
+00:13:17,595 --> 00:13:18,654
+when they applied?
+
+198
+00:13:19,104 --> 00:13:24,326
+Is the data kept only as long as it's
+needed? Old applications from students who
+
+199
+00:13:24,326 --> 00:13:26,806
+are now adults may need to be deleted.
+
+200
+00:13:27,256 --> 00:13:32,010
+And who can see the raw data? Most of the
+team only needs the scores, not the
+
+201
+00:13:32,010 --> 00:13:33,677
+essays, names or addresses.
+
+202
+00:13:34,827 --> 00:13:39,405
+The result: the data passes the privacy
+check, and area has a small average
+
+203
+00:13:39,405 --> 00:13:41,419
+effect, but it's still a suspect.
+
+204
+00:13:41,869 --> 00:13:46,575
+A tip. Run the privacy check before
+sharing any data, even with researchers
+
+205
+00:13:46,575 --> 00:13:47,202
+you trust.
+
+206
+00:13:47,652 --> 00:13:52,417
+Another tip. When an explanation and a
+fairness test disagree, trust the direct
+
+207
+00:13:52,417 --> 00:13:53,924
+measure of who is harmed.
+
+208
+00:13:55,074 --> 00:13:56,482
+Three mistakes to avoid.
+
+209
+00:13:56,932 --> 00:14:01,114
+First, deciding an input is harmless
+because its importance is small.
+
+210
+00:14:01,564 --> 00:14:06,362
+Second, sharing free text, like essays,
+without checking it for names and other
+
+211
+00:14:06,362 --> 00:14:06,726
+clues.
+
+212
+00:14:07,176 --> 00:14:13,005
+Third, checking k on single columns. As in
+Unit 4, it's the combination that singles
+
+213
+00:14:13,005 --> 00:14:13,768
+people out.
+
+214
+00:14:14,918 --> 00:14:15,708
+Your turn.
+
+215
+00:14:16,158 --> 00:14:21,970
+Area's importance is only zero point zero
+zero four, but removing it might close the
+
+216
+00:14:21,970 --> 00:14:24,115
+fairness gap. Is that possible?
+
+217
+00:14:24,565 --> 00:14:25,504
+Pause and think.
+
+218
+00:14:25,954 --> 00:14:30,934
+Yes. Its effect is small on average, but
+it decides the close cases, and those fall
+
+219
+00:14:30,934 --> 00:14:32,674
+unequally between the groups.
+
+220
+00:14:33,124 --> 00:14:34,942
+We'll test it in the whole unit.
+
+221
+00:14:36,092 --> 00:14:38,374
+Lesson 4. Robustness and reporting.
+
+222
+00:14:38,824 --> 00:14:43,156
+Two last checks: does the model stay
+steady, and can people understand the
+
+223
+00:14:43,156 --> 00:14:43,624
+results?
+
+224
+00:14:44,774 --> 00:14:50,057
+A robust model gives the same answer when
+an input changes by a tiny, meaningless
+
+225
+00:14:50,057 --> 00:14:50,513
+amount.
+
+226
+00:14:50,963 --> 00:14:55,941
+If a single mark in a student's grades
+changes the decision for lots of students,
+
+227
+00:14:55,941 --> 00:14:59,198
+the decisions are partly luck, and that's
+unfair too.
+
+228
+00:14:59,648 --> 00:15:04,700
+We'll add or subtract one grade point at
+random for every student, and count how
+
+229
+00:15:04,700 --> 00:15:05,962
+many decisions flip.
+
+230
+00:15:06,412 --> 00:15:10,862
+Then we'll look at how to report
+everything clearly, in a format called a
+
+231
+00:15:10,862 --> 00:15:11,532
+model card.
+
+232
+00:15:12,682 --> 00:15:17,657
+Let's work through an example. We copy the
+audit set, nudge every student's grades,
+
+233
+00:15:17,657 --> 00:15:20,533
+and compare the new decisions with the old
+ones.
+
+234
+00:15:21,683 --> 00:15:23,944
+X is a copy of the audit set's inputs.
+
+235
+00:15:24,394 --> 00:15:27,1000
+Each student's grades go up or down by one
+point, at random.
+
+236
+00:15:28,450 --> 00:15:31,013
+Flips is the share of decisions that
+changed.
+
+237
+00:15:31,463 --> 00:15:36,169
+Two point nine percent. About one student
+in thirty five would get a different
+
+238
+00:15:36,169 --> 00:15:41,237
+decision because of a single grade point.
+That's under our limit of five percent, so
+
+239
+00:15:41,237 --> 00:15:45,159
+it passes, but it shows that decisions
+near the line are fragile.
+
+240
+00:15:46,309 --> 00:15:50,874
+An audit before launch isn't enough.
+Systems change after they go live.
+
+241
+00:15:51,324 --> 00:15:56,825
+The applicants change. A new school opens,
+or a new test format arrives, and the data
+
+242
+00:15:56,825 --> 00:16:00,967
+drifts away from the training data, like
+the elephant in Unit 6.
+
+243
+00:16:01,417 --> 00:16:06,307
+So the charity should monitor the live
+system: the selection rates for each group
+
+244
+00:16:06,307 --> 00:16:09,929
+every round, the number of near-line
+cases, and the appeals.
+
+245
+00:16:10,379 --> 00:16:15,589
+If any number moves past its pass mark,
+the full audit runs again. Monitoring is
+
+246
+00:16:15,589 --> 00:16:18,976
+how an audit keeps working after the
+auditors leave.
+
+247
+00:16:20,126 --> 00:16:24,953
+A model card is a short, standard report
+about a model, first proposed by
+
+248
+00:16:24,953 --> 00:16:29,449
+researchers in twenty nineteen. It's like
+a nutrition label for AI.
+
+249
+00:16:29,899 --> 00:16:33,589
+It says what the model is for, and what it
+must not be used for.
+
+250
+00:16:34,039 --> 00:16:39,105
+It describes the training data, including
+its known biases, like the private school
+
+251
+00:16:39,105 --> 00:16:40,631
+bonus in the past awards.
+
+252
+00:16:41,081 --> 00:16:45,581
+And it reports the results: accuracy and
+fairness for each group, privacy,
+
+253
+00:16:45,581 --> 00:16:47,588
+robustness, and the known limits.
+
+254
+00:16:48,738 --> 00:16:53,663
+Model cards have a partner for data,
+called a datasheet for datasets, also
+
+255
+00:16:53,663 --> 00:16:56,525
+proposed by researchers in twenty
+eighteen.
+
+256
+00:16:56,975 --> 00:17:01,953
+A datasheet answers questions like: why
+was this data collected? Who is in it, and
+
+257
+00:17:01,953 --> 00:17:04,441
+who is missing? How were the labels made?
+
+258
+00:17:04,891 --> 00:17:09,319
+For our charity, the datasheet would say
+clearly that the labels are past
+
+259
+00:17:09,319 --> 00:17:13,019
+decisions, and that those decisions
+favoured private schools.
+
+260
+00:17:13,469 --> 00:17:18,209
+Anyone who picks up the data later, maybe
+to train a new model, would then know
+
+261
+00:17:18,209 --> 00:17:20,189
+about the bias before they start.
+
+262
+00:17:21,339 --> 00:17:22,321
+Step by step.
+
+263
+00:17:22,771 --> 00:17:27,781
+Robustness: two point nine percent of
+decisions flipped. Pass, but close cases
+
+264
+00:17:27,781 --> 00:17:28,552
+are fragile.
+
+265
+00:17:29,002 --> 00:17:33,931
+The model card puts that in writing, as a
+known limit, so the charity can add a
+
+266
+00:17:33,931 --> 00:17:37,301
+rule: every student near the line gets a
+human review.
+
+267
+00:17:37,751 --> 00:17:42,739
+Robustness tests and model cards work
+together. The test finds the weakness, and
+
+268
+00:17:42,739 --> 00:17:46,668
+the card makes sure everyone who uses the
+model knows about it.
+
+269
+00:17:47,818 --> 00:17:52,775
+The result: the model is steady for most
+students, but close decisions can flip on
+
+270
+00:17:52,775 --> 00:17:53,621
+a single mark.
+
+271
+00:17:54,071 --> 00:17:58,777
+A tip. In a model card, saying what the
+model must not be used for is just as
+
+272
+00:17:58,777 --> 00:18:00,855
+important as saying what it's for.
+
+273
+00:18:01,305 --> 00:18:06,712
+Another tip. Report the weaknesses openly.
+A model card that only shows good news
+
+274
+00:18:06,712 --> 00:18:09,049
+isn't a model card. It's an advert.
+
+275
+00:18:10,199 --> 00:18:11,607
+Three mistakes to avoid.
+
+276
+00:18:12,057 --> 00:18:14,909
+First, leaving the known limits out of the
+report.
+
+277
+00:18:15,359 --> 00:18:20,277
+Second, writing the report so that only
+data scientists can read it. Students,
+
+278
+00:18:20,277 --> 00:18:23,871
+parents and the charity's board should
+understand it too.
+
+279
+00:18:24,321 --> 00:18:29,356
+Third, writing the card once and never
+updating it. Every retraining needs a new
+
+280
+00:18:29,356 --> 00:18:30,678
+audit and a new card.
+
+281
+00:18:31,828 --> 00:18:32,617
+Your turn.
+
+282
+00:18:33,067 --> 00:18:37,585
+A model flips twelve percent of its
+decisions when one score changes by a
+
+283
+00:18:37,585 --> 00:18:39,937
+single point. What does that tell you?
+
+284
+00:18:40,387 --> 00:18:41,325
+Pause and think.
+
+285
+00:18:41,775 --> 00:18:46,701
+It's too fragile, so it fails. Many
+decisions are close to luck. Close cases
+
+286
+00:18:46,701 --> 00:18:50,266
+should be reviewed by a person, and the
+model improved.
+
+287
+00:18:50,716 --> 00:18:52,593
+Steady models are fairer models.
+
+288
+00:18:53,743 --> 00:18:56,060
+Now, let's put the whole course together.
+
+289
+00:18:56,510 --> 00:19:01,109
+We'll turn every check into one audit
+function, fix the problem we found, and
+
+290
+00:19:01,109 --> 00:19:02,483
+compare the scorecards.
+
+291
+00:19:03,633 --> 00:19:08,621
+Here's the plan. A function called audit
+takes a list of inputs, trains a model on
+
+292
+00:19:08,621 --> 00:19:11,420
+them, and runs all seven checks from our
+plan.
+
+293
+00:19:11,870 --> 00:19:15,639
+It returns a dictionary: each check's
+name, and whether it passed.
+
+294
+00:19:16,089 --> 00:19:20,867
+We'll run it on the original model, and on
+a fixed version that doesn't use area.
+
+295
+00:19:21,317 --> 00:19:26,306
+If the fix works, the school T P R check
+should change from fail to pass, without
+
+296
+00:19:26,306 --> 00:19:27,845
+breaking any other check.
+
+297
+00:19:28,995 --> 00:19:33,736
+Audit trains a fresh model on the inputs
+it's given, and makes its picks for the
+
+298
+00:19:33,736 --> 00:19:34,329
+audit set.
+
+299
+00:19:34,779 --> 00:19:38,683
+First check: accuracy against the truth,
+at least zero point eight.
+
+300
+00:19:39,133 --> 00:19:44,206
+Then, for sex and school type: the
+selection ratio must be at least zero
+
+301
+00:19:44,206 --> 00:19:48,434
+point eight, and the T P R gap at most
+zero point zero five.
+
+302
+00:19:48,884 --> 00:19:53,917
+Then robustness, with the one grade point
+test, and privacy, with the k from lesson
+
+303
+00:19:53,917 --> 00:19:54,281
+three.
+
+304
+00:19:54,731 --> 00:19:59,549
+Every check from the plan, in twenty
+lines, and it can run every time the model
+
+305
+00:19:59,549 --> 00:20:00,342
+is retrained.
+
+306
+00:20:01,492 --> 00:20:06,847
+Before uses all four inputs. After drops
+area, and keeps grades, test and essay.
+
+307
+00:20:07,297 --> 00:20:09,899
+Then we print both scorecards side by
+side.
+
+308
+00:20:10,349 --> 00:20:15,256
+Accuracy, both sex checks and school
+selection: pass before, and pass after.
+
+309
+00:20:15,706 --> 00:20:21,671
+School T P R: fail before, and pass after.
+Removing area closed the gap for deserving
+
+310
+00:20:21,671 --> 00:20:23,215
+state school students.
+
+311
+00:20:23,665 --> 00:20:28,356
+Robustness and privacy still pass. Seven
+out of seven. The fix worked, and it
+
+312
+00:20:28,356 --> 00:20:30,001
+didn't break anything else.
+
+313
+00:20:31,151 --> 00:20:32,970
+Let's read the results together.
+
+314
+00:20:33,420 --> 00:20:37,921
+Before: six of seven checks passed, and
+the one failure meant real students
+
+315
+00:20:37,921 --> 00:20:40,502
+missing out on a scholarship they
+deserved.
+
+316
+00:20:40,952 --> 00:20:45,934
+After: seven of seven. The model now
+treats deserving students from both school
+
+317
+00:20:45,934 --> 00:20:46,691
+types alike.
+
+318
+00:20:47,141 --> 00:20:52,215
+And the reason it worked: area was a proxy
+for school type, carrying the bias from
+
+319
+00:20:52,215 --> 00:20:57,104
+the past awards. Small on average, but
+decisive for the students near the line.
+
+320
+00:20:58,254 --> 00:21:03,054
+Is the job done? Not quite. The model
+still learns from biased past awards.
+
+321
+00:21:03,054 --> 00:21:08,046
+Removing area helped here, but other
+proxies could appear as the data changes.
+
+322
+00:21:08,496 --> 00:21:13,051
+So the audit recommends more. Recheck the
+combinations: in the fixed model, the
+
+323
+00:21:13,051 --> 00:21:17,549
+private school groups have only about a
+hundred students each, and their rates
+
+324
+00:21:17,549 --> 00:21:22,278
+still jump around, so the charity needs
+more data and confidence ranges. And train
+
+325
+00:21:22,278 --> 00:21:26,892
+on better labels, like how past winners
+actually did, instead of who was chosen.
+
+326
+00:21:27,342 --> 00:21:31,606
+Keep a person in the loop for every
+student near the line, because those
+
+327
+00:21:31,606 --> 00:21:32,910
+decisions are fragile.
+
+328
+00:21:33,360 --> 00:21:38,388
+And run this audit every year, publish the
+model card, and give applicants a way to
+
+329
+00:21:38,388 --> 00:21:39,418
+ask for a review.
+
+330
+00:21:40,568 --> 00:21:45,534
+An audit is only useful if people act on
+it. So the last step is presenting the
+
+331
+00:21:45,534 --> 00:21:47,608
+results to the people who decide.
+
+332
+00:21:48,058 --> 00:21:52,980
+Lead with what matters to them: deserving
+state school students were being picked
+
+333
+00:21:52,980 --> 00:21:56,869
+far less often, and there's a simple fix
+that costs no accuracy.
+
+334
+00:21:57,319 --> 00:22:01,751
+Show the scorecard before and after,
+explain the recommendations in plain
+
+335
+00:22:01,751 --> 00:22:05,212
+words, and be honest about what the audit
+couldn't check.
+
+336
+00:22:05,662 --> 00:22:10,228
+Then agree who does what, and by when, and
+put the next audit in the calendar.
+
+337
+00:22:11,378 --> 00:22:14,118
+Here's the whole course, as one audit
+checklist.
+
+338
+00:22:14,568 --> 00:22:18,387
+From Units 1 and 2: who could be harmed,
+and is the data biased?
+
+339
+00:22:18,837 --> 00:22:24,246
+From Unit 3: test fairness groupby group,
+with several measures. From Unit 4: check
+
+340
+00:22:24,246 --> 00:22:25,727
+privacy before sharing.
+
+341
+00:22:26,177 --> 00:22:32,339
+From Units 5 and 6: explain the model, and
+test it on strange inputs. And from Unit
+
+342
+00:22:32,339 --> 00:22:35,457
+7: guardrails, red teams and human review.
+
+343
+00:22:36,607 --> 00:22:39,146
+Let's collect the whole unit in five
+lines.
+
+344
+00:22:39,596 --> 00:22:43,969
+Plan the audit first, with pass marks
+written down before any check runs.
+
+345
+00:22:44,419 --> 00:22:48,942
+Study the data and its labels, because
+biased labels make a biased model.
+
+346
+00:22:49,392 --> 00:22:53,708
+Check accuracy and fairness groupby
+group, and don't stop at the simple
+
+347
+00:22:53,708 --> 00:22:54,128
+checks.
+
+348
+00:22:54,578 --> 00:22:59,698
+Use privacy, explanation and robustness
+checks, and trust direct measures of harm.
+
+349
+00:23:00,148 --> 00:23:05,268
+And automate the audit, fix what fails,
+report openly in a model card, and repeat.
+
+350
+00:23:06,418 --> 00:23:11,180
+Across this course, you've built a toolkit
+that many professional teams are still
+
+351
+00:23:11,180 --> 00:23:11,709
+learning.
+
+352
+00:23:12,159 --> 00:23:17,396
+You can find bias in data, test fairness
+with several measures, protect privacy,
+
+353
+00:23:17,396 --> 00:23:21,652
+explain decisions, catch AI mistakes, and
+make chat tools safer.
+
+354
+00:23:22,102 --> 00:23:27,527
+These skills matter whether you become a
+data scientist, an engineer, a lawyer, a
+
+355
+00:23:27,527 --> 00:23:33,153
+teacher or a manager, because AI systems
+now affect decisions in all of those jobs.
+
+356
+00:23:33,603 --> 00:23:38,606
+And the most important skill of all is the
+habit of asking: who could this harm, and
+
+357
+00:23:38,606 --> 00:23:39,619
+how would I know?
+
+358
+00:23:40,769 --> 00:23:41,921
+One last question.
+
+359
+00:23:42,371 --> 00:23:47,554
+After your fix, next year's data contains
+a new proxy for school type. How would you
+
+360
+00:23:47,554 --> 00:23:48,109
+find out?
+
+361
+00:23:48,559 --> 00:23:49,498
+Pause and think.
+
+362
+00:23:49,948 --> 00:23:54,954
+Run the automatic audit after every
+retraining. The school T P R check would
+
+363
+00:23:54,954 --> 00:23:57,457
+fail again, and flag it straight away.
+
+364
+00:23:57,907 --> 00:24:00,417
+That's why the audit is code, not a
+one-off.
+
+365
+00:24:01,567 --> 00:24:06,753
+That's Unit 8, and the end of AI Ethics
+and Safety in Practice. You can now find
+
+366
+00:24:06,753 --> 00:24:11,355
+bias in data, test fairness, protect
+privacy, explain models, catch AI
+
+367
+00:24:11,355 --> 00:24:14,985
+mistakes, build guardrails, and audit a
+complete system.
+
+368
+00:24:15,435 --> 00:24:19,938
+Try it yourself: add a new group to the
+audit, like students from different
+
+369
+00:24:19,938 --> 00:24:23,179
+regions, and see whether the fixed model
+still passes.
+
+370
+00:24:23,629 --> 00:24:27,213
+If this course helped you, subscribe to
+Sigma AI Academy.
+
+371
+00:24:27,663 --> 00:24:32,318
+There are more courses on the channel,
+from your first steps in AI to building
+
+372
+00:24:32,318 --> 00:24:36,559
+your own apps. Thanks for learning with
+us, and see you in the next one.
+
