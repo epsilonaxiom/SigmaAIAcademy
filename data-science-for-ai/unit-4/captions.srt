@@ -617,7 +617,7 @@ percent. A small dip.
 134
 00:08:17,985 --> 00:08:22,911
 Then the misleading chart: a bar chart,
-with y lim starting the axis at one
+with ylim starting the axis at one
 
 135
 00:08:22,911 --> 00:08:27,969
@@ -1364,7 +1364,7 @@ hundred and sixty eight thousand.
 
 295
 00:18:38,212 --> 00:18:43,406
-And is monotonic increasing confirms it
+And is_monotonic_increasing confirms it
 never once goes down, even though rides
 
 296

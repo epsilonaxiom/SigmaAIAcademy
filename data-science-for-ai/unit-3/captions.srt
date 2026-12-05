@@ -604,7 +604,7 @@ Sixteen. But there are only four stations.
 
 131
 00:08:20,714 --> 00:08:25,761
-Value counts shows the problem. The four
+value_counts shows the problem. The four
 real names have well over a hundred trips
 
 132
@@ -701,7 +701,7 @@ station.
 
 152
 00:09:32,617 --> 00:09:37,607
-A tip. Value counts is your best tool for
+A tip. value_counts is your best tool for
 spotting text problems, because the rare
 
 153
@@ -825,8 +825,8 @@ Here are the tools for this lesson.
 
 179
 00:11:09,388 --> 00:11:14,781
-To numeric converts text to numbers. With
-errors equals coerce, anything it can't
+to_numeric converts text to numbers. With
+errors='coerce', anything it can't
 
 180
 00:11:14,781 --> 00:11:17,644
@@ -868,7 +868,7 @@ day.
 
 188
 00:11:46,813 --> 00:11:51,742
-Pandas to datetime converts text into real
+Pandas to_datetime converts text into real
 dates, and the format option tells it
 
 189
@@ -882,7 +882,7 @@ way round.
 
 191
 00:11:57,738 --> 00:12:02,546
-Just like to numeric, it accepts errors
+Just like to_numeric, it accepts errors
 equals coerce, so dates it can't read
 
 192
@@ -914,7 +914,7 @@ odd keeps the values that don't match.
 
 198
 00:12:25,364 --> 00:12:27,092
-Value counts on the odd ones.
+value_counts on the odd ones.
 
 199
 00:12:27,542 --> 00:12:32,410
@@ -938,7 +938,7 @@ were recorded in seconds.
 
 203
 00:12:46,294 --> 00:12:51,350
-Why not just use to numeric with coerce on
+Why not just use to_numeric with coerce on
 the whole column? Let's see what happens.
 
 204
@@ -985,7 +985,7 @@ divide by sixty.
 
 213
 00:13:26,131 --> 00:13:31,459
-Otherwise, to numeric converts it, and
+Otherwise, to_numeric converts it, and
 coerce turns anything unreadable into N a
 
 214
@@ -1151,7 +1151,7 @@ or an upload that ran twice.
 249
 00:15:37,755 --> 00:15:42,742
 Duplicated marks every repeat of an
-earlier row, and drop duplicates removes
+earlier row, and drop_duplicates removes
 
 250
 00:15:42,742 --> 00:15:44,645
@@ -1314,7 +1314,7 @@ appear twice.
 
 284
 00:17:59,469 --> 00:18:01,709
-Drop duplicates removes the repeats.
+drop_duplicates removes the repeats.
 
 285
 00:18:02,159 --> 00:18:06,921
@@ -1509,7 +1509,7 @@ Here's the plan, in order.
 
 327
 00:20:37,825 --> 00:20:43,176
-Drop duplicates first, so we don't clean
+drop_duplicates first, so we don't clean
 the same row twice. Then fix the station
 
 328
@@ -1805,7 +1805,7 @@ replace dictionary for misspellings.
 389
 00:24:42,065 --> 00:24:46,713
 Turn mixed text and units into numbers
-with to numeric, and your own function
+with to_numeric, and your own function
 
 390
 00:24:46,713 --> 00:24:47,377

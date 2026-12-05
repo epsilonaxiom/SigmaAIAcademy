@@ -1,0 +1,1748 @@
+1
+00:00:00,000 --> 00:00:05,062
+A small cafe bakes sixty croissants every
+day. Some days they sell out, and most
+
+2
+00:00:05,062 --> 00:00:09,237
+days they throw some away. Here's what
+happened over a whole year.
+
+3
+00:00:09,687 --> 00:00:14,712
+Baking sixty every day: four thousand nine
+hundred croissants thrown away, three
+
+4
+00:00:14,712 --> 00:00:19,925
+hundred and forty seven customers turned
+away, and sold out on thirteen point seven
+
+5
+00:00:19,925 --> 00:00:20,930
+percent of days.
+
+6
+00:00:21,380 --> 00:00:25,960
+Now the same year, baking whatever a
+simple model predicts, plus eight for
+
+7
+00:00:25,960 --> 00:00:26,393
+safety.
+
+8
+00:00:26,843 --> 00:00:31,742
+Three thousand and twenty seven thrown
+away. That's nearly two thousand fewer,
+
+9
+00:00:31,742 --> 00:00:34,694
+and the cafe sells out on fewer days, not
+more.
+
+10
+00:00:35,144 --> 00:00:39,900
+In this final unit, you'll build that
+model from a messy raw file, using every
+
+11
+00:00:39,900 --> 00:00:44,595
+skill from the course, and turn it into a
+decision the cafe can use tomorrow.
+
+12
+00:00:45,745 --> 00:00:47,793
+Welcome to Sigma AI Academy.
+
+13
+00:00:48,243 --> 00:00:53,171
+This is Data Science for AI, Unit 8: a
+complete data science project.
+
+14
+00:00:53,621 --> 00:00:58,483
+First, you'll turn a business problem into
+a clear question, and check a raw data
+
+15
+00:00:58,483 --> 00:00:58,783
+file.
+
+16
+00:00:59,233 --> 00:01:03,201
+Then you'll clean the data, and explore it
+to find what drives sales.
+
+17
+00:01:03,651 --> 00:01:08,507
+Next, you'll prepare features, split the
+data by time, and compare three ways of
+
+18
+00:01:08,507 --> 00:01:09,539
+predicting sales.
+
+19
+00:01:09,989 --> 00:01:15,025
+And finally, you'll turn the predictions
+into a baking decision, and write a report
+
+20
+00:01:15,025 --> 00:01:16,603
+the cafe owner can act on.
+
+21
+00:01:17,053 --> 00:01:21,873
+After each stage, we work through the
+details together, step by step, with real
+
+22
+00:01:21,873 --> 00:01:23,154
+code and real output.
+
+23
+00:01:24,304 --> 00:01:29,083
+Here's the shape of almost every data
+science project, and where each stage came
+
+24
+00:01:29,083 --> 00:01:30,277
+from in this course.
+
+25
+00:01:30,727 --> 00:01:35,791
+Ask a clear question, then load and check
+the data, which you learned in Units 1 and
+
+26
+00:01:35,791 --> 00:01:35,911
+2.
+
+27
+00:01:36,361 --> 00:01:41,411
+Clean it, and explore it with honest
+charts and summaries, from Units 3, 4 and
+
+28
+00:01:41,411 --> 00:01:45,748
+5, while remembering that correlation
+isn't causation, from Unit 6.
+
+29
+00:01:46,198 --> 00:01:51,240
+Then prepare it and model it, from Unit 7.
+And finally, turn the results into a
+
+30
+00:01:51,240 --> 00:01:53,729
+decision, which is what this unit adds.
+
+31
+00:01:54,879 --> 00:01:57,183
+Stage 1. The question and the data.
+
+32
+00:01:57,633 --> 00:02:02,049
+Every good project starts with a question
+someone actually needs answered.
+
+33
+00:02:03,199 --> 00:02:08,304
+The cafe owner's problem is simple to say:
+too many croissants go in the bin, but
+
+34
+00:02:08,304 --> 00:02:10,132
+running out annoys customers.
+
+35
+00:02:10,582 --> 00:02:15,588
+As a data science question, that becomes:
+how many croissants will be sold tomorrow,
+
+36
+00:02:15,588 --> 00:02:19,521
+given the weather, the day of the week and
+whether it's a holiday?
+
+37
+00:02:19,971 --> 00:02:24,936
+Notice that everything in the question is
+known the evening before, when the baker
+
+38
+00:02:24,936 --> 00:02:28,205
+plans tomorrow's batch. That protects us
+from leakage.
+
+39
+00:02:28,655 --> 00:02:33,642
+And we'll judge success in the owner's
+terms: croissants wasted, customers turned
+
+40
+00:02:33,642 --> 00:02:35,119
+away, and days sold out.
+
+41
+00:02:36,269 --> 00:02:40,968
+The cafe has kept a simple file for two
+years, twenty twenty four and twenty
+
+42
+00:02:40,968 --> 00:02:41,709
+twenty five.
+
+43
+00:02:42,159 --> 00:02:46,655
+Each row is one day: the date, the
+forecast temperature, whether it rained,
+
+44
+00:02:46,655 --> 00:02:50,671
+whether it was a public holiday, and how
+many croissants were sold.
+
+45
+00:02:51,121 --> 00:02:56,232
+On every day, they baked sixty, so sold
+can never be more than sixty in reality.
+
+46
+00:02:56,232 --> 00:03:00,832
+To keep this example simple, the file
+records the full demand, including
+
+47
+00:03:00,832 --> 00:03:02,812
+customers who were turned away.
+
+48
+00:03:03,262 --> 00:03:08,349
+The data is generated for this course, but
+it's shaped like a real small business's
+
+49
+00:03:08,349 --> 00:03:10,003
+records, mistakes included.
+
+50
+00:03:11,153 --> 00:03:15,655
+Before touching the data, it's worth
+asking who will use the answer, and how.
+
+51
+00:03:16,105 --> 00:03:21,074
+Here, the baker will use it every evening,
+in about a minute, to set tomorrow's
+
+52
+00:03:21,074 --> 00:03:25,854
+batch. So the final output must be a
+single number, not a chart or a report.
+
+53
+00:03:26,304 --> 00:03:31,032
+The owner will review it each season, so
+they need a short summary of waste and
+
+54
+00:03:31,032 --> 00:03:33,365
+sell-outs they can compare with before.
+
+55
+00:03:33,815 --> 00:03:38,623
+Knowing the users early stops you from
+building something clever that nobody can
+
+56
+00:03:38,623 --> 00:03:39,405
+actually use.
+
+57
+00:03:40,555 --> 00:03:45,104
+Let's work through it. Two years should
+mean seven hundred and thirty one days,
+
+58
+00:03:45,104 --> 00:03:47,581
+because twenty twenty four was a leap
+year.
+
+59
+00:03:48,031 --> 00:03:50,253
+Let's see what the file actually holds.
+
+60
+00:03:51,403 --> 00:03:54,518
+read_csv, with the date column parsed as
+dates.
+
+61
+00:03:54,968 --> 00:03:59,806
+Seven hundred and thirty four rows. That's
+three more than the number of days. A
+
+62
+00:03:59,806 --> 00:04:00,109
+clue.
+
+63
+00:04:00,559 --> 00:04:04,250
+Date, temperature, rain and holiday all
+have sensible types.
+
+64
+00:04:04,700 --> 00:04:09,820
+But sold is stored as text, so something
+in it isn't a number. Just like Unit 3.
+
+65
+00:04:10,970 --> 00:04:15,130
+First, the gaps: twenty missing
+temperatures. Nothing else is missing.
+
+66
+00:04:15,580 --> 00:04:20,081
+Then duplicates: three repeated rows,
+which explains the three extra days.
+
+67
+00:04:20,531 --> 00:04:25,690
+Then the sold column. to_numeric with
+coerce shows which values can't be read as
+
+68
+00:04:25,690 --> 00:04:26,206
+numbers.
+
+69
+00:04:26,656 --> 00:04:31,266
+Five unreadable values. Looking at the
+file, they're the letter x, which the
+
+70
+00:04:31,266 --> 00:04:33,632
+staff typed on days the count was lost.
+
+71
+00:04:34,782 --> 00:04:35,763
+Step by step.
+
+72
+00:04:36,213 --> 00:04:41,083
+The question was set in the owner's terms,
+using only information known the night
+
+73
+00:04:41,083 --> 00:04:41,504
+before.
+
+74
+00:04:41,954 --> 00:04:46,960
+The file had the right columns, but three
+problems: twenty missing temperatures,
+
+75
+00:04:46,960 --> 00:04:50,402
+three duplicate days, and five unreadable
+sales counts.
+
+76
+00:04:50,852 --> 00:04:54,564
+Writing these down now gives us a cleaning
+plan for Stage 2.
+
+77
+00:04:55,714 --> 00:04:59,212
+The result: a clear question, and a list
+of problems to fix.
+
+78
+00:04:59,662 --> 00:05:04,556
+A tip. Work out how many rows you expect,
+like seven hundred and thirty one days,
+
+79
+00:05:04,556 --> 00:05:07,940
+and compare. It's the quickest duplicate
+check there is.
+
+80
+00:05:08,390 --> 00:05:13,074
+Another tip. Agree how success will be
+measured before you start, in terms the
+
+81
+00:05:13,074 --> 00:05:15,536
+owner cares about, not just model scores.
+
+82
+00:05:16,686 --> 00:05:18,094
+Three mistakes to avoid.
+
+83
+00:05:18,544 --> 00:05:23,392
+First, starting with a vague goal, like
+use AI on the sales data, instead of a
+
+84
+00:05:23,392 --> 00:05:24,496
+specific question.
+
+85
+00:05:24,946 --> 00:05:29,998
+Second, planning to use inputs that won't
+be known in time, like the actual weather
+
+86
+00:05:29,998 --> 00:05:31,154
+tomorrow afternoon.
+
+87
+00:05:31,604 --> 00:05:35,487
+Third, jumping straight to modelling
+without checking the raw file.
+
+88
+00:05:36,637 --> 00:05:37,426
+Your turn.
+
+89
+00:05:37,876 --> 00:05:42,155
+Why should the model use the forecast
+temperature, rather than the actual
+
+90
+00:05:42,155 --> 00:05:44,148
+temperature measured the next day?
+
+91
+00:05:44,598 --> 00:05:45,537
+Pause and think.
+
+92
+00:05:45,987 --> 00:05:50,486
+Because the baker decides the night
+before. The forecast is known then, and
+
+93
+00:05:50,486 --> 00:05:53,966
+the actual temperature isn't, so using it
+would be a leak.
+
+94
+00:05:54,416 --> 00:05:55,824
+Known at decision time.
+
+95
+00:05:56,974 --> 00:05:58,808
+Stage 2. Clean and explore.
+
+96
+00:05:59,258 --> 00:06:04,180
+Now we fix the problems we found, and then
+find out what really drives croissant
+
+97
+00:06:04,180 --> 00:06:04,549
+sales.
+
+98
+00:06:05,699 --> 00:06:09,176
+Each cleaning choice should be quick to
+explain to the owner.
+
+99
+00:06:09,626 --> 00:06:13,850
+Duplicates are simply removed, because the
+same day can't happen twice.
+
+100
+00:06:14,300 --> 00:06:19,394
+Days with an unreadable count are dropped.
+There are only five, and guessing a sales
+
+101
+00:06:19,394 --> 00:06:22,790
+figure would put made-up answers into the
+training data.
+
+102
+00:06:23,240 --> 00:06:28,115
+Missing temperatures are filled with the
+median, because temperature is an input,
+
+103
+00:06:28,115 --> 00:06:31,304
+not the answer, and twenty guesses won't
+change much.
+
+104
+00:06:32,454 --> 00:06:36,840
+Let's work through it. First the three
+fixes from our plan, then a series of
+
+105
+00:06:36,840 --> 00:06:38,109
+quick group summaries.
+
+106
+00:06:38,559 --> 00:06:42,058
+Each summary answers one question about
+what drives sales.
+
+107
+00:06:43,208 --> 00:06:47,091
+drop_duplicates, then copy, so we never
+change the raw table.
+
+108
+00:06:47,541 --> 00:06:53,110
+to_numeric with coerce turns the x values
+into gaps, and dropna removes those five
+
+109
+00:06:53,110 --> 00:06:53,450
+days.
+
+110
+00:06:53,900 --> 00:06:58,776
+We fill missing temperatures with the
+median, and add a day of week column: zero
+
+111
+00:06:58,776 --> 00:07:00,727
+for Monday up to six for Sunday.
+
+112
+00:07:01,177 --> 00:07:06,616
+Seven hundred and twenty six days remain:
+seven hundred and thirty one, minus the
+
+113
+00:07:06,616 --> 00:07:09,369
+five lost counts. And zero gaps anywhere.
+
+114
+00:07:10,519 --> 00:07:12,012
+Describe the sold column.
+
+115
+00:07:12,462 --> 00:07:17,919
+On a typical day, the cafe sells forty six
+croissants. That's the median. The mean is
+
+116
+00:07:17,919 --> 00:07:19,331
+forty seven point two.
+
+117
+00:07:19,781 --> 00:07:23,557
+The middle half of days sell between
+thirty nine and fifty five.
+
+118
+00:07:24,007 --> 00:07:29,219
+The quietest day sold twenty, and the
+busiest eighty five. So a fixed batch of
+
+119
+00:07:29,219 --> 00:07:33,629
+sixty is far too many on quiet days, and
+far too few on busy ones.
+
+120
+00:07:34,779 --> 00:07:37,287
+groupby day of the week, and take the
+mean.
+
+121
+00:07:37,737 --> 00:07:43,113
+Monday to Friday are all very similar, at
+about forty two to forty three croissants.
+
+122
+00:07:43,563 --> 00:07:46,038
+Saturday jumps to fifty seven point one.
+
+123
+00:07:46,488 --> 00:07:51,448
+And Sunday is the busiest, at sixty one
+point two. The day of the week is clearly
+
+124
+00:07:51,448 --> 00:07:53,101
+one of the biggest drivers.
+
+125
+00:07:54,251 --> 00:07:57,707
+Here are those averages as a bar chart,
+starting at zero.
+
+126
+00:07:58,157 --> 00:08:01,016
+Five similar weekdays, then a clear
+weekend jump.
+
+127
+00:08:01,466 --> 00:08:06,650
+On a Sunday, the cafe sells about nineteen
+more croissants than on a typical weekday.
+
+128
+00:08:07,100 --> 00:08:11,945
+A fixed batch of sixty is too many on
+every weekday, and only about right on
+
+129
+00:08:11,945 --> 00:08:12,455
+Sundays.
+
+130
+00:08:13,605 --> 00:08:17,978
+For rain and for holidays, we compare the
+average sales without and with.
+
+131
+00:08:18,428 --> 00:08:24,306
+Rain: forty nine point three on dry days,
+forty two point five on rainy days. Rain
+
+132
+00:08:24,306 --> 00:08:26,385
+costs about seven croissants.
+
+133
+00:08:26,835 --> 00:08:32,209
+Holidays: forty seven point one normally,
+and sixty one point nine on holidays. A
+
+134
+00:08:32,209 --> 00:08:32,873
+big boost.
+
+135
+00:08:33,323 --> 00:08:38,328
+And temperature has a correlation of zero
+point three three with sales: a moderate
+
+136
+00:08:38,328 --> 00:08:43,089
+link, so warmer days sell a little more.
+Remember Unit 6: these are links, and
+
+137
+00:08:43,089 --> 00:08:46,080
+we're using them to predict, not to claim
+causes.
+
+138
+00:08:47,230 --> 00:08:52,112
+Do the drivers simply add up? A pivot
+table shows day of the week down the side,
+
+139
+00:08:52,112 --> 00:08:55,529
+rain across the top, and the average sales
+in each cell.
+
+140
+00:08:55,979 --> 00:09:00,672
+On weekdays, rain lowers sales from about
+forty five to about thirty seven.
+
+141
+00:09:01,122 --> 00:09:06,376
+On Saturdays and Sundays, rain lowers
+sales by a similar amount: Sunday drops
+
+142
+00:09:06,376 --> 00:09:10,061
+from sixty two point seven to fifty seven
+point eight.
+
+143
+00:09:10,511 --> 00:09:15,188
+Because the effects roughly add up, a
+simple linear model, which adds effects
+
+144
+00:09:15,188 --> 00:09:18,468
+together, should work well. That's a hint
+for Stage 3.
+
+145
+00:09:19,618 --> 00:09:20,599
+Step by step.
+
+146
+00:09:21,049 --> 00:09:24,591
+Cleaning left seven hundred and twenty six
+trustworthy days.
+
+147
+00:09:25,041 --> 00:09:29,670
+Exploring found four drivers: the weekend,
+holidays, rain and temperature.
+
+148
+00:09:30,120 --> 00:09:35,606
+And it showed why a fixed batch fails:
+demand ranges from about forty on a rainy
+
+149
+00:09:35,606 --> 00:09:38,760
+weekday to over sixty on a weekend or
+holiday.
+
+150
+00:09:39,910 --> 00:09:43,899
+The result: we know what moves sales,
+before any model is trained.
+
+151
+00:09:44,349 --> 00:09:48,735
+A tip. Make every cleaning choice
+something you could explain to the owner
+
+152
+00:09:48,735 --> 00:09:49,683
+in one sentence.
+
+153
+00:09:50,133 --> 00:09:54,627
+Another tip. Always explore before
+modelling. If the model later disagrees
+
+154
+00:09:54,627 --> 00:09:57,663
+with what you saw, you'll know something
+is wrong.
+
+155
+00:09:58,813 --> 00:10:00,221
+Three mistakes to avoid.
+
+156
+00:10:00,671 --> 00:10:05,444
+First, filling missing values in the
+target column. A model trained on guessed
+
+157
+00:10:05,444 --> 00:10:07,157
+answers learns your guesses.
+
+158
+00:10:07,607 --> 00:10:12,471
+Second, skipping exploration and letting
+the model find patterns you never check.
+
+159
+00:10:12,921 --> 00:10:18,202
+Third, telling the owner that rain causes
+exactly seven fewer sales. It's a pattern
+
+160
+00:10:18,202 --> 00:10:20,366
+in this data, good for prediction.
+
+161
+00:10:21,516 --> 00:10:22,305
+Your turn.
+
+162
+00:10:22,755 --> 00:10:27,573
+Using these averages, roughly how many
+croissants would you expect to sell on a
+
+163
+00:10:27,573 --> 00:10:28,366
+rainy Sunday?
+
+164
+00:10:28,816 --> 00:10:29,755
+Pause and think.
+
+165
+00:10:30,205 --> 00:10:35,607
+About fifty four: sixty one for a Sunday,
+minus about seven for rain. That's exactly
+
+166
+00:10:35,607 --> 00:10:38,951
+the kind of sum a model does for us, more
+carefully.
+
+167
+00:10:39,401 --> 00:10:40,553
+Add up the effects.
+
+168
+00:10:41,703 --> 00:10:43,069
+Stage 3. Model.
+
+169
+00:10:43,519 --> 00:10:48,135
+Now we let a model combine all four
+drivers, and test it on a year it has
+
+170
+00:10:48,135 --> 00:10:48,831
+never seen.
+
+171
+00:10:49,981 --> 00:10:54,921
+This data has a time order, so a random
+split would be a mistake. The model could
+
+172
+00:10:54,921 --> 00:10:59,923
+learn from December twenty twenty five and
+then be tested on January twenty twenty
+
+173
+00:10:59,923 --> 00:11:02,546
+five, using the future to predict the
+past.
+
+174
+00:11:02,996 --> 00:11:07,932
+Instead, we train on all of twenty twenty
+four, and test on all of twenty twenty
+
+175
+00:11:07,932 --> 00:11:12,868
+five. That's exactly how the cafe would
+use it: learn from the past, predict the
+
+176
+00:11:12,868 --> 00:11:13,300
+future.
+
+177
+00:11:13,750 --> 00:11:18,322
+We'll measure accuracy with the mean
+absolute error: on average, how many
+
+178
+00:11:18,322 --> 00:11:20,577
+croissants the prediction is off by.
+
+179
+00:11:21,027 --> 00:11:25,746
+And we'll compare three approaches: the
+current rule of always sixty, a linear
+
+180
+00:11:25,746 --> 00:11:27,683
+regression, and a random forest.
+
+181
+00:11:28,833 --> 00:11:33,448
+Let's work through it. We'll build the
+features, split by year, and train two
+
+182
+00:11:33,448 --> 00:11:33,867
+models.
+
+183
+00:11:34,317 --> 00:11:38,535
+Then we'll compare them with the current
+rule, and look inside the winner.
+
+184
+00:11:39,685 --> 00:11:44,409
+The features are temperature, rain,
+holiday and the day of the week. We treat
+
+185
+00:11:44,409 --> 00:11:49,501
+the day as a category, by turning it into
+text, so get_dummies makes one column for
+
+186
+00:11:49,501 --> 00:11:50,053
+each day.
+
+187
+00:11:50,503 --> 00:11:51,655
+The target is sold.
+
+188
+00:11:52,105 --> 00:11:55,092
+Train is true for every day in twenty
+twenty four.
+
+189
+00:11:55,542 --> 00:12:00,469
+Three hundred and sixty two training days,
+and three hundred and sixty four test
+
+190
+00:12:00,469 --> 00:12:03,179
+days. Each year lost a few days in
+cleaning.
+
+191
+00:12:04,329 --> 00:12:09,366
+First, the current rule. Baking sixty
+every day is off by fourteen point four
+
+192
+00:12:09,366 --> 00:12:11,263
+croissants on an average day.
+
+193
+00:12:11,713 --> 00:12:16,756
+Second, a linear regression, trained on
+twenty twenty four. Its predictions for
+
+194
+00:12:16,756 --> 00:12:20,011
+twenty twenty five are off by only five
+point four.
+
+195
+00:12:20,461 --> 00:12:25,432
+Third, a random forest with three hundred
+trees. It's off by five point nine,
+
+196
+00:12:25,432 --> 00:12:27,885
+slightly worse than the simpler model.
+
+197
+00:12:28,335 --> 00:12:33,347
+The linear model wins. With a few clear,
+additive effects, a simple model is often
+
+198
+00:12:33,347 --> 00:12:36,037
+the best choice, and it's easier to
+explain.
+
+199
+00:12:37,187 --> 00:12:40,237
+Why did the random forest lose to the
+simpler model?
+
+200
+00:12:40,687 --> 00:12:46,169
+A forest is great at finding complicated
+patterns, like effects that only appear in
+
+201
+00:12:46,169 --> 00:12:51,254
+certain combinations. But here, the
+effects simply add up, as the pivot table
+
+202
+00:12:51,254 --> 00:12:51,717
+showed.
+
+203
+00:12:52,167 --> 00:12:56,920
+With only three hundred and sixty two
+training days, the forest also spends some
+
+204
+00:12:56,920 --> 00:13:01,852
+of its effort learning noise, random ups
+and downs that don't repeat the next year.
+
+205
+00:13:02,302 --> 00:13:07,085
+The linear model can only add effects
+together, which happens to be exactly the
+
+206
+00:13:07,085 --> 00:13:08,659
+right shape for this data.
+
+207
+00:13:09,809 --> 00:13:14,883
+A linear regression has one number, called
+a coefficient, for each feature. Here they
+
+208
+00:13:14,883 --> 00:13:15,121
+are.
+
+209
+00:13:15,571 --> 00:13:21,562
+Each degree warmer adds about zero point
+six croissants. Rain takes off about six
+
+210
+00:13:21,562 --> 00:13:24,446
+point six. A holiday adds about eleven.
+
+211
+00:13:24,896 --> 00:13:29,786
+The weekday columns are all negative,
+between about minus three and minus six,
+
+212
+00:13:29,786 --> 00:13:33,109
+while Saturday is plus nine and Sunday
+plus fourteen.
+
+213
+00:13:33,559 --> 00:13:37,957
+These match what we found by exploring.
+When the model agrees with the
+
+214
+00:13:37,957 --> 00:13:40,407
+exploration, we can trust it much more.
+
+215
+00:13:41,557 --> 00:13:46,263
+Where does the model make its biggest
+mistakes? We take the absolute error for
+
+216
+00:13:46,263 --> 00:13:49,280
+every test day, and average it by day of
+the week.
+
+217
+00:13:49,730 --> 00:13:53,783
+On weekdays, the model is off by about
+five croissants on average.
+
+218
+00:13:54,233 --> 00:13:59,673
+Saturday is the hardest day, at six point
+four. Weekend crowds are less predictable.
+
+219
+00:14:00,123 --> 00:14:05,281
+That's useful for the decision. The cafe
+might want a slightly bigger safety margin
+
+220
+00:14:05,281 --> 00:14:07,270
+on Saturdays than on other days.
+
+221
+00:14:08,420 --> 00:14:13,002
+Here are the first four weeks of twenty
+twenty five. The first line is what
+
+222
+00:14:13,002 --> 00:14:18,134
+customers actually wanted, and the second
+is what the model says to bake, with eight
+
+223
+00:14:18,134 --> 00:14:19,172
+extra for safety.
+
+224
+00:14:19,622 --> 00:14:23,910
+The model follows the weekly rhythm: low
+on weekdays, high at weekends.
+
+225
+00:14:24,360 --> 00:14:28,733
+It isn't perfect. Some days are higher or
+lower than any model could know.
+
+226
+00:14:29,183 --> 00:14:34,344
+But compared with a flat line at sixty,
+it's much closer to reality almost every
+
+227
+00:14:34,344 --> 00:14:34,602
+day.
+
+228
+00:14:35,752 --> 00:14:36,733
+Step by step.
+
+229
+00:14:37,183 --> 00:14:41,813
+A time-based split gave a fair test: a
+whole year the model had never seen.
+
+230
+00:14:42,263 --> 00:14:47,676
+The fixed rule was off by fourteen point
+four a day, the linear model by five point
+
+231
+00:14:47,676 --> 00:14:50,284
+four, and the forest by five point nine.
+
+232
+00:14:50,734 --> 00:14:55,169
+And the linear model's coefficients
+matched the exploration, which gives us
+
+233
+00:14:55,169 --> 00:14:56,174
+confidence in it.
+
+234
+00:14:57,324 --> 00:15:02,124
+The result: the linear model's errors are
+under half the size of the fixed rule's.
+
+235
+00:15:02,574 --> 00:15:07,182
+A tip. When data has a time order, train
+on the past and test on the future.
+
+236
+00:15:07,632 --> 00:15:13,030
+Another tip. Always try a simple model
+first. A complex one has to earn its place
+
+237
+00:15:13,030 --> 00:15:14,629
+by doing clearly better.
+
+238
+00:15:15,779 --> 00:15:17,187
+Three mistakes to avoid.
+
+239
+00:15:17,637 --> 00:15:22,053
+First, a random split on time data, which
+leaks the future into training.
+
+240
+00:15:22,503 --> 00:15:27,493
+Second, choosing a complex model because
+it sounds impressive, even when it scores
+
+241
+00:15:27,493 --> 00:15:27,858
+worse.
+
+242
+00:15:28,308 --> 00:15:33,152
+Third, never looking at what the model
+learned. Strange coefficients are often
+
+243
+00:15:33,152 --> 00:15:35,263
+the first sign of a bug or a leak.
+
+244
+00:15:36,413 --> 00:15:37,202
+Your turn.
+
+245
+00:15:37,652 --> 00:15:42,616
+The random forest's error is five point
+nine, and the linear model's is five point
+
+246
+00:15:42,616 --> 00:15:44,372
+four. Which would you choose?
+
+247
+00:15:44,822 --> 00:15:45,761
+Pause and think.
+
+248
+00:15:46,211 --> 00:15:51,205
+The linear model. It's more accurate here,
+and it's simpler and easier to explain to
+
+249
+00:15:51,205 --> 00:15:51,800
+the owner.
+
+250
+00:15:52,250 --> 00:15:53,637
+Simple and better wins.
+
+251
+00:15:54,787 --> 00:15:56,195
+Stage 4. Decide.
+
+252
+00:15:56,645 --> 00:16:01,633
+A prediction isn't a decision. The cafe
+needs to know how many to bake, and that
+
+253
+00:16:01,633 --> 00:16:03,941
+means balancing two kinds of mistake.
+
+254
+00:16:05,091 --> 00:16:09,974
+If the baker bakes exactly the prediction,
+they'll run short about half the time,
+
+255
+00:16:09,974 --> 00:16:14,435
+because real sales land above the
+prediction roughly as often as below it.
+
+256
+00:16:14,885 --> 00:16:19,798
+So the decision adds a safety margin. A
+bigger margin means fewer sell-outs, but
+
+257
+00:16:19,798 --> 00:16:20,474
+more waste.
+
+258
+00:16:20,924 --> 00:16:25,690
+Which balance is right is a business
+choice, not a data science one. The owner
+
+259
+00:16:25,690 --> 00:16:29,905
+might care more about disappointed
+customers than about wasted dough.
+
+260
+00:16:30,355 --> 00:16:35,332
+Our job is to show the trade-off clearly,
+in numbers the owner understands, and let
+
+261
+00:16:35,332 --> 00:16:36,051
+them choose.
+
+262
+00:16:37,201 --> 00:16:42,292
+How will the baker actually use this? The
+simplest version is a small spreadsheet or
+
+263
+00:16:42,292 --> 00:16:42,535
+app.
+
+264
+00:16:42,985 --> 00:16:47,454
+Each evening, the baker types in
+tomorrow's forecast temperature, whether
+
+265
+00:16:47,454 --> 00:16:52,230
+rain is expected, and whether it's a
+holiday. The day of the week fills itself
+
+266
+00:16:52,230 --> 00:16:52,414
+in.
+
+267
+00:16:52,864 --> 00:16:57,978
+The saved model gives a prediction, adds
+the safety margin, and shows one number:
+
+268
+00:16:57,978 --> 00:16:59,051
+how many to bake.
+
+269
+00:16:59,501 --> 00:17:04,786
+No charts, no statistics, just one number
+that fits into their routine. That's what
+
+270
+00:17:04,786 --> 00:17:07,906
+a finished data science project often
+looks like.
+
+271
+00:17:09,056 --> 00:17:13,787
+Let's work through it, by replaying the
+whole of twenty twenty five with different
+
+272
+00:17:13,787 --> 00:17:14,537
+baking rules.
+
+273
+00:17:14,987 --> 00:17:19,403
+For each rule, we'll count waste,
+customers turned away, and sold-out days.
+
+274
+00:17:20,553 --> 00:17:25,873
+Outcome takes a baking plan for every day.
+Waste adds up the croissants left over,
+
+275
+00:17:25,873 --> 00:17:30,998
+and short adds up the customers turned
+away. Out is the percentage of days that
+
+276
+00:17:30,998 --> 00:17:31,582
+sold out.
+
+277
+00:17:32,032 --> 00:17:36,344
+The current rule, sixty a day: four
+thousand nine hundred wasted, three
+
+278
+00:17:36,344 --> 00:17:41,386
+hundred and forty seven customers turned
+away, and sold out on thirteen point seven
+
+279
+00:17:41,386 --> 00:17:42,357
+percent of days.
+
+280
+00:17:42,807 --> 00:17:47,716
+The exact prediction wastes only nine
+hundred and sixty two, but sells out on
+
+281
+00:17:47,716 --> 00:17:52,752
+almost half of all days. Plus five is
+better balanced, but still sells out more
+
+282
+00:17:52,752 --> 00:17:53,709
+often than now.
+
+283
+00:17:54,159 --> 00:17:58,915
+Plus eight wastes three thousand and
+twenty seven, turns away only one hundred
+
+284
+00:17:58,915 --> 00:18:03,733
+and sixty five, and sells out on twelve
+point four percent of days. Better than
+
+285
+00:18:03,733 --> 00:18:05,807
+the current rule on every measure.
+
+286
+00:18:06,957 --> 00:18:11,074
+Here's the waste for each rule, across the
+whole of twenty twenty five.
+
+287
+00:18:11,524 --> 00:18:15,897
+Baking sixty every day threw away four
+thousand nine hundred croissants.
+
+288
+00:18:16,347 --> 00:18:20,983
+The model plus eight threw away three
+thousand and twenty seven: one thousand
+
+289
+00:18:20,983 --> 00:18:25,137
+eight hundred and seventy three fewer, a
+cut of thirty eight percent.
+
+290
+00:18:25,587 --> 00:18:30,325
+And it did that while turning away fewer
+than half as many customers. That's a
+
+291
+00:18:30,325 --> 00:18:33,544
+result the owner can see in the bin and in
+the queue.
+
+292
+00:18:34,694 --> 00:18:35,675
+Step by step.
+
+293
+00:18:36,125 --> 00:18:39,475
+Every model-based rule wasted less than
+the current rule.
+
+294
+00:18:39,925 --> 00:18:44,789
+Small margins sold out too often, so
+they'd swap waste for unhappy customers.
+
+295
+00:18:45,239 --> 00:18:50,118
+A margin of eight beat the current rule on
+all three measures at once. That's the
+
+296
+00:18:50,118 --> 00:18:53,431
+recommendation, with the trade-off table
+to back it up.
+
+297
+00:18:54,581 --> 00:18:59,229
+The result: a baking rule that beats the
+current one on waste, customers and
+
+298
+00:18:59,229 --> 00:19:00,085
+sell-out days.
+
+299
+00:19:00,535 --> 00:19:05,620
+A tip. Translate model errors into the
+things people care about, like croissants
+
+300
+00:19:05,620 --> 00:19:10,007
+and customers. Mean absolute error alone
+wouldn't convince the owner.
+
+301
+00:19:10,457 --> 00:19:15,226
+Another tip. Show the whole trade-off
+table, not just your favourite row, so the
+
+302
+00:19:15,226 --> 00:19:17,134
+owner can make the final choice.
+
+303
+00:19:18,284 --> 00:19:19,692
+Three mistakes to avoid.
+
+304
+00:19:20,142 --> 00:19:24,750
+First, using the raw prediction as the
+decision, which sells out half the time.
+
+305
+00:19:25,200 --> 00:19:29,552
+Second, picking the margin yourself
+without showing the owner the trade-off.
+
+306
+00:19:30,002 --> 00:19:34,918
+Third, choosing the margin by replaying
+the training year. Choose and check it on
+
+307
+00:19:34,918 --> 00:19:37,042
+data the model hasn't learned from.
+
+308
+00:19:38,192 --> 00:19:38,981
+Your turn.
+
+309
+00:19:39,431 --> 00:19:44,314
+The owner says that sell-outs matter more
+than waste. Which way should the margin
+
+310
+00:19:44,314 --> 00:19:44,615
+move?
+
+311
+00:19:45,065 --> 00:19:46,004
+Pause and think.
+
+312
+00:19:46,454 --> 00:19:51,521
+Up, to something like ten or more,
+accepting extra waste in return for fewer
+
+313
+00:19:51,521 --> 00:19:56,054
+sold-out days. We'd replay the year again
+to show the exact numbers.
+
+314
+00:19:56,504 --> 00:19:58,263
+Their priorities, your numbers.
+
+315
+00:19:59,413 --> 00:20:01,808
+Now, let's put the whole project together.
+
+316
+00:20:02,258 --> 00:20:06,764
+We'll write the one-page report for the
+owner, and then look back at the whole
+
+317
+00:20:06,764 --> 00:20:07,168
+course.
+
+318
+00:20:08,318 --> 00:20:10,153
+Here's the report, on one page.
+
+319
+00:20:10,603 --> 00:20:15,696
+The question: how many croissants to bake
+each day. The finding: sales depend on the
+
+320
+00:20:15,696 --> 00:20:19,819
+weekend, holidays, rain and temperature,
+all known the night before.
+
+321
+00:20:20,269 --> 00:20:24,805
+The recommendation: bake the model's
+prediction plus eight. In twenty twenty
+
+322
+00:20:24,805 --> 00:20:29,759
+five, that would have wasted thirty eight
+percent fewer croissants, and turned away
+
+323
+00:20:29,759 --> 00:20:31,789
+fewer than half as many customers.
+
+324
+00:20:32,239 --> 00:20:37,106
+And the next steps: keep recording sales,
+retrain the model every few months, and
+
+325
+00:20:37,106 --> 00:20:39,450
+review the margin together each season.
+
+326
+00:20:40,600 --> 00:20:45,106
+How should you present this to the owner?
+Lead with the result, not the method.
+
+327
+00:20:45,556 --> 00:20:50,352
+Start with the headline: thirty eight
+percent less waste, and fewer than half as
+
+328
+00:20:50,352 --> 00:20:55,088
+many customers turned away. Then show the
+trade-off table, and the one chart of
+
+329
+00:20:55,088 --> 00:20:55,988
+waste per year.
+
+330
+00:20:56,438 --> 00:21:00,830
+Keep words like regression and
+coefficients for the appendix. The owner
+
+331
+00:21:00,830 --> 00:21:04,480
+needs to trust the result, and to know
+what to do tomorrow.
+
+332
+00:21:04,930 --> 00:21:10,077
+If they ask how it works, the answer can
+be one sentence: it learns how weekends,
+
+333
+00:21:10,077 --> 00:21:13,698
+holidays, rain and temperature changed
+sales in the past.
+
+334
+00:21:14,848 --> 00:21:17,600
+A good report is also honest about its
+limits.
+
+335
+00:21:18,050 --> 00:21:22,649
+The model has only seen two years, so a
+new competitor next door, or a price
+
+336
+00:21:22,649 --> 00:21:24,344
+change, could make it wrong.
+
+337
+00:21:24,794 --> 00:21:30,277
+The file counted the croissants customers
+wanted, but in real life a cafe only knows
+
+338
+00:21:30,277 --> 00:21:35,435
+what it sold. On sold-out days, true
+demand is hidden, and a real project would
+
+339
+00:21:35,435 --> 00:21:36,740
+need to handle that.
+
+340
+00:21:37,190 --> 00:21:41,969
+Saying this out loud makes the owner trust
+the rest of the report more, not less.
+
+341
+00:21:43,119 --> 00:21:47,058
+Now let's look back at the whole course,
+and what each unit gave you.
+
+342
+00:21:47,508 --> 00:21:52,860
+Units one and two: what data science is,
+and how to load and explore any dataset
+
+343
+00:21:52,860 --> 00:21:55,871
+with pandas. Unit three: cleaning messy
+data.
+
+344
+00:21:56,321 --> 00:22:01,153
+Units four, five and six: honest charts,
+summary statistics, and the difference
+
+345
+00:22:01,153 --> 00:22:03,233
+between correlation and causation.
+
+346
+00:22:03,683 --> 00:22:08,659
+Unit seven: preparing data for a model
+without leakage. And Unit eight: putting
+
+347
+00:22:08,659 --> 00:22:11,619
+it all together, from a raw file to a
+decision.
+
+348
+00:22:12,769 --> 00:22:14,439
+Where should you go from here?
+
+349
+00:22:14,889 --> 00:22:20,213
+Pick a dataset you care about, from sport,
+music, school or your own life, and run
+
+350
+00:22:20,213 --> 00:22:25,342
+the same five stages on it. That project
+is the best thing you can show anyone.
+
+351
+00:22:25,792 --> 00:22:31,242
+Then go deeper into the models themselves.
+Sigma AI Academy has full courses on
+
+352
+00:22:31,242 --> 00:22:35,243
+machine learning, deep learning and large
+language models.
+
+353
+00:22:35,693 --> 00:22:40,427
+Whatever you build, keep the habits from
+this course: a clear question, honest
+
+354
+00:22:40,427 --> 00:22:42,733
+checks, and results people can act on.
+
+355
+00:22:43,883 --> 00:22:46,422
+Let's collect the whole unit in five
+lines.
+
+356
+00:22:46,872 --> 00:22:51,690
+Turn a business problem into a precise
+question, using only inputs known at
+
+357
+00:22:51,690 --> 00:22:52,589
+decision time.
+
+358
+00:22:53,039 --> 00:22:56,538
+Check, clean and explore the data before
+any model sees it.
+
+359
+00:22:56,988 --> 00:23:01,972
+Split time data by time, start with a
+baseline, and prefer the simplest model
+
+360
+00:23:01,972 --> 00:23:02,620
+that wins.
+
+361
+00:23:03,070 --> 00:23:07,507
+Turn predictions into decisions, and show
+the trade-off in business terms.
+
+362
+00:23:07,957 --> 00:23:11,499
+And report the result, the next steps and
+the limits honestly.
+
+363
+00:23:12,649 --> 00:23:13,801
+One last question.
+
+364
+00:23:14,251 --> 00:23:19,158
+An ice cream shop wants to predict daily
+sales. What are the stages you'd follow?
+
+365
+00:23:19,608 --> 00:23:20,546
+Pause and think.
+
+366
+00:23:20,996 --> 00:23:25,784
+Set a clear question, load and clean the
+data, explore it, model it with a time
+
+367
+00:23:25,784 --> 00:23:30,511
+split and a baseline, then turn the
+predictions into a decision and report it.
+
+368
+00:23:30,961 --> 00:23:32,604
+The same path, every time.
+
+369
+00:23:33,754 --> 00:23:39,196
+That's Unit 8, and the end of Data Science
+for AI. You can now take a raw file all
+
+370
+00:23:39,196 --> 00:23:42,116
+the way to a decision that saves real
+waste.
+
+371
+00:23:42,566 --> 00:23:47,580
+Try it yourself: change the margin to ten,
+and replay the year to see the trade-off.
+
+372
+00:23:48,030 --> 00:23:52,877
+If this course helped you, subscribe to
+Sigma AI Academy, and share your own
+
+373
+00:23:52,877 --> 00:23:54,408
+project in the comments.
+
+374
+00:23:54,858 --> 00:23:58,216
+Thank you for learning with us. See you in
+the next course.
+

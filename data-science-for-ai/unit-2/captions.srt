@@ -63,7 +63,7 @@ you need, with filters and sorting.
 14
 00:00:56,645 --> 00:01:01,028
 Next, you'll count categories and
-summarise groups, with value counts and
+summarise groups, with value_counts and
 
 15
 00:01:01,028 --> 00:01:01,508
@@ -251,7 +251,7 @@ the file name.
 
 55
 00:03:38,670 --> 00:03:43,621
-Parse dates tells pandas that the start
+parse_dates tells pandas that the start
 column holds dates and times, so it can
 
 56
@@ -302,7 +302,7 @@ Step by step.
 66
 00:04:18,270 --> 00:04:23,254
 read_csv loaded the file into a
-DataFrame, and parse dates turned the
+DataFrame, and parse_dates turned the
 
 67
 00:04:23,254 --> 00:04:25,289
@@ -368,7 +368,7 @@ ready to explore.
 
 80
 00:05:15,531 --> 00:05:19,975
-A tip. Use parse dates when you load a
+A tip. Use parse_dates when you load a
 file with dates in it. It saves a
 
 81
@@ -466,8 +466,8 @@ mins is more than sixty.
 
 102
 00:06:28,778 --> 00:06:33,743
-And sort values sorts the rows by a
-column. N largest is a quick way to get
+And sort_values sorts the rows by a
+column. nlargest is a quick way to get
 
 103
 00:06:33,743 --> 00:06:34,538
@@ -579,7 +579,7 @@ about half of all member trips: commuting.
 
 126
 00:08:04,976 --> 00:08:08,347
-N largest three, by mins, gives the three
+nlargest three, by mins, gives the three
 longest trips.
 
 127
@@ -639,8 +639,8 @@ table, the two can be quite different.
 
 139
 00:08:58,616 --> 00:09:03,956
-Sort values sorts the whole table by one
-column. Ascending equals false puts the
+sort_values sorts the whole table by one
+column. ascending=False puts the
 
 140
 00:09:03,956 --> 00:09:05,357
@@ -789,7 +789,7 @@ group.
 
 172
 00:10:56,119 --> 00:11:01,221
-Value counts counts how many times each
+value_counts counts how many times each
 value appears in a column, from most to
 
 173
@@ -799,7 +799,7 @@ understand a category column.
 
 174
 00:11:05,998 --> 00:11:10,706
-With normalize equals true, it gives
+With normalize=True, it gives
 shares instead of counts, which add up to
 
 175
@@ -832,7 +832,7 @@ Then we'll draw the counts as a chart.
 
 181
 00:11:33,531 --> 00:11:38,143
-Value counts on the station column:
+value_counts on the station column:
 Station Square has the most trips, five
 
 182
@@ -847,7 +847,7 @@ and six.
 
 184
 00:11:45,780 --> 00:11:49,279
-Now value counts on rider, with normalize
+Now value_counts on rider, with normalize
 equals true.
 
 185
@@ -970,7 +970,7 @@ worth checking with the company.
 210
 00:13:22,332 --> 00:13:27,208
 Dates hold a lot of hidden information.
-Day name turns each start time into the
+day_name turns each start time into the
 
 211
 00:13:27,208 --> 00:13:30,417
@@ -979,7 +979,7 @@ new column.
 
 212
 00:13:30,867 --> 00:13:33,598
-Then value counts counts the trips on each
+Then value_counts counts the trips on each
 day.
 
 213
@@ -1045,7 +1045,7 @@ Step by step.
 
 226
 00:14:23,014 --> 00:14:27,980
-Value counts showed how trips are spread
+value_counts showed how trips are spread
 across stations, with Station Square far
 
 227
@@ -1078,7 +1078,7 @@ about the same time.
 
 233
 00:14:49,194 --> 00:14:55,034
-A tip. Run value counts on every category
+A tip. Run value_counts on every category
 column in a new dataset. It often reveals
 
 234
@@ -1368,7 +1368,7 @@ We filter the rows where km is missing.
 
 296
 00:18:45,231 --> 00:18:48,772
-Then value counts on the station column of
+Then value_counts on the station column of
 just those rows.
 
 297
@@ -1532,7 +1532,7 @@ answer with the tools from this unit:
 
 332
 00:20:53,758 --> 00:20:56,534
-filtering, value counts, groupby, and a
+filtering, value_counts, groupby, and a
 chart.
 
 333
@@ -1759,7 +1759,7 @@ lines.
 
 380
 00:23:59,818 --> 00:24:04,746
-read_csv loads a file, and parse dates
+read_csv loads a file, and parse_dates
 makes date columns real dates.
 
 381
@@ -1778,7 +1778,7 @@ ampersands and brackets.
 
 384
 00:24:16,379 --> 00:24:20,646
-Value counts counts categories, and
+value_counts counts categories, and
 groupby with agg summarises groups.
 
 385
@@ -1824,7 +1824,7 @@ file, run a first-look checklist, filter
 394
 00:24:50,098 --> 00:24:54,166
 and sort rows, and summarise groups with
-value counts and groupby.
+value_counts and groupby.
 
 395
 00:24:54,616 --> 00:24:58,392

@@ -327,7 +327,7 @@ The mode is nine.
 
 71
 00:04:31,903 --> 00:04:36,936
-Value counts shows why: nine appears four
+value_counts shows why: nine appears four
 times, more than any other size. If you
 
 72
@@ -1267,7 +1267,7 @@ repeats every week.
 272
 00:17:45,889 --> 00:17:50,789
 We can split the cycle further, by each
-day of the week. Day name gives Monday,
+day of the week. day_name gives Monday,
 
 273
 00:17:50,789 --> 00:17:51,905

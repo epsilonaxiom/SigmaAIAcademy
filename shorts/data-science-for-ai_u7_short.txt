@@ -1,0 +1,4 @@
+Title: 99% Accurate, Because It Was Reading the Answer #shorts
+Related video: (add after the Unit 7 lesson is uploaded)
+Description: A model predicting which members will quit scored 99%, until we found the column that leaked the answer. Watch the full lesson, with real code and real output: Prepare Data for Machine Learning (and Avoid Data Leakage) | Data Science for AI Unit 7
+#shorts #machinelearning #datascience #python #sigmaaiacademy

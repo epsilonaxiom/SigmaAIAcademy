@@ -1,0 +1,74 @@
+A model predicts which bike-share members will quit with 99 percent accuracy, until we find the column that gave the answer away. Without it, the honest accuracy is 77 percent. In this unit you learn to prepare data for a machine learning model with pandas and scikit-learn. You separate features from the target, split data into training and test sets, turn categories into numbers with one-hot encoding, scale numeric features with StandardScaler, and find and prevent data leakage. Every lesson is followed by a step-by-step worked example with a results table, tips and a practice question, and the video ends with a complete scikit-learn pipeline, checked with cross-validation and a final test, that predicts which members are at risk of quitting. Every program shown was run, and the output on screen is real.
+
+Course: Data Science for AI · Unit 7: Preparing Data for a Model
+Previous: Data Science for AI, Unit 6: Correlation vs Causation
+Next: Data Science for AI, Unit 8: A Complete Data Science Project
+
+0:00 A 99% model?
+0:38 Introduction
+1:18 Where this fits
+1:49 Lesson 1: Features, target and splits
+2:28 Why a test set
+2:58 How big a test set?
+3:31 Worked example: the members data
+4:02 Features and split
+4:34 A baseline
+5:00 The test function
+5:23 Step by step
+5:42 Result and tips
+6:05 Common mistakes
+6:27 Your turn
+6:47 Lesson 2: Encoding categories
+7:28 Encoding choices
+7:58 Worked example: plan and city
+8:37 drop_first
+9:05 Step by step
+9:23 Result and tips
+9:48 Common mistakes
+10:13 Your turn
+10:29 Lesson 3: Scaling numbers
+10:39 Why scale?
+11:17 Other scalers
+11:47 Worked example: a neighbours model
+11:58 Feature ranges
+12:23 Raw neighbours
+12:44 Scaled neighbours
+13:25 Raw vs scaled
+13:47 Step by step
+14:07 Result and tips
+14:25 Common mistakes
+14:47 Your turn
+15:09 Lesson 4: Data leakage
+15:48 Spotting leakage
+16:20 Leaks in the real world
+16:49 Worked example: the refund column
+17:30 Leaky vs honest
+17:57 Step by step
+18:18 Result and tips
+18:36 Common mistakes
+18:59 Your turn
+19:20 The whole unit: a complete pipeline
+19:32 Why a pipeline
+20:05 Building the pipeline
+20:31 Cross-validation
+21:04 The final test
+21:37 Using the pipeline
+22:13 All the models
+22:39 What the model is for
+23:08 Going further
+23:36 The unit in five lines
+24:06 Your turn
+
+Data Science for AI, the complete course (8 units):
+• Unit 1: What Data Science Is and Why AI Needs It
+• Unit 2: Loading and Exploring a Dataset
+• Unit 3: Cleaning Messy Data
+• Unit 4: Charts That Tell the Truth
+• Unit 5: Summary Statistics and Patterns
+• Unit 6: Correlation vs Causation
+▶ Unit 7: Preparing Data for a Model  (you are here)
+• Unit 8: A Complete Data Science Project
+Follow the whole course in order in the "Data Science for AI (Full Course)" playlist.
+
+Sigma AI Academy teaches artificial intelligence from the ground up: what AI is, how machine learning and neural networks work, large language models, and how to build with AI.
+#MachineLearning #DataScience #Python

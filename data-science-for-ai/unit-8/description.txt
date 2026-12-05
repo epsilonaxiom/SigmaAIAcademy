@@ -1,0 +1,74 @@
+A cafe bakes 60 croissants every day and throws away 4,900 in a year. By the end of this video, a simple model cuts that by nearly 2,000 while selling out on fewer days. In this final unit you carry out a complete data science project with pandas and scikit-learn: you define a business question, load and check a messy two-year sales file, clean it, explore it with group summaries and correlations, prepare features and split by time to avoid leakage, compare a fixed rule, linear regression and a random forest, and turn predictions into a baking decision that balances waste against sold-out days. Every stage is followed by a step-by-step worked example with a results table, tips and a practice question, and the video ends with a one-page report for the cafe and a review of the whole course. Every program shown was run, and the output on screen is real.
+
+Course: Data Science for AI · Unit 8: A Complete Data Science Project
+Previous: Data Science for AI, Unit 7: Preparing Data for a Model
+Next: This is the final unit of the course
+
+0:00 How many croissants?
+0:45 Introduction
+1:24 The project path
+1:54 Stage 1: The question and the data
+2:36 The data
+3:11 Who uses the answer?
+3:40 Worked example: the raw file
+3:51 Loading the file
+4:10 Checking the problems
+4:34 Step by step
+4:55 Result and tips
+5:16 Common mistakes
+5:36 Your turn
+5:56 Stage 2: Clean and explore
+6:32 Worked example: cleaning and exploring
+6:43 Cleaning
+7:10 Summary
+7:34 Day of the week
+7:54 Sales by day
+8:13 Rain, holidays, weather
+8:47 Two drivers together
+9:19 Step by step
+9:39 Result and tips
+9:58 Common mistakes
+10:21 Your turn
+10:41 Stage 3: Model
+11:28 Worked example: predicting sales
+11:39 Features and split
+12:04 Three approaches
+12:37 Why simple won
+13:09 What the model learned
+13:41 Errors by day
+14:08 Four weeks
+14:35 Step by step
+14:57 Result and tips
+15:15 Common mistakes
+15:36 Your turn
+15:54 Stage 4: Decide
+16:05 Two kinds of mistake
+16:37 In the kitchen
+17:09 Worked example: the safety margin
+17:20 Replaying the year
+18:06 Waste per year
+18:34 Step by step
+18:54 Result and tips
+19:18 Common mistakes
+19:38 Your turn
+19:59 The whole unit: the report and the course
+20:40 Presenting it
+21:14 Limits
+21:43 The whole course
+22:12 What's next
+22:43 The unit in five lines
+23:12 Your turn
+
+Data Science for AI, the complete course (8 units):
+• Unit 1: What Data Science Is and Why AI Needs It
+• Unit 2: Loading and Exploring a Dataset
+• Unit 3: Cleaning Messy Data
+• Unit 4: Charts That Tell the Truth
+• Unit 5: Summary Statistics and Patterns
+• Unit 6: Correlation vs Causation
+• Unit 7: Preparing Data for a Model
+▶ Unit 8: A Complete Data Science Project  (you are here)
+Follow the whole course in order in the "Data Science for AI (Full Course)" playlist.
+
+Sigma AI Academy teaches artificial intelligence from the ground up: what AI is, how machine learning and neural networks work, large language models, and how to build with AI.
+#DataScience #MachineLearning #Python

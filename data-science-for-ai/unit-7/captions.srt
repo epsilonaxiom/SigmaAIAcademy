@@ -1,0 +1,1797 @@
+1
+00:00:00,000 --> 00:00:04,931
+A bike-share company wants to know which
+members are about to quit. Here's a model
+
+2
+00:00:04,931 --> 00:00:06,976
+trained on twelve hundred members.
+
+3
+00:00:07,426 --> 00:00:12,418
+We give it every column except the answer,
+and test it on members it has never seen.
+
+4
+00:00:12,868 --> 00:00:16,964
+Ninety nine percent accuracy. Almost
+perfect. Time to celebrate?
+
+5
+00:00:17,414 --> 00:00:22,289
+Not yet. One column is called refund.
+Members get a refund after they quit. So
+
+6
+00:00:22,289 --> 00:00:26,852
+the model was reading the answer, not
+predicting it. Without that column:
+
+7
+00:00:26,852 --> 00:00:28,977
+seventy seven point three percent.
+
+8
+00:00:29,427 --> 00:00:34,654
+That's called data leakage, and it ruins
+real projects. In this video, you'll learn
+
+9
+00:00:34,654 --> 00:00:37,299
+to prepare data for a model the right way.
+
+10
+00:00:38,449 --> 00:00:40,497
+Welcome to Sigma AI Academy.
+
+11
+00:00:40,947 --> 00:00:45,576
+This is Data Science for AI, Unit 7:
+preparing data for a model.
+
+12
+00:00:46,026 --> 00:00:50,626
+First, you'll separate the features from
+the target, and split the data into a
+
+13
+00:00:50,626 --> 00:00:52,277
+training set and a test set.
+
+14
+00:00:52,727 --> 00:00:57,441
+Then you'll turn categories, like plan and
+city, into numbers a model can use.
+
+15
+00:00:57,891 --> 00:01:02,841
+Next, you'll scale numeric features, so
+that no column dominates just because of
+
+16
+00:01:02,841 --> 00:01:03,459
+its units.
+
+17
+00:01:03,909 --> 00:01:08,441
+And finally, you'll learn to find and
+prevent data leakage, before putting
+
+18
+00:01:08,441 --> 00:01:11,013
+everything into one scikit-learn pipeline.
+
+19
+00:01:11,463 --> 00:01:16,351
+After each lesson, we work through an
+example together, step by step, with real
+
+20
+00:01:16,351 --> 00:01:17,650
+code and real output.
+
+21
+00:01:18,800 --> 00:01:21,938
+Where does this unit fit in a machine
+learning project?
+
+22
+00:01:22,388 --> 00:01:27,522
+Before this point, you've loaded, explored
+and cleaned your data, and you understand
+
+23
+00:01:27,522 --> 00:01:30,516
+it. After this point, you train and test a
+model.
+
+24
+00:01:30,966 --> 00:01:36,176
+This step turns a clean table into exactly
+what a model needs: numbers only, in
+
+25
+00:01:36,176 --> 00:01:39,670
+sensible ranges, with a fair test waiting
+at the end.
+
+26
+00:01:40,120 --> 00:01:44,966
+Mistakes here are dangerous because they
+don't cause errors. The code runs, the
+
+27
+00:01:44,966 --> 00:01:48,462
+scores look great, and the model fails in
+the real world.
+
+28
+00:01:49,612 --> 00:01:51,980
+Lesson 1. Features, target and splits.
+
+29
+00:01:52,430 --> 00:01:57,375
+Every supervised model needs two things:
+inputs to learn from, and the answers to
+
+30
+00:01:57,375 --> 00:01:57,742
+learn.
+
+31
+00:01:58,892 --> 00:02:02,604
+Here are the words you'll meet in every
+machine learning project.
+
+32
+00:02:03,054 --> 00:02:07,867
+The target is the column you want to
+predict. Here it's quit: one if the member
+
+33
+00:02:07,867 --> 00:02:11,096
+quit, and zero if they stayed. It's
+usually called y.
+
+34
+00:02:11,546 --> 00:02:16,297
+The features are the columns the model
+uses to predict it, like months as a
+
+35
+00:02:16,297 --> 00:02:19,717
+member and rides per month. Together
+they're called X.
+
+36
+00:02:20,167 --> 00:02:25,071
+And the data is split into a training set,
+which the model learns from, and a test
+
+37
+00:02:25,071 --> 00:02:27,762
+set, which is kept hidden until the very
+end.
+
+38
+00:02:28,912 --> 00:02:33,456
+Why keep a test set hidden? Because a
+model can memorise its training data.
+
+39
+00:02:33,906 --> 00:02:39,091
+A student who has seen the exam answers
+can score full marks without understanding
+
+40
+00:02:39,091 --> 00:02:40,988
+anything. A model is the same.
+
+41
+00:02:41,438 --> 00:02:46,626
+The test set plays the part of new members
+the model has never met. Its score is our
+
+42
+00:02:46,626 --> 00:02:49,652
+best guess of how the model will do in
+real life.
+
+43
+00:02:50,102 --> 00:02:54,957
+That only works if nothing from the test
+set leaks into training, not even small
+
+44
+00:02:54,957 --> 00:02:57,142
+summaries like the mean of a column.
+
+45
+00:02:58,292 --> 00:03:03,325
+How big should the test set be? There's no
+single right answer, but a few guidelines
+
+46
+00:03:03,325 --> 00:03:03,625
+help.
+
+47
+00:03:04,075 --> 00:03:09,393
+Twenty to thirty percent is common for
+small and medium datasets like ours. With
+
+48
+00:03:09,393 --> 00:03:12,651
+millions of rows, even one percent can be
+plenty.
+
+49
+00:03:13,101 --> 00:03:17,923
+The test set must be big enough that its
+score is stable. With only thirty test
+
+50
+00:03:17,923 --> 00:03:21,890
+members, a few lucky guesses could swing
+the score by ten points.
+
+51
+00:03:22,340 --> 00:03:27,392
+And when data is scarce, cross-validation,
+which you'll see at the end of this unit,
+
+52
+00:03:27,392 --> 00:03:29,978
+lets every row take a turn at being
+tested.
+
+53
+00:03:31,128 --> 00:03:34,489
+Let's work through an example, with the
+bike-share members.
+
+54
+00:03:34,939 --> 00:03:38,843
+We'll look at the data first, then choose,
+split and set a baseline.
+
+55
+00:03:39,993 --> 00:03:42,447
+Twelve hundred members and seven columns.
+
+56
+00:03:42,897 --> 00:03:48,483
+Transposing with.T turns the first
+three rows into columns, so the wide table
+
+57
+00:03:48,483 --> 00:03:48,827
+fits.
+
+58
+00:03:49,277 --> 00:03:54,192
+Months as a member, rides per month, the
+plan, the city, the number of complaints,
+
+59
+00:03:54,192 --> 00:03:57,128
+the refund column, and quit, which is the
+target.
+
+60
+00:03:57,578 --> 00:04:00,885
+Overall, thirty nine point eight percent
+of members quit.
+
+61
+00:04:02,035 --> 00:04:07,501
+Y is the quit column. X is everything
+else, except quit and refund. We'll see
+
+62
+00:04:07,501 --> 00:04:10,269
+exactly why refund must go in Lesson 4.
+
+63
+00:04:10,719 --> 00:04:15,451
+train_test_split shuffles the rows and
+puts twenty five percent aside for
+
+64
+00:04:15,451 --> 00:04:19,210
+testing. random_state makes the split the
+same every time.
+
+65
+00:04:19,660 --> 00:04:23,969
+Stratify equals y keeps the share of
+quitters the same in both parts.
+
+66
+00:04:24,419 --> 00:04:29,680
+Nine hundred members to train on, three
+hundred to test. And the quit rates match:
+
+67
+00:04:29,680 --> 00:04:33,465
+thirty nine point nine and thirty nine
+point seven percent.
+
+68
+00:04:34,615 --> 00:04:38,884
+Before training anything, we need a
+baseline: the score of the dumbest
+
+69
+00:04:38,884 --> 00:04:39,799
+possible model.
+
+70
+00:04:40,249 --> 00:04:45,114
+Here, that's a model that always says the
+member stays. It's right for every member
+
+71
+00:04:45,114 --> 00:04:46,051
+who didn't quit.
+
+72
+00:04:46,501 --> 00:04:49,616
+That scores sixty point three percent on
+the test set.
+
+73
+00:04:50,066 --> 00:04:54,941
+So any real model must beat sixty percent
+to be useful. Our tree's seventy seven
+
+74
+00:04:54,941 --> 00:04:59,815
+percent does, but the ninety nine percent
+from the hook was too good to be true.
+
+75
+00:05:00,965 --> 00:05:05,830
+Here's the test model function from the
+hook. It splits the data in the same way,
+
+76
+00:05:05,830 --> 00:05:06,491
+every time.
+
+77
+00:05:06,941 --> 00:05:11,762
+It trains a decision tree, with a maximum
+depth of four, on the training part.
+
+78
+00:05:12,212 --> 00:05:14,793
+And it returns the accuracy on the test
+part.
+
+79
+00:05:15,243 --> 00:05:20,205
+With our five honest features, turned into
+numbers by get_dummies, the tree scores
+
+80
+00:05:20,205 --> 00:05:22,262
+seventy seven point three percent.
+
+81
+00:05:23,412 --> 00:05:24,393
+Step by step.
+
+82
+00:05:24,843 --> 00:05:28,918
+We chose quit as the target, and five
+features, leaving out refund.
+
+83
+00:05:29,368 --> 00:05:34,225
+We split the data seventy five to twenty
+five, keeping the same share of quitters
+
+84
+00:05:34,225 --> 00:05:35,064
+in both parts.
+
+85
+00:05:35,514 --> 00:05:40,484
+And we set a baseline of sixty point three
+percent. A model is only useful if it
+
+86
+00:05:40,484 --> 00:05:41,167
+beats that.
+
+87
+00:05:42,317 --> 00:05:46,968
+The result: a fair test set, and a
+baseline score that any model has to beat.
+
+88
+00:05:47,418 --> 00:05:52,869
+A tip. Always compute a baseline. A model
+with eighty percent accuracy sounds good,
+
+89
+00:05:52,869 --> 00:05:56,613
+until you learn that always saying no
+scores eighty five.
+
+90
+00:05:57,063 --> 00:06:02,069
+Another tip. Use stratify when one answer
+is much rarer than the other, so the test
+
+91
+00:06:02,069 --> 00:06:04,060
+set isn't missing the rare cases.
+
+92
+00:06:05,210 --> 00:06:06,618
+Three mistakes to avoid.
+
+93
+00:06:07,068 --> 00:06:12,231
+First, scoring a model on the data it was
+trained on. It measures memory, not skill.
+
+94
+00:06:12,681 --> 00:06:17,276
+Second, reporting accuracy without a
+baseline, so nobody knows whether it's
+
+95
+00:06:17,276 --> 00:06:17,950
+impressive.
+
+96
+00:06:18,400 --> 00:06:23,258
+Third, looking at the test set again and
+again while you improve your model. You
+
+97
+00:06:23,258 --> 00:06:26,293
+slowly tune to it, and it stops being a
+fair test.
+
+98
+00:06:27,443 --> 00:06:28,233
+Your turn.
+
+99
+00:06:28,683 --> 00:06:33,889
+A disease affects two percent of patients.
+A model scores ninety seven percent
+
+100
+00:06:33,889 --> 00:06:35,424
+accuracy. Is that good?
+
+101
+00:06:35,874 --> 00:06:36,813
+Pause and think.
+
+102
+00:06:37,263 --> 00:06:42,316
+No. A model that always says healthy would
+score ninety eight percent, so this model
+
+103
+00:06:42,316 --> 00:06:43,940
+is worse than the baseline.
+
+104
+00:06:44,390 --> 00:06:45,969
+Always check the baseline.
+
+105
+00:06:47,119 --> 00:06:49,103
+Lesson 2. Encoding categories.
+
+106
+00:06:49,553 --> 00:06:54,630
+Models only understand numbers. So what do
+we do with columns like plan and city?
+
+107
+00:06:55,780 --> 00:07:00,672
+The tempting idea is to number the
+categories: North is zero, South is one,
+
+108
+00:07:00,672 --> 00:07:01,455
+East is two.
+
+109
+00:07:01,905 --> 00:07:06,721
+But that tells the model that East is
+bigger than South, and that South sits
+
+110
+00:07:06,721 --> 00:07:10,587
+exactly halfway between North and East.
+None of that is true.
+
+111
+00:07:11,037 --> 00:07:16,631
+One-hot encoding avoids this. It makes one
+new column for each category, holding one
+
+112
+00:07:16,631 --> 00:07:20,360
+if the row belongs to that category, and
+zero otherwise.
+
+113
+00:07:20,810 --> 00:07:25,707
+In pandas, get_dummies does it. In
+scikit-learn, the one-hot encoder does the
+
+114
+00:07:25,707 --> 00:07:27,551
+same thing inside a pipeline.
+
+115
+00:07:28,701 --> 00:07:33,389
+Here are the three most common ways to
+encode categories, and when to use each
+
+116
+00:07:33,389 --> 00:07:33,629
+one.
+
+117
+00:07:34,079 --> 00:07:39,360
+One-hot encoding, for categories with no
+order and not too many values, like city
+
+118
+00:07:39,360 --> 00:07:39,882
+or plan.
+
+119
+00:07:40,332 --> 00:07:45,270
+Ordinal encoding, which numbers the
+categories in their real order, for things
+
+120
+00:07:45,270 --> 00:07:48,119
+like small, medium and large, or exam
+grades.
+
+121
+00:07:48,569 --> 00:07:53,509
+And for categories with thousands of
+values, like postcodes, you can group rare
+
+122
+00:07:53,509 --> 00:07:57,635
+values into an other category first, or
+use more advanced methods.
+
+123
+00:07:58,785 --> 00:08:02,519
+Let's work through an example. Two of our
+five features are text.
+
+124
+00:08:02,969 --> 00:08:05,360
+We'll list their values, then encode them.
+
+125
+00:08:06,510 --> 00:08:11,500
+Unique lists the different values. Plan
+has two: monthly and annual. City has
+
+126
+00:08:11,500 --> 00:08:13,379
+three: East, North and South.
+
+127
+00:08:13,829 --> 00:08:19,347
+get_dummies on those two columns creates
+one column per category: five new columns
+
+128
+00:08:19,347 --> 00:08:19,952
+in total.
+
+129
+00:08:20,402 --> 00:08:24,029
+We show the first three members,
+transposed again so it fits.
+
+130
+00:08:24,479 --> 00:08:30,143
+Member zero is on a monthly plan in East,
+so plan monthly and city East are one, and
+
+131
+00:08:30,143 --> 00:08:35,336
+everything else is zero. Each member has
+exactly one plan column and one city
+
+132
+00:08:35,336 --> 00:08:36,617
+column switched on.
+
+133
+00:08:37,767 --> 00:08:42,899
+Notice that plan annual and plan monthly
+always add up to one. If you know one, you
+
+134
+00:08:42,899 --> 00:08:43,826
+know the other.
+
+135
+00:08:44,276 --> 00:08:48,543
+drop_first equals true removes the first
+column for each category.
+
+136
+00:08:48,993 --> 00:08:54,379
+That leaves plan monthly, city North and
+city South. A member with zeros in both
+
+137
+00:08:54,379 --> 00:08:56,331
+city columns must be in East.
+
+138
+00:08:56,781 --> 00:09:01,782
+Some models, like linear regression, work
+better without these repeated columns.
+
+139
+00:09:01,782 --> 00:09:03,907
+Tree models don't mind either way.
+
+140
+00:09:05,057 --> 00:09:06,038
+Step by step.
+
+141
+00:09:06,488 --> 00:09:09,944
+Plan and city held five different text
+values between them.
+
+142
+00:09:10,394 --> 00:09:15,602
+get_dummies turned them into five columns
+of zeros and ones, without inventing any
+
+143
+00:09:15,602 --> 00:09:15,983
+order.
+
+144
+00:09:16,433 --> 00:09:21,092
+And drop_first removed the repeated
+information, leaving three columns that
+
+145
+00:09:21,092 --> 00:09:22,769
+say exactly the same thing.
+
+146
+00:09:23,919 --> 00:09:28,613
+The result: the model can now use plan and
+city, as honest zeros and ones.
+
+147
+00:09:29,063 --> 00:09:34,103
+A tip. Use one-hot encoding when
+categories have no natural order. If they
+
+148
+00:09:34,103 --> 00:09:38,257
+do, like small, medium and large,
+numbering them can be fine.
+
+149
+00:09:38,707 --> 00:09:43,867
+Another tip. Watch out for categories with
+thousands of values, like postcodes.
+
+150
+00:09:43,867 --> 00:09:47,198
+One-hot encoding them creates thousands of
+columns.
+
+151
+00:09:48,348 --> 00:09:49,756
+Three mistakes to avoid.
+
+152
+00:09:50,206 --> 00:09:54,878
+First, numbering categories that have no
+order, which invents a false pattern.
+
+153
+00:09:55,328 --> 00:10:00,323
+Second, forgetting that new data can
+contain a category the model never saw,
+
+154
+00:10:00,323 --> 00:10:05,120
+like a new city. The one-hot encoder has
+an option to handle that safely.
+
+155
+00:10:05,570 --> 00:10:10,514
+Third, encoding the whole table including
+the target, and accidentally feeding the
+
+156
+00:10:10,514 --> 00:10:12,503
+answer to the model as a feature.
+
+157
+00:10:13,653 --> 00:10:14,443
+Your turn.
+
+158
+00:10:14,893 --> 00:10:20,055
+A colour column holds red, green and blue.
+How many columns does get_dummies create?
+
+159
+00:10:20,505 --> 00:10:21,444
+Pause and think.
+
+160
+00:10:21,894 --> 00:10:26,331
+Three: colour blue, colour green and
+colour red. Or two, with drop_first.
+
+161
+00:10:26,781 --> 00:10:28,296
+One column per category.
+
+162
+00:10:29,446 --> 00:10:31,238
+Lesson 3. Scaling numbers.
+
+163
+00:10:31,688 --> 00:10:36,616
+Some models measure distances between
+rows. If one column has big numbers, it
+
+164
+00:10:36,616 --> 00:10:38,472
+can drown out all the others.
+
+165
+00:10:39,622 --> 00:10:44,403
+Imagine comparing two members. One
+difference is ten months. Another is one
+
+166
+00:10:44,403 --> 00:10:45,041
+complaint.
+
+167
+00:10:45,491 --> 00:10:50,191
+A model that measures distance, like k
+nearest neighbours, sees ten as much
+
+168
+00:10:50,191 --> 00:10:54,515
+bigger than one, so months dominates, even
+if complaints matter more.
+
+169
+00:10:54,965 --> 00:11:00,095
+Standard scaling fixes this. For each
+column, it subtracts the mean and divides
+
+170
+00:11:00,095 --> 00:11:05,615
+by the standard deviation, so every column
+ends up with a mean of zero and a standard
+
+171
+00:11:05,615 --> 00:11:06,719
+deviation of one.
+
+172
+00:11:07,169 --> 00:11:12,459
+Distance-based models and linear models
+need scaling. Tree models don't, because
+
+173
+00:11:12,459 --> 00:11:16,492
+they only ask yes or no questions about
+one column at a time.
+
+174
+00:11:17,642 --> 00:11:19,989
+Standard scaling isn't the only option.
+
+175
+00:11:20,439 --> 00:11:25,749
+Min max scaling squeezes every column into
+the range from zero to one, using the
+
+176
+00:11:25,749 --> 00:11:30,662
+smallest and largest values. It's simple,
+but one extreme value can squash
+
+177
+00:11:30,662 --> 00:11:31,724
+everything else.
+
+178
+00:11:32,174 --> 00:11:37,257
+Robust scaling uses the median and the
+interquartile range from Unit 5, so
+
+179
+00:11:37,257 --> 00:11:39,043
+outliers barely affect it.
+
+180
+00:11:39,493 --> 00:11:43,812
+Whichever you choose, the rule never
+changes: learn the numbers from the
+
+181
+00:11:43,812 --> 00:11:46,811
+training data, then apply them to
+everything else.
+
+182
+00:11:47,961 --> 00:11:52,408
+Let's work through an example with k
+nearest neighbours, which predicts from
+
+183
+00:11:52,408 --> 00:11:54,339
+the fifteen most similar members.
+
+184
+00:11:54,789 --> 00:11:57,070
+First the raw numbers, then scaled ones.
+
+185
+00:11:58,220 --> 00:12:03,148
+We encode X and convert everything to
+floats, then find each column's minimum
+
+186
+00:12:03,148 --> 00:12:03,916
+and maximum.
+
+187
+00:12:04,366 --> 00:12:08,675
+Months runs from one to forty eight, and
+rides from zero to fifty six.
+
+188
+00:12:09,125 --> 00:12:14,117
+Complaints only reaches four, and every
+one-hot column is just zero or one.
+
+189
+00:12:14,567 --> 00:12:19,531
+So in a raw distance, months and rides
+would count up to fifty times more than
+
+190
+00:12:19,531 --> 00:12:22,204
+plan or city, just because of their units.
+
+191
+00:12:23,354 --> 00:12:26,192
+We split the encoded data exactly as
+before.
+
+192
+00:12:26,642 --> 00:12:31,079
+K neighbours classifier with fifteen
+neighbours, trained on the raw numbers.
+
+193
+00:12:31,529 --> 00:12:34,270
+Seventy one point three percent on the
+test set.
+
+194
+00:12:34,720 --> 00:12:39,438
+That beats the baseline of sixty point
+three, but it's well below the tree's
+
+195
+00:12:39,438 --> 00:12:43,659
+seventy seven. The neighbours are chosen
+mostly by months and rides.
+
+196
+00:12:44,809 --> 00:12:50,030
+Standard scaler is fitted on the training
+set only. It learns the training means and
+
+197
+00:12:50,030 --> 00:12:51,273
+standard deviations.
+
+198
+00:12:51,723 --> 00:12:56,653
+Then we transform both sets with those
+same numbers, train again, and test.
+
+199
+00:12:56,653 --> 00:13:01,451
+Seventy seven point three percent: six
+points better, from scaling alone.
+
+200
+00:13:01,901 --> 00:13:07,645
+As a check, we look at the scaled test
+set. Its means are close to zero, but not
+
+201
+00:13:07,645 --> 00:13:12,312
+exactly zero: minus zero point one and
+minus zero point zero six.
+
+202
+00:13:12,762 --> 00:13:17,787
+That's correct. The scaler never saw the
+test set, so the test set isn't perfectly
+
+203
+00:13:17,787 --> 00:13:22,936
+centred. If those means were exactly zero,
+it would be a sign that the test data had
+
+204
+00:13:22,936 --> 00:13:24,346
+leaked into the scaler.
+
+205
+00:13:25,496 --> 00:13:30,424
+Here are the two neighbours models side by
+side, with the baseline for comparison.
+
+206
+00:13:30,874 --> 00:13:33,796
+Always saying stays: sixty point three
+percent.
+
+207
+00:13:34,246 --> 00:13:39,105
+Raw features: seventy one point three.
+Scaled features: seventy seven point
+
+208
+00:13:39,105 --> 00:13:39,494
+three.
+
+209
+00:13:39,944 --> 00:13:45,030
+Same model, same data, same neighbours
+setting. The only change was putting every
+
+210
+00:13:45,030 --> 00:13:46,600
+column on the same scale.
+
+211
+00:13:47,750 --> 00:13:48,732
+Step by step.
+
+212
+00:13:49,182 --> 00:13:52,467
+The raw ranges differed by a factor of up
+to fifty six.
+
+213
+00:13:52,917 --> 00:13:57,781
+Scaling, fitted on training data only,
+raised the neighbours model from seventy
+
+214
+00:13:57,781 --> 00:14:01,045
+one point three to seventy seven point
+three percent.
+
+215
+00:14:01,495 --> 00:14:06,119
+And the slightly off-centre test means
+proved the scaler hadn't seen the test
+
+216
+00:14:06,119 --> 00:14:06,359
+set.
+
+217
+00:14:07,509 --> 00:14:10,709
+The result: six points of accuracy, just
+from scaling.
+
+218
+00:14:11,159 --> 00:14:15,899
+A tip. Always fit the scaler on the
+training data, then use it to transform
+
+219
+00:14:15,899 --> 00:14:17,922
+both the training and test data.
+
+220
+00:14:18,372 --> 00:14:23,296
+Another tip. Scale for neighbours models,
+linear models and neural networks. Tree
+
+221
+00:14:23,296 --> 00:14:24,452
+models can skip it.
+
+222
+00:14:25,602 --> 00:14:27,010
+Three mistakes to avoid.
+
+223
+00:14:27,460 --> 00:14:32,324
+First, scaling the whole dataset before
+splitting it. The test set's values then
+
+224
+00:14:32,324 --> 00:14:34,756
+shape the scaler, which is a small leak.
+
+225
+00:14:35,206 --> 00:14:40,129
+Second, scaling the target column along
+with the features, and then wondering why
+
+226
+00:14:40,129 --> 00:14:41,648
+predictions look strange.
+
+227
+00:14:42,098 --> 00:14:46,322
+Third, calling fit on the test set. Only
+ever call transform on it.
+
+228
+00:14:47,472 --> 00:14:48,262
+Your turn.
+
+229
+00:14:48,712 --> 00:14:53,567
+Heights in centimetres, from one hundred
+and fifty to two hundred, and shoe sizes,
+
+230
+00:14:53,567 --> 00:14:57,949
+from four to twelve, go into a neighbours
+model. What should you do first?
+
+231
+00:14:58,399 --> 00:14:59,338
+Pause and think.
+
+232
+00:14:59,788 --> 00:15:04,398
+Scale both features, with a standard
+scaler fitted on the training data, so
+
+233
+00:15:04,398 --> 00:15:06,550
+height doesn't drown out shoe size.
+
+234
+00:15:07,000 --> 00:15:08,728
+Same scale, fair distances.
+
+235
+00:15:09,878 --> 00:15:11,606
+Lesson 4. Data leakage.
+
+236
+00:15:12,056 --> 00:15:17,003
+Leakage is the most dangerous mistake in
+machine learning, because it makes a bad
+
+237
+00:15:17,003 --> 00:15:18,286
+model look brilliant.
+
+238
+00:15:19,436 --> 00:15:24,234
+Data leakage happens when information that
+won't be available at prediction time
+
+239
+00:15:24,234 --> 00:15:25,494
+sneaks into training.
+
+240
+00:15:25,944 --> 00:15:30,893
+Target leakage: a feature that's created
+by the answer, like the refund that only
+
+241
+00:15:30,893 --> 00:15:32,664
+happens after a member quits.
+
+242
+00:15:33,114 --> 00:15:37,899
+Test leakage: the test set influences
+training, for example by scaling or
+
+243
+00:15:37,899 --> 00:15:40,325
+filling gaps using the whole dataset.
+
+244
+00:15:40,775 --> 00:15:45,336
+And time leakage: using the future to
+predict the past, like training on next
+
+245
+00:15:45,336 --> 00:15:47,410
+month's data to predict this month.
+
+246
+00:15:48,560 --> 00:15:53,316
+The best defence is one question, asked
+about every feature: would I know this
+
+247
+00:15:53,316 --> 00:15:55,877
+value at the moment I make the prediction?
+
+248
+00:15:56,327 --> 00:16:00,958
+For a member who is still with us, we know
+their months, rides, plan, city and
+
+249
+00:16:00,958 --> 00:16:05,766
+complaints. We don't know whether they'll
+get a refund, because that only happens
+
+250
+00:16:05,766 --> 00:16:06,716
+after they quit.
+
+251
+00:16:07,166 --> 00:16:11,891
+Warning signs of leakage include an
+accuracy that seems too good, and a single
+
+252
+00:16:11,891 --> 00:16:15,102
+feature that's almost perfectly linked to
+the target.
+
+253
+00:16:15,552 --> 00:16:19,563
+When you see either one, stop and
+investigate before you celebrate.
+
+254
+00:16:20,713 --> 00:16:25,876
+Leakage isn't just a classroom problem. It
+happens in real projects all the time.
+
+255
+00:16:26,326 --> 00:16:31,296
+In one well-known kind of case, medical
+image models learned to spot the hospital
+
+256
+00:16:31,296 --> 00:16:36,267
+a scan came from, through tiny marks on
+the image, instead of the illness itself.
+
+257
+00:16:36,717 --> 00:16:41,848
+In competitions, teams have found that row
+numbers or file names carried hints about
+
+258
+00:16:41,848 --> 00:16:42,520
+the answer.
+
+259
+00:16:42,970 --> 00:16:47,987
+In every case, the model looked brilliant
+in testing, and failed when it met truly
+
+260
+00:16:47,987 --> 00:16:48,538
+new data.
+
+261
+00:16:49,688 --> 00:16:54,630
+Let's work through an example. We'll check
+how strongly each column is linked to the
+
+262
+00:16:54,630 --> 00:16:55,042
+target.
+
+263
+00:16:55,492 --> 00:16:58,266
+A leaked column usually stands out
+immediately.
+
+264
+00:16:59,416 --> 00:17:04,049
+We encode every column except quit,
+including refund, and convert them to
+
+265
+00:17:04,049 --> 00:17:04,557
+numbers.
+
+266
+00:17:05,007 --> 00:17:09,829
+corrwith gives the correlation of each
+column with quit. We take the absolute
+
+267
+00:17:09,829 --> 00:17:14,714
+value, so strong negative links count too,
+and sort from strongest to weakest.
+
+268
+00:17:15,164 --> 00:17:19,452
+Refund: zero point nine eight. Almost a
+perfect match with the target.
+
+269
+00:17:19,902 --> 00:17:25,453
+The next strongest is months, at just zero
+point three six. A real feature is rarely
+
+270
+00:17:25,453 --> 00:17:29,352
+that much stronger than all the others.
+Refund is the leak.
+
+271
+00:17:30,502 --> 00:17:32,725
+Here's what leakage did to our results.
+
+272
+00:17:33,175 --> 00:17:38,133
+With refund, the tree scored ninety nine
+percent. Without it, seventy seven point
+
+273
+00:17:38,133 --> 00:17:40,642
+three. The baseline is sixty point three.
+
+274
+00:17:41,092 --> 00:17:45,715
+The ninety nine percent model would be
+useless in practice. When you need to
+
+275
+00:17:45,715 --> 00:17:49,668
+predict, before a member quits, the refund
+column is always zero.
+
+276
+00:17:50,118 --> 00:17:55,100
+The honest model is less impressive on
+paper, but it's the only one that works on
+
+277
+00:17:55,100 --> 00:17:55,899
+real members.
+
+278
+00:17:57,049 --> 00:17:58,031
+Step by step.
+
+279
+00:17:58,481 --> 00:18:02,726
+The correlation check made refund stand
+out, at zero point nine eight.
+
+280
+00:18:03,176 --> 00:18:08,253
+Asking whether we'd know it at prediction
+time confirmed the leak: no, refunds come
+
+281
+00:18:08,253 --> 00:18:09,171
+after quitting.
+
+282
+00:18:09,621 --> 00:18:14,667
+Removing it dropped the score from ninety
+nine to seventy seven point three percent,
+
+283
+00:18:14,667 --> 00:18:17,130
+which is the score we can actually trust.
+
+284
+00:18:18,280 --> 00:18:22,632
+The result: the leaked column is gone, and
+the score we report is honest.
+
+285
+00:18:23,082 --> 00:18:27,686
+A tip. For every feature, ask whether
+you'd know it at the moment you make a
+
+286
+00:18:27,686 --> 00:18:29,503
+prediction. If not, remove it.
+
+287
+00:18:29,953 --> 00:18:34,636
+Another tip. Treat any score that seems
+too good as a bug until you've proved
+
+288
+00:18:34,636 --> 00:18:35,244
+otherwise.
+
+289
+00:18:36,394 --> 00:18:37,802
+Three mistakes to avoid.
+
+290
+00:18:38,252 --> 00:18:42,647
+First, celebrating a near-perfect score
+without asking why it's so good.
+
+291
+00:18:43,097 --> 00:18:48,138
+Second, filling gaps or scaling with the
+whole dataset before splitting. Prepare
+
+292
+00:18:48,138 --> 00:18:49,902
+using the training set only.
+
+293
+00:18:50,352 --> 00:18:55,446
+Third, splitting data that has a time
+order at random. For predictions about the
+
+294
+00:18:55,446 --> 00:18:58,565
+future, train on the past and test on
+later data.
+
+295
+00:18:59,715 --> 00:19:00,505
+Your turn.
+
+296
+00:19:00,955 --> 00:19:06,125
+A model predicting whether a patient will
+be readmitted to hospital uses the number
+
+297
+00:19:06,125 --> 00:19:08,741
+of days of follow-up care. Is that a leak?
+
+298
+00:19:09,191 --> 00:19:10,130
+Pause and think.
+
+299
+00:19:10,580 --> 00:19:15,332
+Probably. Follow-up care is decided and
+counted after discharge, so you wouldn't
+
+300
+00:19:15,332 --> 00:19:17,471
+know it at the moment of prediction.
+
+301
+00:19:17,921 --> 00:19:18,966
+Known in advance?
+
+302
+00:19:20,116 --> 00:19:22,341
+Now, let's put the whole unit together.
+
+303
+00:19:22,791 --> 00:19:27,578
+We'll build a scikit-learn pipeline that
+does every preparation step correctly,
+
+304
+00:19:27,578 --> 00:19:31,153
+every time, and use it to find members at
+risk of quitting.
+
+305
+00:19:32,303 --> 00:19:36,229
+Why a pipeline? Because doing each step by
+hand invites mistakes.
+
+306
+00:19:36,679 --> 00:19:42,083
+A pipeline joins the preparation steps and
+the model into one object. When you call
+
+307
+00:19:42,083 --> 00:19:45,404
+fit, every step learns from the training
+data only.
+
+308
+00:19:45,854 --> 00:19:51,278
+When you call predict or score, the same
+steps are applied to new data, using what
+
+309
+00:19:51,278 --> 00:19:56,371
+was learned in training. Leakage from
+scaling or encoding becomes impossible.
+
+310
+00:19:56,821 --> 00:20:01,578
+A column transformer lets different
+columns get different steps: scaling for
+
+311
+00:20:01,578 --> 00:20:04,395
+numbers, and one-hot encoding for
+categories.
+
+312
+00:20:05,545 --> 00:20:09,819
+We import the tools: the column
+transformer, the one-hot encoder, the
+
+313
+00:20:09,819 --> 00:20:13,289
+standard scaler, make_pipeline, and
+logistic regression.
+
+314
+00:20:13,739 --> 00:20:16,981
+The column transformer scales the three
+number columns.
+
+315
+00:20:17,431 --> 00:20:19,629
+And it one-hot encodes plan and city.
+
+316
+00:20:20,079 --> 00:20:25,547
+make_pipeline joins the preparation to a
+logistic regression model. The two steps
+
+317
+00:20:25,547 --> 00:20:29,935
+are listed by name: column transformer,
+then logistic regression.
+
+318
+00:20:31,085 --> 00:20:34,967
+We split off the test set, exactly as
+before, and leave it alone.
+
+319
+00:20:35,417 --> 00:20:40,587
+cross_val_score splits the training set
+into five parts. It trains on four and
+
+320
+00:20:40,587 --> 00:20:45,359
+checks on the fifth, five times, so every
+part gets a turn as the check.
+
+321
+00:20:45,809 --> 00:20:50,604
+The five scores range from seventy two
+point eight to eighty two point two
+
+322
+00:20:50,604 --> 00:20:54,491
+percent. That spread shows how much a
+single split can vary.
+
+323
+00:20:54,941 --> 00:20:59,574
+The mean is seventy eight point six
+percent. That's a more reliable estimate
+
+324
+00:20:59,574 --> 00:21:03,475
+than any one split, and we got it without
+touching the test set.
+
+325
+00:21:04,625 --> 00:21:09,165
+Now, once, we fit the pipeline on the
+whole training set, and score it on the
+
+326
+00:21:09,165 --> 00:21:10,875
+test set: eighty one percent.
+
+327
+00:21:11,325 --> 00:21:16,472
+Then we ask about two members. The first
+joined six months ago, rides six times a
+
+328
+00:21:16,472 --> 00:21:20,029
+month, is on a monthly plan, and has made
+one complaint.
+
+329
+00:21:20,479 --> 00:21:25,341
+The second has been a member for thirty
+months, rides fifteen times a month, and
+
+330
+00:21:25,341 --> 00:21:26,495
+has an annual plan.
+
+331
+00:21:26,945 --> 00:21:32,029
+The model gives the first member a ninety
+percent risk of quitting, and the second
+
+332
+00:21:32,029 --> 00:21:36,183
+just three percent. The company knows
+exactly who to contact first.
+
+333
+00:21:37,333 --> 00:21:42,114
+Once you're happy with the pipeline, you
+can save it to a file, for example with
+
+334
+00:21:42,114 --> 00:21:44,863
+the joblib library, and load it inside an
+app.
+
+335
+00:21:45,313 --> 00:21:50,212
+Because the preparation steps live inside
+the pipeline, the app can pass in raw
+
+336
+00:21:50,212 --> 00:21:54,615
+member details, with text for plan and
+city, and get back a risk score.
+
+337
+00:21:55,065 --> 00:21:59,228
+That's another big advantage over
+preparing data by hand: there's no
+
+338
+00:21:59,228 --> 00:22:04,003
+separate scaling or encoding code that
+could drift out of step with the model.
+
+339
+00:22:04,453 --> 00:22:09,553
+In real projects, you'd also keep checking
+the model's accuracy on new members every
+
+340
+00:22:09,553 --> 00:22:12,709
+month, because people's behaviour changes
+over time.
+
+341
+00:22:13,859 --> 00:22:17,614
+Here's every honest model from this unit,
+against the baseline.
+
+342
+00:22:18,064 --> 00:22:22,401
+The baseline scored sixty point three
+percent. The tree and the scaled
+
+343
+00:22:22,401 --> 00:22:25,808
+neighbours model each scored seventy seven
+point three.
+
+344
+00:22:26,258 --> 00:22:30,767
+The complete pipeline with logistic
+regression scored eighty one percent on
+
+345
+00:22:30,767 --> 00:22:31,549
+the test set.
+
+346
+00:22:31,999 --> 00:22:37,021
+And every one of these scores is honest:
+no refund, no scaling leaks, and a test
+
+347
+00:22:37,021 --> 00:22:38,591
+set used only at the end.
+
+348
+00:22:39,741 --> 00:22:43,175
+Notice what the final model is good for,
+and what it isn't.
+
+349
+00:22:43,625 --> 00:22:48,476
+It predicts who is likely to quit, so the
+company can contact those members first,
+
+350
+00:22:48,476 --> 00:22:51,433
+with an offer or a question about their
+complaint.
+
+351
+00:22:51,883 --> 00:22:56,413
+It doesn't tell us why they quit. From
+Unit 6, you know that a link between
+
+352
+00:22:56,413 --> 00:23:00,822
+monthly plans and quitting isn't proof
+that monthly plans cause quitting.
+
+353
+00:23:01,272 --> 00:23:05,948
+To learn what actually keeps members, the
+company would test its offers with a
+
+354
+00:23:05,948 --> 00:23:07,267
+randomised experiment.
+
+355
+00:23:08,417 --> 00:23:10,233
+How could you take this further?
+
+356
+00:23:10,683 --> 00:23:15,527
+Try other models in the same pipeline,
+like a random forest, and compare them
+
+357
+00:23:15,527 --> 00:23:18,043
+with cross-validation, not the test set.
+
+358
+00:23:18,493 --> 00:23:23,263
+Add new features that would be known in
+advance, like the number of rides in the
+
+359
+00:23:23,263 --> 00:23:25,767
+last month compared with the month before.
+
+360
+00:23:26,217 --> 00:23:31,011
+And look at the mistakes: which members
+did the model miss? In Unit 8, you'll put
+
+361
+00:23:31,011 --> 00:23:35,391
+everything from this course together in
+one complete data science project.
+
+362
+00:23:36,541 --> 00:23:39,079
+Let's collect the whole unit in five
+lines.
+
+363
+00:23:39,529 --> 00:23:44,253
+Separate the target from the features,
+split off a test set, and always compute a
+
+364
+00:23:44,253 --> 00:23:44,777
+baseline.
+
+365
+00:23:45,227 --> 00:23:47,958
+One-hot encode categories that have no
+order.
+
+366
+00:23:48,408 --> 00:23:53,384
+Scale numeric features for distance and
+linear models, fitting on training data
+
+367
+00:23:53,384 --> 00:23:53,699
+only.
+
+368
+00:23:54,149 --> 00:23:58,906
+Ask whether each feature is known at
+prediction time, and distrust scores that
+
+369
+00:23:58,906 --> 00:23:59,759
+look too good.
+
+370
+00:24:00,209 --> 00:24:04,924
+And put it all in a pipeline, checked with
+cross-validation and one final test.
+
+371
+00:24:06,074 --> 00:24:07,226
+One last question.
+
+372
+00:24:07,676 --> 00:24:12,442
+A colleague scaled all the data, then
+split it into training and test sets, and
+
+373
+00:24:12,442 --> 00:24:15,399
+got eighty four percent. What should they
+change?
+
+374
+00:24:15,849 --> 00:24:16,787
+Pause and think.
+
+375
+00:24:17,237 --> 00:24:22,285
+Split first, then fit the scaler on the
+training data only. A pipeline does that
+
+376
+00:24:22,285 --> 00:24:23,168
+automatically.
+
+377
+00:24:23,618 --> 00:24:25,154
+Split before you prepare.
+
+378
+00:24:26,304 --> 00:24:31,365
+That's Unit 7. You can now split data
+fairly, set a baseline, encode categories,
+
+379
+00:24:31,365 --> 00:24:35,413
+scale features, hunt for leakage, and
+build a complete pipeline.
+
+380
+00:24:35,863 --> 00:24:40,328
+Try it yourself: add a random forest to
+the pipeline, and compare it with
+
+381
+00:24:40,328 --> 00:24:41,367
+cross-validation.
+
+382
+00:24:41,817 --> 00:24:45,508
+If this video helped you, subscribe to
+Sigma AI Academy.
+
+383
+00:24:45,958 --> 00:24:50,682
+In Unit 8, a complete data science
+project, from a raw file to a final
+
+384
+00:24:50,682 --> 00:24:52,166
+report. See you there.
+

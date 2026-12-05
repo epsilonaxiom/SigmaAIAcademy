@@ -1,0 +1,4 @@
+Title: A Cafe Threw Away 4,900 Croissants. Data Fixed It #shorts
+Related video: (add after the Unit 8 lesson is uploaded)
+Description: Baking 60 a day wasted 4,900 croissants in a year. A simple model cuts that by nearly 2,000 and sells out less often. Watch the full lesson, with real code and real output: A Complete Data Science Project in Python, Start to Finish | Data Science for AI Unit 8
+#shorts #datascience #machinelearning #python #sigmaaiacademy
