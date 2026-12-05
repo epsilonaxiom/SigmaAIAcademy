@@ -1,0 +1,70 @@
+What does it actually mean for an AI model to be fair? In this unit you test a loan model that passes the simple four-fifths check but wrongly refuses good payers from one group three times as often. You learn the main fairness measures, selection rate, true positive rate, false positive rate and precision, and compute each of them in Python with pandas. You change the decision threshold and see what it fixes and what it can't, learn why some fairness goals can't all be met at once, and run a real name-swap test on Claude, giving the same CV four different names. Every lesson is followed by a step-by-step worked example with a results table, tips and a practice question, and the video ends with a fairness report that compares a same-cut model, a lower-cut model and a model with better data. Every program shown was run, and the output on screen is real.
+
+Course: AI Ethics and Safety in Practice · Unit 3: Fairness: Testing a Model on Different Groups
+Previous: AI Ethics and Safety in Practice, Unit 2: Bias in Data and Models
+Next: AI Ethics and Safety in Practice, Unit 4: Privacy: Personal Data and Anonymising
+
+0:00 Passes the check, still unfair
+0:44 Introduction
+1:24 Lesson 1: Fairness measures
+2:03 Base rates
+2:33 Four boxes
+3:00 Four measures
+3:38 Which measure?
+4:12 Worked example: four measures
+4:24 Four measures
+5:12 Step by step
+5:47 Result and tips
+6:07 Common mistakes
+6:32 Your turn
+6:50 Lesson 2: Who is wrongly refused?
+7:31 Why B?
+8:02 Wrong no, wrong yes
+8:40 Worked example: the miss rate
+8:51 Good payers refused
+9:21 Step by step
+9:44 Result and tips
+10:05 Common mistakes
+10:25 Your turn
+10:48 Lesson 3: Thresholds and trade-offs
+11:23 Picture it
+11:56 Worked example: a lower cut for B
+12:10 Moving the cut
+12:57 Step by step
+13:26 You can't have it all
+14:01 Result and tips
+14:21 Common mistakes
+14:39 Your turn
+15:04 Lesson 4: Testing chat tools
+15:44 The swap test
+16:18 Worked example: the same CV, four names
+16:34 Four names
+17:21 Step by step
+17:41 If it fails
+18:12 Result and tips
+18:39 Common mistakes
+19:03 Your turn
+19:28 The whole unit: a fairness report
+20:10 The report: the code
+20:29 The report: two cuts
+21:01 The report: better data
+21:50 Reading the results
+22:13 Beyond code
+22:43 Going further
+23:08 A checklist
+23:36 The unit in five lines
+24:10 Your turn
+
+AI Ethics and Safety in Practice, the complete course (8 units):
+• Unit 1: Why AI Ethics Matters: Real Cases
+• Unit 2: Bias in Data and Models
+▶ Unit 3: Fairness: Testing a Model on Different Groups  (you are here)
+• Unit 4: Privacy: Personal Data and Anonymising
+• Unit 5: Explainability: Why Did the Model Decide That?
+• Unit 6: AI Mistakes, Hallucinations and Misinformation
+• Unit 7: Safe AI Tools: Guardrails, Testing and Human Review
+• Unit 8: A Complete Project: Auditing an AI System
+Follow the whole course in order in the "AI Ethics and Safety in Practice (Full Course)" playlist.
+
+Sigma AI Academy teaches artificial intelligence from the ground up: what AI is, how machine learning and neural networks work, large language models, and how to build with AI.
+#AI #AIFairness #AIEthics

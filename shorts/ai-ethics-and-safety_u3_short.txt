@@ -1,0 +1,4 @@
+Title: The AI Passed One Fairness Test and Failed Another #shorts
+Related video: (add after the Unit 3 lesson is uploaded)
+Description: Good payers in one group were refused three times as often, yet the model passed the usual fairness check. Watch the full lesson, with real code and real output: Is Your AI Fair? Test It Group by Group (TPR, FPR, Precision) | AI Ethics and Safety Unit 3
+#shorts #ai #aiethics #aifairness #sigmaaiacademy
