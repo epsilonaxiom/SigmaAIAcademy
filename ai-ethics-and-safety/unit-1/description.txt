@@ -1,0 +1,73 @@
+Why does AI ethics matter? In this first unit you watch a small hiring model learn an unfair rule from past decisions, and see how the same thing happened in real systems: a recruiting tool that marked down CVs, face analysis that failed far more often for darker-skinned women, a health algorithm that used cost as a stand-in for need, and an exam-grading formula that was withdrawn. You learn the main kinds of harm, see in Python how bias gets in through history, proxies and labels, and why deleting a column doesn't fix it, and you learn the questions to ask about any AI system. Every lesson is followed by a step-by-step worked example with a results table, tips and a practice question, and the video ends with a short bias check that flags the unfair model and passes a fair one. Every program shown was run, and the output on screen is real.
+
+Course: AI Ethics and Safety in Practice · Unit 1: Why AI Ethics Matters: Real Cases
+Previous: Prompt Engineering and Using AI Tools, Unit 8: A Complete Prompt Engineering Project
+Next: AI Ethics and Safety in Practice, Unit 2: Bias in Data and Models
+
+0:00 Same skill, different answer
+0:55 Introduction
+1:38 Lesson 1: Kinds of harm
+1:49 Why it matters
+2:20 Five kinds of harm
+2:54 Not bad intentions
+3:24 Benefits and risks
+4:02 Who is affected
+4:32 Worked example: naming the harm
+4:48 Step by step
+5:18 Result and tips
+5:38 Common mistakes
+6:02 Your turn
+6:24 Lesson 2: Real cases
+7:46 What happened next
+8:24 What they share
+8:53 Proxies
+9:23 Worked example: a cost proxy
+9:37 Patients and costs
+10:29 Step by step
+10:59 Result and tips
+11:19 Common mistakes
+11:39 Your turn
+11:59 Lesson 3: How bias gets in
+12:39 Delete the column?
+13:13 Biased labels
+13:50 Worked example: removing the group
+14:07 No group column
+14:42 Step by step
+15:02 Result and tips
+15:27 Common mistakes
+15:46 Your turn
+16:07 Lesson 4: Questions to ask
+16:17 Six questions
+16:49 Responsibility
+17:23 Your rights
+17:51 Selection rates
+18:21 Model cards
+18:56 Worked example: selection rates
+19:08 Rates by group
+19:42 Step by step
+19:57 Result and tips
+20:18 Common mistakes
+20:38 Your turn
+21:03 The whole unit: a bias check
+21:14 The plan
+21:41 The check: the code
+22:02 The check: the results
+22:42 Reading the results
+23:05 Limits of the check
+23:35 Going further
+23:58 The unit in five lines
+24:30 Your turn
+
+AI Ethics and Safety in Practice, the complete course (8 units):
+▶ Unit 1: Why AI Ethics Matters: Real Cases  (you are here)
+• Unit 2: Bias in Data and Models
+• Unit 3: Fairness: Testing a Model on Different Groups
+• Unit 4: Privacy: Personal Data and Anonymising
+• Unit 5: Explainability: Why Did the Model Decide That?
+• Unit 6: AI Mistakes, Hallucinations and Misinformation
+• Unit 7: Safe AI Tools: Guardrails, Testing and Human Review
+• Unit 8: A Complete Project: Auditing an AI System
+Follow the whole course in order in the "AI Ethics and Safety in Practice (Full Course)" playlist.
+
+Sigma AI Academy teaches artificial intelligence from the ground up: what AI is, how machine learning and neural networks work, large language models, and how to build with AI.
+#AI #AIEthics #ResponsibleAI
