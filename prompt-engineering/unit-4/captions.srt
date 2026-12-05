@@ -1,0 +1,1801 @@
+1
+00:00:00,000 --> 00:00:05,183
+Here's a request that goes straight into a
+program. List four planets with their
+
+2
+00:00:05,183 --> 00:00:10,496
+number of moons, as CSV, with the header
+planet comma moons, and only the CSV.
+
+3
+00:00:10,946 --> 00:00:17,525
+Then Python's csv module reads the reply,
+row by row. Mercury, zero moons. Venus,
+
+4
+00:00:17,525 --> 00:00:19,799
+zero. Earth, one. Mars, two.
+
+5
+00:00:20,249 --> 00:00:25,654
+Four rows read, with no copying, no
+cleaning, and no fixing by hand. The reply
+
+6
+00:00:25,654 --> 00:00:28,911
+was data, in exactly the shape our code
+needed.
+
+7
+00:00:29,361 --> 00:00:34,087
+In this video, you'll learn to ask for
+exactly the shape you need: the length,
+
+8
+00:00:34,087 --> 00:00:38,086
+the layout, the level, the tone, and data
+that a program can read.
+
+9
+00:00:39,236 --> 00:00:41,284
+Welcome to Sigma AI Academy.
+
+10
+00:00:41,734 --> 00:00:46,747
+This is Prompt Engineering and Using AI
+Tools, Unit 4: shaping the output.
+
+11
+00:00:47,197 --> 00:00:50,157
+First, you'll ask for an exact length, and
+check it.
+
+12
+00:00:50,607 --> 00:00:54,486
+Then you'll get lists and tables that
+paste cleanly into your notes.
+
+13
+00:00:54,936 --> 00:00:58,305
+Next, you'll set the reading level and the
+tone of a reply.
+
+14
+00:00:58,755 --> 00:01:03,299
+Then you'll ask for data, as CSV and JSON,
+that a program can read.
+
+15
+00:01:03,749 --> 00:01:08,229
+And finally, you'll remove the extra
+chatter that often surrounds an answer.
+
+16
+00:01:08,679 --> 00:01:13,561
+After each lesson, we work through an
+example together, step by step, with real
+
+17
+00:01:13,561 --> 00:01:14,055
+replies.
+
+18
+00:01:15,205 --> 00:01:19,814
+Before we start, here's the big idea of
+this unit: the right shape depends on
+
+19
+00:01:19,814 --> 00:01:21,371
+where the answer is going.
+
+20
+00:01:21,821 --> 00:01:25,725
+Into your notes? Short bullet points, or
+question and answer pairs.
+
+21
+00:01:26,175 --> 00:01:29,823
+Onto a slide? A title of a few words, and
+three short points.
+
+22
+00:01:30,273 --> 00:01:32,939
+Into a spreadsheet? CSV, with a header
+row.
+
+23
+00:01:33,389 --> 00:01:38,836
+And into a program? JSON, with exact keys.
+Ask yourself where it's going, before you
+
+24
+00:01:38,836 --> 00:01:39,939
+ask for anything.
+
+25
+00:01:41,089 --> 00:01:42,710
+Lesson 1. Exact length.
+
+26
+00:01:43,160 --> 00:01:46,872
+Short means different things to different
+people. Numbers don't.
+
+27
+00:01:48,022 --> 00:01:53,123
+To control length, give a number and a
+unit: three sentences, fifty words, five
+
+28
+00:01:53,123 --> 00:01:55,190
+bullet points, or one paragraph.
+
+29
+00:01:55,640 --> 00:02:00,552
+Sentences and bullet points are the
+easiest units for a model to hit exactly.
+
+30
+00:02:00,552 --> 00:02:05,784
+Exact word counts are harder, because the
+model sees tokens, not words. Ask for at
+
+31
+00:02:05,784 --> 00:02:09,101
+most a number of words, and expect it to
+land close.
+
+32
+00:02:09,551 --> 00:02:13,766
+When length really matters, like a
+character limit for a post, check it
+
+33
+00:02:13,766 --> 00:02:15,013
+yourself, or in code.
+
+34
+00:02:15,463 --> 00:02:20,449
+And if a reply is too long, the fix is
+simple: ask it to shorten the reply to a
+
+35
+00:02:20,449 --> 00:02:23,100
+number, and keep the most important point.
+
+36
+00:02:24,250 --> 00:02:27,706
+Which units of length can you rely on?
+Here's a rough guide.
+
+37
+00:02:28,156 --> 00:02:33,177
+Sentences and bullet points are very
+reliable. Ask for three, and you'll almost
+
+38
+00:02:33,177 --> 00:02:34,257
+always get three.
+
+39
+00:02:34,707 --> 00:02:38,419
+Paragraphs are reliable too, though their
+size can vary a lot.
+
+40
+00:02:38,869 --> 00:02:43,328
+Words are approximate: ask for at most
+fifty, and expect somewhere near it.
+
+41
+00:02:43,778 --> 00:02:48,744
+And characters are the hardest, because
+the model sees tokens, not letters. For a
+
+42
+00:02:48,744 --> 00:02:50,583
+character limit, always count.
+
+43
+00:02:51,733 --> 00:02:56,588
+Let's work through an example. We'll ask
+for a short bio of the scientist Marie
+
+44
+00:02:56,588 --> 00:02:58,432
+Curie, in at most forty words.
+
+45
+00:02:58,882 --> 00:03:04,099
+Then we'll count the words in code. And
+we'll try three times, because, as we saw
+
+46
+00:03:04,099 --> 00:03:05,645
+in Unit 1, replies vary.
+
+47
+00:03:06,795 --> 00:03:11,509
+The prompt: write a bio of Marie Curie in
+at most forty words, in plain text.
+
+48
+00:03:11,959 --> 00:03:17,109
+We run it three times, and print the word
+count and the start of each reply. Thirty
+
+49
+00:03:17,109 --> 00:03:20,770
+four words. Thirty nine words. And thirty
+nine words again.
+
+50
+00:03:21,220 --> 00:03:26,162
+All three are under forty. Notice that two
+of them landed just under the limit. A
+
+51
+00:03:26,162 --> 00:03:31,225
+model aims close to the number you give,
+so leave some room if the limit is strict.
+
+52
+00:03:32,375 --> 00:03:33,357
+Step by step.
+
+53
+00:03:33,807 --> 00:03:36,217
+Try one: thirty four words, under forty.
+
+54
+00:03:36,667 --> 00:03:38,971
+Try two: thirty nine words, just under.
+
+55
+00:03:39,421 --> 00:03:44,326
+Try three: thirty nine words again. Three
+out of three stayed under the limit, and
+
+56
+00:03:44,326 --> 00:03:46,120
+we know it because we counted.
+
+57
+00:03:47,270 --> 00:03:50,683
+What if a reply is too long? Here's how to
+shorten it well.
+
+58
+00:03:51,133 --> 00:03:55,123
+Give a new number: cut this to twenty
+words. Don't just say shorter.
+
+59
+00:03:55,573 --> 00:03:59,007
+Say what must stay: keep the dates and the
+main discovery.
+
+60
+00:03:59,457 --> 00:04:04,228
+And say what can go: drop the background
+and the adjectives. With a number, the
+
+61
+00:04:04,228 --> 00:04:08,877
+must keep list and the can drop list, the
+model rewrites the reply instead of
+
+62
+00:04:08,877 --> 00:04:10,145
+chopping off the end.
+
+63
+00:04:11,295 --> 00:04:15,862
+The result: with a clear number, the
+length was steady, and close to the limit,
+
+64
+00:04:15,862 --> 00:04:17,077
+three times in a row.
+
+65
+00:04:17,527 --> 00:04:22,775
+A tip. When you can, ask for sentences or
+bullet points instead of an exact number
+
+66
+00:04:22,775 --> 00:04:23,351
+of words.
+
+67
+00:04:23,801 --> 00:04:28,620
+Another tip. For a hard limit, like a two
+hundred character post, always check the
+
+68
+00:04:28,620 --> 00:04:29,561
+length yourself.
+
+69
+00:04:30,711 --> 00:04:32,119
+Three mistakes to avoid.
+
+70
+00:04:32,569 --> 00:04:35,918
+First, words like short, brief, or a bit,
+with no number.
+
+71
+00:04:36,368 --> 00:04:39,589
+Second, trusting an exact word count
+without checking.
+
+72
+00:04:40,039 --> 00:04:44,881
+Third, cutting a long reply by hand. Ask
+the model to shorten it to a number,
+
+73
+00:04:44,881 --> 00:04:48,402
+keeping the main point: it rewrites
+instead of chopping.
+
+74
+00:04:49,552 --> 00:04:50,341
+Your turn.
+
+75
+00:04:50,791 --> 00:04:55,391
+You need a caption under one hundred
+characters. How do you ask, and how do you
+
+76
+00:04:55,391 --> 00:04:55,741
+check?
+
+77
+00:04:56,191 --> 00:04:57,129
+Pause and think.
+
+78
+00:04:57,579 --> 00:05:02,557
+Ask for one sentence of at most one
+hundred characters. Then check it, in code
+
+79
+00:05:02,557 --> 00:05:04,982
+with len, or with a character counter.
+
+80
+00:05:05,432 --> 00:05:06,819
+Ask clearly, then check.
+
+81
+00:05:07,969 --> 00:05:09,739
+Lesson 2. Lists and tables.
+
+82
+00:05:10,189 --> 00:05:13,155
+The right layout can make a reply twice as
+useful.
+
+83
+00:05:14,305 --> 00:05:18,890
+Use a numbered list for steps in order,
+and a bullet list for items in no
+
+84
+00:05:18,890 --> 00:05:19,958
+particular order.
+
+85
+00:05:20,408 --> 00:05:24,958
+Use a table when you compare several
+things on the same points. Name the
+
+86
+00:05:24,958 --> 00:05:28,813
+columns yourself, so you get exactly the
+comparison you need.
+
+87
+00:05:29,263 --> 00:05:34,825
+Most chat tools show tables nicely. If you
+paste into a plain text place, ask for a
+
+88
+00:05:34,825 --> 00:05:40,186
+simple layout that still lines up, or for
+CSV, which we'll see in lesson four.
+
+89
+00:05:40,636 --> 00:05:45,395
+And say how many: five steps, four rows,
+three columns. That keeps the answer
+
+90
+00:05:45,395 --> 00:05:46,631
+complete, and short.
+
+91
+00:05:47,781 --> 00:05:50,874
+Numbered list or bullet points? It depends
+on order.
+
+92
+00:05:51,324 --> 00:05:55,906
+Use a numbered list when the order
+matters: steps in a recipe, instructions
+
+93
+00:05:55,906 --> 00:05:58,044
+for a game, or a plan for the week.
+
+94
+00:05:58,494 --> 00:06:03,714
+Use bullet points when it doesn't: ideas
+for a project, items to pack, or reasons
+
+95
+00:06:03,714 --> 00:06:04,681
+for a decision.
+
+96
+00:06:05,131 --> 00:06:09,995
+And if you want the most important item
+first, say so: in order of importance.
+
+97
+00:06:11,145 --> 00:06:15,903
+Let's work through an example. A student
+compares three ways to get to school:
+
+98
+00:06:15,903 --> 00:06:17,673
+walking, the bus, and a bike.
+
+99
+00:06:18,123 --> 00:06:22,598
+We'll ask for a table, and choose the
+columns ourselves: time, cost, and
+
+100
+00:06:22,598 --> 00:06:23,157
+exercise.
+
+101
+00:06:24,307 --> 00:06:29,834
+The prompt: compare walking, the bus and a
+bike for a three kilometre trip to school.
+
+102
+00:06:29,834 --> 00:06:35,165
+Make a plain text table with the columns:
+way, time, cost, and exercise. Use short
+
+103
+00:06:35,165 --> 00:06:36,595
+cells. Only the table.
+
+104
+00:06:37,045 --> 00:06:41,886
+Here's the table. Walking takes thirty
+five to forty minutes, it's free, and it's
+
+105
+00:06:41,886 --> 00:06:46,548
+moderate exercise. The bus takes fifteen
+to twenty five minutes, costs a daily
+
+106
+00:06:46,548 --> 00:06:51,449
+fare, and gives little exercise. The bike
+takes ten to fifteen minutes, with a low
+
+107
+00:06:51,449 --> 00:06:53,301
+upkeep cost, and good exercise.
+
+108
+00:06:53,751 --> 00:06:58,448
+But look at the first and last lines:
+three backticks. That's a code fence. We
+
+109
+00:06:58,448 --> 00:07:03,084
+said, only the table, but the model
+wrapped it in a fence to keep the columns
+
+110
+00:07:03,084 --> 00:07:08,081
+lined up. In a chat tool that looks fine.
+Pasted elsewhere, you'd delete two lines,
+
+111
+00:07:08,081 --> 00:07:09,346
+or ask for no fences.
+
+112
+00:07:10,496 --> 00:07:11,477
+Step by step.
+
+113
+00:07:11,927 --> 00:07:14,509
+Our four columns: yes, exactly as named.
+
+114
+00:07:14,959 --> 00:07:17,561
+Three rows, one for each way to school:
+yes.
+
+115
+00:07:18,011 --> 00:07:23,309
+Only the table: almost. It came inside a
+code fence. That's a good reminder to say,
+
+116
+00:07:23,309 --> 00:07:26,182
+no code fences, when you'll paste the
+result.
+
+117
+00:07:27,332 --> 00:07:30,123
+What about tables in places that don't
+show them?
+
+118
+00:07:30,573 --> 00:07:35,968
+In a chat tool, a table looks neat. In a
+plain text message or an email, the lines
+
+119
+00:07:35,968 --> 00:07:37,613
+and bars can get jumbled.
+
+120
+00:07:38,063 --> 00:07:43,155
+For those places, ask for a simple list
+per item instead: Walk: thirty five to
+
+121
+00:07:43,155 --> 00:07:45,701
+forty minutes, free, moderate exercise.
+
+122
+00:07:46,151 --> 00:07:51,836
+And for a spreadsheet, ask for CSV. It's
+the most reliable table format of all, as
+
+123
+00:07:51,836 --> 00:07:53,596
+you'll see in lesson four.
+
+124
+00:07:54,746 --> 00:07:59,077
+The result: exactly the comparison we
+wanted, in the columns we chose.
+
+125
+00:07:59,527 --> 00:08:04,452
+A tip. Name the columns, and say which
+rows, so nothing is missing and nothing is
+
+126
+00:08:04,452 --> 00:08:04,817
+extra.
+
+127
+00:08:05,267 --> 00:08:10,643
+Another tip. Ask for short cells. Long
+sentences inside a table are hard to read.
+
+128
+00:08:11,793 --> 00:08:13,201
+Three mistakes to avoid.
+
+129
+00:08:13,651 --> 00:08:18,154
+First, letting the model choose the
+columns, and getting points you don't care
+
+130
+00:08:18,154 --> 00:08:18,501
+about.
+
+131
+00:08:18,951 --> 00:08:22,983
+Second, asking for a table when there is
+only one thing to describe.
+
+132
+00:08:23,433 --> 00:08:26,078
+Third, long paragraphs inside table cells.
+
+133
+00:08:27,228 --> 00:08:28,017
+Your turn.
+
+134
+00:08:28,467 --> 00:08:33,414
+Which layout fits? How to bake bread. And
+three phones compared on price, battery,
+
+135
+00:08:33,414 --> 00:08:34,078
+and camera.
+
+136
+00:08:34,528 --> 00:08:35,467
+Pause and think.
+
+137
+00:08:35,917 --> 00:08:40,880
+Baking bread is a numbered list, because
+the steps have an order. The phones are a
+
+138
+00:08:40,880 --> 00:08:44,087
+table, with price, battery and camera as
+the columns.
+
+139
+00:08:44,537 --> 00:08:47,225
+Order means a list. Comparison means a
+table.
+
+140
+00:08:48,375 --> 00:08:50,146
+Lesson 3. Level and tone.
+
+141
+00:08:50,596 --> 00:08:54,799
+The same facts can sound like a textbook,
+a friend, or a news report.
+
+142
+00:08:55,949 --> 00:09:01,489
+The reading level sets how hard the words
+and sentences are. Name an age or a school
+
+143
+00:09:01,489 --> 00:09:06,039
+year: for an eight year old, or, for a
+first year university student.
+
+144
+00:09:06,489 --> 00:09:11,437
+The tone sets how it sounds: friendly,
+formal, encouraging, funny, neutral or
+
+145
+00:09:11,437 --> 00:09:11,951
+serious.
+
+146
+00:09:12,401 --> 00:09:17,393
+Tone matters most when the text goes to
+someone else: an email to a teacher, a
+
+147
+00:09:17,393 --> 00:09:20,209
+message to a team, or a note to a
+neighbour.
+
+148
+00:09:20,659 --> 00:09:26,148
+If you have a sample of the tone you want,
+show it. As we saw in Unit 3, one example
+
+149
+00:09:26,148 --> 00:09:28,957
+can carry a tone better than any
+adjective.
+
+150
+00:09:30,107 --> 00:09:32,904
+Here's a guide to reading levels you can
+ask for.
+
+151
+00:09:33,354 --> 00:09:38,525
+For an eight year old: short sentences,
+everyday words, and one picture to explain
+
+152
+00:09:38,525 --> 00:09:39,092
+the idea.
+
+153
+00:09:39,542 --> 00:09:44,108
+For a twelve year old: clear sentences, a
+few new words, each one explained.
+
+154
+00:09:44,558 --> 00:09:48,611
+For a sixteen year old: the proper terms,
+with reasons and evidence.
+
+155
+00:09:49,061 --> 00:09:53,613
+And for an expert: technical words, no
+basics, and straight to the details.
+
+156
+00:09:53,613 --> 00:09:56,890
+Naming the reader gets you all of this in
+a few words.
+
+157
+00:09:58,040 --> 00:10:02,696
+Let's work through an example. One plain
+fact: the football match is cancelled
+
+158
+00:10:02,696 --> 00:10:03,651
+because of rain.
+
+159
+00:10:04,101 --> 00:10:08,828
+We'll rewrite it three times: for a
+friend, as a formal email line, and for a
+
+160
+00:10:08,828 --> 00:10:09,626
+six year old.
+
+161
+00:10:10,776 --> 00:10:15,453
+The fact: the football match is cancelled
+because of rain. We loop over three
+
+162
+00:10:15,453 --> 00:10:15,939
+readers.
+
+163
+00:10:16,389 --> 00:10:21,371
+For a text to a friend: hey, the football
+match got rained off, so it's cancelled!
+
+164
+00:10:21,371 --> 00:10:22,768
+With an umbrella emoji.
+
+165
+00:10:23,218 --> 00:10:28,167
+For a formal email to parents: please be
+advised that today's football match has
+
+166
+00:10:28,167 --> 00:10:30,642
+been cancelled due to inclement weather.
+
+167
+00:10:31,092 --> 00:10:35,937
+And for a six year old: it's raining too
+much, so we can't play football today.
+
+168
+00:10:35,937 --> 00:10:39,433
+Short, simple words, and no mention of
+inclement weather.
+
+169
+00:10:40,583 --> 00:10:41,564
+Step by step.
+
+170
+00:10:42,014 --> 00:10:46,836
+For a friend: casual words like rained
+off, an exclamation mark, and an emoji.
+
+171
+00:10:47,286 --> 00:10:51,702
+For parents: formal phrases, like please
+be advised, and inclement weather.
+
+172
+00:10:52,152 --> 00:10:57,127
+For a six year old: the simplest words,
+and the reason in plain language. Same
+
+173
+00:10:57,127 --> 00:10:58,338
+fact, three voices.
+
+174
+00:10:59,488 --> 00:11:01,994
+When the tone really matters, show a
+sample.
+
+175
+00:11:02,444 --> 00:11:07,244
+Paste a message you wrote that sounds
+exactly right, and say: write in the same
+
+176
+00:11:07,244 --> 00:11:08,460
+tone as this sample.
+
+177
+00:11:08,910 --> 00:11:13,479
+The model picks up the length of your
+sentences, your favourite words, your
+
+178
+00:11:13,479 --> 00:11:15,672
+punctuation, and how formal you are.
+
+179
+00:11:16,122 --> 00:11:21,258
+This is the same trick as the examples in
+Unit 3. A sample carries a tone better
+
+180
+00:11:21,258 --> 00:11:23,056
+than any list of adjectives.
+
+181
+00:11:24,206 --> 00:11:28,548
+The result: naming the reader changed the
+words, the length, and even the
+
+182
+00:11:28,548 --> 00:11:29,262
+punctuation.
+
+183
+00:11:29,712 --> 00:11:34,746
+A tip. Name the reader, not just the tone.
+For my teacher, works better than, polite.
+
+184
+00:11:35,196 --> 00:11:38,388
+Another tip. Show a sample when the tone
+really matters.
+
+185
+00:11:39,538 --> 00:11:40,946
+Three mistakes to avoid.
+
+186
+00:11:41,396 --> 00:11:45,364
+First, asking it to sound better, with no
+idea of better for whom.
+
+187
+00:11:45,814 --> 00:11:50,038
+Second, the wrong voice for the reader,
+like a formal letter to a friend.
+
+188
+00:11:50,488 --> 00:11:55,187
+Third, losing facts while changing the
+tone. Check that the date, the time and
+
+189
+00:11:55,187 --> 00:11:56,995
+the place are all still there.
+
+190
+00:11:58,145 --> 00:11:58,934
+Your turn.
+
+191
+00:11:59,384 --> 00:12:04,244
+You want to tell your teacher: homework is
+late because I was ill. What should your
+
+192
+00:12:04,244 --> 00:12:04,888
+prompt say?
+
+193
+00:12:05,338 --> 00:12:06,277
+Pause and think.
+
+194
+00:12:06,727 --> 00:12:11,475
+For example: rewrite this as a short,
+polite email to my teacher. Keep the
+
+195
+00:12:11,475 --> 00:12:14,812
+facts, apologise once, and say when I'll
+hand it in.
+
+196
+00:12:15,262 --> 00:12:18,447
+The reader, the tone, the length, and the
+facts to keep.
+
+197
+00:12:19,597 --> 00:12:22,371
+Lesson 4. Data: CSV and JSON.
+
+198
+00:12:22,821 --> 00:12:26,981
+Sometimes the reader isn't a person. It's
+a spreadsheet, or a program.
+
+199
+00:12:28,131 --> 00:12:33,483
+CSV means comma separated values: one
+row per line, with commas between the
+
+200
+00:12:33,483 --> 00:12:36,195
+columns. Every spreadsheet can open it.
+
+201
+00:12:36,645 --> 00:12:42,178
+JSON is a text format for data with names
+and values, like a Python dictionary.
+
+202
+00:12:42,178 --> 00:12:44,069
+Programs use it everywhere.
+
+203
+00:12:44,519 --> 00:12:49,637
+To get clean data, give the exact header
+or the exact keys, say, only the data,
+
+204
+00:12:49,637 --> 00:12:53,329
+with no other text, and show one example
+row if it helps.
+
+205
+00:12:53,779 --> 00:12:59,289
+Then read it with a real parser, like
+Python's csv or json modules. If the parse
+
+206
+00:12:59,289 --> 00:13:03,422
+fails, you know at once, instead of
+finding a problem later.
+
+207
+00:13:04,572 --> 00:13:06,569
+Here is how a prompt asks for each.
+
+208
+00:13:07,019 --> 00:13:12,694
+For CSV, give the header line, like name
+comma age, and say, only the CSV.
+
+209
+00:13:13,144 --> 00:13:18,157
+For JSON, give the keys and their types,
+like name as text, and age as a number.
+
+210
+00:13:18,607 --> 00:13:23,660
+Some A P Is can even guarantee the shape,
+with structured outputs. For chat tools
+
+211
+00:13:23,660 --> 00:13:27,652
+and simple scripts, a clear prompt and a
+parser check work well.
+
+212
+00:13:28,802 --> 00:13:33,410
+What happens when the data doesn't parse?
+Don't fix it by hand. Fix the cause.
+
+213
+00:13:33,860 --> 00:13:39,163
+Look at the raw reply. The usual causes
+are a friendly sentence before the data,
+
+214
+00:13:39,163 --> 00:13:42,543
+code fences around it, or a missing comma
+or quote.
+
+215
+00:13:42,993 --> 00:13:48,752
+Then tighten the prompt: only the JSON, no
+code fences, and show one example object
+
+216
+00:13:48,752 --> 00:13:50,140
+with the exact keys.
+
+217
+00:13:50,590 --> 00:13:55,793
+And in a program, catch the error, and ask
+again. A second try often works, and you
+
+218
+00:13:55,793 --> 00:13:57,736
+can give up after two or three.
+
+219
+00:13:58,886 --> 00:14:03,814
+Let's work through an example. We'll ask
+for three classic children's books, as a
+
+220
+00:14:03,814 --> 00:14:06,673
+JSON list, with a title, an author, and a
+year.
+
+221
+00:14:07,123 --> 00:14:11,198
+Then we'll parse it with Python's json
+module, and print each book.
+
+222
+00:14:12,348 --> 00:14:16,993
+The prompt asks for three classic
+children's books as a JSON array of
+
+223
+00:14:16,993 --> 00:14:22,312
+objects, with the keys title, author and
+year, where year is a number. Only the
+
+224
+00:14:22,312 --> 00:14:23,996
+JSON, and no code fences.
+
+225
+00:14:24,446 --> 00:14:29,994
+json.loads turns the reply into a
+Python list of dictionaries. If the reply
+
+226
+00:14:29,994 --> 00:14:33,576
+weren't valid JSON, this line would raise
+an error.
+
+227
+00:14:34,026 --> 00:14:38,953
+It worked. Here are the books. Nineteen
+fifty two, Charlotte's Web, by E B White.
+
+228
+00:14:38,953 --> 00:14:43,029
+Nineteen sixty three, Where the Wild
+Things Are, by Maurice Sendak.
+
+229
+00:14:43,479 --> 00:14:48,637
+And nineteen forty seven, Goodnight Moon,
+by Margaret Wise Brown. Our code read
+
+230
+00:14:48,637 --> 00:14:49,943
+every field by name.
+
+231
+00:14:51,093 --> 00:14:52,074
+Step by step.
+
+232
+00:14:52,524 --> 00:14:58,711
+json.loads worked on the first try, so
+the reply was valid JSON, with no fences.
+
+233
+00:14:59,161 --> 00:15:01,102
+Exactly three books, as we asked.
+
+234
+00:15:01,552 --> 00:15:06,636
+And the year is a real number, so our code
+could sort the books by year, or do maths
+
+235
+00:15:06,636 --> 00:15:07,120
+with it.
+
+236
+00:15:08,270 --> 00:15:11,214
+Let's look at one book from the reply, as
+JSON.
+
+237
+00:15:11,664 --> 00:15:14,395
+The curly brackets hold one object: one
+book.
+
+238
+00:15:14,845 --> 00:15:19,026
+Title is a key, and Charlotte's Web is its
+value, as text in quotes.
+
+239
+00:15:19,476 --> 00:15:24,234
+Year is a key, and nineteen fifty two is
+its value, as a number with no quotes.
+
+240
+00:15:24,684 --> 00:15:29,631
+And the square brackets around all three
+objects make a list. In Python, that's a
+
+241
+00:15:29,631 --> 00:15:33,174
+list of dictionaries, which is exactly
+what our loop used.
+
+242
+00:15:34,324 --> 00:15:39,146
+The result: the reply parsed on the first
+try, so our code could use every field.
+
+243
+00:15:39,596 --> 00:15:45,164
+A tip. Say, only the JSON, no code fences.
+Chat tools like to wrap code in fences,
+
+244
+00:15:45,164 --> 00:15:48,492
+the three backticks, which a parser won't
+accept.
+
+245
+00:15:48,942 --> 00:15:53,784
+Another tip. Always parse the data in
+code. Don't trust it just because it looks
+
+246
+00:15:53,784 --> 00:15:54,147
+right.
+
+247
+00:15:55,297 --> 00:15:56,705
+Three mistakes to avoid.
+
+248
+00:15:57,155 --> 00:16:01,679
+First, not giving the exact keys, and
+getting Title in one row and name in
+
+249
+00:16:01,679 --> 00:16:02,168
+another.
+
+250
+00:16:02,618 --> 00:16:06,906
+Second, allowing text before and after the
+data, which breaks the parser.
+
+251
+00:16:07,356 --> 00:16:11,708
+Third, not checking types, like a year
+given as text instead of a number.
+
+252
+00:16:12,858 --> 00:16:13,648
+Your turn.
+
+253
+00:16:14,098 --> 00:16:18,450
+You want a shopping list that goes into a
+spreadsheet. What do you ask for?
+
+254
+00:16:18,900 --> 00:16:19,838
+Pause and think.
+
+255
+00:16:20,288 --> 00:16:26,176
+CSV with the header: item, quantity,
+price. Only the CSV, with no other text.
+
+256
+00:16:26,626 --> 00:16:31,277
+Then open it in the spreadsheet, or read
+it with the csv module, to check it.
+
+257
+00:16:32,427 --> 00:16:34,432
+Lesson 5. No extra chatter.
+
+258
+00:16:34,882 --> 00:16:38,986
+Sure! Here's your answer! Hope this helps!
+Sometimes, that's in the way.
+
+259
+00:16:40,136 --> 00:16:45,217
+Chat models are trained to be friendly, so
+they often add a sentence before and after
+
+260
+00:16:45,217 --> 00:16:46,173
+the real answer.
+
+261
+00:16:46,623 --> 00:16:51,532
+In a chat, that's fine. When you paste the
+answer into a document, a slide, or a
+
+262
+00:16:51,532 --> 00:16:53,066
+program, it's in the way.
+
+263
+00:16:53,516 --> 00:16:58,265
+Three phrases help: only the answer. No
+introduction or closing. And, start
+
+264
+00:16:58,265 --> 00:17:01,430
+directly with, followed by what should
+come first.
+
+265
+00:17:01,880 --> 00:17:06,553
+And as always, a reason helps: this text
+goes straight onto a slide, so write
+
+266
+00:17:06,553 --> 00:17:07,342
+nothing else.
+
+267
+00:17:08,492 --> 00:17:11,884
+Here are phrases that remove chatter, and
+when to use them.
+
+268
+00:17:12,334 --> 00:17:16,643
+Only the answer: when you need a single
+value, like a title or a label.
+
+269
+00:17:17,093 --> 00:17:21,951
+No introduction or closing: when you want
+the full text, but without the friendly
+
+270
+00:17:21,951 --> 00:17:22,490
+wrapping.
+
+271
+00:17:22,940 --> 00:17:27,879
+Start directly with: when the first words
+matter, like starting a letter with, Dear
+
+272
+00:17:27,879 --> 00:17:28,295
+Ms Lee.
+
+273
+00:17:28,745 --> 00:17:32,564
+And no code fences: when you'll paste code
+or data somewhere else.
+
+274
+00:17:33,714 --> 00:17:38,363
+Let's work through an example. We need a
+title for a slide about the first moon
+
+275
+00:17:38,363 --> 00:17:38,834
+landing.
+
+276
+00:17:39,284 --> 00:17:44,020
+First we'll ask plainly. Then we'll ask
+for only the title, and give the reason.
+
+277
+00:17:45,170 --> 00:17:50,098
+First, the plain request: give me a title
+for a slide about the first moon landing.
+
+278
+00:17:50,548 --> 00:17:55,598
+The reply is forty words long. For a
+title! Most of it is options and friendly
+
+279
+00:17:55,598 --> 00:17:56,052
+extras.
+
+280
+00:17:56,502 --> 00:18:01,469
+Now the same request, plus the reason and
+the limit: it goes straight onto the
+
+281
+00:18:01,469 --> 00:18:04,971
+slide, so reply with only the title, at
+most six words.
+
+282
+00:18:05,421 --> 00:18:10,264
+Here's the reply: One Giant Leap, Apollo
+eleven. Five words, and nothing else.
+
+283
+00:18:11,414 --> 00:18:12,395
+Step by step.
+
+284
+00:18:12,845 --> 00:18:16,130
+The plain request: forty words. The
+precise one: five.
+
+285
+00:18:16,580 --> 00:18:21,665
+The plain reply needed editing before it
+could be used. The precise one could be
+
+286
+00:18:21,665 --> 00:18:22,746
+pasted as it was.
+
+287
+00:18:23,196 --> 00:18:27,639
+The difference was one sentence, saying
+where the text was going, and what to
+
+288
+00:18:27,639 --> 00:18:28,216
+leave out.
+
+289
+00:18:29,366 --> 00:18:32,716
+Is the extra text ever useful? Yes, in a
+real chat.
+
+290
+00:18:33,166 --> 00:18:37,812
+Notes like, here are a few options, or,
+you might also consider, can show you
+
+291
+00:18:37,812 --> 00:18:39,502
+ideas you hadn't thought of.
+
+292
+00:18:39,952 --> 00:18:44,911
+The forty word reply gave several title
+ideas. If you're still deciding, that's
+
+293
+00:18:44,911 --> 00:18:45,413
+helpful.
+
+294
+00:18:45,863 --> 00:18:50,450
+So use chatter-free prompts when you know
+what you want, and you'll paste the
+
+295
+00:18:50,450 --> 00:18:53,607
+result. Use open prompts when you're still
+exploring.
+
+296
+00:18:54,757 --> 00:18:58,125
+The result: a reply we could paste
+straight onto the slide.
+
+297
+00:18:58,575 --> 00:19:03,558
+A tip. Say where the text is going. The
+model then knows that anything extra would
+
+298
+00:19:03,558 --> 00:19:04,591
+end up there too.
+
+299
+00:19:05,041 --> 00:19:09,905
+Another tip. Add a maximum length, so you
+don't get a title that's a whole sentence.
+
+300
+00:19:11,055 --> 00:19:12,463
+Three mistakes to avoid.
+
+301
+00:19:12,913 --> 00:19:17,819
+First, deleting the chatter by hand every
+time, instead of fixing the prompt once.
+
+302
+00:19:18,269 --> 00:19:21,661
+Second, saying, be concise, when you mean,
+only the title.
+
+303
+00:19:22,111 --> 00:19:26,718
+Third, forgetting that code and data often
+come wrapped in fences, the three
+
+304
+00:19:26,718 --> 00:19:30,111
+backticks. Ask for none, if you'll paste
+them somewhere.
+
+305
+00:19:31,261 --> 00:19:32,051
+Your turn.
+
+306
+00:19:32,501 --> 00:19:36,439
+Write a prompt for a social media caption
+that you'll paste directly.
+
+307
+00:19:36,889 --> 00:19:37,828
+Pause and think.
+
+308
+00:19:38,278 --> 00:19:43,435
+For example: write one caption of at most
+fifteen words, about my new puppy. I'll
+
+309
+00:19:43,435 --> 00:19:46,619
+paste it directly, so reply with only the
+caption.
+
+310
+00:19:47,069 --> 00:19:49,407
+A length, a reason, and only the caption.
+
+311
+00:19:50,557 --> 00:19:52,782
+Now, let's put the whole unit together.
+
+312
+00:19:53,232 --> 00:19:58,181
+We'll build a revision sheet maker, which
+turns class notes into a flashcard file.
+
+313
+00:19:59,331 --> 00:20:04,153
+Here is the task. You have notes from a
+history lesson, and you want flashcards
+
+314
+00:20:04,153 --> 00:20:06,350
+you can import into a flashcard app.
+
+315
+00:20:06,800 --> 00:20:12,674
+Flashcard apps can import CSV files. So
+we'll ask for exactly five cards, as C S
+
+316
+00:20:12,674 --> 00:20:15,611
+V, with the header question comma answer.
+
+317
+00:20:16,061 --> 00:20:20,748
+Answers must be short, at most eight
+words, and at a level for a thirteen year
+
+318
+00:20:20,748 --> 00:20:20,989
+old.
+
+319
+00:20:21,439 --> 00:20:26,492
+Then our code checks every row: there must
+be five, and every answer must be short
+
+320
+00:20:26,492 --> 00:20:28,649
+enough. Finally, it saves the file.
+
+321
+00:20:29,799 --> 00:20:34,941
+Here are the notes: Roman roads, Hadrian's
+Wall, Latin, the emperors, and aqueducts.
+
+322
+00:20:35,391 --> 00:20:40,317
+The prompt asks for exactly five
+flashcards, for a thirteen year old, as C
+
+323
+00:20:40,317 --> 00:20:43,113
+S V with the header question comma answer.
+
+324
+00:20:43,563 --> 00:20:48,879
+It sets the limits: answers at most eight
+words, quote any field that contains a
+
+325
+00:20:48,879 --> 00:20:51,670
+comma, and only the CSV, with no fences.
+
+326
+00:20:52,120 --> 00:20:57,027
+And make cards sends the prompt, and
+parses the reply with the csv module.
+
+327
+00:20:58,177 --> 00:21:01,846
+We call make cards with the notes, and get
+a list of cards back.
+
+328
+00:21:02,296 --> 00:21:07,187
+For each card, we print the number of
+words in the answer, and the answer. To
+
+329
+00:21:07,187 --> 00:21:12,141
+move armies fast: four words. In one
+twenty two A D, in northern Britain: six.
+
+330
+00:21:12,141 --> 00:21:16,205
+Latin: one. Emperors: one. They carried
+water into cities: five.
+
+331
+00:21:16,655 --> 00:21:21,658
+Then the check: there must be exactly five
+cards, and every answer must be eight
+
+332
+00:21:21,658 --> 00:21:24,847
+words or fewer. The result: five short
+cards, true.
+
+333
+00:21:25,297 --> 00:21:30,682
+Finally, we write the cards to a file
+called romans.csv, with the csv
+
+334
+00:21:30,682 --> 00:21:34,001
+module, ready to import into a flashcard
+app.
+
+335
+00:21:35,151 --> 00:21:36,970
+Let's read the results together.
+
+336
+00:21:37,420 --> 00:21:40,321
+The reply parsed as CSV on the first
+try.
+
+337
+00:21:40,771 --> 00:21:44,398
+There were exactly five cards, one for
+each fact in the notes.
+
+338
+00:21:44,848 --> 00:21:50,173
+Every answer was eight words or fewer, the
+longest was six, and the file was saved.
+
+339
+00:21:50,173 --> 00:21:53,317
+Notes in, flashcards out, with every row
+checked.
+
+340
+00:21:54,467 --> 00:21:57,550
+Why does code do the checking here, and
+not the model?
+
+341
+00:21:58,000 --> 00:22:03,531
+Because counting and parsing are jobs that
+code does perfectly, every time. The model
+
+342
+00:22:03,531 --> 00:22:08,411
+is great with language, but it can
+miscount words, as we saw in lesson one.
+
+343
+00:22:08,861 --> 00:22:13,881
+So we split the work: the model writes the
+cards, and the code checks the rules: the
+
+344
+00:22:13,881 --> 00:22:16,690
+number of cards, and the length of each
+answer.
+
+345
+00:22:17,140 --> 00:22:22,386
+Whenever a rule can be counted or parsed,
+let code check it. Save the model for the
+
+346
+00:22:22,386 --> 00:22:23,903
+jobs that need language.
+
+347
+00:22:25,053 --> 00:22:27,614
+How do you get the file into a flashcard
+app?
+
+348
+00:22:28,064 --> 00:22:34,194
+Most flashcard apps have an import option
+for CSV or text files, with one card per
+
+349
+00:22:34,194 --> 00:22:34,486
+row.
+
+350
+00:22:34,936 --> 00:22:39,654
+During the import, you match the columns:
+question goes to the front of the card,
+
+351
+00:22:39,654 --> 00:22:40,994
+and answer to the back.
+
+352
+00:22:41,444 --> 00:22:46,674
+Check the first few cards after importing.
+If a comma inside an answer split a card
+
+353
+00:22:46,674 --> 00:22:50,959
+in two, that's why our prompt asked to
+quote any field with a comma.
+
+354
+00:22:52,109 --> 00:22:53,925
+How could you take this further?
+
+355
+00:22:54,375 --> 00:22:57,744
+Read the notes from a text file, so you
+can use any lesson.
+
+356
+00:22:58,194 --> 00:23:01,927
+If the check fails, ask again
+automatically, up to three times.
+
+357
+00:23:02,377 --> 00:23:07,441
+And ask for a third column, a hint, for
+harder cards. In the next unit, you'll
+
+358
+00:23:07,441 --> 00:23:11,465
+learn to improve a reply through a
+conversation, step by step.
+
+359
+00:23:12,615 --> 00:23:15,752
+Here's a quick reference for every format
+in this unit.
+
+360
+00:23:16,202 --> 00:23:19,402
+For length: a number and a unit, like
+three sentences.
+
+361
+00:23:19,852 --> 00:23:24,749
+For layout: numbered for order, bullets
+for sets, a table with named columns for
+
+362
+00:23:24,749 --> 00:23:25,484
+comparisons.
+
+363
+00:23:25,934 --> 00:23:29,070
+For level and tone: name the reader, or
+show a sample.
+
+364
+00:23:29,520 --> 00:23:35,009
+For data: the exact header or keys, only
+the data, no fences. And for pasting: only
+
+365
+00:23:35,009 --> 00:23:37,456
+the answer, and say where it's going.
+
+366
+00:23:38,606 --> 00:23:41,145
+Let's collect the whole unit in five
+lines.
+
+367
+00:23:41,595 --> 00:23:44,956
+Give a number for length, and check the
+limits that matter.
+
+368
+00:23:45,406 --> 00:23:49,715
+Use lists for order, and tables with
+columns you choose for comparisons.
+
+369
+00:23:50,165 --> 00:23:52,788
+Name the reader to set the level and the
+tone.
+
+370
+00:23:53,238 --> 00:23:57,547
+For programs, ask for exact CSV or JSON,
+and parse it.
+
+371
+00:23:57,997 --> 00:24:02,072
+And when you'll paste the answer, ask for
+only the answer, and say why.
+
+372
+00:24:03,222 --> 00:24:04,374
+One last question.
+
+373
+00:24:04,824 --> 00:24:08,728
+You want a week of dinner ideas in a
+spreadsheet. Write the prompt.
+
+374
+00:24:09,178 --> 00:24:10,116
+Pause and think.
+
+375
+00:24:10,566 --> 00:24:16,147
+For example: seven dinner ideas for a
+family of four, as CSV with the header
+
+376
+00:24:16,147 --> 00:24:18,652
+day, meal, minutes. Only the CSV.
+
+377
+00:24:19,102 --> 00:24:22,640
+Then open it in a spreadsheet, and check
+there are seven rows.
+
+378
+00:24:23,790 --> 00:24:28,753
+That's Unit 4. You can now get the exact
+length, the right layout, the right voice,
+
+379
+00:24:28,753 --> 00:24:32,281
+clean data, and only the answer, and check
+that you got it.
+
+380
+00:24:32,731 --> 00:24:37,301
+Try it yourself: run the revision sheet
+maker on notes from one of your own
+
+381
+00:24:37,301 --> 00:24:40,347
+lessons, and import the file into a
+flashcard app.
+
+382
+00:24:40,797 --> 00:24:44,488
+If this video helped you, subscribe to
+Sigma AI Academy.
+
+383
+00:24:44,938 --> 00:24:50,378
+In Unit 5, conversations: how to improve a
+reply through follow ups, ask for feedback
+
+384
+00:24:50,378 --> 00:24:54,922
+and a second draft, and know when to start
+a fresh chat. See you there.
+

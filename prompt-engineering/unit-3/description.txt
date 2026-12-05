@@ -1,0 +1,77 @@
+Learn the prompting techniques that make AI replies more accurate and more consistent, with real replies from Claude. You show one example so the model copies a pattern, choose several varied examples, ask the model to think step by step before it answers, let the model ask you questions before it starts, and split a big job into a plan and then the work. Every lesson is followed by a step-by-step worked example with a results table, tips and a practice question, and the video ends with a style copier that learns your way of writing from three examples. Every program shown was run against the real API, and the replies on screen are real replies.
+
+Course: Prompt Engineering and Using AI Tools · Unit 3: Examples, Steps and Thinking
+Previous: Prompt Engineering and Using AI Tools, Unit 2: The Parts of a Good Prompt
+Next: Prompt Engineering and Using AI Tools, Unit 4: Shaping the Output
+
+0:00 One example, exact pattern
+0:40 Introduction
+1:20 Lesson 1: One example
+1:59 Worked example: describe vs show
+2:14 Describing the pattern
+2:40 Showing one example
+3:15 Step by step
+3:38 Example plus instruction
+4:09 Result and tips
+4:27 Common mistakes
+4:46 Your turn
+5:06 Lesson 2: Several examples
+5:44 Zero-shot or few-shot?
+6:17 Choosing examples
+6:42 Worked example: sorting with examples
+6:56 No examples
+7:33 Three examples
+8:03 Step by step
+8:24 Result and tips
+8:42 Common mistakes
+9:01 Your turn
+9:22 Lesson 3: Think step by step
+10:09 When to ask for steps
+10:35 Worked example: a tricky word problem
+10:47 Steps you can check
+11:35 Step by step
+12:05 Checking steps
+12:38 Result and tips
+12:55 Common mistakes
+13:12 Your turn
+13:32 Lesson 4: Let it ask you
+14:10 Answering well
+14:36 Worked example: a birthday plan
+15:13 Step by step
+15:32 Result and tips
+15:48 Common mistakes
+16:06 Your turn
+16:25 Lesson 5: Plan, then do
+17:00 The flow
+17:17 Everyday chains
+17:45 Worked example: a short story in two steps
+17:57 Step 1: the plan
+18:36 Step 2: part 1
+19:03 Step by step
+19:21 Result and tips
+19:41 Common mistakes
+19:57 Your turn
+20:17 The whole unit: a style copier
+20:53 Your own examples
+21:17 The copier: the code
+21:41 The copier: the results
+22:20 Reading the results
+22:41 Why a separate check
+23:10 Going further
+23:31 Which technique?
+23:54 The unit in five lines
+24:17 Your turn
+
+Prompt Engineering and Using AI Tools, the complete course (8 units):
+• Unit 1: How AI Chat Tools Work
+• Unit 2: The Parts of a Good Prompt
+▶ Unit 3: Examples, Steps and Thinking  (you are here)
+• Unit 4: Shaping the Output
+• Unit 5: Conversations: Refining Step by Step
+• Unit 6: Using AI to Learn, Write and Code
+• Unit 7: Checking AI Output: Mistakes and Safety
+• Unit 8: A Complete Prompt Engineering Project
+Follow the whole course in order in the "Prompt Engineering and Using AI Tools (Full Course)" playlist.
+
+Sigma AI Academy teaches artificial intelligence from the ground up: what AI is, how machine learning and neural networks work, large language models, and how to build with AI.
+#AI #PromptEngineering #AITools

@@ -1,0 +1,78 @@
+Learn to improve an AI reply through a conversation instead of accepting the first answer, with real replies from Claude. You see how a chat keeps its history, refine a reply with short specific follow-ups, ask for honest feedback on your own work against clear criteria, have the model review and improve its own draft, push back on an answer without bullying the model into agreeing, and know when to start a fresh chat with a short summary. Every lesson is followed by a step-by-step worked example with a results table, tips and a practice question, and the video ends with a feedback loop that scores a paragraph, gets advice, and scores the second draft. Every program shown was run against the real API, and the replies on screen are real replies.
+
+Course: Prompt Engineering and Using AI Tools · Unit 5: Conversations: Refining Step by Step
+Previous: Prompt Engineering and Using AI Tools, Unit 4: Shaping the Output
+Next: Prompt Engineering and Using AI Tools, Unit 6: Using AI to Learn, Write and Code
+
+0:00 The second draft
+0:35 Introduction
+1:18 Draft, not final
+1:43 Lesson 1: Follow-ups
+2:23 Pocket follow-ups
+2:46 A Chat class
+3:08 Asking for more
+3:34 Worked example: three follow-ups
+3:44 Three follow-ups
+4:32 Step by step
+4:52 Result and tips
+5:08 Common mistakes
+5:23 Your turn
+5:40 Lesson 2: Feedback on your work
+6:20 Finding criteria
+6:45 Worked example: feedback with criteria
+6:59 Is this good?
+7:16 Feedback with criteria
+7:58 Step by step
+8:15 Using feedback
+8:41 Result and tips
+8:59 Common mistakes
+9:15 Your turn
+9:39 Lesson 3: A second draft
+10:21 The flow
+10:43 Worked example: an invitation with rules
+11:00 Draft and review
+11:38 Improve
+12:13 Step by step
+12:29 Result and tips
+12:51 Common mistakes
+13:08 Your turn
+13:30 Lesson 4: Pushing back
+14:11 Pushing back well
+14:35 Worked example: a wrong objection
+14:47 Push back
+15:22 Step by step
+15:38 Result and tips
+15:58 Common mistakes
+16:16 Your turn
+16:38 Lesson 5: Starting fresh
+17:18 Tool features
+17:46 Worked example: a hand-over summary
+17:58 A hand-over summary
+18:32 Step by step
+18:49 Signs it's time
+19:15 Result and tips
+19:32 Common mistakes
+19:49 Your turn
+20:09 The whole unit: a feedback loop
+20:50 Why a fixed scorer
+21:19 The loop: the code
+21:44 The loop: the results
+22:30 Reading the results
+22:48 Going further
+23:11 Conversation moves
+23:35 The unit in five lines
+23:55 Your turn
+
+Prompt Engineering and Using AI Tools, the complete course (8 units):
+• Unit 1: How AI Chat Tools Work
+• Unit 2: The Parts of a Good Prompt
+• Unit 3: Examples, Steps and Thinking
+• Unit 4: Shaping the Output
+▶ Unit 5: Conversations: Refining Step by Step  (you are here)
+• Unit 6: Using AI to Learn, Write and Code
+• Unit 7: Checking AI Output: Mistakes and Safety
+• Unit 8: A Complete Prompt Engineering Project
+Follow the whole course in order in the "Prompt Engineering and Using AI Tools (Full Course)" playlist.
+
+Sigma AI Academy teaches artificial intelligence from the ground up: what AI is, how machine learning and neural networks work, large language models, and how to build with AI.
+#AI #PromptEngineering #AITools
