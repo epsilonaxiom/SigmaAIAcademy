@@ -1,0 +1,58 @@
+{
+ "pe_u1": {
+  "l1": "HOW AI",
+  "l2": "CHATS",
+  "chip": "PROMPT ENGINEERING \u00b7 1",
+  "art": "chat",
+  "sub": "what happens to your prompt"
+ },
+ "pe_u2": {
+  "l1": "GREAT",
+  "l2": "PROMPT",
+  "chip": "PROMPT ENGINEERING \u00b7 2",
+  "art": "parts",
+  "sub": "the 5 parts of a prompt"
+ },
+ "pe_u3": {
+  "l1": "SHOW",
+  "l2": "IT",
+  "chip": "PROMPT ENGINEERING \u00b7 3",
+  "art": "docs",
+  "sub": "examples beat instructions"
+ },
+ "pe_u4": {
+  "l1": "EXACT",
+  "l2": "FORMAT",
+  "chip": "PROMPT ENGINEERING \u00b7 4",
+  "art": "table",
+  "sub": "lists, tables, CSV, JSON"
+ },
+ "pe_u5": {
+  "l1": "ASK",
+  "l2": "AGAIN",
+  "chip": "PROMPT ENGINEERING \u00b7 5",
+  "art": "loop",
+  "sub": "follow-ups, second drafts"
+ },
+ "pe_u6": {
+  "l1": "STUDY",
+  "l2": "SMART",
+  "chip": "PROMPT ENGINEERING \u00b7 6",
+  "art": "question",
+  "sub": "learn, write and code"
+ },
+ "pe_u7": {
+  "l1": "TRUST",
+  "l2": "CHECK",
+  "chip": "PROMPT ENGINEERING \u00b7 7",
+  "art": "factcheck",
+  "sub": "catch made-up facts"
+ },
+ "pe_u8": {
+  "l1": "PASS",
+  "l2": "TESTS",
+  "chip": "PROMPT ENGINEERING \u00b7 8",
+  "art": "trophy",
+  "sub": "a prompt library that works"
+ }
+}

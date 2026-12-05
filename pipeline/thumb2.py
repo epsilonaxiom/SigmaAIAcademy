@@ -163,6 +163,20 @@ def art_scale(d):      # balance scale
         d.chord([P(x - 95, y + 110), P(x + 95, y + 230)], 0, 180, fill=col)
     dot(d, 970, 180, 24, YE)
 
+def art_parts(d):      # the five parts of a prompt
+    for i, (s, col) in enumerate((("Task", CY), ("Role", CY), ("Context", YE), ("Format", YE), ("Limits", PK))):
+        y = 200 + i * 82
+        box(d, 760, y, 820, y + 60, col, w=6, r=12)
+        line(d, [(772, y + 30), (788, y + 46), (810, y + 14)], col, 8)
+        txt(d, 850, y + 30, s, 50, WH, anchor="lm")
+def art_factcheck(d):  # claims checked: two true, one false
+    for i, (s, ok) in enumerate((("Claim 1", True), ("Claim 2", True), ("Claim 3", False))):
+        y = 230 + i * 120; col = GR if ok else PK
+        box(d, 800, y, 1160, y + 84, (120, 130, 170), w=4, r=14)
+        txt(d, 830, y + 42, s, 46, WH, anchor="lm")
+        if ok: line(d, [(1080, y + 42), (1100, y + 62), (1135, y + 22)], col, 10)
+        else: line(d, [(1085, y + 22), (1130, y + 62)], col, 10); line(d, [(1130, y + 22), (1085, y + 62)], col, 10)
+
 CODE = {
  "var": [[("name ", WH), ("= ", PK), ('"Ada"', GR)], [("age ", WH), ("= ", PK), ("16", YE)], [("print", CY), ("(name, age)", WH)]],
  "loop": [[("for ", VI), ("i ", WH), ("in ", VI), ("range", CY), ("(3):", WH)], [("  if ", VI), ("i > 1:", WH)], [("    print", CY), ("(i)", WH)]],
