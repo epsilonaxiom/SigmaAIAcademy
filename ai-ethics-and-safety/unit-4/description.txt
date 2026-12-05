@@ -1,0 +1,72 @@
+Removing names doesn't make data anonymous. In this unit you take a medical dataset with no names in it and find a patient's illness in one line of Python, by joining it to a public list. You learn the difference between direct identifiers and quasi-identifiers, measure how many people are unique, and fix it with generalisation and k-anonymity. You scrub names, dates, phone numbers and emails out of free text with regular expressions, see how a model can remember the people it was trained on, and publish counts safely with differential privacy. Every lesson is followed by a step-by-step worked example with a results table, tips and a practice question, and the video ends with a complete privacy pipeline that generalises, checks k, tests a linking attack and publishes noisy counts. Every program shown was run, and the output on screen is real.
+
+Course: AI Ethics and Safety in Practice · Unit 4: Privacy: Personal Data and Anonymising
+Previous: AI Ethics and Safety in Practice, Unit 3: Fairness: Testing a Model on Different Groups
+Next: AI Ethics and Safety in Practice, Unit 5: Explainability: Why Did the Model Decide That?
+
+0:00 No names, still found
+0:40 Introduction
+1:23 Lesson 1: Personal data
+2:08 Two kinds of identifier
+2:43 Real cases
+3:28 The law in brief
+4:08 Worked example: who is unique?
+4:25 The patients
+4:48 Who is unique?
+5:17 Step by step
+5:43 Result and tips
+6:07 Common mistakes
+6:31 Your turn
+6:52 Lesson 2: Blurring the details
+7:02 k-anonymity
+7:40 Generalising
+8:05 Worked example: blurring the data
+8:17 Blur and measure
+9:04 Step by step
+9:29 A weak spot
+9:59 Result and tips
+10:23 Common mistakes
+10:45 Your turn
+11:05 Lesson 3: Scrubbing text
+11:50 The patterns
+12:16 Worked example: redacting a note
+12:27 Redact a note
+13:02 Step by step
+13:27 Beyond patterns
+14:06 Think before you paste
+14:45 Result and tips
+15:06 Common mistakes
+15:30 Your turn
+15:51 Lesson 4: Models remember
+16:42 Worked example: a model that remembers
+16:56 A model that remembers
+17:36 Step by step
+18:01 Differential privacy
+18:41 Noisy counts
+19:29 Result and tips
+19:55 Common mistakes
+20:17 Your turn
+20:39 The whole unit: a privacy pipeline
+21:16 The pipeline: the code
+21:37 The pipeline: attack it
+22:03 The pipeline: publish
+22:37 Reading the results
+23:01 Beyond code
+23:31 Going further
+23:54 A checklist
+24:19 The unit in five lines
+24:53 Your turn
+
+AI Ethics and Safety in Practice, the complete course (8 units):
+• Unit 1: Why AI Ethics Matters: Real Cases
+• Unit 2: Bias in Data and Models
+• Unit 3: Fairness: Testing a Model on Different Groups
+▶ Unit 4: Privacy: Personal Data and Anonymising  (you are here)
+• Unit 5: Explainability: Why Did the Model Decide That?
+• Unit 6: AI Mistakes, Hallucinations and Misinformation
+• Unit 7: Safe AI Tools: Guardrails, Testing and Human Review
+• Unit 8: A Complete Project: Auditing an AI System
+Follow the whole course in order in the "AI Ethics and Safety in Practice (Full Course)" playlist.
+
+Sigma AI Academy teaches artificial intelligence from the ground up: what AI is, how machine learning and neural networks work, large language models, and how to build with AI.
+#AI #DataPrivacy #AIEthics

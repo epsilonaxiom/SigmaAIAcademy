@@ -1,0 +1,4 @@
+Title: No Names in the Data, but We Still Found Her #shorts
+Related video: (add after the Unit 4 lesson is uploaded)
+Description: The hospital data had no names, yet one line of pandas matched a patient to a public list. Watch the full lesson, with real code and real output: Is Your Data Really Anonymous? Privacy and k-Anonymity | AI Ethics and Safety Unit 4
+#shorts #ai #aiethics #privacy #sigmaaiacademy

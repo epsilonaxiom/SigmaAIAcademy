@@ -1,0 +1,1816 @@
+1
+00:00:00,000 --> 00:00:05,283
+Here's a hospital dataset of a thousand
+patients. There are no names in it, just a
+
+2
+00:00:05,283 --> 00:00:09,536
+postcode, a year of birth, sex and an
+illness. It looks anonymous.
+
+3
+00:00:09,986 --> 00:00:14,961
+And here's a public list, like a voter
+list, with a name, a postcode, a year of
+
+4
+00:00:14,961 --> 00:00:17,858
+birth and sex. Anyone can get lists like
+this.
+
+5
+00:00:18,308 --> 00:00:22,895
+Now we join the two lists on those three
+columns. That's one line of pandas.
+
+6
+00:00:23,345 --> 00:00:28,914
+One match. Ana Diaz, postcode A B2,
+born in nineteen sixty seven, female. And
+
+7
+00:00:28,914 --> 00:00:31,281
+now we know her illness: diabetes.
+
+8
+00:00:31,731 --> 00:00:36,727
+Removing names didn't protect her. In this
+video, you'll learn why, how to measure
+
+9
+00:00:36,727 --> 00:00:39,773
+the risk, and how to really protect
+people's data.
+
+10
+00:00:40,923 --> 00:00:42,971
+Welcome to Sigma AI Academy.
+
+11
+00:00:43,421 --> 00:00:49,041
+This is AI Ethics and Safety in Practice,
+Unit 4: privacy, personal data and
+
+12
+00:00:49,041 --> 00:00:49,928
+anonymising.
+
+13
+00:00:50,378 --> 00:00:55,035
+First, you'll learn what counts as
+personal data, and measure how many people
+
+14
+00:00:55,035 --> 00:00:56,970
+in a dataset can be singled out.
+
+15
+00:00:57,420 --> 00:01:02,032
+Then you'll make the data safer by
+blurring the details, and check it with a
+
+16
+00:01:02,032 --> 00:01:03,671
+measure called k anonymity.
+
+17
+00:01:04,121 --> 00:01:08,537
+Next, you'll scrub names, dates, phone
+numbers and emails out of free text.
+
+18
+00:01:08,987 --> 00:01:13,910
+And finally, you'll see how a model can
+remember the people it was trained on, and
+
+19
+00:01:13,910 --> 00:01:15,771
+how adding noise protects them.
+
+20
+00:01:16,221 --> 00:01:21,108
+After each lesson, we work through an
+example together, step by step, with real
+
+21
+00:01:21,108 --> 00:01:22,407
+code and real output.
+
+22
+00:01:23,557 --> 00:01:25,328
+Lesson 1. Personal data.
+
+23
+00:01:25,778 --> 00:01:30,732
+Before you can protect personal data, you
+need to know what counts as personal, and
+
+24
+00:01:30,732 --> 00:01:31,986
+it's more than names.
+
+25
+00:01:33,136 --> 00:01:38,212
+Personal data is any information about a
+person who can be identified, either
+
+26
+00:01:38,212 --> 00:01:39,728
+directly or indirectly.
+
+27
+00:01:40,178 --> 00:01:45,664
+Directly means the data names them, with a
+name, an email address, a phone number or
+
+28
+00:01:45,664 --> 00:01:46,578
+an ID number.
+
+29
+00:01:47,028 --> 00:01:51,827
+Indirectly means that the data can be
+combined with other information to point
+
+30
+00:01:51,827 --> 00:01:54,473
+to one person. That's what happened to
+Ana.
+
+31
+00:01:54,923 --> 00:02:00,374
+Some personal data is extra sensitive,
+like health, religion, sexuality and
+
+32
+00:02:00,374 --> 00:02:05,825
+biometric data such as faces and
+fingerprints. Laws like the European G D P
+
+33
+00:02:05,825 --> 00:02:07,787
+R protect it more strictly.
+
+34
+00:02:08,937 --> 00:02:11,583
+There are two kinds of identifier to look
+for.
+
+35
+00:02:12,033 --> 00:02:17,386
+Direct identifiers point to one person on
+their own. Names, emails, phone numbers
+
+36
+00:02:17,386 --> 00:02:18,774
+and passport numbers.
+
+37
+00:02:19,224 --> 00:02:24,725
+Quasi identifiers are harmless on their
+own, but together they can point to one
+
+38
+00:02:24,725 --> 00:02:29,251
+person. Postcode, date of birth, sex and
+job are common examples.
+
+39
+00:02:29,701 --> 00:02:35,021
+And then there's the sensitive value: the
+thing someone might want to find out, like
+
+40
+00:02:35,021 --> 00:02:40,215
+an illness or a salary. Removing direct
+identifiers is easy. The quasi identifiers
+
+41
+00:02:40,215 --> 00:02:41,925
+are where the danger hides.
+
+42
+00:02:43,075 --> 00:02:47,584
+This isn't just theory. In the late
+nineteen nineties, a researcher named
+
+43
+00:02:47,584 --> 00:02:52,588
+Latanya Sweeney showed that most people in
+the United States can be identified by
+
+44
+00:02:52,588 --> 00:02:56,109
+just three things: their zip code, date of
+birth and sex.
+
+45
+00:02:56,559 --> 00:03:01,502
+To prove it, she found the medical records
+of the governor of Massachusetts in a
+
+46
+00:03:01,502 --> 00:03:06,260
+dataset that had been released without
+names, by matching it to a voter list.
+
+47
+00:03:06,260 --> 00:03:07,866
+Exactly what our code did.
+
+48
+00:03:08,316 --> 00:03:13,327
+In two thousand six, a search company
+released millions of search queries with
+
+49
+00:03:13,327 --> 00:03:18,210
+the user names replaced by numbers.
+Reporters still identified one user from
+
+50
+00:03:18,210 --> 00:03:19,431
+her searches alone.
+
+51
+00:03:19,881 --> 00:03:24,581
+And in two thousand eight, researchers
+matched anonymous movie ratings from a
+
+52
+00:03:24,581 --> 00:03:27,817
+public competition to people's public
+reviews online.
+
+53
+00:03:28,967 --> 00:03:34,796
+Many countries have privacy laws. Here are
+a few ideas that most of them share, using
+
+54
+00:03:34,796 --> 00:03:37,265
+the European G D P R as the example.
+
+55
+00:03:37,715 --> 00:03:42,447
+You need a lawful reason to use personal
+data, like the person's agreement, a
+
+56
+00:03:42,447 --> 00:03:47,547
+contract, or a legal duty. And you should
+use it only for the purpose you collected
+
+57
+00:03:47,547 --> 00:03:47,977
+it for.
+
+58
+00:03:48,427 --> 00:03:53,205
+People have rights over their data. They
+can ask to see what you hold about them,
+
+59
+00:03:53,205 --> 00:03:56,213
+correct it, and in many cases ask you to
+delete it.
+
+60
+00:03:56,663 --> 00:04:01,505
+And data that has truly been anonymised is
+no longer personal data. That's why
+
+61
+00:04:01,505 --> 00:04:06,533
+getting anonymising right matters so much,
+and why the rest of this unit is about
+
+62
+00:04:06,533 --> 00:04:07,650
+doing it properly.
+
+63
+00:04:08,800 --> 00:04:13,504
+Let's work through an example. We'll take
+the patient data, and count how many
+
+64
+00:04:13,504 --> 00:04:16,459
+people are unique on the three quasi
+identifiers.
+
+65
+00:04:16,909 --> 00:04:21,949
+If someone is the only person with their
+combination, anyone who knows those three
+
+66
+00:04:21,949 --> 00:04:24,162
+facts about them can find their row.
+
+67
+00:04:25,312 --> 00:04:30,714
+Here's the data. A thousand patients, with
+twenty postcode areas, years of birth from
+
+68
+00:04:30,714 --> 00:04:34,528
+nineteen fifty to two thousand and five,
+sex and an illness.
+
+69
+00:04:34,978 --> 00:04:40,174
+Here are the first three rows. A patient
+in A B fifteen, born in nineteen fifty
+
+70
+00:04:40,174 --> 00:04:42,082
+seven, female, with diabetes.
+
+71
+00:04:42,532 --> 00:04:47,151
+There's no name, no address and no phone
+number. Most people would call this
+
+72
+00:04:47,151 --> 00:04:47,759
+anonymous.
+
+73
+00:04:48,909 --> 00:04:53,218
+The key is the three quasi identifiers:
+postcode, born and sex.
+
+74
+00:04:53,668 --> 00:04:58,653
+We group the rows by the key, and for
+every row, transform gives the size of its
+
+75
+00:04:58,653 --> 00:05:01,519
+group: how many people share that
+combination.
+
+76
+00:05:01,969 --> 00:05:06,718
+A group of size one means that person is
+unique. Sixty three percent of the
+
+77
+00:05:06,718 --> 00:05:07,985
+patients are unique.
+
+78
+00:05:08,435 --> 00:05:13,900
+The smallest group has a size of one. That
+smallest size has a name: k. Here, k is
+
+79
+00:05:13,900 --> 00:05:16,499
+one, which is the worst possible value.
+
+80
+00:05:17,649 --> 00:05:18,630
+Step by step.
+
+81
+00:05:19,080 --> 00:05:22,067
+The three quasi identifiers together make
+the key.
+
+82
+00:05:22,517 --> 00:05:26,506
+Grouping by the key shows how many people
+share each combination.
+
+83
+00:05:26,956 --> 00:05:31,909
+Sixty three percent of people are alone in
+their group. If you know their postcode,
+
+84
+00:05:31,909 --> 00:05:34,892
+year of birth and sex, you can find their
+illness.
+
+85
+00:05:35,342 --> 00:05:40,286
+And k, the size of the smallest group, is
+one. We'll use k as our main privacy
+
+86
+00:05:40,286 --> 00:05:41,998
+measure in the next lesson.
+
+87
+00:05:43,148 --> 00:05:47,892
+The result: almost two thirds of these
+patients can be found, with no names in
+
+88
+00:05:47,892 --> 00:05:48,865
+the data at all.
+
+89
+00:05:49,315 --> 00:05:54,006
+A tip. Before you share any dataset,
+measure how many people are unique on the
+
+90
+00:05:54,006 --> 00:05:55,630
+columns someone could know.
+
+91
+00:05:56,080 --> 00:06:01,381
+Another tip. Think like an attacker. What
+other lists exist that share columns with
+
+92
+00:06:01,381 --> 00:06:06,043
+yours? Voter lists, social media profiles,
+and company records all count.
+
+93
+00:06:07,193 --> 00:06:08,601
+Three mistakes to avoid.
+
+94
+00:06:09,051 --> 00:06:13,923
+First, thinking that a dataset with no
+names is anonymous. As you've seen, it
+
+95
+00:06:13,923 --> 00:06:14,683
+often isn't.
+
+96
+00:06:15,133 --> 00:06:20,594
+Second, checking columns one at a time.
+Postcode alone is shared by many people.
+
+97
+00:06:20,594 --> 00:06:23,666
+It's the combination that singles people
+out.
+
+98
+00:06:24,116 --> 00:06:29,180
+Third, forgetting outside data. The risk
+depends on what else an attacker can join
+
+99
+00:06:29,180 --> 00:06:29,983
+your data to.
+
+100
+00:06:31,133 --> 00:06:31,922
+Your turn.
+
+101
+00:06:32,372 --> 00:06:37,455
+In a class of thirty, three students were
+born in March, and two of them are girls.
+
+102
+00:06:37,455 --> 00:06:40,884
+Is the boy born in March unique, on birth
+month and sex?
+
+103
+00:06:41,334 --> 00:06:42,273
+Pause and think.
+
+104
+00:06:42,723 --> 00:06:47,459
+Yes. Birth month and sex together put him
+in a group of size one, so k is one.
+
+105
+00:06:47,909 --> 00:06:50,895
+Anyone who knows those two facts can find
+his row.
+
+106
+00:06:52,045 --> 00:06:53,965
+Lesson 2. Blurring the details.
+
+107
+00:06:54,415 --> 00:06:58,644
+We can't just delete the quasi
+identifiers, because researchers need
+
+108
+00:06:58,644 --> 00:07:01,007
+them. But we can make them less exact.
+
+109
+00:07:02,157 --> 00:07:07,577
+A dataset is k anonymous if every person
+shares their quasi identifiers with at
+
+110
+00:07:07,577 --> 00:07:13,133
+least k minus one other people. In other
+words, the smallest group has at least k
+
+111
+00:07:13,133 --> 00:07:13,613
+people.
+
+112
+00:07:14,063 --> 00:07:19,398
+So with k equal to five, anyone you try to
+find is hidden among at least five people.
+
+113
+00:07:19,398 --> 00:07:21,594
+You can't tell which row is theirs.
+
+114
+00:07:22,044 --> 00:07:27,006
+Common choices are five or ten, but it
+depends on how sensitive the data is, and
+
+115
+00:07:27,006 --> 00:07:29,425
+how many people might try to attack it.
+
+116
+00:07:29,875 --> 00:07:34,968
+There are two main ways to raise k. You
+can generalise, which means making values
+
+117
+00:07:34,968 --> 00:07:39,369
+less exact, or you can suppress, which
+means removing the rarest rows.
+
+118
+00:07:40,519 --> 00:07:42,588
+Here's what generalising looks like.
+
+119
+00:07:43,038 --> 00:07:48,292
+A full date of birth becomes a year, and a
+year becomes a decade. Nineteen sixty
+
+120
+00:07:48,292 --> 00:07:50,590
+seven becomes the nineteen sixties.
+
+121
+00:07:51,040 --> 00:07:55,200
+A full postcode becomes a region, made of
+several postcode areas.
+
+122
+00:07:55,650 --> 00:08:01,144
+An exact age becomes a range, and an exact
+salary becomes a band. Each step loses
+
+123
+00:08:01,144 --> 00:08:04,333
+some detail, but hides people in bigger
+groups.
+
+124
+00:08:05,483 --> 00:08:09,741
+Let's work through an example. We'll
+generalise two of the three quasi
+
+125
+00:08:09,741 --> 00:08:11,627
+identifiers, and measure again.
+
+126
+00:08:12,077 --> 00:08:16,599
+We want the share of unique people to
+fall, and k to rise to at least five.
+
+127
+00:08:17,749 --> 00:08:23,470
+We copy the data, so the original stays
+unchanged. Then each year of birth becomes
+
+128
+00:08:23,470 --> 00:08:28,842
+its decade. Floor division by ten, times
+ten, turns nineteen sixty seven into
+
+129
+00:08:28,842 --> 00:08:29,888
+nineteen sixty.
+
+130
+00:08:30,338 --> 00:08:36,276
+Next, the postcode. We take the number
+after A B, and use floor division by six,
+
+131
+00:08:36,276 --> 00:08:41,175
+so every few areas become one region, like
+R zero, R one or R two.
+
+132
+00:08:41,625 --> 00:08:46,852
+Then we measure exactly as before. Unique
+people: zero. Nobody is alone any more.
+
+133
+00:08:47,302 --> 00:08:52,083
+And the smallest group, k, is now eight.
+Every patient is hidden among at least
+
+134
+00:08:52,083 --> 00:08:52,870
+eight people.
+
+135
+00:08:53,320 --> 00:08:58,567
+Here are the first three rows now. Region
+R two, the nineteen fifties, female,
+
+136
+00:08:58,567 --> 00:09:03,411
+diabetes. Still useful for research, much
+harder to point at one person.
+
+137
+00:09:04,561 --> 00:09:05,542
+Step by step.
+
+138
+00:09:05,992 --> 00:09:09,981
+Before: sixty three percent of people
+unique, and k equal to one.
+
+139
+00:09:10,431 --> 00:09:15,762
+After blurring years into decades and
+postcodes into regions: nobody unique, and
+
+140
+00:09:15,762 --> 00:09:16,895
+k equal to eight.
+
+141
+00:09:17,345 --> 00:09:22,550
+The cost: researchers can no longer see
+exact years or postcode areas. Every
+
+142
+00:09:22,550 --> 00:09:28,097
+privacy step trades some usefulness for
+safety, so blur only as much as you need.
+
+143
+00:09:29,247 --> 00:09:34,154
+k anonymity has a weak spot. What if
+everyone in a group has the same illness?
+
+144
+00:09:34,604 --> 00:09:39,457
+Then an attacker doesn't need to know
+which row is yours. If all eight people in
+
+145
+00:09:39,457 --> 00:09:42,732
+your group have diabetes, they know you
+have diabetes.
+
+146
+00:09:43,182 --> 00:09:47,926
+So a good check also looks at the
+sensitive value inside each group. It
+
+147
+00:09:47,926 --> 00:09:51,267
+should be varied. This idea is called l
+diversity.
+
+148
+00:09:51,717 --> 00:09:56,433
+In our data, the illnesses are mixed
+inside every group. You'll check that with
+
+149
+00:09:56,433 --> 00:09:58,821
+a real attack in the whole unit example.
+
+150
+00:09:59,971 --> 00:10:05,162
+The result: two small changes took us from
+sixty three percent unique to nobody
+
+151
+00:10:05,162 --> 00:10:08,185
+unique, and from k equal one to k equal
+eight.
+
+152
+00:10:08,635 --> 00:10:13,823
+A tip. Blur only as much as you need to
+reach your target k. Every extra step
+
+153
+00:10:13,823 --> 00:10:15,440
+throws away information.
+
+154
+00:10:15,890 --> 00:10:21,185
+Another tip. Always check the variety of
+the sensitive value inside each group, not
+
+155
+00:10:21,185 --> 00:10:22,525
+just the group sizes.
+
+156
+00:10:23,675 --> 00:10:25,083
+Three mistakes to avoid.
+
+157
+00:10:25,533 --> 00:10:30,595
+First, blurring only one column. The
+combination matters, so check k after
+
+158
+00:10:30,595 --> 00:10:31,485
+every change.
+
+159
+00:10:31,935 --> 00:10:37,076
+Second, trusting k alone. A big group with
+only one illness still leaks that illness.
+
+160
+00:10:37,526 --> 00:10:41,975
+Third, releasing several differently
+blurred versions of the same data. An
+
+161
+00:10:41,975 --> 00:10:44,801
+attacker can combine them to undo the
+blurring.
+
+162
+00:10:45,951 --> 00:10:46,740
+Your turn.
+
+163
+00:10:47,190 --> 00:10:52,145
+A group has k equal to six, and all six
+people have a salary band of over one
+
+164
+00:10:52,145 --> 00:10:54,977
+hundred thousand. Is their salary
+protected?
+
+165
+00:10:55,427 --> 00:10:56,365
+Pause and think.
+
+166
+00:10:56,815 --> 00:11:01,438
+No. Everyone in the group shares that
+band, so just being in the group reveals
+
+167
+00:11:01,438 --> 00:11:01,615
+it.
+
+168
+00:11:02,065 --> 00:11:04,711
+Big groups need varied sensitive values
+too.
+
+169
+00:11:05,861 --> 00:11:07,546
+Lesson 3. Scrubbing text.
+
+170
+00:11:07,996 --> 00:11:13,233
+Tables aren't the only problem. Notes,
+emails, chat logs and support tickets are
+
+171
+00:11:13,233 --> 00:11:14,673
+full of personal data.
+
+172
+00:11:15,823 --> 00:11:21,289
+A lot of AI is trained on text, and a lot
+of text is about people. Doctors' notes,
+
+173
+00:11:21,289 --> 00:11:24,186
+customer emails, and messages to chat
+tools.
+
+174
+00:11:24,636 --> 00:11:29,808
+Personal details hide in that text in many
+forms. Names, dates of birth, phone
+
+175
+00:11:29,808 --> 00:11:33,852
+numbers, email addresses, home addresses
+and account numbers.
+
+176
+00:11:34,302 --> 00:11:39,696
+Redacting means finding those details and
+replacing them with a label, like the word
+
+177
+00:11:39,696 --> 00:11:40,659
+EMAIL or PHONE.
+
+178
+00:11:41,109 --> 00:11:46,349
+The simplest tool is a regular expression:
+a pattern that matches text with a certain
+
+179
+00:11:46,349 --> 00:11:49,493
+shape, like anything with an at sign in
+the middle.
+
+180
+00:11:50,643 --> 00:11:52,460
+Here are the patterns we'll use.
+
+181
+00:11:52,910 --> 00:11:57,347
+An email: some characters, an at sign,
+more characters, a dot, and a word.
+
+182
+00:11:57,797 --> 00:12:01,787
+A date: two digits, a slash, two digits, a
+slash, and four digits.
+
+183
+00:12:02,237 --> 00:12:07,214
+A phone number: a digit, then at least
+eight digits or spaces, and a final digit.
+
+184
+00:12:07,214 --> 00:12:12,191
+And a name: here, the exact name we know
+is in the note. Finding names in general
+
+185
+00:12:12,191 --> 00:12:15,079
+needs a smarter tool, which we'll come
+back to.
+
+186
+00:12:16,229 --> 00:12:21,401
+Let's work through an example. A call note
+from a clinic has four personal details in
+
+187
+00:12:21,401 --> 00:12:21,584
+it.
+
+188
+00:12:22,034 --> 00:12:26,002
+We'll write one rule for each, and replace
+each detail with a label.
+
+189
+00:12:27,152 --> 00:12:31,993
+Here's the note. Ana Diaz, her date of
+birth, her phone number, her illness, and
+
+190
+00:12:31,993 --> 00:12:33,083
+her email address.
+
+191
+00:12:33,533 --> 00:12:38,708
+Each rule is a pair: a pattern and a
+label. The first finds email addresses.
+
+192
+00:12:38,708 --> 00:12:40,274
+The second finds dates.
+
+193
+00:12:40,724 --> 00:12:44,756
+The third finds phone numbers. The fourth
+finds the patient's name.
+
+194
+00:12:45,206 --> 00:12:50,126
+For each rule, re.sub finds every
+match and swaps it for the label. Then
+
+195
+00:12:50,126 --> 00:12:52,715
+textwrap prints the note on short lines.
+
+196
+00:12:53,165 --> 00:12:58,414
+The result: PATIENT, born DATE, called
+from PHONE about her asthma. Email: EMAIL.
+
+197
+00:12:58,414 --> 00:13:01,848
+The note still makes sense, but the person
+is hidden.
+
+198
+00:13:02,998 --> 00:13:03,979
+Step by step.
+
+199
+00:13:04,429 --> 00:13:09,272
+The email rule replaced ana.diaz@
+example.com with EMAIL.
+
+200
+00:13:09,722 --> 00:13:14,282
+The date rule replaced the date of birth,
+and the phone rule replaced the phone
+
+201
+00:13:14,282 --> 00:13:14,686
+number.
+
+202
+00:13:15,136 --> 00:13:20,100
+And the name rule replaced Ana Diaz with
+PATIENT. Notice the order: emails go
+
+203
+00:13:20,100 --> 00:13:24,807
+first, because an email address can
+contain a name, and we want the whole
+
+204
+00:13:24,807 --> 00:13:26,741
+address replaced as one piece.
+
+205
+00:13:27,891 --> 00:13:32,777
+Patterns work well for things with a fixed
+shape, like emails and phone numbers.
+
+206
+00:13:32,777 --> 00:13:34,120
+Names are much harder.
+
+207
+00:13:34,570 --> 00:13:40,254
+Real tools use a model trained to spot
+names, places and organisations in text.
+
+208
+00:13:40,254 --> 00:13:46,081
+This is called named entity recognition,
+and libraries like spa C y and Microsoft
+
+209
+00:13:46,081 --> 00:13:47,520
+Presidio include it.
+
+210
+00:13:47,970 --> 00:13:52,843
+Even then, nothing is perfect. A note
+might say her son, the head teacher at the
+
+211
+00:13:52,843 --> 00:13:56,802
+village school, which points to one person
+without naming anyone.
+
+212
+00:13:57,252 --> 00:14:02,167
+So treat redaction as one layer of
+protection, not the whole answer. Test it
+
+213
+00:14:02,167 --> 00:14:05,465
+on real examples, and have a person check
+a sample.
+
+214
+00:14:06,615 --> 00:14:11,458
+Here's a privacy habit for everyone, not
+just programmers: think before you paste.
+
+215
+00:14:11,908 --> 00:14:17,005
+When you paste a customer email, a medical
+letter or a class list into an AI chat
+
+216
+00:14:17,005 --> 00:14:21,977
+tool, that text leaves your computer and
+goes to the company that runs the tool.
+
+217
+00:14:22,427 --> 00:14:27,133
+Depending on the settings and the plan, it
+may be stored, reviewed, or used to
+
+218
+00:14:27,133 --> 00:14:31,657
+improve future models. Check the tool's
+data settings, and your school's or
+
+219
+00:14:31,657 --> 00:14:35,398
+company's rules, before you share anything
+about other people.
+
+220
+00:14:35,848 --> 00:14:40,534
+And the simplest protection is the one
+from this lesson. Redact first, then
+
+221
+00:14:40,534 --> 00:14:44,658
+paste. The tool can still help with
+PATIENT and EMAIL in the text.
+
+222
+00:14:45,808 --> 00:14:50,736
+The result: all four personal details were
+replaced, and the note is still useful.
+
+223
+00:14:51,186 --> 00:14:56,296
+A tip. Run the most specific rules first,
+like emails, so a later rule doesn't break
+
+224
+00:14:56,296 --> 00:14:57,330
+them into pieces.
+
+225
+00:14:57,780 --> 00:15:02,453
+Another tip. Test your rules on messy real
+text, with phone numbers written in
+
+226
+00:15:02,453 --> 00:15:05,268
+different ways, and dates with dashes and
+dots.
+
+227
+00:15:06,418 --> 00:15:07,826
+Three mistakes to avoid.
+
+228
+00:15:08,276 --> 00:15:12,948
+First, trusting simple patterns to find
+names. Names don't have a fixed shape.
+
+229
+00:15:13,398 --> 00:15:18,455
+Second, writing a pattern for one format
+only. A date written with dashes would get
+
+230
+00:15:18,455 --> 00:15:20,161
+straight past our date rule.
+
+231
+00:15:20,611 --> 00:15:25,722
+Third, forgetting indirect clues, like a
+job title, a rare illness, or a small
+
+232
+00:15:25,722 --> 00:15:28,867
+town. They can identify a person without a
+name.
+
+233
+00:15:30,017 --> 00:15:30,806
+Your turn.
+
+234
+00:15:31,256 --> 00:15:36,126
+Our date rule looks for two digits, a
+slash, two digits, a slash, and four
+
+235
+00:15:36,126 --> 00:15:41,260
+digits. What happens to a note that says
+born three, dash, two, dash, nineteen
+
+236
+00:15:41,260 --> 00:15:42,115
+eighty seven?
+
+237
+00:15:42,565 --> 00:15:43,504
+Pause and think.
+
+238
+00:15:43,954 --> 00:15:47,204
+It isn't matched, so the date of birth
+stays in the text.
+
+239
+00:15:47,654 --> 00:15:50,065
+Add rules for more formats, and test them.
+
+240
+00:15:51,215 --> 00:15:53,135
+Lesson 4. Models remember.
+
+241
+00:15:53,585 --> 00:15:57,574
+Even if you never share the data, a model
+trained on it can leak it.
+
+242
+00:15:58,724 --> 00:16:04,147
+A model learns from its training data, and
+sometimes it learns too much: it memorises
+
+243
+00:16:04,147 --> 00:16:05,423
+particular examples.
+
+244
+00:16:05,873 --> 00:16:10,900
+In twenty twenty one, researchers showed
+that a large language model could be made
+
+245
+00:16:10,900 --> 00:16:15,805
+to repeat pieces of its training text word
+for word, including real names, phone
+
+246
+00:16:15,805 --> 00:16:17,521
+numbers and email addresses.
+
+247
+00:16:17,971 --> 00:16:22,779
+There's a quieter leak too, called
+membership inference. An attacker checks
+
+248
+00:16:22,779 --> 00:16:27,780
+whether a model is unusually confident
+about a person's record. If it is, that
+
+249
+00:16:27,780 --> 00:16:30,408
+person was probably in the training data.
+
+250
+00:16:30,858 --> 00:16:35,601
+And sometimes just being in the data is
+sensitive. If the model was trained on
+
+251
+00:16:35,601 --> 00:16:40,526
+patients at a cancer clinic, being in the
+training data tells you something about
+
+252
+00:16:40,526 --> 00:16:41,802
+that person's health.
+
+253
+00:16:42,952 --> 00:16:48,001
+Let's work through an example. We'll train
+a decision tree on data that has no real
+
+254
+00:16:48,001 --> 00:16:50,312
+pattern at all: the labels are random.
+
+255
+00:16:50,762 --> 00:16:55,178
+Anything the model gets right on its
+training rows, it must have memorised.
+
+256
+00:16:56,328 --> 00:17:01,041
+Four hundred rows of random numbers, with
+random labels, zero or one. There's
+
+257
+00:17:01,041 --> 00:17:02,387
+nothing to learn here.
+
+258
+00:17:02,837 --> 00:17:07,506
+The first two hundred rows go in to
+training. The other two hundred are never
+
+259
+00:17:07,506 --> 00:17:08,597
+seen by the model.
+
+260
+00:17:09,047 --> 00:17:12,183
+We train a decision tree with no limits on
+its depth.
+
+261
+00:17:12,633 --> 00:17:15,371
+Then we check how often it's right on each
+part.
+
+262
+00:17:15,821 --> 00:17:20,854
+On its training rows: right one hundred
+percent of the time. On rows it has never
+
+263
+00:17:20,854 --> 00:17:24,333
+seen: fifty five percent, which is close
+to a coin toss.
+
+264
+00:17:24,783 --> 00:17:29,454
+The model didn't learn a pattern, because
+there wasn't one. It memorised every
+
+265
+00:17:29,454 --> 00:17:34,185
+training row. So if a model is always
+right about you, you were probably in its
+
+266
+00:17:34,185 --> 00:17:35,023
+training data.
+
+267
+00:17:36,173 --> 00:17:37,155
+Step by step.
+
+268
+00:17:37,605 --> 00:17:42,255
+There was no real pattern, so a fair score
+on new rows is about fifty percent.
+
+269
+00:17:42,705 --> 00:17:47,833
+On its training rows, the tree was right
+every time. That gap, one hundred percent
+
+270
+00:17:47,833 --> 00:17:49,959
+against fifty five, is memorising.
+
+271
+00:17:50,409 --> 00:17:55,525
+That gap is exactly what membership
+inference uses. Limiting the tree's depth,
+
+272
+00:17:55,525 --> 00:18:00,051
+using more data, and the noise idea in the
+next slides all shrink it.
+
+273
+00:18:01,201 --> 00:18:06,139
+So how do we share facts about a group
+without revealing anyone in it? One answer
+
+274
+00:18:06,139 --> 00:18:07,601
+is differential privacy.
+
+275
+00:18:08,051 --> 00:18:13,133
+The idea is to add a small amount of
+random noise to every answer, so that the
+
+276
+00:18:13,133 --> 00:18:17,758
+result is almost the same whether or not
+any one person is in the data.
+
+277
+00:18:18,208 --> 00:18:23,600
+The amount of noise is set by a number
+called epsilon. A smaller epsilon means
+
+278
+00:18:23,600 --> 00:18:28,509
+more noise and more privacy. A bigger
+epsilon means less noise and more
+
+279
+00:18:28,509 --> 00:18:29,131
+accuracy.
+
+280
+00:18:29,581 --> 00:18:34,948
+This is used for real. The United States
+census in twenty twenty used differential
+
+281
+00:18:34,948 --> 00:18:40,119
+privacy, and big tech companies use it to
+collect usage statistics from phones.
+
+282
+00:18:41,269 --> 00:18:46,905
+Here's a noisy count. We take the true
+count, and add random noise from a Laplace
+
+283
+00:18:46,905 --> 00:18:50,315
+distribution. Its size is one divided by
+epsilon.
+
+284
+00:18:50,765 --> 00:18:55,181
+The true number of patients with diabetes
+is two hundred and thirty nine.
+
+285
+00:18:55,631 --> 00:19:01,229
+With epsilon zero point five, five noisy
+answers: two forty, two thirty nine, two
+
+286
+00:19:01,229 --> 00:19:05,999
+forty, two thirty eight and two thirty
+nine. Very close to the truth.
+
+287
+00:19:06,449 --> 00:19:11,768
+With epsilon zero point one, much more
+noise: two fifty six, two sixty four, two
+
+288
+00:19:11,768 --> 00:19:16,689
+oh nine, two thirty two and two thirty
+eight. More private, less accurate.
+
+289
+00:19:17,139 --> 00:19:22,649
+Either way, adding or removing one patient
+changes the count by just one, which is
+
+290
+00:19:22,649 --> 00:19:27,891
+lost in the noise. Nobody can tell from
+the answer whether Ana is in the data.
+
+291
+00:19:29,041 --> 00:19:34,142
+The result: a model with nothing to learn
+was right on every training row. That gap
+
+292
+00:19:34,142 --> 00:19:35,249
+is a privacy leak.
+
+293
+00:19:35,699 --> 00:19:41,395
+A tip. Always compare a model's results on
+training data and on new data. A big gap
+
+294
+00:19:41,395 --> 00:19:45,512
+means memorising, which is bad for
+accuracy and for privacy.
+
+295
+00:19:45,962 --> 00:19:51,092
+Another tip. With differential privacy,
+choose epsilon on purpose, and write down
+
+296
+00:19:51,092 --> 00:19:54,069
+why. It's a trade between privacy and
+accuracy.
+
+297
+00:19:55,219 --> 00:19:56,627
+Three mistakes to avoid.
+
+298
+00:19:57,077 --> 00:20:02,050
+First, assuming a trained model is safe to
+share because it isn't the data. It can
+
+299
+00:20:02,050 --> 00:20:03,263
+still leak the data.
+
+300
+00:20:03,713 --> 00:20:07,425
+Second, ignoring a big gap between
+training and test accuracy.
+
+301
+00:20:07,875 --> 00:20:13,125
+Third, answering every question about a
+dataset exactly. Enough exact answers,
+
+302
+00:20:13,125 --> 00:20:16,558
+like counts of small groups, can reveal
+one person.
+
+303
+00:20:17,708 --> 00:20:18,497
+Your turn.
+
+304
+00:20:18,947 --> 00:20:23,642
+You ask for the number of patients with
+diabetes, and get fifty. Then you ask
+
+305
+00:20:23,642 --> 00:20:27,971
+again, for everyone except Ana, and get
+forty nine. What did you learn?
+
+306
+00:20:28,421 --> 00:20:29,360
+Pause and think.
+
+307
+00:20:29,810 --> 00:20:34,205
+Ana has diabetes. The difference between
+two exact counts revealed her.
+
+308
+00:20:34,655 --> 00:20:38,420
+With noise on both counts, that difference
+of one would be hidden.
+
+309
+00:20:39,570 --> 00:20:41,795
+Now, let's put the whole unit together.
+
+310
+00:20:42,245 --> 00:20:46,992
+We'll build a privacy pipeline for the
+patient data, attack it, and publish safe
+
+311
+00:20:46,992 --> 00:20:47,407
+counts.
+
+312
+00:20:48,557 --> 00:20:53,248
+Here's the plan. A function called
+generalise blurs the years into decades
+
+313
+00:20:53,248 --> 00:20:55,213
+and the postcodes into regions.
+
+314
+00:20:55,663 --> 00:21:00,248
+A function called k check finds the
+smallest group, and says whether it's at
+
+315
+00:21:00,248 --> 00:21:00,911
+least five.
+
+316
+00:21:01,361 --> 00:21:06,635
+Then we attack our own data. We blur Ana's
+row from the voter list the same way, and
+
+317
+00:21:06,635 --> 00:21:07,953
+try to join it again.
+
+318
+00:21:08,403 --> 00:21:13,510
+And finally, we publish the count of each
+illness with differential privacy, instead
+
+319
+00:21:13,510 --> 00:21:15,273
+of releasing the rows at all.
+
+320
+00:21:16,423 --> 00:21:21,498
+Here's generalise. It copies the data,
+turns years into decades, and turns
+
+321
+00:21:21,498 --> 00:21:24,721
+postcodes into regions, exactly as in
+lesson 2.
+
+322
+00:21:25,171 --> 00:21:29,959
+And here's k check. groupby the key, take
+the size of each group, and find the
+
+323
+00:21:29,959 --> 00:21:30,505
+smallest.
+
+324
+00:21:30,955 --> 00:21:36,001
+If the smallest group has at least k min
+people, it prints OK. Otherwise, too
+
+325
+00:21:36,001 --> 00:21:36,395
+small.
+
+326
+00:21:37,545 --> 00:21:41,577
+First, we make the safe version, and check
+it. k equals eight. OK.
+
+327
+00:21:42,027 --> 00:21:47,210
+Now the attack. We blur Ana's row from the
+voter list in the same way, and join it to
+
+328
+00:21:47,210 --> 00:21:48,064
+the safe data.
+
+329
+00:21:48,514 --> 00:21:51,074
+This time, twenty two people match, not
+one.
+
+330
+00:21:51,524 --> 00:21:56,713
+And their illnesses are mixed: seven with
+flu, six with asthma, six with none, and
+
+331
+00:21:56,713 --> 00:22:01,901
+three with diabetes. The attacker's best
+guess, flu, would be wrong. Ana is hidden
+
+332
+00:22:01,901 --> 00:22:02,724
+in the crowd.
+
+333
+00:22:03,874 --> 00:22:08,917
+Many users don't need the rows at all. A
+researcher who only wants to know how
+
+334
+00:22:08,917 --> 00:22:12,279
+common each illness is can get noisy
+counts instead.
+
+335
+00:22:12,729 --> 00:22:18,020
+For each illness, we publish its count
+with noise, using epsilon zero point five.
+
+336
+00:22:18,470 --> 00:22:23,771
+Flu: two seventy two. None: two sixty
+three. Diabetes: two forty. Asthma: two
+
+337
+00:22:23,771 --> 00:22:24,529
+twenty six.
+
+338
+00:22:24,979 --> 00:22:29,809
+The true counts are two seventy one, two
+sixty three, two thirty nine and two
+
+339
+00:22:29,809 --> 00:22:35,077
+twenty seven. Each is off by one at most,
+which is plenty accurate for research, and
+
+340
+00:22:35,077 --> 00:22:36,520
+safe for every patient.
+
+341
+00:22:37,670 --> 00:22:39,489
+Let's read the results together.
+
+342
+00:22:39,939 --> 00:22:44,312
+The raw data: k equals one, and the join
+found Ana and her illness.
+
+343
+00:22:44,762 --> 00:22:49,475
+The blurred data: k equals eight, the join
+found twenty two people with mixed
+
+344
+00:22:49,475 --> 00:22:51,311
+illnesses, and Ana was hidden.
+
+345
+00:22:51,761 --> 00:22:56,722
+And the noisy counts: no rows at all, and
+each count within one of the truth. Each
+
+346
+00:22:56,722 --> 00:23:00,231
+step gave away less, and still answered
+the real question.
+
+347
+00:23:01,381 --> 00:23:06,565
+Technical tools are only half of privacy.
+The other half is about people and rules.
+
+348
+00:23:07,015 --> 00:23:12,021
+Collect only the data you need. Data you
+never collected can never leak. This is
+
+349
+00:23:12,021 --> 00:23:13,585
+called data minimisation.
+
+350
+00:23:14,035 --> 00:23:18,713
+Tell people what you collect and why, and
+ask for their agreement where the law
+
+351
+00:23:18,713 --> 00:23:22,739
+needs it. Keep data only as long as you
+need it, and then delete it.
+
+352
+00:23:23,189 --> 00:23:28,126
+And limit who can see the raw data. Most
+of the people on a project only need the
+
+353
+00:23:28,126 --> 00:23:30,016
+blurred version, or the counts.
+
+354
+00:23:31,166 --> 00:23:32,982
+How could you take this further?
+
+355
+00:23:33,432 --> 00:23:38,698
+Add an l diversity check to k check, so it
+also flags any group where everyone has
+
+356
+00:23:38,698 --> 00:23:39,789
+the same illness.
+
+357
+00:23:40,239 --> 00:23:45,311
+Run the redaction rules on a whole folder
+of notes, and have a person check a random
+
+358
+00:23:45,311 --> 00:23:46,639
+sample of the results.
+
+359
+00:23:47,089 --> 00:23:51,968
+And try different values of epsilon for
+the counts, and plot how the error grows
+
+360
+00:23:51,968 --> 00:23:53,127
+as epsilon shrinks.
+
+361
+00:23:54,277 --> 00:23:57,050
+Here's a checklist for any dataset about
+people.
+
+362
+00:23:57,500 --> 00:24:01,703
+Find the direct identifiers and remove
+them, including in free text.
+
+363
+00:24:02,153 --> 00:24:07,311
+Find the quasi identifiers, measure
+uniqueness and k, and blur until k reaches
+
+364
+00:24:07,311 --> 00:24:08,105
+your target.
+
+365
+00:24:08,555 --> 00:24:11,947
+Check variety in the sensitive values
+inside each group.
+
+366
+00:24:12,397 --> 00:24:17,146
+And ask whether you need to share rows at
+all. If counts or averages will do,
+
+367
+00:24:17,146 --> 00:24:18,626
+publish them with noise.
+
+368
+00:24:19,776 --> 00:24:22,315
+Let's collect the whole unit in five
+lines.
+
+369
+00:24:22,765 --> 00:24:28,740
+Removing names isn't anonymising. Quasi
+identifiers like postcode, birth year and
+
+370
+00:24:28,740 --> 00:24:30,658
+sex can single people out.
+
+371
+00:24:31,108 --> 00:24:35,929
+Measure the risk with uniqueness and k,
+and raise k by blurring the details.
+
+372
+00:24:36,379 --> 00:24:41,351
+Scrub personal details from text with
+patterns and entity recognition, and check
+
+373
+00:24:41,351 --> 00:24:42,097
+the results.
+
+374
+00:24:42,547 --> 00:24:47,283
+Models can memorise their training data,
+so compare training and test results.
+
+375
+00:24:47,733 --> 00:24:51,935
+And when you only need numbers, publish
+them with differential privacy.
+
+376
+00:24:53,085 --> 00:24:54,237
+One last question.
+
+377
+00:24:54,687 --> 00:24:59,424
+You've been asked to share a patient table
+with a researcher. What do you do first?
+
+378
+00:24:59,874 --> 00:25:00,813
+Pause and think.
+
+379
+00:25:01,263 --> 00:25:06,129
+Remove the direct identifiers, then
+measure k on the quasi identifiers, and
+
+380
+00:25:06,129 --> 00:25:10,607
+blur until it's high enough. And ask
+whether counts would do instead.
+
+381
+00:25:11,057 --> 00:25:13,223
+Share as little as the question needs.
+
+382
+00:25:14,373 --> 00:25:19,433
+That's Unit 4. You can now find quasi
+identifiers, measure k, blur data to
+
+383
+00:25:19,433 --> 00:25:25,040
+protect people, scrub text, spot a model
+that memorises, and publish noisy counts.
+
+384
+00:25:25,490 --> 00:25:29,053
+Try it yourself: blur the postcodes less,
+and watch k fall.
+
+385
+00:25:29,503 --> 00:25:33,193
+If this video helped you, subscribe to
+Sigma AI Academy.
+
+386
+00:25:33,643 --> 00:25:39,165
+In Unit 5, explainability: how to find out
+why a model made its decision. See you
+
+387
+00:25:39,165 --> 00:25:39,574
+there.
+
