@@ -1,0 +1,1847 @@
+1
+00:00:00,000 --> 00:00:05,197
+Here's a file of two thousand bike trips
+from one month. Who rides longer, members
+
+2
+00:00:05,197 --> 00:00:08,747
+who pay a yearly fee, or casual riders who
+pay per trip?
+
+3
+00:00:09,197 --> 00:00:13,847
+First, the busiest station: Station
+Square, with five hundred and fifty trips.
+
+4
+00:00:14,297 --> 00:00:17,207
+Now, the median trip length for each kind
+of rider.
+
+5
+00:00:17,657 --> 00:00:23,151
+Casual riders: twenty five point three
+minutes. Members: eleven point one. Casual
+
+6
+00:00:23,151 --> 00:00:25,593
+riders ride more than twice as long.
+
+7
+00:00:26,043 --> 00:00:31,350
+Members use bikes to get somewhere. Casual
+riders use them to explore. In this video,
+
+8
+00:00:31,350 --> 00:00:36,283
+you'll learn to find facts like these in
+any dataset, in a few lines of pandas.
+
+9
+00:00:37,433 --> 00:00:39,481
+Welcome to Sigma AI Academy.
+
+10
+00:00:39,931 --> 00:00:44,902
+This is Data Science for AI, Unit 2:
+loading and exploring a dataset.
+
+11
+00:00:45,352 --> 00:00:49,848
+First, you'll load a data file into
+pandas, and take your first look at its
+
+12
+00:00:49,848 --> 00:00:51,346
+shape, columns and types.
+
+13
+00:00:51,796 --> 00:00:56,195
+Then you'll pick out the columns and rows
+you need, with filters and sorting.
+
+14
+00:00:56,645 --> 00:01:01,028
+Next, you'll count categories and
+summarise groups, with value counts and
+
+15
+00:01:01,028 --> 00:01:01,508
+groupby.
+
+16
+00:01:01,959 --> 00:01:06,831
+And finally, you'll learn a checklist for
+a first look at any dataset, including the
+
+17
+00:01:06,831 --> 00:01:07,121
+gaps.
+
+18
+00:01:07,571 --> 00:01:12,459
+After each lesson, we work through an
+example together, step by step, with real
+
+19
+00:01:12,459 --> 00:01:13,758
+code and real output.
+
+20
+00:01:14,908 --> 00:01:16,572
+Lesson 1. Loading a file.
+
+21
+00:01:17,022 --> 00:01:20,499
+Most data arrives as a file. Let's get it
+into pandas.
+
+22
+00:01:21,649 --> 00:01:27,239
+The most common data file is a CSV file,
+which stands for comma separated values.
+
+23
+00:01:27,239 --> 00:01:31,953
+It's plain text, with one row per line,
+and commas between the values.
+
+24
+00:01:32,403 --> 00:01:37,814
+The first line usually holds the column
+names. You can open a CSV file in any
+
+25
+00:01:37,814 --> 00:01:40,211
+text editor or spreadsheet program.
+
+26
+00:01:40,661 --> 00:01:46,771
+Other common formats include Excel files,
+JSON files from websites, and databases.
+
+27
+00:01:46,771 --> 00:01:48,832
+Pandas can read all of them.
+
+28
+00:01:49,282 --> 00:01:55,389
+For CSV files, the function is read_csv. It returns a DataFrame, ready to
+
+29
+00:01:55,389 --> 00:01:56,023
+explore.
+
+30
+00:01:57,173 --> 00:02:01,547
+read_csv has many options for files that
+aren't quite standard.
+
+31
+00:02:01,997 --> 00:02:07,451
+If the values are separated by semicolons
+or tabs instead of commas, the sep option
+
+32
+00:02:07,451 --> 00:02:10,146
+tells pandas which character to split on.
+
+33
+00:02:10,596 --> 00:02:15,837
+If a file is huge, n rows reads only the
+first few thousand rows, so you can look
+
+34
+00:02:15,837 --> 00:02:18,425
+at it quickly before loading everything.
+
+35
+00:02:18,875 --> 00:02:23,788
+And for Excel files, read Excel works the
+same way, with a sheet name option to
+
+36
+00:02:23,788 --> 00:02:25,467
+choose which sheet to load.
+
+37
+00:02:26,617 --> 00:02:30,628
+Here's what the first lines of our trips
+file look like as plain text.
+
+38
+00:02:31,078 --> 00:02:36,262
+The header line names the five columns:
+start, station, rider, mins and km.
+
+39
+00:02:36,712 --> 00:02:41,561
+Each line after that is one trip: when it
+started, the station, the kind of rider,
+
+40
+00:02:41,561 --> 00:02:44,754
+the length in minutes, and the distance in
+kilometres.
+
+41
+00:02:45,204 --> 00:02:50,025
+The file was generated for this course, so
+the trips aren't real people, but it's
+
+42
+00:02:50,025 --> 00:02:52,287
+shaped just like real bike share data.
+
+43
+00:02:53,437 --> 00:02:58,444
+Before you load someone else's data, look
+for its data dictionary. That's a short
+
+44
+00:02:58,444 --> 00:03:00,669
+document that explains every column.
+
+45
+00:03:01,119 --> 00:03:06,155
+It tells you what each column means, its
+units, like minutes or kilometres, and how
+
+46
+00:03:06,155 --> 00:03:07,732
+missing values are marked.
+
+47
+00:03:08,183 --> 00:03:13,163
+Without one, you have to guess. Is km the
+distance ridden, or the straight line
+
+48
+00:03:13,163 --> 00:03:16,631
+between two stations? The answer changes
+your analysis.
+
+49
+00:03:17,081 --> 00:03:22,003
+If there's no dictionary, write your own
+as you explore. Your future self, and your
+
+50
+00:03:22,003 --> 00:03:23,544
+teammates, will thank you.
+
+51
+00:03:24,694 --> 00:03:29,486
+Let's work through an example. We'll load
+the file, and run the first checks from
+
+52
+00:03:29,486 --> 00:03:29,900
+Unit 1.
+
+53
+00:03:30,350 --> 00:03:33,443
+This time, the data comes from a real file
+on disk.
+
+54
+00:03:34,593 --> 00:03:38,220
+We import pandas, and call read_csv with
+the file name.
+
+55
+00:03:38,670 --> 00:03:43,621
+Parse dates tells pandas that the start
+column holds dates and times, so it can
+
+56
+00:03:43,621 --> 00:03:45,752
+work with them as dates, not text.
+
+57
+00:03:46,202 --> 00:03:48,890
+The shape: two thousand rows and five
+columns.
+
+58
+00:03:49,340 --> 00:03:53,820
+And the column names, as a list: start,
+station, rider, mins and km.
+
+59
+00:03:54,970 --> 00:03:59,866
+Cols is a list of four column names.
+Trips, with that list in square brackets,
+
+60
+00:03:59,866 --> 00:04:01,434
+keeps just those columns.
+
+61
+00:04:01,884 --> 00:04:07,149
+Head four shows the first four rows. The
+numbers on the left are the index: pandas
+
+62
+00:04:07,149 --> 00:04:08,626
+numbers rows from zero.
+
+63
+00:04:09,076 --> 00:04:13,942
+Four trips, all by members, all short,
+between about six and fourteen minutes.
+
+64
+00:04:13,942 --> 00:04:15,689
+That fits morning commuters.
+
+65
+00:04:16,839 --> 00:04:17,820
+Step by step.
+
+66
+00:04:18,270 --> 00:04:23,254
+read_csv loaded the file into a
+DataFrame, and parse dates turned the
+
+67
+00:04:23,254 --> 00:04:25,289
+start column into real dates.
+
+68
+00:04:25,739 --> 00:04:29,046
+The shape confirmed two thousand trips and
+five columns.
+
+69
+00:04:29,496 --> 00:04:34,647
+And the first rows looked sensible: real
+station names, two kinds of rider, and
+
+70
+00:04:34,647 --> 00:04:40,188
+believable trip lengths. If the first rows
+look strange, stop and find out why before
+
+71
+00:04:40,188 --> 00:04:41,101
+going further.
+
+72
+00:04:42,251 --> 00:04:45,210
+It helps to picture what pandas has built
+in memory.
+
+73
+00:04:45,660 --> 00:04:50,636
+A DataFrame is a table where every column
+is a Series, a list of values that all
+
+74
+00:04:50,636 --> 00:04:53,745
+share one type, plus the index down the
+left side.
+
+75
+00:04:54,195 --> 00:04:59,183
+The index is how pandas names each row.
+Here it's simply the numbers from zero to
+
+76
+00:04:59,183 --> 00:05:01,769
+one thousand nine hundred and ninety nine.
+
+77
+00:05:02,219 --> 00:05:07,286
+Because each column has one type, pandas
+can do maths on a whole column at once,
+
+78
+00:05:07,286 --> 00:05:10,389
+which is much faster than a loop in plain
+Python.
+
+79
+00:05:11,539 --> 00:05:15,081
+The result: two thousand trips, loaded and
+ready to explore.
+
+80
+00:05:15,531 --> 00:05:19,975
+A tip. Use parse dates when you load a
+file with dates in it. It saves a
+
+81
+00:05:19,975 --> 00:05:21,333
+conversion step later.
+
+82
+00:05:21,783 --> 00:05:26,522
+Another tip. Always look at a few real
+rows. Numbers like the shape can look
+
+83
+00:05:26,522 --> 00:05:29,015
+fine, even when the values are nonsense.
+
+84
+00:05:30,165 --> 00:05:31,573
+Three mistakes to avoid.
+
+85
+00:05:32,023 --> 00:05:36,554
+First, the wrong file path. If pandas
+can't find the file, check the folder
+
+86
+00:05:36,554 --> 00:05:37,762
+you're running from.
+
+87
+00:05:38,212 --> 00:05:43,012
+Second, leaving dates as text. You can't
+sort or group text dates properly.
+
+88
+00:05:43,462 --> 00:05:47,430
+Third, starting analysis without ever
+looking at the rows themselves.
+
+89
+00:05:48,580 --> 00:05:49,369
+Your turn.
+
+90
+00:05:49,819 --> 00:05:53,659
+Head shows the first rows. How would you
+show the last five rows?
+
+91
+00:05:54,109 --> 00:05:55,048
+Pause and think.
+
+92
+00:05:55,498 --> 00:05:56,863
+trips.tail five.
+
+93
+00:05:57,313 --> 00:05:59,419
+Head for the start, tail for the end.
+
+94
+00:06:00,569 --> 00:06:02,788
+Lesson 2. Choosing rows and columns.
+
+95
+00:06:03,238 --> 00:06:08,357
+Most questions are about part of the data.
+Let's learn to pick out exactly the part
+
+96
+00:06:08,357 --> 00:06:08,912
+you need.
+
+97
+00:06:10,062 --> 00:06:13,198
+Here are the main ways to choose parts of
+a DataFrame.
+
+98
+00:06:13,648 --> 00:06:19,334
+One column name in square brackets gives a
+single column, a Series. A list of names
+
+99
+00:06:19,334 --> 00:06:21,115
+gives a smaller DataFrame.
+
+100
+00:06:21,565 --> 00:06:26,825
+A condition in square brackets keeps only
+the rows where it's true, like trips where
+
+101
+00:06:26,825 --> 00:06:28,328
+mins is more than sixty.
+
+102
+00:06:28,778 --> 00:06:33,743
+And sort values sorts the rows by a
+column. N largest is a quick way to get
+
+103
+00:06:33,743 --> 00:06:34,538
+the top few.
+
+104
+00:06:35,688 --> 00:06:39,314
+How does a filter actually work? It
+happens in two stages.
+
+105
+00:06:39,764 --> 00:06:45,309
+First, a comparison like trips.mins
+greater than sixty gives a column of trues
+
+106
+00:06:45,309 --> 00:06:47,338
+and falses, one for every row.
+
+107
+00:06:47,788 --> 00:06:52,730
+Then, putting that column inside square
+brackets keeps only the rows marked true,
+
+108
+00:06:52,730 --> 00:06:53,889
+and drops the rest.
+
+109
+00:06:54,339 --> 00:07:00,134
+So a filter is really a yes or no question
+asked of every row at once. Once you see
+
+110
+00:07:00,134 --> 00:07:04,323
+it that way, complicated filters become
+much easier to read.
+
+111
+00:07:05,473 --> 00:07:10,905
+Conditions can be combined. In pandas, the
+and sign is an ampersand, and or is a
+
+112
+00:07:10,905 --> 00:07:11,788
+vertical bar.
+
+113
+00:07:12,238 --> 00:07:16,921
+Each condition needs its own brackets,
+because of the order Python works things
+
+114
+00:07:16,921 --> 00:07:17,336
+out in.
+
+115
+00:07:17,786 --> 00:07:22,535
+So members before ten in the morning is:
+rider equals member, in brackets,
+
+116
+00:07:22,535 --> 00:07:25,680
+ampersand, start hour less than ten, in
+brackets.
+
+117
+00:07:26,130 --> 00:07:32,316
+Dt.hour pulls the hour out of a date
+column, just like dt.month in Unit 1.
+
+118
+00:07:33,466 --> 00:07:38,096
+Let's work through an example. Three
+questions, each answered by choosing rows.
+
+119
+00:07:38,546 --> 00:07:42,254
+We'll count the results with len, which
+gives the number of rows.
+
+120
+00:07:43,404 --> 00:07:46,839
+Trips where mins is more than sixty: we
+save them as long.
+
+121
+00:07:47,289 --> 00:07:50,361
+Len of long: twenty six trips lasted over
+an hour.
+
+122
+00:07:50,811 --> 00:07:55,728
+Now two conditions together: the rider is
+a member, and the start hour is before
+
+123
+00:07:55,728 --> 00:07:55,973
+ten.
+
+124
+00:07:56,423 --> 00:08:01,298
+Seven hundred and eighteen member trips
+started before ten in the morning. That's
+
+125
+00:08:01,298 --> 00:08:03,826
+about half of all member trips: commuting.
+
+126
+00:08:04,976 --> 00:08:08,347
+N largest three, by mins, gives the three
+longest trips.
+
+127
+00:08:08,797 --> 00:08:11,165
+We show the same four columns as before.
+
+128
+00:08:11,615 --> 00:08:15,975
+Ninety seven minutes from Park Gate,
+ninety four from Station Square, and
+
+129
+00:08:15,975 --> 00:08:17,588
+ninety three from Old Town.
+
+130
+00:08:18,038 --> 00:08:23,578
+All three are casual riders, which matches
+what we found at the start: casual riders
+
+131
+00:08:23,578 --> 00:08:25,227
+take long, relaxed trips.
+
+132
+00:08:26,377 --> 00:08:31,764
+Sometimes you want one exact cell, not a
+filter. Loc picks rows and columns by
+
+133
+00:08:31,764 --> 00:08:35,700
+their labels: row ten, with the station
+and mins columns.
+
+134
+00:08:36,150 --> 00:08:41,078
+Trip number ten started at Station Square,
+and lasted thirteen point eight minutes.
+
+135
+00:08:41,528 --> 00:08:47,273
+iloc works by position instead. Minus one
+means the last row, so this is the station
+
+136
+00:08:47,273 --> 00:08:49,571
+of the very last trip in the file.
+
+137
+00:08:50,021 --> 00:08:55,166
+Use loc when you know the label, and iloc
+when you know the position. For a filtered
+
+138
+00:08:55,166 --> 00:08:57,466
+table, the two can be quite different.
+
+139
+00:08:58,616 --> 00:09:03,956
+Sort values sorts the whole table by one
+column. Ascending equals false puts the
+
+140
+00:09:03,956 --> 00:09:05,357
+biggest values first.
+
+141
+00:09:05,807 --> 00:09:08,709
+We sort by distance, and show the top
+three rows.
+
+142
+00:09:09,159 --> 00:09:14,478
+The longest ride covered twenty four point
+four kilometres, from Station Square. The
+
+143
+00:09:14,478 --> 00:09:17,137
+next two are from Old Town and River Walk.
+
+144
+00:09:17,587 --> 00:09:22,824
+Notice these aren't exactly the same trips
+as the longest by time. A long trip in
+
+145
+00:09:22,824 --> 00:09:27,737
+minutes isn't always a long trip in
+distance, because some riders stop along
+
+146
+00:09:27,737 --> 00:09:28,254
+the way.
+
+147
+00:09:29,404 --> 00:09:30,385
+Step by step.
+
+148
+00:09:30,835 --> 00:09:34,526
+Twenty six trips lasted more than an hour,
+about one percent.
+
+149
+00:09:34,976 --> 00:09:38,475
+Seven hundred and eighteen member trips
+started before ten.
+
+150
+00:09:38,925 --> 00:09:44,088
+And the three longest trips were all by
+casual riders, each over ninety minutes.
+
+151
+00:09:44,088 --> 00:09:49,058
+Each answer came from choosing the right
+rows, then counting or sorting them.
+
+152
+00:09:50,208 --> 00:09:54,923
+The result: a handful of very long trips,
+and a big morning commute by members.
+
+153
+00:09:55,373 --> 00:10:00,432
+A tip. Put brackets round every condition
+when you combine them. Forgetting them is
+
+154
+00:10:00,432 --> 00:10:02,199
+the most common pandas error.
+
+155
+00:10:02,649 --> 00:10:07,584
+Another tip. Save a filtered table with a
+clear name, like long or early, so your
+
+156
+00:10:07,584 --> 00:10:09,412
+code reads like your question.
+
+157
+00:10:10,562 --> 00:10:11,970
+Three mistakes to avoid.
+
+158
+00:10:12,420 --> 00:10:17,571
+First, writing the word and instead of the
+ampersand. With pandas columns, that gives
+
+159
+00:10:17,571 --> 00:10:18,116
+an error.
+
+160
+00:10:18,566 --> 00:10:22,641
+Second, a single equals sign. Comparing
+needs two: double equals.
+
+161
+00:10:23,091 --> 00:10:27,611
+Third, changing the original table by
+accident when you meant to work on a
+
+162
+00:10:27,611 --> 00:10:28,467
+filtered copy.
+
+163
+00:10:29,617 --> 00:10:30,406
+Your turn.
+
+164
+00:10:30,856 --> 00:10:34,077
+Write a filter for casual trips that start
+at Old Town.
+
+165
+00:10:34,527 --> 00:10:35,466
+Pause and think.
+
+166
+00:10:35,916 --> 00:10:41,447
+trips, square brackets, then rider equals
+casual in brackets, ampersand, station
+
+167
+00:10:41,447 --> 00:10:43,383
+equals Old Town in brackets.
+
+168
+00:10:43,833 --> 00:10:46,073
+Two conditions, two sets of brackets.
+
+169
+00:10:47,223 --> 00:10:49,207
+Lesson 3. Counting and grouping.
+
+170
+00:10:49,657 --> 00:10:54,607
+Now let's summarise the whole table: how
+many of each, and what's typical for each
+
+171
+00:10:54,607 --> 00:10:54,969
+group.
+
+172
+00:10:56,119 --> 00:11:01,221
+Value counts counts how many times each
+value appears in a column, from most to
+
+173
+00:11:01,221 --> 00:11:05,548
+least common. It's the fastest way to
+understand a category column.
+
+174
+00:11:05,998 --> 00:11:10,706
+With normalize equals true, it gives
+shares instead of counts, which add up to
+
+175
+00:11:10,706 --> 00:11:10,947
+one.
+
+176
+00:11:11,397 --> 00:11:16,465
+Groupby, which you met in Unit 1, splits
+the table into groups, and then a summary
+
+177
+00:11:16,465 --> 00:11:19,803
+like mean or size combines each group into
+one number.
+
+178
+00:11:20,253 --> 00:11:24,818
+And agg lets you calculate several
+summaries at once, each with its own name.
+
+179
+00:11:25,968 --> 00:11:29,770
+Let's work through an example. First we'll
+count, then we'll group.
+
+180
+00:11:30,220 --> 00:11:32,381
+Then we'll draw the counts as a chart.
+
+181
+00:11:33,531 --> 00:11:38,143
+Value counts on the station column:
+Station Square has the most trips, five
+
+182
+00:11:38,143 --> 00:11:41,894
+hundred and fifty, then River Walk with
+four hundred and ten.
+
+183
+00:11:42,344 --> 00:11:45,330
+Old Town is the quietest, with two hundred
+and six.
+
+184
+00:11:45,780 --> 00:11:49,279
+Now value counts on rider, with normalize
+equals true.
+
+185
+00:11:49,729 --> 00:11:54,358
+Seventy percent of trips are by members,
+and thirty percent by casual riders.
+
+186
+00:11:55,508 --> 00:11:58,068
+Here are the station counts as a bar
+chart.
+
+187
+00:11:58,518 --> 00:12:03,424
+Station Square stands out. It's next to
+the train station, so lots of trips start
+
+188
+00:12:03,424 --> 00:12:03,788
+there.
+
+189
+00:12:04,238 --> 00:12:08,354
+The other five are closer together,
+between about two hundred and four
+
+190
+00:12:08,354 --> 00:12:08,824
+hundred.
+
+191
+00:12:09,274 --> 00:12:14,258
+If the company had extra bikes to place,
+Station Square and River Walk would be the
+
+192
+00:12:14,258 --> 00:12:15,760
+first places to put them.
+
+193
+00:12:16,910 --> 00:12:22,094
+Groupby station, then agg with two named
+summaries. Trips is the size of each
+
+194
+00:12:22,094 --> 00:12:25,528
+group, and avg mins is the mean of the
+mins column.
+
+195
+00:12:25,978 --> 00:12:28,374
+Then we sort by trips, from most to least.
+
+196
+00:12:28,824 --> 00:12:33,285
+Station Square: five hundred and fifty
+trips, averaging sixteen point one
+
+197
+00:12:33,285 --> 00:12:33,773
+minutes.
+
+198
+00:12:34,223 --> 00:12:38,937
+The average trip length is similar
+everywhere, between sixteen and seventeen
+
+199
+00:12:38,937 --> 00:12:43,900
+and a half minutes. So stations differ in
+how many trips start there, not in how
+
+200
+00:12:43,900 --> 00:12:44,954
+long people ride.
+
+201
+00:12:46,104 --> 00:12:50,599
+What if you want to count two categories
+together? Crosstab makes a table of
+
+202
+00:12:50,599 --> 00:12:54,680
+counts, with one category down the side
+and the other across the top.
+
+203
+00:12:55,130 --> 00:12:59,710
+Each cell counts the trips with that
+station and that kind of rider. Station
+
+204
+00:12:59,710 --> 00:13:04,771
+Square: one hundred and fifty three casual
+trips, and three hundred and ninety seven
+
+205
+00:13:04,771 --> 00:13:05,434
+by members.
+
+206
+00:13:05,884 --> 00:13:11,062
+Members make up most of the trips at every
+station, roughly two out of every three or
+
+207
+00:13:11,062 --> 00:13:11,367
+more.
+
+208
+00:13:11,817 --> 00:13:16,592
+Old Town has the fewest casual trips,
+sixty one, even though it sounds like a
+
+209
+00:13:16,592 --> 00:13:21,182
+tourist area. That's the kind of surprise
+worth checking with the company.
+
+210
+00:13:22,332 --> 00:13:27,208
+Dates hold a lot of hidden information.
+Day name turns each start time into the
+
+211
+00:13:27,208 --> 00:13:30,417
+name of the weekday, and we save it as a
+new column.
+
+212
+00:13:30,867 --> 00:13:33,598
+Then value counts counts the trips on each
+day.
+
+213
+00:13:34,048 --> 00:13:38,591
+Wednesday is the busiest, with three
+hundred and forty three trips, and Monday
+
+214
+00:13:38,591 --> 00:13:41,387
+the quietest, with two hundred and thirty
+eight.
+
+215
+00:13:41,837 --> 00:13:46,296
+But be careful. July twenty twenty five
+had five Tuesdays, Wednesdays and
+
+216
+00:13:46,296 --> 00:13:51,061
+Thursdays, and only four of the other
+days. Some of the difference is just the
+
+217
+00:13:51,061 --> 00:13:52,589
+calendar, not the riders.
+
+218
+00:13:53,739 --> 00:13:59,147
+Agg can also take a list of summary names.
+Here we ask for the mean and the median of
+
+219
+00:13:59,147 --> 00:14:00,992
+mins, for each kind of rider.
+
+220
+00:14:01,442 --> 00:14:06,287
+Casual riders: a mean of twenty eight
+point two minutes, but a median of twenty
+
+221
+00:14:06,287 --> 00:14:07,330
+five point three.
+
+222
+00:14:07,780 --> 00:14:11,364
+Members: a mean of twelve, and a median of
+eleven point one.
+
+223
+00:14:11,814 --> 00:14:16,901
+In both groups the mean is higher than the
+median, because a few very long trips pull
+
+224
+00:14:16,901 --> 00:14:20,433
+it up. The median tells you what a typical
+trip looks like.
+
+225
+00:14:21,583 --> 00:14:22,564
+Step by step.
+
+226
+00:14:23,014 --> 00:14:27,980
+Value counts showed how trips are spread
+across stations, with Station Square far
+
+227
+00:14:27,980 --> 00:14:28,347
+ahead.
+
+228
+00:14:28,797 --> 00:14:32,488
+Normalize showed that seventy percent of
+trips are by members.
+
+229
+00:14:32,938 --> 00:14:37,515
+And agg gave two numbers per station at
+once, which revealed something new:
+
+230
+00:14:37,515 --> 00:14:41,237
+stations differ in how busy they are, but
+not in trip length.
+
+231
+00:14:42,387 --> 00:14:47,510
+The result: Station Square is by far the
+busiest, but trips from every station last
+
+232
+00:14:47,510 --> 00:14:48,744
+about the same time.
+
+233
+00:14:49,194 --> 00:14:55,034
+A tip. Run value counts on every category
+column in a new dataset. It often reveals
+
+234
+00:14:55,034 --> 00:14:56,511
+typos and odd values.
+
+235
+00:14:56,961 --> 00:15:02,101
+Another tip. Give your agg columns clear
+names, like trips and avg mins, so the
+
+236
+00:15:02,101 --> 00:15:03,532
+table explains itself.
+
+237
+00:15:04,682 --> 00:15:06,090
+Three mistakes to avoid.
+
+238
+00:15:06,540 --> 00:15:11,827
+First, using mean when you wanted a count,
+or count when you wanted a mean. Ask: how
+
+239
+00:15:11,827 --> 00:15:12,897
+many, or how big?
+
+240
+00:15:13,347 --> 00:15:18,163
+Second, forgetting to sort a summary, so
+the most important rows are hidden in the
+
+241
+00:15:18,163 --> 00:15:18,574
+middle.
+
+242
+00:15:19,024 --> 00:15:24,530
+Third, grouping by a column with thousands
+of values, like the exact start time. The
+
+243
+00:15:24,530 --> 00:15:27,152
+result is as long as the original table.
+
+244
+00:15:28,302 --> 00:15:29,091
+Your turn.
+
+245
+00:15:29,541 --> 00:15:33,307
+How would you find the average trip length
+for each kind of rider?
+
+246
+00:15:33,757 --> 00:15:34,696
+Pause and think.
+
+247
+00:15:35,146 --> 00:15:38,282
+trips.groupby rider, then.mins dot
+mean.
+
+248
+00:15:38,732 --> 00:15:40,524
+By rider means groupby rider.
+
+249
+00:15:41,674 --> 00:15:43,786
+Lesson 4. A first-look checklist.
+
+250
+00:15:44,236 --> 00:15:49,608
+Before you trust any analysis, check the
+data itself: its types, its ranges and its
+
+251
+00:15:49,608 --> 00:15:49,932
+gaps.
+
+252
+00:15:51,082 --> 00:15:54,103
+Here's a checklist for the first look at
+any dataset.
+
+253
+00:15:54,553 --> 00:15:58,137
+Shape and head: how big is it, and do the
+rows look sensible?
+
+254
+00:15:58,587 --> 00:16:03,077
+Types: is every column the type you
+expect? Numbers as numbers, dates as
+
+255
+00:16:03,077 --> 00:16:03,451
+dates.
+
+256
+00:16:03,901 --> 00:16:08,996
+Describe: the count, mean, spread, minimum
+and maximum of each number column. And
+
+257
+00:16:08,996 --> 00:16:12,456
+missing values: how many gaps are there in
+each column?
+
+258
+00:16:13,606 --> 00:16:17,991
+Why bother with a checklist, when you
+could jump straight to the interesting
+
+259
+00:16:17,991 --> 00:16:18,568
+questions?
+
+260
+00:16:19,018 --> 00:16:24,622
+Because every later step trusts the data.
+If a column of numbers was loaded as text,
+
+261
+00:16:24,622 --> 00:16:28,426
+your averages will fail or, worse, quietly
+give nonsense.
+
+262
+00:16:28,876 --> 00:16:33,694
+If there are gaps, some functions skip
+them and others break, so your results can
+
+263
+00:16:33,694 --> 00:16:35,062
+change without warning.
+
+264
+00:16:35,512 --> 00:16:40,312
+And for AI, it matters even more. A model
+learns from whatever you give it,
+
+265
+00:16:40,312 --> 00:16:45,432
+including the mistakes, so problems you
+miss now become wrong predictions later.
+
+266
+00:16:46,582 --> 00:16:50,935
+Let's work through an example. We've
+already done shape and head, so we'll
+
+267
+00:16:50,935 --> 00:16:52,641
+check types, ranges and gaps.
+
+268
+00:16:53,091 --> 00:16:54,669
+Each check takes one line.
+
+269
+00:16:55,820 --> 00:16:57,484
+Dtypes for the trips table.
+
+270
+00:16:57,934 --> 00:17:00,494
+Start is a datetime, thanks to parse
+dates.
+
+271
+00:17:00,944 --> 00:17:06,860
+Station and rider are text, shown as str. Mins and km are float numbers. Every
+
+272
+00:17:06,860 --> 00:17:08,709
+type is what we'd expect.
+
+273
+00:17:09,859 --> 00:17:14,709
+nunique counts how many different values
+each column holds. It's a quick way to
+
+274
+00:17:14,709 --> 00:17:16,771
+spot what kind of column you have.
+
+275
+00:17:17,221 --> 00:17:22,595
+Station has six values and rider has two.
+Those are categories, perfect for value
+
+276
+00:17:22,595 --> 00:17:23,856
+counts and groupby.
+
+277
+00:17:24,306 --> 00:17:29,260
+Mins has four hundred different values,
+and km has six hundred and ninety two.
+
+278
+00:17:29,260 --> 00:17:32,818
+Those are measurements, better summarised
+with describe.
+
+279
+00:17:33,268 --> 00:17:38,068
+And if a category column showed seven
+stations when you expected six, you'd know
+
+280
+00:17:38,068 --> 00:17:40,948
+at once that something like a typo had
+crept in.
+
+281
+00:17:42,098 --> 00:17:46,258
+Describe summarises the number columns. We
+pick mins and km.
+
+282
+00:17:46,707 --> 00:17:52,033
+Count: two thousand values for mins, but
+only one thousand nine hundred and sixty
+
+283
+00:17:52,033 --> 00:17:54,729
+seven for km. Some distances are missing.
+
+284
+00:17:55,179 --> 00:18:00,045
+The mean trip is sixteen point eight
+minutes, but the median, the fifty percent
+
+285
+00:18:00,045 --> 00:18:03,926
+row, is thirteen point four. A few long
+trips pull the mean up.
+
+286
+00:18:04,376 --> 00:18:09,642
+Minimum three point two minutes, maximum
+ninety seven point four. And the longest
+
+287
+00:18:09,642 --> 00:18:13,933
+distance is twenty four point four
+kilometres. Nothing impossible.
+
+288
+00:18:15,083 --> 00:18:19,864
+isna gives true wherever a value is
+missing, and sum counts the trues in each
+
+289
+00:18:19,864 --> 00:18:20,288
+column.
+
+290
+00:18:20,738 --> 00:18:23,426
+Start, station, rider and mins have no
+gaps.
+
+291
+00:18:23,876 --> 00:18:29,205
+But km has thirty three missing values.
+Maybe the GPS failed on those trips.
+
+292
+00:18:29,205 --> 00:18:34,943
+Before using km, we'll need to decide what
+to do about them, and that's exactly what
+
+293
+00:18:34,943 --> 00:18:36,036
+Unit 3 is about.
+
+294
+00:18:37,186 --> 00:18:42,313
+Before deciding what to do about missing
+values, it helps to know where they are.
+
+295
+00:18:42,313 --> 00:18:44,781
+We filter the rows where km is missing.
+
+296
+00:18:45,231 --> 00:18:48,772
+Then value counts on the station column of
+just those rows.
+
+297
+00:18:49,222 --> 00:18:53,840
+Station Square has thirteen of the thirty
+three gaps, but it also has the most
+
+298
+00:18:53,840 --> 00:18:56,326
+trips, so that's roughly what we'd expect.
+
+299
+00:18:56,776 --> 00:19:02,298
+The gaps seem spread fairly evenly, which
+suggests random GPS failures rather than
+
+300
+00:19:02,298 --> 00:19:07,623
+one broken bike or one broken station.
+That will matter when we clean the data in
+
+301
+00:19:07,623 --> 00:19:08,083
+Unit 3.
+
+302
+00:19:09,233 --> 00:19:10,214
+Step by step.
+
+303
+00:19:10,664 --> 00:19:12,051
+Types: all as expected.
+
+304
+00:19:12,501 --> 00:19:17,959
+Ranges: no impossible values, but the mean
+is pulled up by a few long trips, so the
+
+305
+00:19:17,959 --> 00:19:20,458
+median is a better typical value here.
+
+306
+00:19:20,908 --> 00:19:25,809
+Gaps: thirty three missing distances. Each
+check took one line, and together they
+
+307
+00:19:25,809 --> 00:19:28,652
+tell us what we can trust, and what needs
+work.
+
+308
+00:19:29,802 --> 00:19:34,710
+The result: the data is mostly in good
+shape, with thirty three missing distances
+
+309
+00:19:34,710 --> 00:19:35,498
+to deal with.
+
+310
+00:19:35,948 --> 00:19:40,657
+A tip. Compare the mean and the median.
+When they're far apart, a few extreme
+
+311
+00:19:40,657 --> 00:19:42,369
+values are pulling the mean.
+
+312
+00:19:42,819 --> 00:19:47,558
+Another tip. Write down every problem you
+find during the first look. That list
+
+313
+00:19:47,558 --> 00:19:49,177
+becomes your cleaning plan.
+
+314
+00:19:50,327 --> 00:19:51,735
+Three mistakes to avoid.
+
+315
+00:19:52,185 --> 00:19:57,237
+First, skipping the missing value check.
+Many pandas functions quietly ignore gaps,
+
+316
+00:19:57,237 --> 00:19:58,819
+so you might never notice.
+
+317
+00:19:59,269 --> 00:20:04,069
+Second, reporting only the mean when the
+data has a long tail of big values.
+
+318
+00:20:04,519 --> 00:20:09,521
+Third, ignoring the count row in describe.
+A count lower than the number of rows
+
+319
+00:20:09,521 --> 00:20:10,834
+means missing values.
+
+320
+00:20:11,984 --> 00:20:12,774
+Your turn.
+
+321
+00:20:13,224 --> 00:20:18,267
+Describe shows a count of one thousand
+nine hundred and sixty seven for km, but
+
+322
+00:20:18,267 --> 00:20:21,650
+the table has two thousand rows. What does
+that mean?
+
+323
+00:20:22,100 --> 00:20:23,039
+Pause and think.
+
+324
+00:20:23,489 --> 00:20:25,580
+Thirty three km values are missing.
+
+325
+00:20:26,029 --> 00:20:28,461
+Count only includes values that are there.
+
+326
+00:20:29,611 --> 00:20:31,836
+Now, let's put the whole unit together.
+
+327
+00:20:32,286 --> 00:20:36,335
+We'll explore the trips to answer three
+questions for the bike company.
+
+328
+00:20:37,485 --> 00:20:39,993
+Here are the bike company's three
+questions.
+
+329
+00:20:40,443 --> 00:20:44,264
+One: who are our riders, and how do they
+use the bikes differently?
+
+330
+00:20:44,714 --> 00:20:48,660
+Two: when are bikes busiest, hour by hour,
+for each kind of rider?
+
+331
+00:20:49,110 --> 00:20:53,758
+And three: what should we change? We'll
+answer with the tools from this unit:
+
+332
+00:20:53,758 --> 00:20:56,534
+filtering, value counts, groupby, and a
+chart.
+
+333
+00:20:57,684 --> 00:21:02,594
+First question: who rides, and how? Here's
+the median trip length for each kind of
+
+334
+00:21:02,594 --> 00:21:02,954
+rider.
+
+335
+00:21:03,404 --> 00:21:07,777
+Members: about eleven minutes. That's a
+typical commute across the city.
+
+336
+00:21:08,227 --> 00:21:13,176
+Casual riders: about twenty five minutes.
+They're sightseeing, or riding for fun.
+
+337
+00:21:13,626 --> 00:21:17,061
+Two very different kinds of customer,
+using the same bikes.
+
+338
+00:21:18,211 --> 00:21:22,978
+Second question: when? We pull the hour
+out of each start time, and save it as a
+
+339
+00:21:22,978 --> 00:21:23,395
+column.
+
+340
+00:21:23,845 --> 00:21:28,432
+Then groupby hour and rider together, and
+size counts the trips in each pair.
+
+341
+00:21:28,882 --> 00:21:33,984
+Unstack turns the rider values into
+columns, so each row is one hour, with
+
+342
+00:21:33,984 --> 00:21:36,604
+casual and member counts side by side.
+
+343
+00:21:37,054 --> 00:21:41,834
+Members peak at eight in the morning and
+five in the evening: rush hour. Casual
+
+344
+00:21:41,834 --> 00:21:44,436
+riders spread across the middle of the
+day.
+
+345
+00:21:45,586 --> 00:21:49,938
+Here are those numbers as a line chart,
+one line for each kind of rider.
+
+346
+00:21:50,388 --> 00:21:55,160
+The member line has two big peaks, at
+eight and at five, with a smaller bump at
+
+347
+00:21:55,160 --> 00:21:55,764
+lunchtime.
+
+348
+00:21:56,214 --> 00:21:59,435
+The casual line is low and steady from ten
+until six.
+
+349
+00:21:59,885 --> 00:22:04,683
+So the busiest moments are the commuting
+peaks. That's when stations run out of
+
+350
+00:22:04,683 --> 00:22:05,048
+bikes.
+
+351
+00:22:06,198 --> 00:22:10,464
+Third question: what should change? Here's
+what the exploration suggests.
+
+352
+00:22:10,914 --> 00:22:15,409
+Before eight in the morning and five in
+the evening, move extra bikes to the
+
+353
+00:22:15,409 --> 00:22:18,189
+busiest stations, starting with Station
+Square.
+
+354
+00:22:18,639 --> 00:22:23,662
+Offer casual riders longer day passes,
+since they ride for twenty five minutes or
+
+355
+00:22:23,662 --> 00:22:23,972
+more.
+
+356
+00:22:24,422 --> 00:22:29,728
+And fix the GPS on bikes that lose their
+distance, since thirty three trips have
+
+357
+00:22:29,728 --> 00:22:34,257
+none. Each suggestion comes straight from
+a number or a chart we made.
+
+358
+00:22:35,407 --> 00:22:38,458
+Let's step back and notice how the
+exploration went.
+
+359
+00:22:38,908 --> 00:22:43,696
+We didn't start with a model or a fancy
+method. We started by asking simple
+
+360
+00:22:43,696 --> 00:22:47,590
+questions, and answering each one with a
+few lines of pandas.
+
+361
+00:22:48,040 --> 00:22:52,745
+Each answer raised a new question. Who
+rides longer led to when they ride, and
+
+362
+00:22:52,745 --> 00:22:55,038
+that led to where the bikes should be.
+
+363
+00:22:55,488 --> 00:23:00,593
+That loop of asking, checking and asking
+again is the heart of data science, and
+
+364
+00:23:00,593 --> 00:23:03,082
+it's how every AI project should begin.
+
+365
+00:23:04,232 --> 00:23:06,048
+How could you take this further?
+
+366
+00:23:06,498 --> 00:23:11,669
+Compare weekdays with weekends, hour by
+hour. Members probably commute less at the
+
+367
+00:23:11,669 --> 00:23:12,173
+weekend.
+
+368
+00:23:12,623 --> 00:23:16,762
+Find the most common routes, by adding the
+station where each trip ends.
+
+369
+00:23:17,212 --> 00:23:21,812
+And look at the trips with missing
+distances. Are they from one station, or
+
+370
+00:23:21,812 --> 00:23:26,044
+one kind of bike? In Unit 3, you'll clean
+those gaps, and a lot more.
+
+371
+00:23:27,194 --> 00:23:32,079
+One more habit is worth building: look at
+a random sample of rows, not just the
+
+372
+00:23:32,079 --> 00:23:32,698
+first few.
+
+373
+00:23:33,148 --> 00:23:38,209
+Head shows the top of the file, which is
+often the oldest or the most tidy data.
+
+374
+00:23:38,209 --> 00:23:40,486
+Problems can hide much further down.
+
+375
+00:23:40,936 --> 00:23:45,856
+Sample, with a number like five, picks
+rows at random from anywhere in the table.
+
+376
+00:23:45,856 --> 00:23:49,256
+Run it a few times, and you'll see a fair
+cross-section.
+
+377
+00:23:49,706 --> 00:23:54,594
+Head, tail and sample together give you a
+much better feel for a dataset than any
+
+378
+00:23:54,594 --> 00:23:55,680
+one of them alone.
+
+379
+00:23:56,830 --> 00:23:59,368
+Let's collect the whole unit in five
+lines.
+
+380
+00:23:59,818 --> 00:24:04,746
+read_csv loads a file, and parse dates
+makes date columns real dates.
+
+381
+00:24:05,196 --> 00:24:09,570
+Shape, head, dtypes, describe and isna
+make up the first-look checklist.
+
+382
+00:24:10,020 --> 00:24:14,467
+Square brackets choose columns, and
+conditions choose rows, combined with
+
+383
+00:24:14,467 --> 00:24:15,929
+ampersands and brackets.
+
+384
+00:24:16,379 --> 00:24:20,646
+Value counts counts categories, and
+groupby with agg summarises groups.
+
+385
+00:24:21,096 --> 00:24:25,298
+And every number becomes more useful as a
+chart and a recommendation.
+
+386
+00:24:26,448 --> 00:24:27,600
+One last question.
+
+387
+00:24:28,050 --> 00:24:33,118
+The company asks which station has the
+longest average trip by casual riders.
+
+388
+00:24:33,118 --> 00:24:34,237
+Outline the code.
+
+389
+00:24:34,687 --> 00:24:35,626
+Pause and think.
+
+390
+00:24:36,076 --> 00:24:40,842
+Filter the casual trips, then groupby
+station, take the mean of mins, and sort
+
+391
+00:24:40,842 --> 00:24:42,369
+from largest to smallest.
+
+392
+00:24:42,819 --> 00:24:44,078
+Filter, group, sort.
+
+393
+00:24:45,228 --> 00:24:50,098
+That's Unit 2. You can now load a data
+file, run a first-look checklist, filter
+
+394
+00:24:50,098 --> 00:24:54,166
+and sort rows, and summarise groups with
+value counts and groupby.
+
+395
+00:24:54,616 --> 00:24:58,392
+Try it yourself: find the busiest hour at
+Station Square only.
+
+396
+00:24:58,842 --> 00:25:02,533
+If this video helped you, subscribe to
+Sigma AI Academy.
+
+397
+00:25:02,983 --> 00:25:08,520
+In Unit 3, cleaning messy data: gaps,
+typos, duplicates and mixed units. See you
+
+398
+00:25:08,520 --> 00:25:08,935
+there.
+

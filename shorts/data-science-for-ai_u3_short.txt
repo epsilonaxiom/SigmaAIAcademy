@@ -1,0 +1,4 @@
+Title: The Average Was 4 Times Too Big #shorts
+Related video: (add after the Unit 3 lesson is uploaded)
+Description: A messy file said the average bike trip lasts 66.8 minutes. After cleaning, the real answer is 16.5. Watch the full lesson, with real code and real output: How to Clean Messy Data in Python with Pandas | Data Science for AI Unit 3
+#shorts #datascience #python #datacleaning #sigmaaiacademy

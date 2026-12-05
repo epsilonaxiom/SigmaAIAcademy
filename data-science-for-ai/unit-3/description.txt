@@ -1,0 +1,81 @@
+A messy file says the average bike trip lasts 66.8 minutes. After cleaning, the real answer is 16.5. In this unit you learn to find and fix the problems that real data always has. You count and handle missing values with isna, dropna and fillna, fix inconsistent text such as typos, capital letters and stray spaces with string methods and replace, convert mixed units and text into proper numbers, and remove duplicate rows and impossible values. Every lesson is followed by a step-by-step worked example with a results table, tips and a practice question, and the video ends with a complete cleaning function that turns a raw file into data you can trust, with a before-and-after comparison. Every program shown was run, and the output on screen is real.
+
+Course: Data Science for AI · Unit 3: Cleaning Messy Data
+Previous: Data Science for AI, Unit 2: Loading and Exploring a Dataset
+Next: Data Science for AI, Unit 4: Charts That Tell the Truth
+
+0:00 How long is a trip?
+0:32 Introduction
+1:11 Why data is messy
+1:43 The raw file
+2:09 Lesson 1: Missing values
+2:47 Drop or fill?
+3:18 Why is it missing?
+3:49 Worked example: the missing distances
+3:59 Counting gaps
+4:18 Filling or dropping
+4:44 Which rows are missing?
+5:11 Step by step
+5:37 Result and tips
+5:57 Common mistakes
+6:21 Your turn
+6:39 Lesson 2: Inconsistent text
+6:49 How text goes wrong
+7:14 String tools
+7:39 A reference list
+8:04 Worked example: the station names
+8:14 Counting stations
+8:38 Fixing the names
+9:05 Step by step
+9:26 Result and tips
+9:47 Common mistakes
+10:10 Your turn
+10:26 Lesson 3: Mixed units and types
+11:06 Conversion tools
+11:33 Dates as text
+12:06 Worked example: the mixed-up minutes
+12:17 Finding odd values
+12:46 What coerce would do
+13:12 Converting to minutes
+13:46 Step by step
+14:12 Result and tips
+14:34 Common mistakes
+14:56 Your turn
+15:20 Lesson 4: Duplicates and impossible values
+15:30 Copies and impossible values
+16:00 Unusual or impossible?
+16:32 Deciding about values
+17:02 Near duplicates
+17:33 Worked example: copies and bad trips
+17:45 Duplicate rows
+18:08 Impossible trips
+18:33 Step by step
+18:55 Result and tips
+19:18 Common mistakes
+19:41 Your turn
+20:00 The whole unit: one cleaning function
+20:10 Why a function?
+20:35 The plan
+21:04 The cleaning function
+21:40 Before and after
+22:05 Members before and after
+22:33 The median held steady
+23:05 The cleaning log
+23:30 Going further
+23:56 Enough cleaning
+24:28 The unit in five lines
+24:57 Your turn
+
+Data Science for AI, the complete course (8 units):
+• Unit 1: What Data Science Is and Why AI Needs It
+• Unit 2: Loading and Exploring a Dataset
+▶ Unit 3: Cleaning Messy Data  (you are here)
+• Unit 4: Charts That Tell the Truth
+• Unit 5: Summary Statistics and Patterns
+• Unit 6: Correlation vs Causation
+• Unit 7: Preparing Data for a Model
+• Unit 8: A Complete Data Science Project
+Follow the whole course in order in the "Data Science for AI (Full Course)" playlist.
+
+Sigma AI Academy teaches artificial intelligence from the ground up: what AI is, how machine learning and neural networks work, large language models, and how to build with AI.
+#DataScience #Pandas #Python

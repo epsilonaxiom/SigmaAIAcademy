@@ -1,0 +1,1824 @@
+1
+00:00:00,000 --> 00:00:04,814
+Here's a year of data from a city bike
+hire scheme: one row for every day, with
+
+2
+00:00:04,814 --> 00:00:08,896
+the temperature, whether it rained, and
+how many rides people took.
+
+3
+00:00:09,346 --> 00:00:13,793
+Question: do people ride more when it's
+warm? We take the days above twenty
+
+4
+00:00:13,793 --> 00:00:17,943
+degrees, and the days below five, and find
+the average rides for each.
+
+5
+00:00:18,393 --> 00:00:23,275
+Warm days: one thousand one hundred and
+eighty four rides. Cold days: three
+
+6
+00:00:23,275 --> 00:00:24,772
+hundred and sixty four.
+
+7
+00:00:25,222 --> 00:00:30,630
+Three point two times as many. Five lines
+of code turned a table of numbers into a
+
+8
+00:00:30,630 --> 00:00:33,137
+fact the bike company can plan around.
+
+9
+00:00:33,587 --> 00:00:38,470
+That's data science. In this video, you'll
+learn what it is, why every AI system
+
+10
+00:00:38,470 --> 00:00:41,907
+depends on it, and you'll do your first
+complete project.
+
+11
+00:00:43,057 --> 00:00:45,105
+Welcome to Sigma AI Academy.
+
+12
+00:00:45,555 --> 00:00:51,080
+This is Data Science for AI, Unit 1: what
+data science is, and why AI needs it.
+
+13
+00:00:51,530 --> 00:00:56,667
+First, you'll learn what data scientists
+actually do, and how data science connects
+
+14
+00:00:56,667 --> 00:00:58,399
+to AI and machine learning.
+
+15
+00:00:58,849 --> 00:01:03,803
+Then you'll look closely at data itself:
+rows, columns, and the different types of
+
+16
+00:01:03,803 --> 00:01:04,225
+values.
+
+17
+00:01:04,675 --> 00:01:09,477
+Next, you'll follow the data science
+process, from a question all the way to an
+
+18
+00:01:09,477 --> 00:01:09,902
+answer.
+
+19
+00:01:10,352 --> 00:01:15,873
+And finally, you'll see why AI needs good
+data, by training the same model on clean
+
+20
+00:01:15,873 --> 00:01:16,859
+and messy data.
+
+21
+00:01:17,309 --> 00:01:22,196
+After each lesson, we work through an
+example together, step by step, with real
+
+22
+00:01:22,196 --> 00:01:23,495
+code and real output.
+
+23
+00:01:24,645 --> 00:01:26,693
+Lesson 1. What is data science?
+
+24
+00:01:27,143 --> 00:01:30,599
+Let's start with what data scientists
+actually do all day.
+
+25
+00:01:31,749 --> 00:01:36,618
+Data science is the skill of turning data
+into useful answers. You start with a
+
+26
+00:01:36,618 --> 00:01:41,733
+question, find the right data, clean it,
+explore it, and explain what it tells you.
+
+27
+00:01:42,183 --> 00:01:47,054
+It mixes three things: programming, to
+handle lots of data; statistics, to know
+
+28
+00:01:47,054 --> 00:01:51,679
+which patterns are real; and knowledge of
+the subject, so you ask the right
+
+29
+00:01:51,679 --> 00:01:52,295
+questions.
+
+30
+00:01:52,745 --> 00:01:57,696
+The tools are often Python with libraries
+like pandas, which you'll use throughout
+
+31
+00:01:57,696 --> 00:01:58,420
+this course.
+
+32
+00:01:58,870 --> 00:02:03,914
+And the result isn't just a number. It's a
+decision someone can make, like how many
+
+33
+00:02:03,914 --> 00:02:06,102
+bikes to put out on a warm Saturday.
+
+34
+00:02:07,252 --> 00:02:10,580
+Data science is everywhere, often where
+you don't see it.
+
+35
+00:02:11,030 --> 00:02:16,124
+Streaming services use it to decide which
+shows to recommend, and which new shows to
+
+36
+00:02:16,124 --> 00:02:16,427
+make.
+
+37
+00:02:16,877 --> 00:02:21,880
+Weather services combine millions of
+measurements to make forecasts. Hospitals
+
+38
+00:02:21,880 --> 00:02:26,883
+use it to predict which patients need
+extra care, and when wards will be busy.
+
+39
+00:02:27,333 --> 00:02:31,855
+And sports teams use it to pick players,
+plan tactics, and prevent injuries.
+
+40
+00:02:33,005 --> 00:02:36,653
+So how does data science connect to AI
+and machine learning?
+
+41
+00:02:37,103 --> 00:02:42,039
+Machine learning is a set of methods that
+learn patterns from data, like a model
+
+42
+00:02:42,039 --> 00:02:46,789
+that predicts rides from the weather. It's
+one tool that data scientists use.
+
+43
+00:02:47,239 --> 00:02:52,091
+Artificial intelligence is the bigger
+goal: computers doing things that seem
+
+44
+00:02:52,091 --> 00:02:55,921
+intelligent. Today, most AI is built with
+machine learning.
+
+45
+00:02:56,371 --> 00:03:01,210
+And every machine learning model is only
+as good as the data it learns from.
+
+46
+00:03:01,210 --> 00:03:06,176
+Finding, cleaning and understanding that
+data is data science. That's why this
+
+47
+00:03:06,176 --> 00:03:08,595
+course is called Data Science for AI.
+
+48
+00:03:09,745 --> 00:03:12,924
+Data science teams usually have a few
+different roles.
+
+49
+00:03:13,374 --> 00:03:18,205
+A data analyst answers questions about
+what happened, with tables, charts and
+
+50
+00:03:18,205 --> 00:03:18,707
+reports.
+
+51
+00:03:19,157 --> 00:03:23,911
+A data scientist goes further, with
+statistics and models that predict what
+
+52
+00:03:23,911 --> 00:03:25,685
+will happen, or explain why.
+
+53
+00:03:26,135 --> 00:03:31,328
+A data engineer builds the pipelines that
+collect, store and move the data. And a
+
+54
+00:03:31,328 --> 00:03:36,328
+machine learning engineer turns models
+into reliable products. In this course,
+
+55
+00:03:36,328 --> 00:03:39,405
+you'll practise the core skills behind all
+four.
+
+56
+00:03:40,555 --> 00:03:45,345
+Let's work through an example. We'll ask
+one clear question, and answer it with the
+
+57
+00:03:45,345 --> 00:03:45,922
+bike data.
+
+58
+00:03:46,372 --> 00:03:50,645
+First, let's see how the data was made, so
+we know what we're working with.
+
+59
+00:03:51,795 --> 00:03:56,297
+Here's how the data is built. Three
+hundred and sixty five days in twenty
+
+60
+00:03:56,297 --> 00:03:59,134
+twenty five, starting on the first of
+January.
+
+61
+00:03:59,584 --> 00:04:05,517
+The temperature follows the seasons: cold
+in January, warm in July, with some random
+
+62
+00:04:05,517 --> 00:04:06,859
+variation each day.
+
+63
+00:04:07,309 --> 00:04:11,735
+About thirty percent of days have rain,
+and the weekend column is true on
+
+64
+00:04:11,735 --> 00:04:13,069
+Saturdays and Sundays.
+
+65
+00:04:13,519 --> 00:04:18,053
+The number of rides goes up with
+temperature and at weekends, and down when
+
+66
+00:04:18,053 --> 00:04:23,132
+it rains, plus some randomness. Real data
+would come from the bike scheme's records.
+
+67
+00:04:23,132 --> 00:04:25,913
+We made it so you can run every line
+yourself.
+
+68
+00:04:27,063 --> 00:04:32,448
+bikes.rain is true on rainy days. So
+bikes, with that in square brackets, keeps
+
+69
+00:04:32,448 --> 00:04:36,535
+only the rainy rows. Then we take the mean
+of the rides column.
+
+70
+00:04:36,985 --> 00:04:40,548
+The tilde means not, so the second line
+keeps the dry days.
+
+71
+00:04:40,998 --> 00:04:46,152
+Rainy days: five hundred and fifteen
+rides. Dry days: eight hundred and twenty
+
+72
+00:04:46,152 --> 00:04:46,417
+two.
+
+73
+00:04:46,867 --> 00:04:50,451
+Rain costs the bike company about three
+hundred rides a day.
+
+74
+00:04:51,601 --> 00:04:56,145
+Here's the same answer as a chart. Two
+bars: rainy days and dry days.
+
+75
+00:04:56,595 --> 00:05:01,874
+The dry bar is about sixty percent taller.
+Even someone who never reads the numbers
+
+76
+00:05:01,874 --> 00:05:03,528
+can see that rain matters.
+
+77
+00:05:03,978 --> 00:05:09,478
+Notice the axis starts at zero. That keeps
+the bars honest. In Unit 4, you'll see how
+
+78
+00:05:09,478 --> 00:05:11,743
+charts can mislead when it doesn't.
+
+79
+00:05:12,893 --> 00:05:13,875
+Step by step.
+
+80
+00:05:14,325 --> 00:05:17,909
+The question was clear: does rain change
+the number of rides?
+
+81
+00:05:18,359 --> 00:05:23,161
+We split the days into two groups, rainy
+and dry, and found the average for each
+
+82
+00:05:23,161 --> 00:05:23,521
+group.
+
+83
+00:05:23,971 --> 00:05:28,758
+The answer: about three hundred fewer
+rides on rainy days. That's a fact the
+
+84
+00:05:28,758 --> 00:05:33,860
+company can use, for example to plan bike
+repairs on rainy days, when fewer bikes
+
+85
+00:05:33,860 --> 00:05:34,553
+are needed.
+
+86
+00:05:35,703 --> 00:05:40,055
+The result: rain costs the bike company
+about three hundred rides a day.
+
+87
+00:05:40,505 --> 00:05:45,616
+A tip. Always start with a clear question.
+Tell me something interesting about this
+
+88
+00:05:45,616 --> 00:05:49,187
+data is much harder to answer than does
+rain change rides.
+
+89
+00:05:49,637 --> 00:05:54,839
+Another tip. Comparing groups, like rainy
+and dry, is one of the simplest and most
+
+90
+00:05:54,839 --> 00:05:56,805
+powerful moves in data science.
+
+91
+00:05:57,955 --> 00:05:59,363
+Three mistakes to avoid.
+
+92
+00:05:59,813 --> 00:06:04,619
+First, diving into data with no question.
+You'll find lots of numbers and no
+
+93
+00:06:04,619 --> 00:06:05,125
+answers.
+
+94
+00:06:05,575 --> 00:06:10,770
+Second, judging from one day. One rainy
+Saturday tells you very little. Averages
+
+95
+00:06:10,770 --> 00:06:12,978
+over many days tell you much more.
+
+96
+00:06:13,428 --> 00:06:18,049
+Third, forgetting how the data was
+collected. If the counter breaks on rainy
+
+97
+00:06:18,049 --> 00:06:21,151
+days, rain would look much worse than it
+really is.
+
+98
+00:06:22,301 --> 00:06:23,090
+Your turn.
+
+99
+00:06:23,540 --> 00:06:27,679
+Write the line that finds the average
+number of rides on weekend days.
+
+100
+00:06:28,129 --> 00:06:29,067
+Pause and think.
+
+101
+00:06:29,517 --> 00:06:34,296
+bikes, then in square brackets bikes dot
+weekend, then.rides.mean.
+
+102
+00:06:34,746 --> 00:06:36,922
+The same pattern as the rain question.
+
+103
+00:06:38,072 --> 00:06:40,227
+Lesson 2. Rows, columns and types.
+
+104
+00:06:40,677 --> 00:06:45,650
+Before you can analyse data, you need to
+know its shape, and what kind of values it
+
+105
+00:06:45,650 --> 00:06:46,010
+holds.
+
+106
+00:06:47,160 --> 00:06:52,869
+Most data in data science is a table. Each
+row is one thing you measured, like one
+
+107
+00:06:52,869 --> 00:06:54,819
+day, one person or one sale.
+
+108
+00:06:55,269 --> 00:07:00,277
+Each column is one property of that thing,
+like the temperature, a person's age, or
+
+109
+00:07:00,277 --> 00:07:01,605
+the price of the sale.
+
+110
+00:07:02,055 --> 00:07:07,407
+Data scientists call this tidy data: one
+row per thing, one column per property,
+
+111
+00:07:07,407 --> 00:07:08,945
+and one value per cell.
+
+112
+00:07:09,395 --> 00:07:14,654
+In pandas, a table is called a DataFrame,
+and each column is a Series. You'll use
+
+113
+00:07:14,654 --> 00:07:16,862
+both in every unit of this course.
+
+114
+00:07:18,012 --> 00:07:22,523
+Values come in different types, and the
+type decides what you can do with them.
+
+115
+00:07:22,973 --> 00:07:27,919
+Numbers can be measured, like temperature,
+or counted, like rides. You can average
+
+116
+00:07:27,919 --> 00:07:28,221
+them.
+
+117
+00:07:28,671 --> 00:07:33,929
+Categories are labels, like rain or dry,
+or the name of a city. You count them
+
+118
+00:07:33,929 --> 00:07:38,783
+instead of averaging them. A true or false
+category is called a boolean.
+
+119
+00:07:39,233 --> 00:07:44,457
+And dates and times, and free text, need
+special tools. In pandas, a date column
+
+120
+00:07:44,457 --> 00:07:47,787
+lets you pull out the month or the day of
+the week.
+
+121
+00:07:48,937 --> 00:07:53,846
+Where does data come from? Often from
+machines: sensors, like a bike dock that
+
+122
+00:07:53,846 --> 00:07:57,748
+counts every ride, or the logs a website
+keeps of every click.
+
+123
+00:07:58,198 --> 00:08:01,249
+From people: forms, surveys, reviews and
+messages.
+
+124
+00:08:01,699 --> 00:08:06,499
+From organisations: sales records, school
+results, and public datasets that
+
+125
+00:08:06,499 --> 00:08:09,955
+governments and researchers publish for
+anyone to use.
+
+126
+00:08:10,405 --> 00:08:15,210
+Knowing where your data came from tells
+you what could be wrong with it. A survey
+
+127
+00:08:15,210 --> 00:08:18,533
+only hears from people who answered. A
+sensor can break.
+
+128
+00:08:19,683 --> 00:08:24,655
+Let's work through an example. These are
+the first commands a data scientist runs
+
+129
+00:08:24,655 --> 00:08:25,699
+on any new table.
+
+130
+00:08:26,149 --> 00:08:28,478
+Shape, the first few rows, and the types.
+
+131
+00:08:29,628 --> 00:08:34,165
+Shape gives the number of rows and
+columns: three hundred and sixty five
+
+132
+00:08:34,165 --> 00:08:36,433
+rows, one per day, and five columns.
+
+133
+00:08:36,883 --> 00:08:39,571
+Head shows the first rows. We use three
+here.
+
+134
+00:08:40,021 --> 00:08:44,885
+The first of January: four point three
+degrees, no rain, a weekday, and four
+
+135
+00:08:44,885 --> 00:08:50,069
+hundred and twenty three rides. The second
+of January was rainy, and had only one
+
+136
+00:08:50,069 --> 00:08:51,989
+hundred and ninety nine rides.
+
+137
+00:08:53,139 --> 00:08:56,254
+Dtypes shows the type pandas has given
+each column.
+
+138
+00:08:56,704 --> 00:09:01,717
+Date is a datetime, which means pandas
+understands it as a date, not just text.
+
+139
+00:09:02,167 --> 00:09:07,537
+Temp is a float, a number with a decimal
+point. Rain and weekend are booleans, true
+
+140
+00:09:07,537 --> 00:09:08,119
+or false.
+
+141
+00:09:08,569 --> 00:09:13,536
+And rides is an integer, a whole number.
+Every column has the type we'd expect,
+
+142
+00:09:13,536 --> 00:09:18,126
+which is a good sign. In Unit 3, you'll
+see what happens when it doesn't.
+
+143
+00:09:19,276 --> 00:09:20,258
+Step by step.
+
+144
+00:09:20,708 --> 00:09:26,033
+Shape: three hundred and sixty five rows
+and five columns. One row per day, so no
+
+145
+00:09:26,033 --> 00:09:27,150
+days are missing.
+
+146
+00:09:27,600 --> 00:09:32,806
+Head: the values look sensible. Cold days
+in January, with a few hundred rides.
+
+147
+00:09:33,256 --> 00:09:38,416
+Types: a date, a number, two booleans and
+a whole number. Checking the types early
+
+148
+00:09:38,416 --> 00:09:40,808
+saves a lot of confusing errors later.
+
+149
+00:09:41,958 --> 00:09:46,715
+The result: a tidy table, one row per day,
+with the right type in every column.
+
+150
+00:09:47,165 --> 00:09:51,752
+A tip. Run shape, head and dtypes on every
+new table, before anything else.
+
+151
+00:09:52,202 --> 00:09:57,335
+Another tip. Always be able to say what
+one row means. Here, one row is one day.
+
+152
+00:09:57,335 --> 00:10:00,607
+If you can't say it, the table probably
+isn't tidy.
+
+153
+00:10:01,757 --> 00:10:03,165
+Three mistakes to avoid.
+
+154
+00:10:03,615 --> 00:10:07,668
+First, averaging a category. The average
+city doesn't mean anything.
+
+155
+00:10:08,118 --> 00:10:13,213
+Second, skipping the type check. A number
+stored as text can't be averaged, and the
+
+156
+00:10:13,213 --> 00:10:14,625
+error can be confusing.
+
+157
+00:10:15,075 --> 00:10:20,081
+Third, mixing different kinds of rows in
+one table, like daily totals and monthly
+
+158
+00:10:20,081 --> 00:10:21,070
+totals together.
+
+159
+00:10:22,220 --> 00:10:23,009
+Your turn.
+
+160
+00:10:23,459 --> 00:10:28,347
+A table of students has one row per
+student, with their name, age, year group
+
+161
+00:10:28,347 --> 00:10:31,203
+and test score. Which columns are
+categories?
+
+162
+00:10:31,653 --> 00:10:32,592
+Pause and think.
+
+163
+00:10:33,042 --> 00:10:37,052
+Name and year group are categories. Age
+and test score are numbers.
+
+164
+00:10:37,502 --> 00:10:40,687
+Year group looks like a number, but it's
+really a label.
+
+165
+00:10:41,837 --> 00:10:44,077
+Lesson 3. From question to answer.
+
+166
+00:10:44,527 --> 00:10:49,353
+Data science projects follow a pattern.
+Let's learn it, and use it on a real
+
+167
+00:10:49,353 --> 00:10:49,924
+question.
+
+168
+00:10:51,074 --> 00:10:53,847
+Here's the data science process, in six
+steps.
+
+169
+00:10:54,297 --> 00:10:56,004
+First, ask a clear question.
+
+170
+00:10:56,454 --> 00:10:58,900
+Then collect the data that could answer
+it.
+
+171
+00:10:59,350 --> 00:11:01,313
+Clean it, fixing errors and gaps.
+
+172
+00:11:01,763 --> 00:11:03,816
+Explore it, with numbers and charts.
+
+173
+00:11:04,266 --> 00:11:06,206
+Model it, if you need predictions.
+
+174
+00:11:06,656 --> 00:11:09,813
+And communicate the answer, so someone can
+act on it.
+
+175
+00:11:10,263 --> 00:11:14,978
+In practice, you loop back often.
+Exploring usually leads to new questions.
+
+176
+00:11:16,128 --> 00:11:18,526
+Each step has its own unit in this course.
+
+177
+00:11:18,976 --> 00:11:24,640
+Unit 2 covers loading and exploring data.
+Unit 3 is all about cleaning, and Unit 4
+
+178
+00:11:24,640 --> 00:11:27,680
+is about drawing charts that tell the
+truth.
+
+179
+00:11:28,130 --> 00:11:33,423
+Units 5 and 6 cover summary statistics,
+patterns, and the big trap of correlation
+
+180
+00:11:33,423 --> 00:11:34,338
+and causation.
+
+181
+00:11:34,788 --> 00:11:39,760
+And Unit 7 prepares data for a model,
+before Unit 8 puts the whole process
+
+182
+00:11:39,760 --> 00:11:41,977
+together in one complete project.
+
+183
+00:11:43,127 --> 00:11:47,898
+The first step, asking, is the one most
+people rush. A good data question has
+
+184
+00:11:47,898 --> 00:11:48,951
+three properties.
+
+185
+00:11:49,401 --> 00:11:54,237
+It's specific. Not, is the bike scheme
+doing well, but, how many rides do we get
+
+186
+00:11:54,237 --> 00:11:55,929
+on a typical summer weekend?
+
+187
+00:11:56,379 --> 00:11:59,176
+It's answerable with data you have, or
+could get.
+
+188
+00:11:59,626 --> 00:12:04,434
+And it's useful: someone will do something
+differently because of the answer. If
+
+189
+00:12:04,434 --> 00:12:07,861
+nobody would act on it, it's probably not
+worth the time.
+
+190
+00:12:09,011 --> 00:12:13,594
+Let's work through an example. We'll
+answer two questions with one powerful
+
+191
+00:12:13,594 --> 00:12:14,877
+pandas tool: groupby.
+
+192
+00:12:15,327 --> 00:12:19,551
+Then we'll draw the answer as a chart, so
+anyone can see it at a glance.
+
+193
+00:12:20,701 --> 00:12:25,413
+Groupby splits the table into groups by
+the weekend column, and mean finds the
+
+194
+00:12:25,413 --> 00:12:27,165
+average rides for each group.
+
+195
+00:12:27,615 --> 00:12:32,330
+Weekdays: six hundred and eighty seven.
+Weekends: eight hundred and fifty six.
+
+196
+00:12:32,780 --> 00:12:37,889
+Weekends get about one hundred and seventy
+more rides a day. People ride for fun at
+
+197
+00:12:37,889 --> 00:12:40,289
+the weekend, as well as to get to work.
+
+198
+00:12:41,439 --> 00:12:46,601
+Now the seasons. dt.month pulls the
+month number out of each date, and we save
+
+199
+00:12:46,601 --> 00:12:47,797
+it as a new column.
+
+200
+00:12:48,247 --> 00:12:50,870
+Then groupby month, and the mean of the
+rides.
+
+201
+00:12:51,320 --> 00:12:56,310
+January and February: under four hundred
+rides a day. June and July: over a
+
+202
+00:12:56,310 --> 00:12:56,909
+thousand.
+
+203
+00:12:57,359 --> 00:13:02,342
+December drops back to four hundred and
+forty four. It's a clear seasonal pattern.
+
+204
+00:13:02,342 --> 00:13:06,170
+But a list of twelve numbers is hard to
+read, so let's draw it.
+
+205
+00:13:07,320 --> 00:13:11,394
+Here are the same twelve numbers as a bar
+chart, one bar per month.
+
+206
+00:13:11,844 --> 00:13:16,872
+Now the pattern jumps out: a smooth rise
+from winter to a peak in June and July,
+
+207
+00:13:16,872 --> 00:13:18,820
+then a fall through the autumn.
+
+208
+00:13:19,270 --> 00:13:24,020
+June is the busiest month, with one
+thousand and eighty seven rides a day,
+
+209
+00:13:24,020 --> 00:13:26,524
+almost three times as many as February.
+
+210
+00:13:26,974 --> 00:13:31,778
+One chart tells the bike company when to
+add extra bikes, and when to schedule
+
+211
+00:13:31,778 --> 00:13:34,056
+repairs. That's the communicate step.
+
+212
+00:13:35,206 --> 00:13:36,188
+Step by step.
+
+213
+00:13:36,638 --> 00:13:40,819
+Weekends: one hundred and sixty nine more
+rides a day than weekdays.
+
+214
+00:13:41,269 --> 00:13:45,514
+Months: from about four hundred in winter
+to over a thousand in summer.
+
+215
+00:13:45,964 --> 00:13:50,809
+And the chart made the seasonal pattern
+obvious in a second. The numbers and the
+
+216
+00:13:50,809 --> 00:13:55,714
+chart say the same thing, but the chart is
+how you'd show it to the bike company.
+
+217
+00:13:56,864 --> 00:14:01,448
+The result: the busiest days are summer
+weekends, and the quietest are winter
+
+218
+00:14:01,448 --> 00:14:01,984
+weekdays.
+
+219
+00:14:02,434 --> 00:14:07,509
+A tip. Whenever a question contains the
+word by, like rides by month, reach for
+
+220
+00:14:07,509 --> 00:14:08,023
+groupby.
+
+221
+00:14:08,473 --> 00:14:12,994
+Another tip. When you communicate an
+answer, use a chart. Most people see a
+
+222
+00:14:12,994 --> 00:14:16,430
+pattern in a chart much faster than in a
+list of numbers.
+
+223
+00:14:17,580 --> 00:14:18,988
+Three mistakes to avoid.
+
+224
+00:14:19,438 --> 00:14:23,547
+First, jumping straight to a model, and
+skipping cleaning and exploring.
+
+225
+00:14:23,997 --> 00:14:28,819
+Second, drawing charts with no question in
+mind. A chart should answer something.
+
+226
+00:14:29,269 --> 00:14:33,725
+Third, stopping at the number. Seven
+hundred and thirty three means nothing
+
+227
+00:14:33,725 --> 00:14:36,458
+until you say what someone should do about
+it.
+
+228
+00:14:37,608 --> 00:14:38,397
+Your turn.
+
+229
+00:14:38,847 --> 00:14:42,095
+How would you find the average temperature
+in each month?
+
+230
+00:14:42,545 --> 00:14:43,484
+Pause and think.
+
+231
+00:14:43,934 --> 00:14:46,984
+bikes.groupby month, then.temp dot
+mean.
+
+232
+00:14:47,434 --> 00:14:49,203
+Same pattern, different column.
+
+233
+00:14:50,353 --> 00:14:52,486
+Lesson 4. Why AI needs good data.
+
+234
+00:14:52,936 --> 00:14:56,883
+A model can only learn what's in its data,
+including the mistakes.
+
+235
+00:14:58,033 --> 00:15:02,874
+There's an old saying in computing:
+garbage in, garbage out. If the data going
+
+236
+00:15:02,874 --> 00:15:06,225
+in is wrong, the answers coming out will
+be wrong too.
+
+237
+00:15:06,675 --> 00:15:11,844
+With AI, it's worse. A model doesn't just
+repeat the mistakes. It learns patterns
+
+238
+00:15:11,844 --> 00:15:15,123
+from them, and then uses those patterns on
+new data.
+
+239
+00:15:15,573 --> 00:15:20,579
+Common problems include missing values,
+typing errors, mixed units, duplicated
+
+240
+00:15:20,579 --> 00:15:23,082
+rows, and labels that are simply wrong.
+
+241
+00:15:23,532 --> 00:15:28,718
+Data scientists often say that most of a
+project's time goes on getting the data
+
+242
+00:15:28,718 --> 00:15:31,959
+right. The modelling part is usually much
+shorter.
+
+243
+00:15:33,109 --> 00:15:38,013
+Here's a real example. In twenty twenty,
+during the pandemic, nearly sixteen
+
+244
+00:15:38,013 --> 00:15:43,046
+thousand positive Covid test results in
+England went missing from the official
+
+245
+00:15:43,046 --> 00:15:43,498
+counts.
+
+246
+00:15:43,948 --> 00:15:48,953
+The cause was an old spreadsheet file
+format, which had a limit on the number of
+
+247
+00:15:48,953 --> 00:15:53,207
+rows. When a file got too big, the extra
+rows were silently dropped.
+
+248
+00:15:53,657 --> 00:15:56,985
+Contacts of those people weren't traced
+for several days.
+
+249
+00:15:57,435 --> 00:16:02,362
+Nothing was wrong with the tests, or with
+the people. The data pipeline failed,
+
+250
+00:16:02,362 --> 00:16:07,227
+quietly. Checking your data at every step
+is how you catch problems like this.
+
+251
+00:16:08,377 --> 00:16:13,820
+Good data matters even more for big AI
+systems. Large language models learn from
+
+252
+00:16:13,820 --> 00:16:17,785
+enormous amounts of text from the
+internet, books and code.
+
+253
+00:16:18,235 --> 00:16:23,746
+A lot of internet text is low quality:
+spam, repeated pages, mistakes and worse.
+
+254
+00:16:23,746 --> 00:16:28,706
+So AI companies spend huge effort
+filtering and cleaning their training
+
+255
+00:16:28,706 --> 00:16:29,051
+data.
+
+256
+00:16:29,501 --> 00:16:34,507
+Researchers have found that a smaller
+amount of carefully cleaned data can train
+
+257
+00:16:34,507 --> 00:16:37,949
+a better model than a much larger amount
+of messy data.
+
+258
+00:16:38,399 --> 00:16:43,134
+So the skills in this course, checking,
+cleaning and understanding data, are
+
+259
+00:16:43,134 --> 00:16:45,439
+exactly the skills behind modern AI.
+
+260
+00:16:46,589 --> 00:16:51,234
+Let's work through an example. We'll train
+a simple model on the bike data, and
+
+261
+00:16:51,234 --> 00:16:53,586
+measure how far off its predictions are.
+
+262
+00:16:54,036 --> 00:16:58,196
+Then we'll make one realistic mistake in
+the data, and train it again.
+
+263
+00:16:59,346 --> 00:17:04,413
+We import linear regression, and a measure
+called mean absolute error, which is how
+
+264
+00:17:04,413 --> 00:17:06,855
+far off the predictions are, on average.
+
+265
+00:17:07,305 --> 00:17:11,209
+The inputs are temperature, rain and
+weekend. The target is rides.
+
+266
+00:17:11,659 --> 00:17:16,825
+We train on the first three hundred days,
+and test on the last sixty five, which the
+
+267
+00:17:16,825 --> 00:17:17,931
+model hasn't seen.
+
+268
+00:17:18,381 --> 00:17:23,280
+On clean data, the predictions are off by
+sixty seven rides a day, on average.
+
+269
+00:17:23,280 --> 00:17:27,363
+That's pretty good, when a typical day has
+several hundred rides.
+
+270
+00:17:28,513 --> 00:17:33,720
+Now a realistic mistake. Imagine the data
+came from three different stations, and
+
+271
+00:17:33,720 --> 00:17:38,027
+one of them recorded temperatures in
+Fahrenheit instead of Celsius.
+
+272
+00:17:38,477 --> 00:17:43,973
+So one in three temperatures is converted
+to Fahrenheit. Ten degrees Celsius becomes
+
+273
+00:17:43,973 --> 00:17:44,365
+fifty.
+
+274
+00:17:44,815 --> 00:17:49,637
+We train exactly the same model on this
+messy data, and test it the same way.
+
+275
+00:17:50,087 --> 00:17:55,741
+Now the predictions are off by two hundred
+and sixty rides, almost four times worse.
+
+276
+00:17:55,741 --> 00:17:58,769
+Same model, same code. Only the data
+changed.
+
+277
+00:17:59,919 --> 00:18:00,901
+Step by step.
+
+278
+00:18:01,351 --> 00:18:05,255
+On clean data, the model was off by sixty
+seven rides a day.
+
+279
+00:18:05,705 --> 00:18:11,071
+On data with one unit mix-up, it was off
+by two hundred and sixty. The model can't
+
+280
+00:18:11,071 --> 00:18:13,427
+know that fifty sometimes means ten.
+
+281
+00:18:13,877 --> 00:18:18,473
+The fix isn't a better model. It's better
+data: spotting the mixed units and
+
+282
+00:18:18,473 --> 00:18:21,195
+converting them. That's what Unit 3 is
+about.
+
+283
+00:18:22,345 --> 00:18:26,910
+Bad data doesn't only make models less
+accurate. It can make them unfair.
+
+284
+00:18:27,360 --> 00:18:32,124
+If one group of people is missing from the
+data, or measured less carefully, the
+
+285
+00:18:32,124 --> 00:18:35,339
+model will work worse for them, and nobody
+may notice.
+
+286
+00:18:35,789 --> 00:18:40,855
+That's why data scientists check not just
+whether data is clean, but who is in it,
+
+287
+00:18:40,855 --> 00:18:41,719
+and who isn't.
+
+288
+00:18:42,169 --> 00:18:47,429
+Our companion course, AI Ethics and Safety
+in Practice, goes deep into this. In this
+
+289
+00:18:47,429 --> 00:18:52,187
+course, we'll keep asking the same
+question: does this data really represent
+
+290
+00:18:52,187 --> 00:18:53,689
+the world we care about?
+
+291
+00:18:54,839 --> 00:18:59,106
+The result: one unit mix-up made the model
+almost four times worse.
+
+292
+00:18:59,556 --> 00:19:04,570
+A tip. Check units and ranges in every
+column. A temperature of sixty in London
+
+293
+00:19:04,570 --> 00:19:07,172
+should make you suspicious straight away.
+
+294
+00:19:07,622 --> 00:19:12,642
+Another tip. Always test a model on data
+it hasn't seen. That's the only fair way
+
+295
+00:19:12,642 --> 00:19:13,510
+to measure it.
+
+296
+00:19:14,660 --> 00:19:16,068
+Three mistakes to avoid.
+
+297
+00:19:16,518 --> 00:19:21,333
+First, blaming the model, and trying
+fancier ones, when the real problem is the
+
+298
+00:19:21,333 --> 00:19:21,638
+data.
+
+299
+00:19:22,088 --> 00:19:26,983
+Second, never checking the minimum and
+maximum of each column. That's where unit
+
+300
+00:19:26,983 --> 00:19:28,573
+mix-ups and typos show up.
+
+301
+00:19:29,023 --> 00:19:33,885
+Third, testing on the same data the model
+was trained on. It looks better than it
+
+302
+00:19:33,885 --> 00:19:34,485
+really is.
+
+303
+00:19:35,635 --> 00:19:36,424
+Your turn.
+
+304
+00:19:36,874 --> 00:19:41,966
+A column of people's heights has values
+like one point seven two, one point six
+
+305
+00:19:41,966 --> 00:19:45,898
+five, and one hundred and sixty eight.
+What's probably wrong?
+
+306
+00:19:46,348 --> 00:19:47,287
+Pause and think.
+
+307
+00:19:47,737 --> 00:19:52,678
+Mixed units. Most heights are in metres,
+but one hundred and sixty eight is in
+
+308
+00:19:52,678 --> 00:19:56,099
+centimetres. It's probably one point six
+eight metres.
+
+309
+00:19:56,549 --> 00:19:58,256
+Check ranges, catch mix-ups.
+
+310
+00:19:59,406 --> 00:20:01,631
+Now, let's put the whole unit together.
+
+311
+00:20:02,081 --> 00:20:06,625
+We'll run a complete mini project, from a
+business question to a prediction.
+
+312
+00:20:07,775 --> 00:20:12,101
+Here's the question, from the bike
+company's manager: how many bikes should
+
+313
+00:20:12,101 --> 00:20:13,716
+we have ready this Saturday?
+
+314
+00:20:14,166 --> 00:20:16,812
+The forecast says twenty two degrees, and
+dry.
+
+315
+00:20:17,262 --> 00:20:22,192
+We'll use the process. We already asked
+the question and collected the data. We'll
+
+316
+00:20:22,192 --> 00:20:27,061
+explore the link between temperature and
+rides with a chart, and compare weekends
+
+317
+00:20:27,061 --> 00:20:27,843
+and weekdays.
+
+318
+00:20:28,293 --> 00:20:33,097
+Then we'll use the model trained on clean
+data to make a prediction, and turn it
+
+319
+00:20:33,097 --> 00:20:34,778
+into a clear recommendation.
+
+320
+00:20:35,928 --> 00:20:40,747
+Here's every day of the year as a dot:
+temperature along the bottom, and rides up
+
+321
+00:20:40,747 --> 00:20:41,283
+the side.
+
+322
+00:20:41,733 --> 00:20:45,509
+The dots rise from left to right. Warmer
+days have more rides.
+
+323
+00:20:45,959 --> 00:20:51,054
+But the dots are spread out, because rain
+and weekends matter too. The low dots on
+
+324
+00:20:51,054 --> 00:20:53,042
+warm days are mostly rainy days.
+
+325
+00:20:53,492 --> 00:20:57,950
+A Saturday at twenty two degrees would sit
+near the top right of this cloud.
+
+326
+00:20:59,100 --> 00:21:01,433
+And here's the weekend effect as a chart.
+
+327
+00:21:01,883 --> 00:21:06,685
+Weekdays average six hundred and eighty
+seven rides, and weekends eight hundred
+
+328
+00:21:06,685 --> 00:21:07,536
+and fifty six.
+
+329
+00:21:07,986 --> 00:21:11,997
+So a Saturday should be busier than a
+weekday at the same temperature.
+
+330
+00:21:13,147 --> 00:21:18,530
+Now the model. We make a one row table for
+Saturday: twenty two degrees, no rain, and
+
+331
+00:21:18,530 --> 00:21:19,163
+a weekend.
+
+332
+00:21:19,613 --> 00:21:23,517
+Then we ask the model trained on clean
+data to predict the rides.
+
+333
+00:21:23,967 --> 00:21:28,926
+One thousand three hundred and thirty two
+rides. Remember the model is usually off
+
+334
+00:21:28,926 --> 00:21:33,462
+by about sixty seven, so the real number
+will probably be between about one
+
+335
+00:21:33,462 --> 00:21:37,151
+thousand two hundred and fifty and one
+thousand four hundred.
+
+336
+00:21:38,301 --> 00:21:40,471
+Let's turn this into a recommendation.
+
+337
+00:21:40,921 --> 00:21:45,273
+The chart showed that warm days are busy,
+and weekends are busier still.
+
+338
+00:21:45,723 --> 00:21:50,428
+The model predicts about one thousand
+three hundred and thirty rides, give or
+
+339
+00:21:50,428 --> 00:21:51,589
+take about seventy.
+
+340
+00:21:52,039 --> 00:21:57,032
+So the recommendation: have enough bikes
+ready for about fourteen hundred rides, to
+
+341
+00:21:57,032 --> 00:22:01,362
+cover the busy end of the range, and don't
+schedule repairs on Saturday.
+
+342
+00:22:02,512 --> 00:22:05,072
+Why give a range, and not just one number?
+
+343
+00:22:05,522 --> 00:22:10,834
+Every prediction has some uncertainty. Our
+model was off by about sixty seven rides
+
+344
+00:22:10,834 --> 00:22:15,122
+on average, so a single number would sound
+more certain than it is.
+
+345
+00:22:15,572 --> 00:22:20,564
+A range tells the manager how much to
+trust the prediction, and helps them plan
+
+346
+00:22:20,564 --> 00:22:23,849
+for a busy day without wasting bikes on a
+quiet one.
+
+347
+00:22:24,299 --> 00:22:29,611
+Being honest about uncertainty is one of
+the most important habits a data scientist
+
+348
+00:22:29,611 --> 00:22:30,187
+can have.
+
+349
+00:22:31,337 --> 00:22:36,251
+Notice what made this project work. A
+clear question, from someone who'll act on
+
+350
+00:22:36,251 --> 00:22:36,927
+the answer.
+
+351
+00:22:37,377 --> 00:22:42,027
+Clean data, checked for type and range.
+Charts that made the patterns obvious.
+
+352
+00:22:42,477 --> 00:22:47,555
+A model tested on data it hadn't seen, so
+we know roughly how far off it can be.
+
+353
+00:22:48,005 --> 00:22:52,701
+And an answer in plain words, with a
+range, not just a single number. Those
+
+354
+00:22:52,701 --> 00:22:55,706
+habits matter far more than any particular
+tool.
+
+355
+00:22:56,856 --> 00:23:01,016
+Here's what the rest of this course will
+build on today's mini project.
+
+356
+00:23:01,466 --> 00:23:06,731
+In Units 2 and 3, you'll load real data
+files, explore them, and clean the mess
+
+357
+00:23:06,731 --> 00:23:08,463
+that real data always has.
+
+358
+00:23:08,913 --> 00:23:13,770
+In Units 4 and 5, you'll make honest
+charts, and summarise data with averages,
+
+359
+00:23:13,770 --> 00:23:16,572
+spread and percentiles, without being
+fooled.
+
+360
+00:23:17,022 --> 00:23:21,792
+And in Units 6 to 8, you'll separate
+correlation from causation, prepare data
+
+361
+00:23:21,792 --> 00:23:26,686
+for a model, and finish with a complete
+data science project from start to end.
+
+362
+00:23:27,836 --> 00:23:29,652
+How could you take this further?
+
+363
+00:23:30,102 --> 00:23:34,821
+Add the hour of the day, and predict rides
+for each hour, so bikes can be moved
+
+364
+00:23:34,821 --> 00:23:36,673
+around the city during the day.
+
+365
+00:23:37,123 --> 00:23:42,051
+Add more weather, like wind and humidity,
+and see whether the predictions improve.
+
+366
+00:23:42,501 --> 00:23:47,194
+And check the model against real
+Saturdays, to see how good it really is.
+
+367
+00:23:47,194 --> 00:23:52,015
+In Unit 2, you'll learn to load real data
+files, and explore them properly.
+
+368
+00:23:53,165 --> 00:23:55,704
+Let's collect the whole unit in five
+lines.
+
+369
+00:23:56,154 --> 00:23:59,823
+Data science turns data into answers that
+people can act on.
+
+370
+00:24:00,273 --> 00:24:05,535
+Most data is a table: one row per thing,
+one column per property, with types like
+
+371
+00:24:05,535 --> 00:24:07,484
+numbers, categories and dates.
+
+372
+00:24:07,934 --> 00:24:12,777
+The process runs from question, to data,
+to cleaning, exploring, modelling, and
+
+373
+00:24:12,777 --> 00:24:13,267
+telling.
+
+374
+00:24:13,717 --> 00:24:17,088
+Groupby and charts answer questions like
+rides by month.
+
+375
+00:24:17,538 --> 00:24:22,867
+And AI is only as good as its data: one
+unit mix-up made our model four times
+
+376
+00:24:22,867 --> 00:24:23,277
+worse.
+
+377
+00:24:24,427 --> 00:24:25,579
+One last question.
+
+378
+00:24:26,029 --> 00:24:30,555
+The manager asks how many bikes to have
+ready for a rainy Tuesday at eight
+
+379
+00:24:30,555 --> 00:24:32,023
+degrees. What do you do?
+
+380
+00:24:32,473 --> 00:24:33,412
+Pause and think.
+
+381
+00:24:33,862 --> 00:24:39,022
+Make a one row table with eight degrees,
+rain true and weekend false, ask the model
+
+382
+00:24:39,022 --> 00:24:41,819
+to predict, and give the answer with a
+range.
+
+383
+00:24:42,269 --> 00:24:43,784
+Same steps, new question.
+
+384
+00:24:44,934 --> 00:24:50,118
+That's Unit 1. You can now explain what
+data science is, describe a table's rows,
+
+385
+00:24:50,118 --> 00:24:55,558
+columns and types, follow the process from
+question to answer, and show why AI needs
+
+386
+00:24:55,558 --> 00:24:56,198
+good data.
+
+387
+00:24:56,648 --> 00:25:00,275
+Try it yourself: find the busiest month
+for rainy days only.
+
+388
+00:25:00,725 --> 00:25:04,415
+If this video helped you, subscribe to
+Sigma AI Academy.
+
+389
+00:25:04,865 --> 00:25:09,754
+In Unit 2, you'll load a real data file,
+and explore it step by step. See you
+
+390
+00:25:09,754 --> 00:25:10,135
+there.
+

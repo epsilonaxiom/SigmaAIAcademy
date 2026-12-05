@@ -1,0 +1,1885 @@
+1
+00:00:00,000 --> 00:00:04,864
+Here's a file of six hundred bike trips.
+How long does a typical trip last? Let's
+
+2
+00:00:04,864 --> 00:00:06,485
+ask pandas for the average.
+
+3
+00:00:06,935 --> 00:00:11,857
+Sixty six point eight minutes. More than
+an hour, for a city bike ride? That can't
+
+4
+00:00:11,857 --> 00:00:12,397
+be right.
+
+5
+00:00:12,847 --> 00:00:17,701
+Now the same question, after we clean the
+file with a function you'll build in this
+
+6
+00:00:17,701 --> 00:00:18,052
+video.
+
+7
+00:00:18,502 --> 00:00:22,769
+Sixteen point five minutes. The messy
+answer was four times too big.
+
+8
+00:00:23,219 --> 00:00:28,529
+Nothing was wrong with the maths. The data
+was dirty. In this video, you'll learn to
+
+9
+00:00:28,529 --> 00:00:31,816
+find and fix the problems that real data
+always has.
+
+10
+00:00:32,966 --> 00:00:35,014
+Welcome to Sigma AI Academy.
+
+11
+00:00:35,464 --> 00:00:39,539
+This is Data Science for AI, Unit 3:
+cleaning messy data.
+
+12
+00:00:39,989 --> 00:00:44,675
+First, you'll find missing values, and
+decide whether to drop them or fill them
+
+13
+00:00:44,675 --> 00:00:44,853
+in.
+
+14
+00:00:45,303 --> 00:00:50,423
+Then you'll fix inconsistent text, like
+typos, capital letters and stray spaces.
+
+15
+00:00:50,873 --> 00:00:55,465
+Next, you'll turn mixed units and text
+into proper numbers that pandas can do
+
+16
+00:00:55,465 --> 00:00:56,121
+maths with.
+
+17
+00:00:56,571 --> 00:01:01,617
+And finally, you'll remove duplicate rows
+and impossible values, before putting it
+
+18
+00:01:01,617 --> 00:01:03,525
+all into one cleaning function.
+
+19
+00:01:03,975 --> 00:01:08,863
+After each lesson, we work through an
+example together, step by step, with real
+
+20
+00:01:08,863 --> 00:01:10,162
+code and real output.
+
+21
+00:01:11,312 --> 00:01:16,083
+Why does data get messy in the first
+place? Mostly because people and machines
+
+22
+00:01:16,083 --> 00:01:17,307
+make small mistakes.
+
+23
+00:01:17,757 --> 00:01:22,368
+People type station names in different
+ways, with capitals, spaces and
+
+24
+00:01:22,368 --> 00:01:25,266
+abbreviations. Sensors fail, and leave
+gaps.
+
+25
+00:01:25,716 --> 00:01:30,892
+Two systems record the same thing in
+different units, like minutes and seconds.
+
+26
+00:01:30,892 --> 00:01:33,972
+And exports run twice, creating duplicate
+rows.
+
+27
+00:01:34,422 --> 00:01:39,674
+Data scientists often say that cleaning
+takes most of the time on a project. It's
+
+28
+00:01:39,674 --> 00:01:42,657
+not glamorous, but every result depends on
+it.
+
+29
+00:01:43,807 --> 00:01:47,048
+Let's load the raw file, and look at its
+shape and types.
+
+30
+00:01:47,498 --> 00:01:52,655
+Six hundred and six rows. But the company
+says there were exactly six hundred trips.
+
+31
+00:01:52,655 --> 00:01:54,005
+That's our first clue.
+
+32
+00:01:54,455 --> 00:01:58,444
+ID is an integer, and km is a float. So
+far, so good.
+
+33
+00:01:58,894 --> 00:02:03,962
+But mins is stored as text, shown as str. A column of minutes should be numbers.
+
+34
+00:02:03,962 --> 00:02:08,473
+Something in that column isn't a number,
+and we'll have to find out what.
+
+35
+00:02:09,623 --> 00:02:11,351
+Lesson 1. Missing values.
+
+36
+00:02:11,801 --> 00:02:16,828
+Gaps are the most common problem in real
+data. Let's find them, and decide what to
+
+37
+00:02:16,828 --> 00:02:17,625
+do with them.
+
+38
+00:02:18,775 --> 00:02:23,532
+In pandas, a missing value is shown as N a
+N, which stands for not a number.
+
+39
+00:02:23,982 --> 00:02:29,933
+read_csv turns empty cells, and common
+markers like N slash A, into NaN
+
+40
+00:02:29,933 --> 00:02:31,044
+automatically.
+
+41
+00:02:31,494 --> 00:02:36,796
+isna finds them, giving true wherever a
+value is missing. Adding sum counts them
+
+42
+00:02:36,796 --> 00:02:37,766
+in each column.
+
+43
+00:02:38,216 --> 00:02:43,218
+Most pandas summaries, like mean, quietly
+skip missing values. That's convenient,
+
+44
+00:02:43,218 --> 00:02:46,429
+but it means gaps can hide unless you look
+for them.
+
+45
+00:02:47,579 --> 00:02:50,395
+There are two main ways to handle missing
+values.
+
+46
+00:02:50,845 --> 00:02:55,949
+Dropping removes the rows with gaps. It's
+simple and honest, but you lose data, and
+
+47
+00:02:55,949 --> 00:02:59,208
+if the gaps aren't random, you can bias
+your results.
+
+48
+00:02:59,658 --> 00:03:04,988
+Filling replaces each gap with a value,
+usually the median of the column. You keep
+
+49
+00:03:04,988 --> 00:03:07,914
+every row, but the filled values are
+guesses.
+
+50
+00:03:08,364 --> 00:03:13,048
+A good rule of thumb: drop when there are
+very few gaps, or when the column is
+
+51
+00:03:13,048 --> 00:03:17,132
+essential, and fill when gaps are common
+in a less important column.
+
+52
+00:03:18,282 --> 00:03:23,228
+Before you drop or fill, ask why the
+values are missing. The reason changes the
+
+53
+00:03:23,228 --> 00:03:24,042
+right choice.
+
+54
+00:03:24,492 --> 00:03:29,735
+Sometimes gaps are random, like a GPS
+that fails now and then. Dropping or
+
+55
+00:03:29,735 --> 00:03:31,873
+filling those does little harm.
+
+56
+00:03:32,323 --> 00:03:37,314
+But sometimes gaps follow a pattern. If a
+fitness survey has missing weights mostly
+
+57
+00:03:37,314 --> 00:03:41,944
+from heavier people, dropping them makes
+everyone look lighter than they are.
+
+58
+00:03:42,394 --> 00:03:46,938
+So always look at the rows with gaps, and
+check whether they have something in
+
+59
+00:03:46,938 --> 00:03:48,453
+common, before you decide.
+
+60
+00:03:49,603 --> 00:03:54,390
+Let's work through an example. First we'll
+count the gaps, then we'll try both ways
+
+61
+00:03:54,390 --> 00:03:55,370
+of handling them.
+
+62
+00:03:55,820 --> 00:03:58,530
+We'll compare how many rows each method
+leaves.
+
+63
+00:03:59,680 --> 00:04:01,792
+isna, then sum, for every column.
+
+64
+00:04:02,242 --> 00:04:04,396
+ID, station and rider have no gaps.
+
+65
+00:04:04,846 --> 00:04:10,410
+Mins has four missing values. Those were
+cells marked N slash A in the file, which
+
+66
+00:04:10,410 --> 00:04:12,377
+read_csv turned into NaN.
+
+67
+00:04:12,827 --> 00:04:17,264
+And km has ten missing values. That's less
+than two percent of the rows.
+
+68
+00:04:18,414 --> 00:04:22,980
+First, filling. Fillna replaces every
+missing km with the median distance.
+
+69
+00:04:23,430 --> 00:04:28,306
+The median is two point nine nine five
+kilometres, and after filling, there are
+
+70
+00:04:28,306 --> 00:04:29,232
+zero gaps left.
+
+71
+00:04:29,682 --> 00:04:35,634
+Second, dropping. Dropna with subset km
+removes only the rows where km is missing.
+
+72
+00:04:36,084 --> 00:04:41,394
+Six hundred and six rows become five
+hundred and ninety six. We lost ten rows,
+
+73
+00:04:41,394 --> 00:04:43,572
+but every distance left is real.
+
+74
+00:04:44,722 --> 00:04:49,575
+Before choosing, it's worth looking at the
+rows with gaps. Here we keep the rows
+
+75
+00:04:49,575 --> 00:04:50,909
+where mins is missing.
+
+76
+00:04:51,359 --> 00:04:53,645
+We show four columns, without the index.
+
+77
+00:04:54,095 --> 00:04:59,090
+Four trips, from three different stations,
+by both kinds of rider. They all have a
+
+78
+00:04:59,090 --> 00:05:00,431
+distance, but no time.
+
+79
+00:05:00,881 --> 00:05:05,774
+Nothing links them together, so the gaps
+look random. Random gaps are the safest
+
+80
+00:05:05,774 --> 00:05:10,545
+kind to drop, because dropping them
+doesn't push the results in one direction.
+
+81
+00:05:11,695 --> 00:05:12,676
+Step by step.
+
+82
+00:05:13,126 --> 00:05:16,454
+We found four missing minutes and ten
+missing distances.
+
+83
+00:05:16,904 --> 00:05:21,747
+Filling kept all the rows, using the
+median distance of about three kilometres.
+
+84
+00:05:22,197 --> 00:05:27,132
+Dropping kept only real values, but lost
+ten rows. For our cleaning function, we'll
+
+85
+00:05:27,132 --> 00:05:31,949
+fill the distances, because ten guesses
+out of six hundred won't change much, and
+
+86
+00:05:31,949 --> 00:05:36,469
+we'll drop trips with no time at all,
+because time is what we want to study.
+
+87
+00:05:37,619 --> 00:05:41,501
+The result: fourteen gaps found, and a
+clear plan for each column.
+
+88
+00:05:41,951 --> 00:05:46,905
+A tip. Fill with the median rather than
+the mean. The median isn't dragged around
+
+89
+00:05:46,905 --> 00:05:48,373
+by a few extreme values.
+
+90
+00:05:48,823 --> 00:05:53,386
+Another tip. Write down every cleaning
+choice you make. Someone reading your
+
+91
+00:05:53,386 --> 00:05:56,268
+results needs to know which values were
+guesses.
+
+92
+00:05:57,418 --> 00:05:58,826
+Three mistakes to avoid.
+
+93
+00:05:59,276 --> 00:06:04,754
+First, filling gaps with zero. A trip of
+zero kilometres is a real claim, and it
+
+94
+00:06:04,754 --> 00:06:06,465
+drags every average down.
+
+95
+00:06:06,915 --> 00:06:11,965
+Second, calling dropna on the whole table
+without a subset, which can throw away
+
+96
+00:06:11,965 --> 00:06:14,617
+rows that only miss an unimportant column.
+
+97
+00:06:15,067 --> 00:06:19,804
+Third, never checking for gaps at all, and
+trusting summaries that quietly skipped
+
+98
+00:06:19,804 --> 00:06:20,093
+them.
+
+99
+00:06:21,243 --> 00:06:22,032
+Your turn.
+
+100
+00:06:22,482 --> 00:06:27,592
+Imagine mins were already numbers. Write
+one line that fills its missing values
+
+101
+00:06:27,592 --> 00:06:28,626
+with its median.
+
+102
+00:06:29,076 --> 00:06:30,015
+Pause and think.
+
+103
+00:06:30,465 --> 00:06:34,945
+raw mins.fillna, with raw mins dot
+median inside the brackets.
+
+104
+00:06:35,395 --> 00:06:38,104
+Same pattern as km, just a different
+column.
+
+105
+00:06:39,254 --> 00:06:41,217
+Lesson 2. Inconsistent text.
+
+106
+00:06:41,667 --> 00:06:47,096
+To a computer, Station Sq and station sq
+are completely different values. Let's
+
+107
+00:06:47,096 --> 00:06:48,195
+make them match.
+
+108
+00:06:49,345 --> 00:06:52,289
+Text columns go wrong in a few predictable
+ways.
+
+109
+00:06:52,739 --> 00:06:57,973
+Capital letters differ, like park gate and
+Park Gate. Stray spaces creep in at the
+
+110
+00:06:57,973 --> 00:07:00,462
+start or end, which you can't even see.
+
+111
+00:07:00,912 --> 00:07:06,338
+And people use abbreviations or typos,
+like Stn Sq for Station Square, or
+
+112
+00:07:06,338 --> 00:07:07,973
+Riverwalk as one word.
+
+113
+00:07:08,423 --> 00:07:13,372
+Each variant becomes its own category, so
+counts and groups get split into pieces.
+
+114
+00:07:14,522 --> 00:07:18,362
+Pandas has string methods for this,
+reached through.str.
+
+115
+00:07:18,812 --> 00:07:22,375
+Strip removes spaces from the start and
+end of every value.
+
+116
+00:07:22,825 --> 00:07:28,103
+Lower and title change the capitals. Title
+gives each word a capital first letter,
+
+117
+00:07:28,103 --> 00:07:30,228
+which suits names like Park Gate.
+
+118
+00:07:30,678 --> 00:07:36,184
+And replace, with a dictionary, swaps
+whole values that are spelled differently,
+
+119
+00:07:36,184 --> 00:07:37,974
+like Stn Sq to Station Sq.
+
+120
+00:07:39,124 --> 00:07:42,776
+Once you've fixed a text column, how do
+you know it stays fixed?
+
+121
+00:07:43,226 --> 00:07:47,919
+Keep a reference list of the allowed
+values, like the four real station names.
+
+122
+00:07:48,369 --> 00:07:53,830
+Isin checks each value against that list,
+giving true or false. Any false is a name
+
+123
+00:07:53,830 --> 00:07:55,409
+that still needs fixing.
+
+124
+00:07:55,859 --> 00:08:00,690
+This turns a one-off clean into a check
+you can run on every new file, and it
+
+125
+00:08:00,690 --> 00:08:03,262
+catches new typos the moment they appear.
+
+126
+00:08:04,412 --> 00:08:09,475
+Let's work through an example. The company
+has four stations. Let's see how many the
+
+127
+00:08:09,475 --> 00:08:10,620
+file thinks it has.
+
+128
+00:08:11,070 --> 00:08:13,693
+Then we'll fix them, and count again to
+check.
+
+129
+00:08:14,843 --> 00:08:17,360
+nunique counts the different station
+names.
+
+130
+00:08:17,810 --> 00:08:20,264
+Sixteen. But there are only four stations.
+
+131
+00:08:20,714 --> 00:08:25,761
+Value counts shows the problem. The four
+real names have well over a hundred trips
+
+132
+00:08:25,761 --> 00:08:26,068
+each.
+
+133
+00:08:26,518 --> 00:08:31,954
+Then come the one-offs: park gate in lower
+case, station sq, Riverwalk as one word.
+
+134
+00:08:31,954 --> 00:08:37,324
+There's even a second Station Sq with a
+space at the end, which looks identical on
+
+135
+00:08:37,324 --> 00:08:37,782
+screen.
+
+136
+00:08:38,932 --> 00:08:44,291
+First, strip removes the outer spaces, and
+title fixes the capitals. Both run on
+
+137
+00:08:44,291 --> 00:08:45,631
+every value at once.
+
+138
+00:08:46,081 --> 00:08:50,257
+That leaves two spellings that are
+genuinely different words. Fix is a
+
+139
+00:08:50,257 --> 00:08:53,121
+dictionary that maps each one to the right
+name.
+
+140
+00:08:53,571 --> 00:08:55,363
+Replace applies the dictionary.
+
+141
+00:08:55,813 --> 00:09:00,472
+Count again: exactly four stations, and
+Station Square now has one hundred and
+
+142
+00:09:00,472 --> 00:09:03,877
+sixty eight trips instead of one hundred
+and sixty three.
+
+143
+00:09:05,027 --> 00:09:06,008
+Step by step.
+
+144
+00:09:06,458 --> 00:09:10,234
+We started with sixteen station names for
+four real stations.
+
+145
+00:09:10,684 --> 00:09:14,894
+Strip and title fixed the spaces and
+capitals, which covered most of the
+
+146
+00:09:14,894 --> 00:09:15,420
+variants.
+
+147
+00:09:15,870 --> 00:09:20,585
+Replace with a dictionary fixed the two
+real misspellings. And counting again
+
+148
+00:09:20,585 --> 00:09:25,423
+proved that the fix worked: four stations,
+with every trip counted in the right
+
+149
+00:09:25,423 --> 00:09:25,790
+place.
+
+150
+00:09:26,940 --> 00:09:31,675
+The result: sixteen names became four, and
+every trip is counted at the right
+
+151
+00:09:31,675 --> 00:09:32,167
+station.
+
+152
+00:09:32,617 --> 00:09:37,607
+A tip. Value counts is your best tool for
+spotting text problems, because the rare
+
+153
+00:09:37,607 --> 00:09:40,041
+variants sink to the bottom of the list.
+
+154
+00:09:40,491 --> 00:09:45,341
+Another tip. Always count again after a
+fix. It's the only way to prove the fix
+
+155
+00:09:45,341 --> 00:09:46,507
+did what you meant.
+
+156
+00:09:47,657 --> 00:09:49,065
+Three mistakes to avoid.
+
+157
+00:09:49,515 --> 00:09:55,081
+First, fixing values one by one by hand.
+Use string methods that fix every row at
+
+158
+00:09:55,081 --> 00:09:55,424
+once.
+
+159
+00:09:55,874 --> 00:10:00,397
+Second, forgetting about hidden spaces.
+Always strip text columns first.
+
+160
+00:10:00,847 --> 00:10:05,502
+Third, merging names that are really
+different. Check with someone who knows
+
+161
+00:10:05,502 --> 00:10:08,932
+the data before you decide two names are
+the same thing.
+
+162
+00:10:10,082 --> 00:10:10,872
+Your turn.
+
+163
+00:10:11,322 --> 00:10:16,434
+A column holds capital Member, member with
+a trailing space, and member in capitals.
+
+164
+00:10:16,434 --> 00:10:19,172
+Which two string methods make them all
+match?
+
+165
+00:10:19,622 --> 00:10:20,561
+Pause and think.
+
+166
+00:10:21,011 --> 00:10:22,099
+Strip, then lower.
+
+167
+00:10:22,549 --> 00:10:25,813
+Strip removes the space, and lower fixes
+the capitals.
+
+168
+00:10:26,963 --> 00:10:29,054
+Lesson 3. Mixed units and types.
+
+169
+00:10:29,504 --> 00:10:34,548
+Remember that the mins column was stored
+as text. Let's find out why, and turn it
+
+170
+00:10:34,548 --> 00:10:35,669
+into real numbers.
+
+171
+00:10:36,819 --> 00:10:42,236
+Pandas gives each column one type. If even
+one value in a column of numbers can't be
+
+172
+00:10:42,236 --> 00:10:45,331
+read as a number, the whole column becomes
+text.
+
+173
+00:10:45,781 --> 00:10:49,834
+Then maths fails or gives nonsense,
+because you can't average words.
+
+174
+00:10:50,284 --> 00:10:55,380
+Units cause a similar problem. If one
+system records minutes and another records
+
+175
+00:10:55,380 --> 00:10:59,266
+seconds, a single column can mix both, and
+nothing warns you.
+
+176
+00:10:59,716 --> 00:11:04,445
+The fix has two parts: find the values
+that don't fit, then convert each kind
+
+177
+00:11:04,445 --> 00:11:05,796
+into the right number.
+
+178
+00:11:06,946 --> 00:11:08,938
+Here are the tools for this lesson.
+
+179
+00:11:09,388 --> 00:11:14,781
+To numeric converts text to numbers. With
+errors equals coerce, anything it can't
+
+180
+00:11:14,781 --> 00:11:17,644
+convert becomes NaN, instead of
+crashing.
+
+181
+00:11:18,094 --> 00:11:23,329
+Str.match tests each value against a
+pattern, so you can find the values that
+
+182
+00:11:23,329 --> 00:11:24,686
+aren't plain numbers.
+
+183
+00:11:25,136 --> 00:11:30,134
+And apply runs your own function on every
+value, for conversions that need a little
+
+184
+00:11:30,134 --> 00:11:32,603
+logic, like turning seconds into minutes.
+
+185
+00:11:33,753 --> 00:11:36,825
+Dates are another column that often
+arrives as text.
+
+186
+00:11:37,275 --> 00:11:43,071
+One system writes the fifth of July as
+zero five slash zero seven, another writes
+
+187
+00:11:43,071 --> 00:11:46,363
+July fifth, and a third uses year, month,
+day.
+
+188
+00:11:46,813 --> 00:11:51,742
+Pandas to datetime converts text into real
+dates, and the format option tells it
+
+189
+00:11:51,742 --> 00:11:56,672
+exactly which pattern to expect, so it
+never guesses the day and month the wrong
+
+190
+00:11:56,672 --> 00:11:57,288
+way round.
+
+191
+00:11:57,738 --> 00:12:02,546
+Just like to numeric, it accepts errors
+equals coerce, so dates it can't read
+
+192
+00:12:02,546 --> 00:12:05,482
+become a missing value you can count and
+check.
+
+193
+00:12:06,632 --> 00:12:11,446
+Let's work through an example. First we'll
+find the odd values, then we'll write a
+
+194
+00:12:11,446 --> 00:12:13,501
+small function to convert them all.
+
+195
+00:12:13,951 --> 00:12:16,169
+Then describe will show us what's left.
+
+196
+00:12:17,319 --> 00:12:22,529
+The pattern means: only digits and dots,
+from start to end. The tilde means not, so
+
+197
+00:12:22,529 --> 00:12:24,914
+odd keeps the values that don't match.
+
+198
+00:12:25,364 --> 00:12:27,092
+Value counts on the odd ones.
+
+199
+00:12:27,542 --> 00:12:32,410
+Minus five appears three times. That's a
+number, but a negative trip length is
+
+200
+00:12:32,410 --> 00:12:35,094
+impossible. We'll deal with it in Lesson
+4.
+
+201
+00:12:35,544 --> 00:12:40,984
+And eight values end with a letter s. Five
+hundred and sixteen s, three thousand five
+
+202
+00:12:40,984 --> 00:12:45,144
+hundred and eighty eight s. These trips
+were recorded in seconds.
+
+203
+00:12:46,294 --> 00:12:51,350
+Why not just use to numeric with coerce on
+the whole column? Let's see what happens.
+
+204
+00:12:51,800 --> 00:12:55,149
+Twelve values can't be read, so they'd all
+become NaN.
+
+205
+00:12:55,599 --> 00:13:00,476
+The list shows why. Some are the real
+gaps, but others are the trips in seconds,
+
+206
+00:13:00,476 --> 00:13:02,426
+like five hundred and sixteen s.
+
+207
+00:13:02,876 --> 00:13:07,571
+Coerce alone would throw away eight real
+trips. That's why we look at the odd
+
+208
+00:13:07,571 --> 00:13:11,473
+values first, and write a function that
+rescues the ones we can.
+
+209
+00:13:12,623 --> 00:13:17,935
+To mins takes one value and turns it into
+a string first, so every value is handled
+
+210
+00:13:17,935 --> 00:13:18,767
+the same way.
+
+211
+00:13:19,217 --> 00:13:24,657
+If it ends with s, it's in seconds. We cut
+off the s, turn the rest into a float, and
+
+212
+00:13:24,657 --> 00:13:25,681
+divide by sixty.
+
+213
+00:13:26,131 --> 00:13:31,459
+Otherwise, to numeric converts it, and
+coerce turns anything unreadable into N a
+
+214
+00:13:31,459 --> 00:13:31,593
+N.
+
+215
+00:13:32,043 --> 00:13:37,193
+Apply runs the function on every value.
+Describe shows a mean of sixty six, and a
+
+216
+00:13:37,193 --> 00:13:42,344
+maximum of nine thousand nine hundred and
+ninety nine minutes, almost a week. The
+
+217
+00:13:42,344 --> 00:13:45,269
+column is numeric now, but it isn't clean
+yet.
+
+218
+00:13:46,419 --> 00:13:47,401
+Step by step.
+
+219
+00:13:47,851 --> 00:13:52,311
+The pattern found eleven values that
+weren't plain numbers: three negative
+
+220
+00:13:52,311 --> 00:13:54,059
+values, and eight in seconds.
+
+221
+00:13:54,509 --> 00:13:59,256
+Our function converted the seconds, so
+five hundred and sixteen seconds became
+
+222
+00:13:59,256 --> 00:14:00,717
+eight point six minutes.
+
+223
+00:14:01,167 --> 00:14:06,446
+Now mins is a real number column. Describe
+immediately exposed the next problem:
+
+224
+00:14:06,446 --> 00:14:11,461
+impossible values, like minus five and
+nine thousand nine hundred and ninety
+
+225
+00:14:11,461 --> 00:14:11,791
+nine.
+
+226
+00:14:12,941 --> 00:14:17,357
+The result: the mins column is now made of
+real numbers, in one unit.
+
+227
+00:14:17,807 --> 00:14:22,807
+A tip. After using coerce, count the new N
+a N values. Each one is a value that
+
+228
+00:14:22,807 --> 00:14:25,465
+couldn't be read, and you should know why.
+
+229
+00:14:25,915 --> 00:14:31,186
+Another tip. Run describe right after a
+conversion. The minimum and maximum often
+
+230
+00:14:31,186 --> 00:14:33,659
+reveal the next problem straight away.
+
+231
+00:14:34,809 --> 00:14:36,217
+Three mistakes to avoid.
+
+232
+00:14:36,667 --> 00:14:41,273
+First, using coerce and never checking
+what turned into NaN. You might be
+
+233
+00:14:41,273 --> 00:14:42,747
+throwing away good data.
+
+234
+00:14:43,197 --> 00:14:47,272
+Second, assuming every value uses the same
+unit, without looking.
+
+235
+00:14:47,722 --> 00:14:52,586
+Third, running a conversion twice by
+accident, for example dividing by sixty
+
+236
+00:14:52,586 --> 00:14:55,018
+again, which turns minutes into hours.
+
+237
+00:14:56,168 --> 00:14:56,957
+Your turn.
+
+238
+00:14:57,407 --> 00:15:02,845
+A price column holds twelve fifty, eight
+pounds with a pound sign, and nine. Why is
+
+239
+00:15:02,845 --> 00:15:05,727
+it stored as text, and how would you fix
+it?
+
+240
+00:15:06,177 --> 00:15:07,116
+Pause and think.
+
+241
+00:15:07,566 --> 00:15:13,220
+The pound sign makes one value text, so
+the whole column becomes text. Remove it
+
+242
+00:15:13,220 --> 00:15:16,825
+with str.replace, then convert with to
+numeric.
+
+243
+00:15:17,275 --> 00:15:18,981
+One symbol spoils the column.
+
+244
+00:15:20,131 --> 00:15:23,118
+Lesson 4. Duplicates and impossible
+values.
+
+245
+00:15:23,568 --> 00:15:28,540
+Some rows shouldn't be there at all. Let's
+find the copies, and the values that can't
+
+246
+00:15:28,540 --> 00:15:29,008
+be true.
+
+247
+00:15:30,158 --> 00:15:35,469
+A duplicate is a row that appears more
+than once. It usually comes from an export
+
+248
+00:15:35,469 --> 00:15:37,305
+or an upload that ran twice.
+
+249
+00:15:37,755 --> 00:15:42,742
+Duplicated marks every repeat of an
+earlier row, and drop duplicates removes
+
+250
+00:15:42,742 --> 00:15:44,645
+them, keeping the first copy.
+
+251
+00:15:45,095 --> 00:15:50,132
+Impossible values are numbers outside any
+sensible range, like a negative trip
+
+252
+00:15:50,132 --> 00:15:52,263
+length, or a trip lasting a week.
+
+253
+00:15:52,713 --> 00:15:57,834
+To find them, decide on a sensible range,
+then filter with between, or with greater
+
+254
+00:15:57,834 --> 00:15:59,007
+than and less than.
+
+255
+00:16:00,157 --> 00:16:05,085
+Be careful with the word impossible. A
+very long trip isn't necessarily wrong.
+
+256
+00:16:05,535 --> 00:16:10,632
+A tourist might really keep a bike for
+three hours. That's unusual, but real, and
+
+257
+00:16:10,632 --> 00:16:13,023
+deleting it would hide real behaviour.
+
+258
+00:16:13,473 --> 00:16:17,931
+A trip of minus five minutes, though,
+can't happen, and nine thousand nine
+
+259
+00:16:17,931 --> 00:16:22,027
+hundred and ninety nine looks like a code
+someone typed for unknown.
+
+260
+00:16:22,477 --> 00:16:27,879
+So set your limits using knowledge of the
+real world, not just statistics. Here, the
+
+261
+00:16:27,879 --> 00:16:31,352
+company says bikes must be returned within
+five hours.
+
+262
+00:16:32,502 --> 00:16:36,171
+Here's a simple way to decide what to do
+with a strange value.
+
+263
+00:16:36,621 --> 00:16:41,738
+If it's impossible, like a negative time,
+remove it, or fix it if you know the right
+
+264
+00:16:41,738 --> 00:16:42,104
+value.
+
+265
+00:16:42,554 --> 00:16:47,395
+If it's possible but unusual, like a three
+hour trip, keep it, but check that it
+
+266
+00:16:47,395 --> 00:16:49,210
+doesn't dominate your results.
+
+267
+00:16:49,660 --> 00:16:54,796
+And if it looks like a code, like nine
+nine nine nine or minus one, find out what
+
+268
+00:16:54,796 --> 00:17:00,123
+the code means before you decide. Often it
+simply means unknown, so it should become
+
+269
+00:17:00,123 --> 00:17:01,137
+a missing value.
+
+270
+00:17:02,287 --> 00:17:06,661
+Duplicates aren't always exact copies.
+That makes them harder to spot.
+
+271
+00:17:07,111 --> 00:17:12,069
+The same trip might be recorded twice with
+a slightly different time stamp, or once
+
+272
+00:17:12,069 --> 00:17:14,577
+with the station name spelled differently.
+
+273
+00:17:15,027 --> 00:17:20,390
+That's why it helps to clean text before
+removing duplicates in real projects, and
+
+274
+00:17:20,390 --> 00:17:23,987
+to check a unique column, like an ID,
+when one exists.
+
+275
+00:17:24,437 --> 00:17:29,407
+If there's no ID, decide which columns
+together identify a row, and use
+
+276
+00:17:29,407 --> 00:17:32,651
+duplicated with a subset of just those
+columns.
+
+277
+00:17:33,801 --> 00:17:38,549
+Let's work through an example. Remember
+that the file had six hundred and six
+
+278
+00:17:38,549 --> 00:17:40,585
+rows, but only six hundred trips.
+
+279
+00:17:41,035 --> 00:17:44,704
+Let's find out why, and then find the
+impossible trip lengths.
+
+280
+00:17:45,854 --> 00:17:51,166
+Duplicated, then sum, counts the rows that
+exactly repeat an earlier row. There are
+
+281
+00:17:51,166 --> 00:17:51,422
+six.
+
+282
+00:17:51,872 --> 00:17:58,030
+We also check the ID column on its own.
+Six repeated IDs, so the same six trips
+
+283
+00:17:58,030 --> 00:17:59,019
+appear twice.
+
+284
+00:17:59,469 --> 00:18:01,709
+Drop duplicates removes the repeats.
+
+285
+00:18:02,159 --> 00:18:06,921
+And the shape is now six hundred rows,
+exactly the number of trips the company
+
+286
+00:18:06,921 --> 00:18:07,471
+expected.
+
+287
+00:18:08,621 --> 00:18:13,367
+Using the minutes we converted in Lesson
+3, bad is true for any trip under one
+
+288
+00:18:13,367 --> 00:18:15,618
+minute or over three hundred minutes.
+
+289
+00:18:16,068 --> 00:18:17,604
+Six trips are impossible.
+
+290
+00:18:18,054 --> 00:18:23,188
+And the unique bad values are exactly the
+two we suspected: minus five, and nine
+
+291
+00:18:23,188 --> 00:18:25,627
+thousand nine hundred and ninety nine.
+
+292
+00:18:26,077 --> 00:18:31,155
+Three of each. These look like placeholder
+codes from the system, not real trips, so
+
+293
+00:18:31,155 --> 00:18:32,243
+we'll remove them.
+
+294
+00:18:33,393 --> 00:18:34,374
+Step by step.
+
+295
+00:18:34,824 --> 00:18:39,603
+Six exact duplicate rows were removed,
+leaving the six hundred real trips.
+
+296
+00:18:40,053 --> 00:18:44,766
+Six impossible trip lengths were found,
+three at minus five and three at nine
+
+297
+00:18:44,766 --> 00:18:47,093
+thousand nine hundred and ninety nine.
+
+298
+00:18:47,543 --> 00:18:52,339
+Both problems were invisible in the first
+rows of the file. They only showed up
+
+299
+00:18:52,339 --> 00:18:54,647
+because we counted and checked ranges.
+
+300
+00:18:55,797 --> 00:18:59,914
+The result: six copies and six impossible
+trips, ready to remove.
+
+301
+00:19:00,364 --> 00:19:05,520
+A tip. Compare your row count with any
+total you know, like the six hundred trips
+
+302
+00:19:05,520 --> 00:19:08,257
+the company reported. A mismatch is a
+clue.
+
+303
+00:19:08,707 --> 00:19:13,737
+Another tip. When you see a strange number
+like nine nine nine nine, ask the people
+
+304
+00:19:13,737 --> 00:19:17,070
+who collect the data. It's often a code
+with a meaning.
+
+305
+00:19:18,220 --> 00:19:19,628
+Three mistakes to avoid.
+
+306
+00:19:20,078 --> 00:19:25,753
+First, deleting every unusual value. Only
+remove values that are truly impossible.
+
+307
+00:19:26,203 --> 00:19:31,143
+Second, dropping rows that only look
+alike. Two different riders can take the
+
+308
+00:19:31,143 --> 00:19:34,416
+same trip, so check an ID, not just a few
+columns.
+
+309
+00:19:34,866 --> 00:19:39,769
+Third, cleaning the raw table in place, so
+you can never go back and check what you
+
+310
+00:19:39,769 --> 00:19:40,242
+changed.
+
+311
+00:19:41,392 --> 00:19:42,181
+Your turn.
+
+312
+00:19:42,631 --> 00:19:47,563
+An ages column for adult learners has
+values from minus one to two hundred and
+
+313
+00:19:47,563 --> 00:19:49,650
+fifty. What range would you keep?
+
+314
+00:19:50,100 --> 00:19:51,039
+Pause and think.
+
+315
+00:19:51,489 --> 00:19:56,182
+Something like sixteen to one hundred,
+using between sixteen and one hundred.
+
+316
+00:19:56,632 --> 00:19:58,1000
+Real-world limits, not just statistics.
+
+317
+00:20:00,150 --> 00:20:02,375
+Now, let's put the whole unit together.
+
+318
+00:20:02,825 --> 00:20:07,868
+We'll build one function that cleans the
+raw file from start to finish, and compare
+
+319
+00:20:07,868 --> 00:20:09,630
+the results before and after.
+
+320
+00:20:10,780 --> 00:20:15,345
+Why put the cleaning into a function,
+instead of running the steps one by one?
+
+321
+00:20:15,795 --> 00:20:21,003
+Because data keeps arriving. Next month,
+the company will send a new file, with new
+
+322
+00:20:21,003 --> 00:20:22,195
+typos and new gaps.
+
+323
+00:20:22,645 --> 00:20:27,637
+A function runs every step in the same
+order, every time, with one line of code.
+
+324
+00:20:28,087 --> 00:20:33,623
+It also documents your choices. Anyone can
+read the function and see exactly how the
+
+325
+00:20:33,623 --> 00:20:34,743
+data was cleaned.
+
+326
+00:20:35,893 --> 00:20:37,375
+Here's the plan, in order.
+
+327
+00:20:37,825 --> 00:20:43,176
+Drop duplicates first, so we don't clean
+the same row twice. Then fix the station
+
+328
+00:20:43,176 --> 00:20:46,017
+names with strip, title and the
+dictionary.
+
+329
+00:20:46,467 --> 00:20:51,352
+Convert the minutes with our function, and
+keep only trips between one and three
+
+330
+00:20:51,352 --> 00:20:54,893
+hundred minutes. That also removes the
+trips with no time.
+
+331
+00:20:55,343 --> 00:21:00,212
+Finally, fill the missing distances with
+the median. The order matters: we fill
+
+332
+00:21:00,212 --> 00:21:03,109
+last, so the median comes from clean data
+only.
+
+333
+00:21:04,259 --> 00:21:09,132
+Clean takes the raw table. Drop
+duplicates, then copy, so we never change
+
+334
+00:21:09,132 --> 00:21:10,467
+the raw data itself.
+
+335
+00:21:10,917 --> 00:21:13,946
+Fix the station names, exactly as in
+Lesson 2.
+
+336
+00:21:14,396 --> 00:21:18,866
+Convert the minutes, and keep only the
+trips between one and three hundred
+
+337
+00:21:18,866 --> 00:21:23,818
+minutes. Between gives false for missing
+values, so trips with no time are dropped
+
+338
+00:21:23,818 --> 00:21:24,060
+too.
+
+339
+00:21:24,510 --> 00:21:28,030
+Then fill the missing distances, and
+return the clean table.
+
+340
+00:21:28,480 --> 00:21:33,619
+Six hundred and six rows became five
+hundred and ninety: six copies, six
+
+341
+00:21:33,619 --> 00:21:39,187
+impossible trips and four with no time
+removed. And zero missing values remain
+
+342
+00:21:39,187 --> 00:21:39,829
+anywhere.
+
+343
+00:21:40,979 --> 00:21:44,171
+Here's the difference cleaning made to the
+average trip.
+
+344
+00:21:44,621 --> 00:21:49,410
+Before cleaning, the mean was sixty six
+point eight minutes, dragged up by those
+
+345
+00:21:49,410 --> 00:21:52,343
+nine thousand nine hundred and ninety nine
+codes.
+
+346
+00:21:52,793 --> 00:21:57,568
+After cleaning, it's sixteen point five
+minutes, which matches what we know about
+
+347
+00:21:57,568 --> 00:21:58,511
+city bike trips.
+
+348
+00:21:58,961 --> 00:22:03,837
+Six bad values out of six hundred were
+enough to make the average four times too
+
+349
+00:22:03,837 --> 00:22:04,081
+big.
+
+350
+00:22:05,231 --> 00:22:09,817
+The damage was even worse for one group.
+Here's the average trip for members.
+
+351
+00:22:10,267 --> 00:22:15,137
+In the messy data, members seemed to ride
+for eighty two minutes on average. All
+
+352
+00:22:15,137 --> 00:22:18,971
+three nine nine nine nine codes happened
+to be on member trips.
+
+353
+00:22:19,421 --> 00:22:24,369
+After cleaning, members ride for about
+twelve minutes, just like the commuters we
+
+354
+00:22:24,369 --> 00:22:25,224
+met in Unit 2.
+
+355
+00:22:25,674 --> 00:22:30,670
+If a company had used the messy number, it
+might have designed the wrong prices for
+
+356
+00:22:30,670 --> 00:22:32,416
+its most important customers.
+
+357
+00:22:33,565 --> 00:22:38,094
+Here's something interesting. The median
+trip length was thirteen point four
+
+358
+00:22:38,094 --> 00:22:40,477
+minutes, both before and after cleaning.
+
+359
+00:22:40,928 --> 00:22:45,976
+The median only looks at the middle of the
+data, so a handful of extreme values at
+
+360
+00:22:45,976 --> 00:22:47,391
+the ends can't move it.
+
+361
+00:22:47,841 --> 00:22:52,895
+That's why the median is often a safer
+first summary of messy data. It gives you
+
+362
+00:22:52,895 --> 00:22:55,927
+a sensible number even before the data is
+clean.
+
+363
+00:22:56,377 --> 00:23:01,539
+But it isn't a replacement for cleaning.
+The median can't fix wrong station names,
+
+364
+00:23:01,539 --> 00:23:04,057
+duplicates, or values in the wrong unit.
+
+365
+00:23:05,207 --> 00:23:08,321
+Let's record what the function did, as a
+cleaning log.
+
+366
+00:23:08,771 --> 00:23:13,443
+Six duplicate rows removed, and sixteen
+station names reduced to four.
+
+367
+00:23:13,893 --> 00:23:19,071
+Eight values converted from seconds, and
+ten trips removed: six impossible, and
+
+368
+00:23:19,071 --> 00:23:20,251
+four with no time.
+
+369
+00:23:20,701 --> 00:23:25,954
+And ten missing distances filled with the
+median. A log like this belongs with every
+
+370
+00:23:25,954 --> 00:23:28,893
+cleaned dataset, so anyone can check your
+work.
+
+371
+00:23:30,043 --> 00:23:31,859
+How could you take this further?
+
+372
+00:23:32,309 --> 00:23:37,248
+Add a flag column that marks the filled
+distances, so a model can tell guesses
+
+373
+00:23:37,248 --> 00:23:38,325
+from real values.
+
+374
+00:23:38,775 --> 00:23:43,802
+Make the function check its own results,
+for example raising an error if more than
+
+375
+00:23:43,802 --> 00:23:45,090
+four stations remain.
+
+376
+00:23:45,540 --> 00:23:50,697
+And save the clean table to a new file,
+keeping the raw file untouched. In Unit 4,
+
+377
+00:23:50,697 --> 00:23:55,289
+you'll take this clean data and learn to
+make charts that tell the truth.
+
+378
+00:23:56,439 --> 00:24:00,605
+How much cleaning is enough? It depends on
+the question you're answering.
+
+379
+00:24:01,055 --> 00:24:05,999
+For a quick count of trips per station,
+fixing the names may be all you need. For
+
+380
+00:24:05,999 --> 00:24:09,844
+a model that predicts trip length, every
+value in mins matters.
+
+381
+00:24:10,294 --> 00:24:15,111
+Perfect data doesn't exist, so aim for
+data that's good enough for your question,
+
+382
+00:24:15,111 --> 00:24:18,145
+and say clearly what you fixed and what
+you didn't.
+
+383
+00:24:18,595 --> 00:24:23,625
+And never edit the raw file itself. Keep
+it untouched, so you can always run your
+
+384
+00:24:23,625 --> 00:24:26,979
+cleaning again, or check a choice you made
+months ago.
+
+385
+00:24:28,129 --> 00:24:30,667
+Let's collect the whole unit in five
+lines.
+
+386
+00:24:31,117 --> 00:24:35,834
+Count missing values with isna, then
+drop or fill them, usually with the
+
+387
+00:24:35,834 --> 00:24:36,280
+median.
+
+388
+00:24:36,730 --> 00:24:41,615
+Fix text with strip, lower or title, and a
+replace dictionary for misspellings.
+
+389
+00:24:42,065 --> 00:24:46,713
+Turn mixed text and units into numbers
+with to numeric, and your own function
+
+390
+00:24:46,713 --> 00:24:47,377
+with apply.
+
+391
+00:24:47,827 --> 00:24:51,433
+Remove duplicates, and values outside
+real-world limits.
+
+392
+00:24:51,883 --> 00:24:56,043
+And put every step in one cleaning
+function, with a log of what changed.
+
+393
+00:24:57,193 --> 00:24:58,345
+One last question.
+
+394
+00:24:58,795 --> 00:25:03,214
+Next month's file has Old town with a
+trailing space, and a trip of zero
+
+395
+00:25:03,214 --> 00:25:06,773
+minutes. Which steps in our cleaning
+function handle them?
+
+396
+00:25:07,223 --> 00:25:08,162
+Pause and think.
+
+397
+00:25:08,612 --> 00:25:13,711
+Strip and title fix the station name, and
+between one and three hundred removes the
+
+398
+00:25:13,711 --> 00:25:14,756
+zero minute trip.
+
+399
+00:25:15,206 --> 00:25:17,915
+The function handles new files
+automatically.
+
+400
+00:25:19,065 --> 00:25:24,351
+That's Unit 3. You can now find and handle
+missing values, fix messy text, convert
+
+401
+00:25:24,351 --> 00:25:28,025
+mixed units, and remove duplicates and
+impossible values.
+
+402
+00:25:28,475 --> 00:25:33,089
+Try it yourself: add a check to the
+cleaning function that warns you if any
+
+403
+00:25:33,089 --> 00:25:35,857
+station name isn't one of the four real
+ones.
+
+404
+00:25:36,307 --> 00:25:39,997
+If this video helped you, subscribe to
+Sigma AI Academy.
+
+405
+00:25:40,447 --> 00:25:45,354
+In Unit 4, charts that tell the truth, and
+how charts can mislead. See you there.
+

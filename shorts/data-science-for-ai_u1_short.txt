@@ -1,0 +1,4 @@
+Title: Warm Days Get 3x the Bike Rides #shorts
+Related video: (add after the Unit 1 lesson is uploaded)
+Description: A year of bike-share data shows warm days get more than three times the rides of cold ones, found with a few lines of Python. Watch the full lesson, with real code and real output: What Is Data Science? A Beginner's First Project in Python | Data Science for AI Unit 1
+#shorts #datascience #python #pandas #sigmaaiacademy

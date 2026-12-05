@@ -1,0 +1,4 @@
+Title: Who Rides Longer? Two Lines of Pandas Tell You #shorts
+Related video: (add after the Unit 2 lesson is uploaded)
+Description: 2,000 bike trips, and two lines of pandas show casual riders ride more than twice as long as members. Watch the full lesson, with real code and real output: How to Explore Any Dataset in Python with Pandas | Data Science for AI Unit 2
+#shorts #datascience #python #pandas #sigmaaiacademy

@@ -1,0 +1,76 @@
+Two thousand bike trips in a CSV file, and two lines of pandas show that casual riders ride more than twice as long as members. In this unit you learn the first steps every data scientist takes with a new dataset. You load a CSV file with read_csv, check its shape, columns and types, and summarise it with describe and a count of missing values. You select columns, filter rows with conditions, sort and find the largest values, count categories with value_counts, and summarise groups with groupby and agg. Every lesson is followed by a step-by-step worked example with a results table, tips and a practice question, and the video ends with a full exploration that answers three questions for the bike company and charts riders hour by hour. Every program shown was run, and the output on screen is real.
+
+Course: Data Science for AI · Unit 2: Loading and Exploring a Dataset
+Previous: Data Science for AI, Unit 1: What Data Science Is and Why AI Needs It
+Next: Data Science for AI, Unit 3: Cleaning Messy Data
+
+0:00 Who rides longer?
+0:37 Introduction
+1:14 Lesson 1: Loading a file
+1:57 Loading options
+2:26 Inside the file
+2:53 Data dictionaries
+3:24 Worked example: loading the trips
+3:54 The first rows
+4:16 Step by step
+4:42 What a DataFrame is
+5:11 Result and tips
+5:30 Common mistakes
+5:48 Your turn
+6:00 Lesson 2: Choosing rows and columns
+6:35 How filters work
+7:05 Combining conditions
+7:33 Worked example: long trips and early members
+8:04 The three longest
+8:26 loc and iloc
+8:58 Sorting
+9:29 Step by step
+9:50 Result and tips
+10:10 Common mistakes
+10:29 Your turn
+10:47 Lesson 3: Counting and grouping
+11:25 Worked example: stations and riders
+11:55 Trips per station
+12:16 Grouping with agg
+12:46 Two categories at once
+13:22 Trips by weekday
+13:53 Mean or median?
+14:21 Step by step
+14:42 Result and tips
+15:04 Common mistakes
+15:28 Your turn
+15:41 Lesson 4: A first-look checklist
+16:13 Why check first
+16:46 Worked example: checking the trips
+17:09 Distinct values
+17:42 Describe
+18:15 Missing values
+18:37 Where are the gaps?
+19:09 Step by step
+19:29 Result and tips
+19:50 Common mistakes
+20:11 Your turn
+20:29 The whole unit: exploring for the bike company
+20:57 Trip length by rider
+21:18 Hour by hour
+21:45 Riders by hour
+22:06 Recommendations
+22:35 How exploring works
+23:04 Going further
+23:27 Random rows
+23:56 The unit in five lines
+24:26 Your turn
+
+Data Science for AI, the complete course (8 units):
+• Unit 1: What Data Science Is and Why AI Needs It
+▶ Unit 2: Loading and Exploring a Dataset  (you are here)
+• Unit 3: Cleaning Messy Data
+• Unit 4: Charts That Tell the Truth
+• Unit 5: Summary Statistics and Patterns
+• Unit 6: Correlation vs Causation
+• Unit 7: Preparing Data for a Model
+• Unit 8: A Complete Data Science Project
+Follow the whole course in order in the "Data Science for AI (Full Course)" playlist.
+
+Sigma AI Academy teaches artificial intelligence from the ground up: what AI is, how machine learning and neural networks work, large language models, and how to build with AI.
+#DataScience #Pandas #Python
