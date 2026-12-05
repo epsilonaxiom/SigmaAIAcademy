@@ -1,0 +1,77 @@
+Find out what really happens when you type a prompt into an AI chat tool, and why the same question can get a weak answer or a brilliant one. You see, with real replies from Claude, that a language model writes one small piece of text at a time, how text is split into tokens and why that matters, why the same prompt can give different replies, what a model does not know (today's news, your last chat, what it was never told), and how a system prompt works like the settings of a chat tool. Every lesson is followed by a step-by-step worked example with a results table, tips and a practice question, and the video ends with a small prompt tester that compares two prompts on the same task. Every program shown was run against the real API, and the replies on screen are real replies.
+
+Course: Prompt Engineering and Using AI Tools · Unit 1: How AI Chat Tools Work
+Previous: AI Projects for Beginners, Unit 8: Your Own AI App, Start to Finish
+Next: Prompt Engineering and Using AI Tools, Unit 2: The Parts of a Good Prompt
+
+0:00 Two prompts, one task
+0:45 Introduction
+1:30 Lesson 1: One piece at a time
+2:22 Pressing send
+2:59 Our tool
+3:43 The ask function
+4:12 Worked example: a continuation
+4:25 The next word
+4:55 Step by step
+5:08 Result and tips
+5:30 Common mistakes
+5:51 Your turn
+6:13 Lesson 2: Tokens
+6:58 Rules of thumb
+7:23 The context window
+8:07 Worked example: counting tokens
+8:17 Counting tokens
+8:54 Step by step
+9:14 Result and tips
+9:40 Common mistakes
+10:02 Your turn
+10:22 Lesson 3: Different every time
+11:05 Good or bad?
+11:33 Using variety
+12:06 Worked example: same prompt, three times
+12:19 Three tries
+12:47 Five at once
+13:03 Step by step
+13:20 Result and tips
+13:42 Common mistakes
+14:02 Your turn
+14:20 Lesson 4: What a model doesn't know
+15:11 Tool features
+15:46 Worked example: two separate requests
+16:00 Two separate requests
+16:25 One conversation
+16:45 Step by step
+16:59 Result and tips
+17:23 Common mistakes
+17:47 Your turn
+18:07 Lesson 5: The system prompt
+18:50 System or message?
+19:14 Your own settings
+19:42 Worked example: one question, two settings
+19:54 No system prompt
+20:11 A tutor system prompt
+20:52 Step by step
+21:04 Result and tips
+21:27 Common mistakes
+21:53 Your turn
+22:14 The whole unit: a prompt tester
+22:53 The tester: the code
+23:21 The tester: the results
+24:07 Reading the results
+24:23 Going further
+24:46 The unit in five lines
+25:16 Your turn
+
+Prompt Engineering and Using AI Tools, the complete course (8 units):
+▶ Unit 1: How AI Chat Tools Work  (you are here)
+• Unit 2: The Parts of a Good Prompt
+• Unit 3: Examples, Steps and Thinking
+• Unit 4: Shaping the Output
+• Unit 5: Conversations: Refining Step by Step
+• Unit 6: Using AI to Learn, Write and Code
+• Unit 7: Checking AI Output: Mistakes and Safety
+• Unit 8: A Complete Prompt Engineering Project
+Follow the whole course in order in the "Prompt Engineering and Using AI Tools (Full Course)" playlist.
+
+Sigma AI Academy teaches artificial intelligence from the ground up: what AI is, how machine learning and neural networks work, large language models, and how to build with AI.
+#AI #PromptEngineering #AITools

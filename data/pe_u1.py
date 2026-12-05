@@ -50,8 +50,7 @@ add("flow", ["Here is what happens when you press send in a chat tool.",
  "And the tokens are turned back into text, and shown to you as the reply. That's why you often see a reply appear word by word.",
  "So a chat tool doesn't look up an answer in a database. It writes a new answer, piece by piece, every time."],
  ch="Pressing send", head="What happens when you press send",
- boxes=["Your message\n+ the chat so far", "Split into\ntokens", "Pick the next\ntoken, repeat", "Text appears\nas the reply"],
- steps=[1, 2, 3, 4], at=[1, 2, 3, 4, 5], note="A new answer is written every time")
+ steps=["Your message\n+ the chat so far", "Split into\ntokens", "Pick the next\ntoken, repeat", "Text appears\nas the reply"], at=[1, 2, 3, 4, 5], note="A new answer is written every time")
 add("bullets", ["To try prompts with real replies, we'll use a few lines of Python. You don't need to be a programmer to follow along: every program is short, and we read each line together.",
  "Anthropic is the company that makes the Claude models. Its Python library sends a prompt to a model, and returns the reply.",
  "The library reads your secret key from a setting called A N T H R O P I C underscore A P I underscore K E Y. Never type a key into your code, and never share it.",
@@ -145,7 +144,7 @@ add("compare", ["So when is variety good, and when is it a problem?",
  "It's a problem when you need one right answer: a fact, a calculation, a label. There, you want the same answer every time.",
  "For those jobs, a clear and specific prompt is what makes the answer steady. You'll learn how in the next units."],
  ch="Good or bad?", head="Is variety good or bad?",
- left=("Good for", ["Names and titles", "Story ideas", "Brainstorming"]), right=("A problem for", ["Facts", "Calculations", "Labels and yes/no"]), at=[1, 2, 3])
+ left=("Good for", ["Names and titles", "Story ideas", "Brainstorming"]), right=("A problem for", ["Facts", "Calculations", "Labels and yes/no"]), at=[1, 1, 1, 2, 2, 2])
 add("bullets", ["How can you use variety on purpose? Here are three good habits.",
  "When you want ideas, ask for several at once, and ask for them to be different from each other. You can even say how: one funny, one serious, one surprising.",
  "When you want one reliable answer, make the prompt so clear that there's only one sensible reply. We'll practice that in the next units.",

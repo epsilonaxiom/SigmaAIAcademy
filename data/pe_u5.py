@@ -43,7 +43,7 @@ add("compare", ["Before we start, here's the big shift this unit asks for.",
  "Better results come from treating it like a conversation with a helper: you look at the first answer, say what to change, and ask for checks.",
  "The first reply is a draft. The conversation is how you get to the final version."],
  ch="Draft, not final", head="A vending machine, or a conversation?",
- left=("Vending machine", ["One prompt, one answer", "Take it or leave it", "First reply is final"]), right=("Conversation", ["Look, then refine", "Ask for checks", "First reply is a draft"]), at=[1, 2, 3])
+ left=("Vending machine", ["One prompt, one answer", "Take it or leave it", "First reply is final"]), right=("Conversation", ["Look, then refine", "Ask for checks", "First reply is a draft"]), at=[1, 1, 1, 2, 2, 2])
 # ---------------- Lesson 1
 section(1, "Follow-Ups", "refine instead of restart",
  ["Lesson 1. Follow ups.", "The first reply is a draft. A short follow up can make it much better."], "Lesson 1: Follow-ups")
@@ -158,7 +158,7 @@ add("flow", ["Here is the flow of a second draft.",
  "And finally, your own check. You read it, because you're the one who will send it.",
  "Three prompts and one human look, and every rule is covered."],
  ch="The flow", head="Draft, review, improve",
- boxes=["Draft with\nthe rules", "Review:\nOK / MISSING", "Fix what's\nmissing", "Your own\nfinal read"], steps=[1, 2, 3, 4], at=[1, 2, 3, 4, 5], note="Three prompts and one human look")
+ steps=["Draft with\nthe rules", "Review:\nOK / MISSING", "Fix what's\nmissing", "Your own\nfinal read"], at=[1, 2, 3, 4, 5], note="Three prompts and one human look")
 worked(3, "an invitation with rules", "Ask for a party invitation that must\ninclude date, time, place and an RSVP\ndate, in under 50 words. Then review it.", "draft, review, improve",
  ["Let's work through an example. We need a party invitation with four facts: the date, the time, the place, and a date to reply by. And it must be under fifty words.",
   "We'll get a draft, ask the model to check it against the rules, and then improve it."])

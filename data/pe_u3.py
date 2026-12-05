@@ -92,7 +92,7 @@ add("compare", ["You'll hear three names for this. Zero shot means no examples, 
  "Few shot takes longer to write, but gives you consistent answers in an exact format, and teaches rules that are hard to put into words.",
  "A good habit: start with zero shot. If the answers aren't consistent enough, add examples."],
  ch="Zero-shot or few-shot?", head="Zero-shot or few-shot?",
- left=("Zero-shot", ["Instructions only", "Quick to write", "Fine for common tasks"]), right=("Few-shot", ["2 to 5 examples", "Exact, consistent format", "Teaches hard-to-say rules"]), at=[1, 2, 3])
+ left=("Zero-shot", ["Instructions only", "Quick to write", "Fine for common tasks"]), right=("Few-shot", ["2 to 5 examples", "Exact, consistent format", "Teaches hard-to-say rules"]), at=[1, 1, 1, 2, 2, 2])
 add("table", ["Here's a quick checklist for choosing examples.",
  "Is there at least one example for every label or group?",
  "Do the examples differ in length, topic and mood, so the model learns the rule and not the surface?",
@@ -223,7 +223,7 @@ add("bullets", ["When one prompt asks for a whole long piece of work, quality of
  items=["Long one-shot jobs lose quality", "Step 1: ask for a plan, check it", "Step 2: do each part with the plan", "The output of one prompt feeds the next"])
 add("flow", ["Here is the flow.", "Ask for a short plan.", "Read it, and change anything you don't want.", "Ask for part one, including the plan.", "And repeat for each part, until the whole job is done.", "You check the direction early, before any long writing happens."],
  ch="The flow", head="Prompt chaining",
- boxes=["Ask for\na plan", "Check and\nfix it", "Write part 1\nwith the plan", "Repeat for\neach part"], steps=[1, 2, 3, 4], at=[1, 2, 3, 4, 5], note="Check the direction before the long writing")
+ steps=["Ask for\na plan", "Check and\nfix it", "Write part 1\nwith the plan", "Repeat for\neach part"], at=[1, 2, 3, 4, 5], note="Check the direction before the long writing")
 add("table", ["You probably already need chains like this. Here are a few.",
  "An essay: first an outline of the argument, then one paragraph at a time.",
  "A project: first a list of tasks with dates, then help with each task.",

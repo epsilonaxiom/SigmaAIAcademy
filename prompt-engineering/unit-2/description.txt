@@ -1,0 +1,77 @@
+Learn the five parts of a strong prompt and see, with real replies from Claude, how each one changes the answer. You give the model a clear task with one main job, a role and an audience, the context it can't guess, a format and length, and limits phrased as what to do. Every lesson is followed by a step-by-step worked example with a results table, tips and a practice question, and the video ends with a prompt ladder: one vague request improved one part at a time, with the real reply at every step. Every program shown was run against the real API, and the replies on screen are real replies.
+
+Course: Prompt Engineering and Using AI Tools · Unit 2: The Parts of a Good Prompt
+Previous: Prompt Engineering and Using AI Tools, Unit 1: How AI Chat Tools Work
+Next: Prompt Engineering and Using AI Tools, Unit 3: Examples, Steps and Thinking
+
+0:00 Four words vs five parts
+0:44 Introduction
+1:23 The five parts
+1:51 Lesson 1: The task
+2:29 Vague to clear
+2:53 Action words
+3:31 Worked example: a vague task, a clear task
+4:04 One clear job
+4:31 Step by step
+4:52 Result and tips
+5:10 Common mistakes
+5:25 Your turn
+5:43 Lesson 2: Role and audience
+6:26 Roles that help
+6:58 Worked example: one question, two audiences
+7:09 Two audiences
+7:52 Step by step
+8:11 Result and tips
+8:33 Common mistakes
+8:55 Your turn
+9:17 Lesson 3: Context
+9:59 Where context goes
+10:25 Worked example: planning with and without context
+10:37 No context
+10:51 With context
+11:24 Step by step
+11:45 Result and tips
+12:04 Common mistakes
+12:30 Your turn
+12:47 Lesson 4: Format and length
+13:27 Useful formats
+13:46 Plain text
+14:12 Worked example: notes into flashcards
+14:23 Three flashcards
+15:01 Step by step
+15:15 Result and tips
+15:33 Common mistakes
+15:54 Your turn
+16:14 Lesson 5: Limits
+16:58 Don'ts into dos
+17:24 Worked example: a hint, not the answer
+17:40 A negative limit
+18:08 A positive limit
+18:32 Step by step
+18:50 Result and tips
+19:11 Common mistakes
+19:28 Your turn
+19:42 The whole unit: a prompt ladder
+20:14 The ladder: the code
+20:39 The ladder: the results
+21:39 Reading the ladder
+22:08 What the ladder teaches
+22:41 Going further
+23:05 A prompt template
+23:24 A prompt checklist
+23:49 The unit in five lines
+24:09 Your turn
+
+Prompt Engineering and Using AI Tools, the complete course (8 units):
+• Unit 1: How AI Chat Tools Work
+▶ Unit 2: The Parts of a Good Prompt  (you are here)
+• Unit 3: Examples, Steps and Thinking
+• Unit 4: Shaping the Output
+• Unit 5: Conversations: Refining Step by Step
+• Unit 6: Using AI to Learn, Write and Code
+• Unit 7: Checking AI Output: Mistakes and Safety
+• Unit 8: A Complete Prompt Engineering Project
+Follow the whole course in order in the "Prompt Engineering and Using AI Tools (Full Course)" playlist.
+
+Sigma AI Academy teaches artificial intelligence from the ground up: what AI is, how machine learning and neural networks work, large language models, and how to build with AI.
+#AI #PromptEngineering #AITools

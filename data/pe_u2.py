@@ -66,7 +66,7 @@ add("compare", ["Here are three vague tasks, and a clear version of each.",
  "And do something with this data, becomes: find the month with the highest sales in this table."],
  ch="Vague to clear", head="Vague tasks, clear tasks",
  left=("Vague", ["Help me with my essay", "Write about volcanoes", "Do something with this data"]),
- right=("Clear", ["Suggest 3 stronger openings", "Explain an eruption in 4 steps", "Find the best sales month"]), at=[1, 2, 3])
+ right=("Clear", ["Suggest 3 stronger openings", "Explain an eruption in 4 steps", "Find the best sales month"]), at=[1, 2, 3, 1, 2, 3])
 add("table", ["Here are some strong action words, and what each one asks for.",
  "Explain asks for how or why something works. Summarize asks for the main points, shorter than the original.",
  "Compare asks for similarities and differences, often best as a table. List asks for separate items, usually with a number.",

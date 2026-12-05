@@ -99,7 +99,7 @@ add("compare", ["Numbered list or bullet points? It depends on order.",
  "Use bullet points when it doesn't: ideas for a project, items to pack, or reasons for a decision.",
  "And if you want the most important item first, say so: in order of importance."],
  ch="Numbers or bullets?", head="Numbered or bullets?",
- left=("Numbered", ["Steps in a recipe", "Game instructions", "A weekly plan"]), right=("Bullets", ["Project ideas", "Items to pack", "Reasons for a choice"]), at=[1, 2, 3])
+ left=("Numbered", ["Steps in a recipe", "Game instructions", "A weekly plan"]), right=("Bullets", ["Project ideas", "Items to pack", "Reasons for a choice"]), at=[1, 1, 1, 2, 2, 2])
 worked(2, "a comparison table", "Compare three ways to get to school:\nwalking, bus, bike. Ask for a table\nwith columns you choose.", "you choose the columns",
  ["Let's work through an example. A student compares three ways to get to school: walking, the bus, and a bike.",
   "We'll ask for a table, and choose the columns ourselves: time, cost, and exercise."])

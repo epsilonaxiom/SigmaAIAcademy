@@ -44,7 +44,7 @@ add("compare", ["Before we start, here's the line this whole unit is about.",
  "Or it can make your thinking stronger: ask you questions, test you, point at your mistakes, and explain what you don't get.",
  "Same tool. The difference is entirely in how you prompt it."],
  ch="Two ways to use AI", head="Does it think for you, or with you?",
- left=("Thinks for you", ["Writes the essay", "Solves the problem", "You learn nothing"]), right=("Thinks with you", ["Asks you questions", "Tests and corrects you", "You get better"]), at=[1, 2, 3])
+ left=("Thinks for you", ["Writes the essay", "Solves the problem", "You learn nothing"]), right=("Thinks with you", ["Asks you questions", "Tests and corrects you", "You get better"]), at=[1, 1, 1, 2, 2, 2])
 # ---------------- Lesson 1
 section(1, "A Tutor That Asks", "learning, not copying",
  ["Lesson 1. A tutor that asks.", "If A I does your homework, it learns, and you don't."], "Lesson 1: A tutor that asks")
@@ -234,7 +234,7 @@ add("flow", ["Here is the bug fixing loop, from start to finish.",
  "And test it: run the case that failed, and a few more. Only a passing test ends the loop.",
  "If the test fails, go back to the start, with the new result."],
  ch="The bug loop", head="The bug-fixing loop",
- boxes=["Describe: code,\nexpected, actual", "Ask for\nthe cause", "Apply the\nfix yourself", "Run the\ntests"], steps=[1, 2, 3, 4], at=[1, 2, 3, 4, 5], note="Only a passing test ends the loop")
+ steps=["Describe: code,\nexpected, actual", "Ask for\nthe cause", "Apply the\nfix yourself", "Run the\ntests"], at=[1, 2, 3, 4, 5], note="Only a passing test ends the loop")
 worked(5, "a wrong average", "average([2, 4, 6]) should be 4 but\nreturns 3.0. Ask for the cause and a\nfix, then run the fix ourselves.", "the test decides",
  ["Let's work through an example. Our average function should return four for two, four and six. It returns three.",
   "We'll ask for the cause and the fix, then run the fixed code with tests."])

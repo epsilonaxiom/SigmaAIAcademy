@@ -143,7 +143,7 @@ add("compare", ["Grounding changes what kind of answer you get.",
  "From your text, it answers only from what you gave it. That's narrower, but every answer can be traced back to a sentence you can read.",
  "When accuracy matters more than breadth, ground the answer."],
  ch="Memory or text?", head="From memory, or from your text?",
- left=("From memory", ["Broad knowledge", "Source unclear", "May guess"]), right=("From your text", ["Only what you gave", "Traceable to a sentence", "Says 'not in the text'"]), at=[1, 2, 3])
+ left=("From memory", ["Broad knowledge", "Source unclear", "May guess"]), right=("From your text", ["Only what you gave", "Traceable to a sentence", "Says 'not in the text'"]), at=[1, 1, 1, 2, 2, 2])
 worked(3, "a school-trip letter", "Ask two questions about a school-trip\nletter: one that it answers, one that\nit doesn't.", "answers from the text, or 'not there'",
  ["Let's work through an example. Here's a short letter about a school trip: the date, the bus time, what to bring, and the cost.",
   "We'll ask one question the letter answers, and one it doesn't."])

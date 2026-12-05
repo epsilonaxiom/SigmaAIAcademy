@@ -1,0 +1,1821 @@
+1
+00:00:00,000 --> 00:00:04,982
+Here's a four word prompt: write about
+recycling. The reply is three hundred
+
+2
+00:00:04,982 --> 00:00:08,981
+twenty nine words long: an essay, about
+recycling in general.
+
+3
+00:00:09,431 --> 00:00:14,629
+Now the same job, with all five parts of a
+good prompt: a role, an audience, the real
+
+4
+00:00:14,629 --> 00:00:19,214
+problem at this school, a length, and a
+clear ending. Here's the reply. Our
+
+5
+00:00:19,214 --> 00:00:23,800
+recycling bins keep filling up with
+leftover food. That food soaks into the
+
+6
+00:00:23,800 --> 00:00:24,962
+paper and ruins it.
+
+7
+00:00:25,412 --> 00:00:30,742
+One soggy sandwich can spoil a whole bin
+of good paper. And it ends with one thing
+
+8
+00:00:30,742 --> 00:00:35,097
+to do today. Short, specific, and ready to
+read out at an assembly.
+
+9
+00:00:35,547 --> 00:00:40,613
+In this video, you'll learn the five parts
+that made the difference, and a checklist
+
+10
+00:00:40,613 --> 00:00:43,206
+you can use on any prompt, in any AI
+tool.
+
+11
+00:00:44,356 --> 00:00:46,404
+Welcome to Sigma AI Academy.
+
+12
+00:00:46,854 --> 00:00:52,294
+This is Prompt Engineering and Using AI
+Tools, Unit 2: the parts of a good prompt.
+
+13
+00:00:52,744 --> 00:00:56,456
+First, you'll learn to state the task,
+with one clear main job.
+
+14
+00:00:56,906 --> 00:01:00,843
+Then you'll give the model a role, and
+tell it who the answer is for.
+
+15
+00:01:01,293 --> 00:01:04,999
+Next, you'll add the context that the
+model can't possibly guess.
+
+16
+00:01:05,449 --> 00:01:09,784
+Then you'll ask for a format and a length,
+so you get something you can use.
+
+17
+00:01:10,234 --> 00:01:14,981
+And finally, you'll set limits, and learn
+why saying what to do works better than
+
+18
+00:01:14,981 --> 00:01:16,271
+saying what not to do.
+
+19
+00:01:16,721 --> 00:01:21,602
+After each lesson, we work through an
+example together, step by step, with real
+
+20
+00:01:21,602 --> 00:01:22,097
+replies.
+
+21
+00:01:23,247 --> 00:01:27,911
+Here are the five parts, in one table.
+We'll go through them one lesson at a
+
+22
+00:01:27,911 --> 00:01:28,218
+time.
+
+23
+00:01:28,668 --> 00:01:33,382
+The task says what to do. The role and
+audience say who is speaking, and to whom.
+
+24
+00:01:33,832 --> 00:01:36,670
+The context gives the facts the model
+can't know.
+
+25
+00:01:37,120 --> 00:01:41,457
+The format says what the answer should
+look like, and how long it should be.
+
+26
+00:01:41,907 --> 00:01:46,878
+And the limits say where the edges are.
+Not every prompt needs all five. But when
+
+27
+00:01:46,878 --> 00:01:50,376
+a reply disappoints you, one of these is
+usually missing.
+
+28
+00:01:51,526 --> 00:01:52,828
+Lesson 1. The task.
+
+29
+00:01:53,278 --> 00:01:57,672
+Every prompt starts with a job. The
+clearer the job, the better the reply.
+
+30
+00:01:58,822 --> 00:02:04,107
+A good task starts with a strong action
+word: explain, summarize, compare, list,
+
+31
+00:02:04,107 --> 00:02:05,692
+rewrite, check, or plan.
+
+32
+00:02:06,142 --> 00:02:11,056
+Weak words like, help me with, or, write
+about, leave the real job unsaid. Help
+
+33
+00:02:11,056 --> 00:02:12,051
+how? Write what?
+
+34
+00:02:12,501 --> 00:02:17,717
+Give one main job per prompt. If you ask
+for a summary, a quiz and a poem all at
+
+35
+00:02:17,717 --> 00:02:20,586
+once, each part tends to get less
+attention.
+
+36
+00:02:21,036 --> 00:02:26,248
+And say what the result is for. Summarize
+this for my revision notes is a different
+
+37
+00:02:26,248 --> 00:02:28,759
+job from summarize this for a news post.
+
+38
+00:02:29,909 --> 00:02:33,099
+Here are three vague tasks, and a clear
+version of each.
+
+39
+00:02:33,549 --> 00:02:38,460
+Help me with my essay, becomes: suggest
+three ways to make my essay's opening
+
+40
+00:02:38,460 --> 00:02:39,608
+sentence stronger.
+
+41
+00:02:40,058 --> 00:02:45,287
+Write about volcanoes, becomes: explain
+how a volcano erupts, as a numbered list
+
+42
+00:02:45,287 --> 00:02:46,202
+of four steps.
+
+43
+00:02:46,652 --> 00:02:51,561
+And do something with this data, becomes:
+find the month with the highest sales in
+
+44
+00:02:51,561 --> 00:02:52,220
+this table.
+
+45
+00:02:53,370 --> 00:02:56,909
+Here are some strong action words, and
+what each one asks for.
+
+46
+00:02:57,359 --> 00:03:02,623
+Explain asks for how or why something
+works. Summarize asks for the main points,
+
+47
+00:03:02,623 --> 00:03:04,335
+shorter than the original.
+
+48
+00:03:04,785 --> 00:03:09,586
+Compare asks for similarities and
+differences, often best as a table. List
+
+49
+00:03:09,586 --> 00:03:12,635
+asks for separate items, usually with a
+number.
+
+50
+00:03:13,085 --> 00:03:18,166
+Rewrite keeps the meaning, and changes the
+style or the level. Check asks the model
+
+51
+00:03:18,166 --> 00:03:21,043
+to look for mistakes, and to say what they
+are.
+
+52
+00:03:21,493 --> 00:03:26,715
+And plan asks for steps in order, with
+times or dates. Pick the word that matches
+
+53
+00:03:26,715 --> 00:03:30,133
+the job, and the reply starts in the right
+direction.
+
+54
+00:03:31,283 --> 00:03:36,179
+Let's work through an example. A student
+is reading a short poem, and is stuck on
+
+55
+00:03:36,179 --> 00:03:36,723
+one line.
+
+56
+00:03:37,173 --> 00:03:39,910
+First, we'll use a vague task. Then a
+clear one.
+
+57
+00:03:41,060 --> 00:03:45,592
+Here's the poem: four lines about a
+lighthouse that keeps watch over ships,
+
+58
+00:03:45,592 --> 00:03:50,063
+but never gets to meet them. And the vague
+prompt: help me with this poem.
+
+59
+00:03:50,513 --> 00:03:55,126
+The reply is two hundred thirty three
+words, and it starts: this is a strong
+
+60
+00:03:55,126 --> 00:03:59,738
+start. Here's what's working. The model
+thought we had written the poem, and
+
+61
+00:03:59,738 --> 00:04:03,441
+wanted feedback. That's a fair guess, but
+it's the wrong job.
+
+62
+00:04:04,591 --> 00:04:09,881
+Now one clear job: explain what the last
+line of this poem means, in two sentences.
+
+63
+00:04:10,331 --> 00:04:15,539
+Here's the reply. The last line casts the
+lighthouse as a guard, whose feet are its
+
+64
+00:04:15,539 --> 00:04:20,684
+stone foundation. So it can watch over and
+protect ships, but never move or follow
+
+65
+00:04:20,684 --> 00:04:20,998
+them.
+
+66
+00:04:21,448 --> 00:04:26,348
+And then the meaning: the steadiness that
+makes it a reliable guide also keeps it
+
+67
+00:04:26,348 --> 00:04:30,643
+rooted, and alone. Exactly the line we
+were stuck on, and nothing else.
+
+68
+00:04:31,793 --> 00:04:32,774
+Step by step.
+
+69
+00:04:33,224 --> 00:04:37,697
+The vague prompt got two hundred thirty
+three words. The clear one got two
+
+70
+00:04:37,697 --> 00:04:38,301
+sentences.
+
+71
+00:04:38,751 --> 00:04:43,253
+The vague prompt answered a question we
+didn't ask: feedback on our writing.
+
+72
+00:04:43,703 --> 00:04:48,274
+The clear prompt answered the real
+question. A strong action word, explain,
+
+73
+00:04:48,274 --> 00:04:51,383
+and one target, the last line, made the
+difference.
+
+74
+00:04:52,533 --> 00:04:57,119
+The result: a clear action word, and one
+main job, gets a focused reply.
+
+75
+00:04:57,569 --> 00:05:02,327
+A tip. Name the exact thing you're stuck
+on: this line, this step, this paragraph.
+
+76
+00:05:02,777 --> 00:05:07,971
+Another tip. For a big job, use several
+prompts, one after another. We'll practice
+
+77
+00:05:07,971 --> 00:05:08,921
+that in Unit 5.
+
+78
+00:05:10,071 --> 00:05:11,479
+Three mistakes to avoid.
+
+79
+00:05:11,929 --> 00:05:14,489
+First, using help me with as the whole
+task.
+
+80
+00:05:14,939 --> 00:05:18,117
+Second, packing five different jobs into
+one prompt.
+
+81
+00:05:18,567 --> 00:05:23,556
+Third, not saying what the result is for,
+so the model has to guess the right level
+
+82
+00:05:23,556 --> 00:05:24,157
+of detail.
+
+83
+00:05:25,307 --> 00:05:26,096
+Your turn.
+
+84
+00:05:26,546 --> 00:05:29,213
+Make this task clear: help me with
+fractions.
+
+85
+00:05:29,663 --> 00:05:30,601
+Pause and think.
+
+86
+00:05:31,051 --> 00:05:36,361
+For example: explain how to add one third
+and one quarter, step by step, then give
+
+87
+00:05:36,361 --> 00:05:38,369
+me one similar question to try.
+
+88
+00:05:38,819 --> 00:05:42,125
+Now the job, the example and the next step
+are all clear.
+
+89
+00:05:43,275 --> 00:05:45,046
+Lesson 2. Role and audience.
+
+90
+00:05:45,496 --> 00:05:50,207
+The same facts can be explained in very
+different ways, depending on who speaks,
+
+91
+00:05:50,207 --> 00:05:51,149
+and who listens.
+
+92
+00:05:52,299 --> 00:05:57,330
+A role tells the model what kind of expert
+to be: a science teacher, a careful
+
+93
+00:05:57,330 --> 00:06:00,555
+editor, a friendly coach, or a strict exam
+marker.
+
+94
+00:06:01,005 --> 00:06:06,576
+A role brings a style and a focus with it.
+An editor looks for unclear sentences. An
+
+95
+00:06:06,576 --> 00:06:08,963
+exam marker looks for missing steps.
+
+96
+00:06:09,413 --> 00:06:14,286
+The audience tells the model who will read
+the answer: their age, what they already
+
+97
+00:06:14,286 --> 00:06:16,047
+know, and why they're reading.
+
+98
+00:06:16,497 --> 00:06:21,678
+Of the two, the audience usually matters
+more. Explain it to a ten year old changes
+
+99
+00:06:21,678 --> 00:06:24,924
+the words, the examples and the length,
+all at once.
+
+100
+00:06:26,074 --> 00:06:30,149
+Which roles actually help? The ones that
+bring a clear way of working.
+
+101
+00:06:30,599 --> 00:06:35,906
+A strict exam marker checks every step,
+and doesn't give easy marks. A friendly
+
+102
+00:06:35,906 --> 00:06:39,601
+coach encourages, and suggests one next
+step at a time.
+
+103
+00:06:40,051 --> 00:06:44,927
+A careful editor looks for unclear
+sentences, and leaves your ideas alone. A
+
+104
+00:06:44,927 --> 00:06:49,097
+science teacher explains with examples,
+and checks understanding.
+
+105
+00:06:49,547 --> 00:06:55,002
+Fancy titles add little. You are a world
+class genius doesn't tell the model how to
+
+106
+00:06:55,002 --> 00:06:57,696
+work. A role with a job description does.
+
+107
+00:06:58,846 --> 00:07:02,328
+Let's work through an example. We'll ask
+what a vaccine does.
+
+108
+00:07:02,778 --> 00:07:07,855
+Once for a seven year old, and once for a
+medical student. Both in two sentences.
+
+109
+00:07:09,005 --> 00:07:13,908
+The question, q, is: explain what a
+vaccine does, in two sentences. Then we
+
+110
+00:07:13,908 --> 00:07:18,157
+add an audience: for a seven year old, and
+for a medical student.
+
+111
+00:07:18,607 --> 00:07:23,322
+We print the number of words, and the
+start of each reply. For the seven year
+
+112
+00:07:23,322 --> 00:07:27,976
+old: fifty words. A vaccine is like a
+practice drill for your body. It shows
+
+113
+00:07:27,976 --> 00:07:31,343
+your body's germ fighters a harmless
+picture of a germ.
+
+114
+00:07:31,793 --> 00:07:37,990
+For the medical student: sixty words. A
+vaccine presents antigens from a pathogen,
+
+115
+00:07:37,990 --> 00:07:43,356
+live attenuated, inactivated, subunit,
+toxoid, viral vector or m R N A.
+
+116
+00:07:43,806 --> 00:07:48,572
+Almost the same length, and the same two
+sentences. But a completely different
+
+117
+00:07:48,572 --> 00:07:51,443
+vocabulary, and a completely different
+picture.
+
+118
+00:07:52,593 --> 00:07:53,575
+Step by step.
+
+119
+00:07:54,025 --> 00:07:58,419
+For the seven year old, the key words were
+practice drill and germ fighters.
+
+120
+00:07:58,869 --> 00:08:02,816
+For the medical student: antigens,
+pathogens and vaccine types.
+
+121
+00:08:03,266 --> 00:08:08,083
+One picture is a game, and the other is
+the immune system itself. The audience
+
+122
+00:08:08,083 --> 00:08:10,306
+changed everything except the facts.
+
+123
+00:08:11,456 --> 00:08:16,347
+The result: the audience set the words,
+the level and the picture, all from one
+
+124
+00:08:16,347 --> 00:08:17,152
+short phrase.
+
+125
+00:08:17,602 --> 00:08:22,942
+A tip. Give a concrete age or level, like,
+a fourteen year old, or, someone who has
+
+126
+00:08:22,942 --> 00:08:25,773
+never coded. That works better than,
+simple.
+
+127
+00:08:26,223 --> 00:08:31,061
+Another tip. Add a role when you want a
+point of view, such as an exam marker who
+
+128
+00:08:31,061 --> 00:08:32,196
+checks your answer.
+
+129
+00:08:33,346 --> 00:08:34,754
+Three mistakes to avoid.
+
+130
+00:08:35,204 --> 00:08:39,300
+First, saying, explain simply, with no
+audience. Simple for whom?
+
+131
+00:08:39,750 --> 00:08:45,057
+Second, a grand role, like, you are the
+world's best genius, with no real task. A
+
+132
+00:08:45,057 --> 00:08:48,006
+role helps, but it can't replace a clear
+job.
+
+133
+00:08:48,456 --> 00:08:53,519
+Third, forgetting the real reader. If the
+answer is for your little brother, say so,
+
+134
+00:08:53,519 --> 00:08:54,664
+not your own level.
+
+135
+00:08:55,814 --> 00:08:56,603
+Your turn.
+
+136
+00:08:57,053 --> 00:09:01,981
+Add a role and an audience to this prompt:
+check my answer to this physics problem.
+
+137
+00:09:02,431 --> 00:09:03,370
+Pause and think.
+
+138
+00:09:03,820 --> 00:09:09,043
+For example: you are a strict exam marker.
+Check my answer as you would for a sixteen
+
+139
+00:09:09,043 --> 00:09:12,055
+year old's exam, and point out any missing
+steps.
+
+140
+00:09:12,505 --> 00:09:16,195
+The role sets how strict to be, and the
+audience sets the level.
+
+141
+00:09:17,345 --> 00:09:18,860
+Lesson 3. Context.
+
+142
+00:09:19,310 --> 00:09:23,598
+The model knows a lot about the world, and
+nothing about your situation.
+
+143
+00:09:24,748 --> 00:09:29,559
+Context is the background: the facts about
+your situation that the model can't
+
+144
+00:09:29,559 --> 00:09:30,423
+possibly know.
+
+145
+00:09:30,873 --> 00:09:35,616
+For a party plan, that's the number of
+guests, the budget, and that one friend
+
+146
+00:09:35,616 --> 00:09:40,665
+can't eat nuts. For a study plan, it's the
+exam date, and the topics you find hard.
+
+147
+00:09:41,115 --> 00:09:46,342
+Without context, the model fills the gaps
+with average guesses. You get a generic
+
+148
+00:09:46,342 --> 00:09:48,795
+answer that fits nobody in particular.
+
+149
+00:09:49,245 --> 00:09:54,265
+A good test: imagine giving the prompt to
+a smart stranger. What would they need to
+
+150
+00:09:54,265 --> 00:09:58,077
+ask you before they could do a great job?
+Put those answers in.
+
+151
+00:09:59,227 --> 00:10:02,939
+Where should context go in a prompt? A
+simple order works well.
+
+152
+00:10:03,389 --> 00:10:07,880
+First, the background: who you are, and
+the situation. Then the facts: the
+
+153
+00:10:07,880 --> 00:10:11,218
+numbers, the dates, and the materials,
+like your notes.
+
+154
+00:10:11,668 --> 00:10:14,691
+Then the task itself, with the format and
+the limits.
+
+155
+00:10:15,141 --> 00:10:19,934
+When you paste a long document, put it
+first, and put your question at the end.
+
+156
+00:10:19,934 --> 00:10:24,848
+The model reads everything, but a request
+at the end is clear and easy to follow.
+
+157
+00:10:25,998 --> 00:10:30,393
+Let's work through an example. A student
+wants a study plan for the weekend.
+
+158
+00:10:30,843 --> 00:10:35,698
+We'll ask with no context first, and then
+with the facts a smart stranger would
+
+159
+00:10:35,698 --> 00:10:36,005
+need.
+
+160
+00:10:37,155 --> 00:10:41,038
+First, with no context: make me a study
+plan for this weekend.
+
+161
+00:10:41,488 --> 00:10:46,361
+The reply is three hundred forty two
+words, and starts with a big heading:
+
+162
+00:10:46,361 --> 00:10:50,576
+weekend study plan. A general plan for any
+student, any subject.
+
+163
+00:10:51,726 --> 00:10:57,405
+Now with the facts a smart stranger would
+need. The biology test is on Monday. I'm
+
+164
+00:10:57,405 --> 00:11:03,222
+fine on cells, but weak on genetics. I can
+study two hours on Saturday, and one hour
+
+165
+00:11:03,222 --> 00:11:06,062
+on Sunday. Plain text, at most six lines.
+
+166
+00:11:06,512 --> 00:11:11,352
+Here's the plan. Saturday starts with the
+genetics basics, then Punnett squares,
+
+167
+00:11:11,352 --> 00:11:13,531
+then a one page summary from memory.
+
+168
+00:11:13,981 --> 00:11:19,123
+Sunday has mixed genetics practice, a
+quick cells refresher, and a final read of
+
+169
+00:11:19,123 --> 00:11:23,687
+the summary sheet. The times add up to
+exactly two hours, and one hour.
+
+170
+00:11:24,837 --> 00:11:25,819
+Step by step.
+
+171
+00:11:26,269 --> 00:11:31,143
+Without context, the plan was about
+studying in general. With context, it was
+
+172
+00:11:31,143 --> 00:11:33,991
+about genetics, with a short cells
+refresher.
+
+173
+00:11:34,441 --> 00:11:39,451
+Without context, it couldn't know our
+time. With context, it fit two hours and
+
+174
+00:11:39,451 --> 00:11:40,543
+one hour exactly.
+
+175
+00:11:40,993 --> 00:11:44,619
+And only one of them is a plan you could
+follow this weekend.
+
+176
+00:11:45,769 --> 00:11:50,577
+The result: context turned a generic plan
+into one that fits this student, this
+
+177
+00:11:50,577 --> 00:11:51,977
+test, and this weekend.
+
+178
+00:11:52,427 --> 00:11:57,961
+A tip. The most useful context is usually
+concrete: numbers, dates, names of topics,
+
+179
+00:11:57,961 --> 00:11:59,147
+and special needs.
+
+180
+00:11:59,597 --> 00:12:03,373
+Another tip. Use the smart stranger test
+before you press send.
+
+181
+00:12:04,523 --> 00:12:05,931
+Three mistakes to avoid.
+
+182
+00:12:06,381 --> 00:12:10,620
+First, assuming the model knows your
+class, your teacher or your school's
+
+183
+00:12:10,620 --> 00:12:10,968
+rules.
+
+184
+00:12:11,418 --> 00:12:16,224
+Second, hiding the real constraint, like
+only having one hour, and then being
+
+185
+00:12:16,224 --> 00:12:18,159
+surprised by a three hour plan.
+
+186
+00:12:18,609 --> 00:12:23,999
+Third, pasting private details that aren't
+needed: full names, addresses, passwords
+
+187
+00:12:23,999 --> 00:12:28,999
+or other people's information. Give the
+facts that matter, not personal data.
+
+188
+00:12:30,149 --> 00:12:30,938
+Your turn.
+
+189
+00:12:31,388 --> 00:12:35,804
+You want gift ideas for your aunt. What
+context would help the model most?
+
+190
+00:12:36,254 --> 00:12:37,193
+Pause and think.
+
+191
+00:12:37,643 --> 00:12:42,649
+Her interests, your budget, the occasion,
+and anything she already has, or doesn't
+
+192
+00:12:42,649 --> 00:12:42,955
+like.
+
+193
+00:12:43,405 --> 00:12:46,626
+With those four facts, the ideas stop
+being generic.
+
+194
+00:12:47,776 --> 00:12:49,632
+Lesson 4. Format and length.
+
+195
+00:12:50,082 --> 00:12:52,898
+A great answer in the wrong shape is hard
+to use.
+
+196
+00:12:54,048 --> 00:12:59,187
+Format is the shape of the answer: a
+paragraph, a numbered list, a table, a set
+
+197
+00:12:59,187 --> 00:13:01,920
+of flashcards, an email, or a single word.
+
+198
+00:13:02,370 --> 00:13:07,306
+Length is how much: give a number, like
+three bullet points, fifty words, or one
+
+199
+00:13:07,306 --> 00:13:12,119
+sentence. Words like short or brief mean
+different things to different people.
+
+200
+00:13:12,569 --> 00:13:17,407
+Think about where the answer is going.
+Into your notes? A message to a friend? A
+
+201
+00:13:17,407 --> 00:13:19,524
+slide? Ask for the shape that fits.
+
+202
+00:13:19,974 --> 00:13:25,102
+And if you want plain text, with no
+headings or bold, say so. Chat tools often
+
+203
+00:13:25,102 --> 00:13:26,417
+add them by default.
+
+204
+00:13:27,567 --> 00:13:31,001
+Here are some formats that work well, and
+when to use them.
+
+205
+00:13:31,451 --> 00:13:34,302
+A numbered list, for steps you'll follow
+in order.
+
+206
+00:13:34,752 --> 00:13:38,101
+A table, for comparing several things on
+the same points.
+
+207
+00:13:38,551 --> 00:13:41,943
+Question and answer pairs, for flashcards
+and revision.
+
+208
+00:13:42,393 --> 00:13:45,679
+And one line, for a single fact, a title,
+or a label.
+
+209
+00:13:46,829 --> 00:13:51,437
+One more thing about format: chat tools
+and plain text are different places.
+
+210
+00:13:51,887 --> 00:13:57,103
+A chat tool turns symbols like hash signs
+and stars into headings and bold text.
+
+211
+00:13:57,103 --> 00:13:58,799
+That looks good on screen.
+
+212
+00:13:59,249 --> 00:14:04,072
+But paste that reply into a message, a
+form, or a program, and the symbols come
+
+213
+00:14:04,072 --> 00:14:04,561
+with it.
+
+214
+00:14:05,011 --> 00:14:09,854
+So if the text is going anywhere other
+than the chat window, ask for plain text,
+
+215
+00:14:09,854 --> 00:14:11,368
+and say where it's going.
+
+216
+00:14:12,518 --> 00:14:16,806
+Let's work through an example. We have a
+short text about the water cycle.
+
+217
+00:14:17,256 --> 00:14:22,004
+We'll ask for exactly three flashcards,
+each as a question line and an answer
+
+218
+00:14:22,004 --> 00:14:22,312
+line.
+
+219
+00:14:23,462 --> 00:14:28,804
+Here are the notes about the water cycle:
+water evaporates, condenses into clouds,
+
+220
+00:14:28,804 --> 00:14:31,995
+falls as rain or snow, and flows back to
+the sea.
+
+221
+00:14:32,445 --> 00:14:37,169
+The prompt asks for exactly three
+flashcards. Each one is two lines: Q
+
+222
+00:14:37,169 --> 00:14:41,960
+colon, and A colon, with a blank line
+between cards, and no other text.
+
+223
+00:14:42,410 --> 00:14:47,606
+Here are the cards. What causes water to
+evaporate from the oceans? Heat from the
+
+224
+00:14:47,606 --> 00:14:52,095
+sun. How do clouds form? Water vapour
+cools and condenses into clouds.
+
+225
+00:14:52,545 --> 00:14:57,885
+And what happens to water after it falls
+as rain or snow? It flows back to the sea.
+
+226
+00:14:57,885 --> 00:15:00,844
+Three cards, in our format, with nothing
+else.
+
+227
+00:15:01,994 --> 00:15:02,975
+Step by step.
+
+228
+00:15:03,425 --> 00:15:05,175
+Exactly three cards: yes.
+
+229
+00:15:05,625 --> 00:15:08,206
+Every card has a Q line and an A line:
+yes.
+
+230
+00:15:08,656 --> 00:15:14,075
+And no extra text before or after: yes.
+It's ready to paste into a flashcard app.
+
+231
+00:15:15,225 --> 00:15:20,293
+The result: a precise format gave us cards
+we could paste straight into a flashcard
+
+232
+00:15:20,293 --> 00:15:20,537
+app.
+
+233
+00:15:20,987 --> 00:15:25,743
+A tip. Show the exact layout you want,
+like Q colon and A colon, rather than
+
+234
+00:15:25,743 --> 00:15:26,619
+describing it.
+
+235
+00:15:27,069 --> 00:15:31,779
+Another tip. Numbers beat words like
+short. Three cards, fifty words, one
+
+236
+00:15:31,779 --> 00:15:32,359
+sentence.
+
+237
+00:15:33,509 --> 00:15:34,917
+Three mistakes to avoid.
+
+238
+00:15:35,367 --> 00:15:37,935
+First, asking for short, instead of a
+number.
+
+239
+00:15:38,385 --> 00:15:43,047
+Second, forgetting where the answer is
+going, and getting a long essay when you
+
+240
+00:15:43,047 --> 00:15:44,700
+needed one line for a slide.
+
+241
+00:15:45,150 --> 00:15:49,814
+Third, not saying, no other text, when you
+plan to paste the answer somewhere.
+
+242
+00:15:49,814 --> 00:15:53,342
+Otherwise you may get a friendly sentence
+before and after.
+
+243
+00:15:54,492 --> 00:15:55,281
+Your turn.
+
+244
+00:15:55,731 --> 00:15:59,955
+Ask for a comparison of cats and dogs as
+pets, in a useful format.
+
+245
+00:16:00,405 --> 00:16:01,344
+Pause and think.
+
+246
+00:16:01,794 --> 00:16:06,850
+For example: compare cats and dogs as pets
+in a table, with rows for cost, time
+
+247
+00:16:06,850 --> 00:16:09,026
+needed each day, and space needed.
+
+248
+00:16:09,476 --> 00:16:13,550
+A table is the natural shape for comparing
+things on the same points.
+
+249
+00:16:14,700 --> 00:16:16,087
+Lesson 5. Limits.
+
+250
+00:16:16,537 --> 00:16:20,206
+Limits mark the edges of the job. How you
+phrase them matters.
+
+251
+00:16:21,356 --> 00:16:26,498
+Limits are rules about what the answer
+must, or must not, contain: stay under a
+
+252
+00:16:26,498 --> 00:16:31,835
+reading level, use only the text I gave
+you, don't give the final answer, or avoid
+
+253
+00:16:31,835 --> 00:16:32,876
+technical words.
+
+254
+00:16:33,326 --> 00:16:38,319
+Here's a useful trick. Say what to do,
+rather than only what not to do. Don't use
+
+255
+00:16:38,319 --> 00:16:42,820
+jargon, works less well than, use everyday
+words a twelve year old knows.
+
+256
+00:16:43,270 --> 00:16:48,674
+A positive instruction gives the model a
+target. A negative one only removes one
+
+257
+00:16:48,674 --> 00:16:51,376
+wrong path, and leaves many others open.
+
+258
+00:16:51,826 --> 00:16:56,592
+And keep limits few and important. Ten
+small rules compete with each other, and
+
+259
+00:16:56,592 --> 00:16:57,437
+with the task.
+
+260
+00:16:58,587 --> 00:17:01,168
+Here are some common don'ts, turned into
+dos.
+
+261
+00:17:01,618 --> 00:17:04,434
+Don't be long, becomes: at most three
+sentences.
+
+262
+00:17:04,884 --> 00:17:08,447
+Don't use jargon, becomes: use words a
+twelve year old knows.
+
+263
+00:17:08,897 --> 00:17:13,803
+Don't make things up, becomes: use only
+the facts in my notes, and say, not in my
+
+264
+00:17:13,803 --> 00:17:15,681
+notes, if something is missing.
+
+265
+00:17:16,131 --> 00:17:21,163
+And don't give the answer, becomes: give
+one hint, as a question. Each do gives the
+
+266
+00:17:21,163 --> 00:17:23,043
+model a clear target to aim at.
+
+267
+00:17:24,193 --> 00:17:29,173
+Let's work through an example. A tutor
+must help with the equation three x plus
+
+268
+00:17:29,173 --> 00:17:32,641
+five equals twenty, without solving it for
+the student.
+
+269
+00:17:33,091 --> 00:17:38,193
+First, a negative limit: don't give the
+answer. Then a positive one: give exactly
+
+270
+00:17:38,193 --> 00:17:39,704
+one hint, as a question.
+
+271
+00:17:40,854 --> 00:17:45,859
+First, the negative limit: help me solve
+three x plus five equals twenty. Don't
+
+272
+00:17:45,859 --> 00:17:47,062
+give me the answer.
+
+273
+00:17:47,512 --> 00:17:52,626
+The reply is one hundred forty five words.
+It starts: let's work through it step by
+
+274
+00:17:52,626 --> 00:17:54,659
+step. It never states the answer.
+
+275
+00:17:55,109 --> 00:17:59,964
+But it lays out every step, with headings
+and bullet points: undo the plus five,
+
+276
+00:17:59,964 --> 00:18:04,880
+then undo the times three, then check. The
+student only has to do the arithmetic.
+
+277
+00:18:04,880 --> 00:18:07,248
+Most of the thinking was done for them.
+
+278
+00:18:08,398 --> 00:18:13,874
+Now the positive limit: I'm solving three
+x plus five equals twenty. Give me exactly
+
+279
+00:18:13,874 --> 00:18:17,720
+one hint, as a question, that helps me
+take the first step.
+
+280
+00:18:18,170 --> 00:18:22,750
+Here's the reply: what could you do to
+both sides of the equation, to get the
+
+281
+00:18:22,750 --> 00:18:24,058
+term with x by itself?
+
+282
+00:18:24,508 --> 00:18:29,097
+One question. The student still has to
+think: subtract five from both sides.
+
+283
+00:18:29,097 --> 00:18:30,908
+That's what a good tutor does.
+
+284
+00:18:32,058 --> 00:18:33,040
+Step by step.
+
+285
+00:18:33,490 --> 00:18:38,398
+The negative limit got one hundred forty
+five words. The positive one got one
+
+286
+00:18:38,398 --> 00:18:38,972
+sentence.
+
+287
+00:18:39,422 --> 00:18:43,853
+With only a ban, the model worked out the
+whole method, and left just the
+
+288
+00:18:43,853 --> 00:18:44,521
+arithmetic.
+
+289
+00:18:44,971 --> 00:18:49,408
+With a target, one hint as a question, the
+student still does the thinking.
+
+290
+00:18:50,558 --> 00:18:55,502
+The result: the ban stopped the answer,
+but not the over-helping. The target gave
+
+291
+00:18:55,502 --> 00:18:57,150
+exactly the help we wanted.
+
+292
+00:18:57,600 --> 00:19:02,464
+A tip. Turn every don't into a do. Instead
+of, don't be long, say, two sentences.
+
+293
+00:19:02,914 --> 00:19:07,506
+Another tip. Keep only the limits that
+really matter, and give the reason for
+
+294
+00:19:07,506 --> 00:19:10,487
+each one, as you'll see again later in the
+course.
+
+295
+00:19:11,638 --> 00:19:13,045
+Three mistakes to avoid.
+
+296
+00:19:13,495 --> 00:19:15,906
+First, giving only bans, with no target.
+
+297
+00:19:16,356 --> 00:19:20,666
+Second, piling up many small rules, until
+the important ones get lost.
+
+298
+00:19:21,116 --> 00:19:26,562
+Third, limits that fight the task, like,
+explain photosynthesis in detail, in five
+
+299
+00:19:26,562 --> 00:19:26,961
+words.
+
+300
+00:19:28,111 --> 00:19:28,900
+Your turn.
+
+301
+00:19:29,350 --> 00:19:33,212
+Rewrite this as a positive limit: don't
+use complicated words.
+
+302
+00:19:33,662 --> 00:19:34,600
+Pause and think.
+
+303
+00:19:35,050 --> 00:19:38,784
+For example: use everyday words that a ten
+year old would know.
+
+304
+00:19:39,234 --> 00:19:41,516
+Now the model has a target to aim for.
+
+305
+00:19:42,666 --> 00:19:44,891
+Now, let's put the whole unit together.
+
+306
+00:19:45,341 --> 00:19:49,842
+We'll climb a prompt ladder: one vague
+prompt, improved one part at a time.
+
+307
+00:19:50,992 --> 00:19:56,017
+Here is the task. A science teacher needs
+a short speech for a school assembly, to
+
+308
+00:19:56,017 --> 00:19:57,733
+get students recycling more.
+
+309
+00:19:58,183 --> 00:20:00,745
+We'll start with just: write about
+recycling.
+
+310
+00:20:01,195 --> 00:20:06,015
+Then we'll add the five parts one at a
+time: the task, the role and audience, the
+
+311
+00:20:06,015 --> 00:20:08,811
+context, the format and length, and the
+limits.
+
+312
+00:20:09,261 --> 00:20:13,827
+At each step, we'll look at the real
+reply, and see what that one part changed.
+
+313
+00:20:14,977 --> 00:20:19,767
+Here is the code. The ladder list holds
+six prompts, from the four word version,
+
+314
+00:20:19,767 --> 00:20:22,102
+to the full prompt with all five parts.
+
+315
+00:20:22,552 --> 00:20:26,955
+Each prompt adds one part to the one
+before: the task, then the role and
+
+316
+00:20:26,955 --> 00:20:31,725
+audience, then the context, then the
+format and length, and finally the limit.
+
+317
+00:20:32,175 --> 00:20:37,186
+For each prompt, we print its step number,
+the number of words in the reply, and the
+
+318
+00:20:37,186 --> 00:20:38,618
+first line of the reply.
+
+319
+00:20:39,768 --> 00:20:44,680
+Here are the results. Step zero, write
+about recycling: three hundred sixty two
+
+320
+00:20:44,680 --> 00:20:48,472
+words, starting with a big heading. An
+article, not a speech.
+
+321
+00:20:48,922 --> 00:20:53,887
+Step one adds a clear task, a speech
+asking students to recycle more: four
+
+322
+00:20:53,887 --> 00:20:57,711
+hundred sixty three words. Better aimed,
+but even longer.
+
+323
+00:20:58,161 --> 00:21:02,505
+Steps two and three add the role and
+audience, and then the context. The
+
+324
+00:21:02,505 --> 00:21:07,633
+replies are still over four hundred words,
+with headings. Look at step three's title,
+
+325
+00:21:07,633 --> 00:21:12,399
+though: the banana peel problem. The
+context about food waste is now the center
+
+326
+00:21:12,399 --> 00:21:13,244
+of the speech.
+
+327
+00:21:13,694 --> 00:21:18,776
+Step four adds the format and length: four
+short sentences, read aloud in twenty
+
+328
+00:21:18,776 --> 00:21:24,049
+seconds, plain text. Now it's seventy two
+words, and starts: our recycling bins can
+
+329
+00:21:24,049 --> 00:21:27,987
+turn old paper into new paper, but only if
+we keep them clean.
+
+330
+00:21:28,437 --> 00:21:33,651
+And step five adds the limit, end with one
+simple action. Fifty one words: good
+
+331
+00:21:33,651 --> 00:21:38,336
+morning, everyone. Our recycling bins keep
+filling up with food scraps.
+
+332
+00:21:39,486 --> 00:21:41,245
+Let's read the ladder together.
+
+333
+00:21:41,695 --> 00:21:46,487
+The first steps didn't make the reply
+shorter. The clear task, the role and the
+
+334
+00:21:46,487 --> 00:21:50,612
+audience actually made it longer, because
+the model had more to say.
+
+335
+00:21:51,062 --> 00:21:56,023
+The context changed what the speech was
+about: from recycling in general, to food
+
+336
+00:21:56,023 --> 00:21:56,758
+in our bins.
+
+337
+00:21:57,208 --> 00:22:02,046
+And the format and length turned it into
+something you could actually read at an
+
+338
+00:22:02,046 --> 00:22:07,064
+assembly. Each part did a different job.
+That's why a strong prompt needs all five.
+
+339
+00:22:08,214 --> 00:22:09,918
+What does the ladder teach us?
+
+340
+00:22:10,368 --> 00:22:15,410
+First, adding parts doesn't always make a
+reply shorter or better on its own. The
+
+341
+00:22:15,410 --> 00:22:20,265
+clear task and the audience made the
+speech longer, because the model had more
+
+342
+00:22:20,265 --> 00:22:21,760
+ideas about what to say.
+
+343
+00:22:22,210 --> 00:22:27,404
+Second, each part has its own job. The
+context changed what the speech was about.
+
+344
+00:22:27,404 --> 00:22:32,791
+The format and length changed its size and
+its shape. The limit changed how it ends.
+
+345
+00:22:33,241 --> 00:22:38,086
+And third, you can't judge a prompt from
+its first step. Keep adding the missing
+
+346
+00:22:38,086 --> 00:22:40,750
+parts, and look at the real reply each
+time.
+
+347
+00:22:41,900 --> 00:22:43,716
+How could you take this further?
+
+348
+00:22:44,166 --> 00:22:49,106
+Climb your own ladder with a real task
+from this week: homework, a message, or a
+
+349
+00:22:49,106 --> 00:22:49,414
+plan.
+
+350
+00:22:49,864 --> 00:22:54,482
+Add the parts in a different order, and
+see which one makes the biggest jump for
+
+351
+00:22:54,482 --> 00:22:55,059
+your task.
+
+352
+00:22:55,509 --> 00:23:00,745
+And keep the final prompt. A good prompt
+is worth saving and reusing. In the next
+
+353
+00:23:00,745 --> 00:23:04,107
+unit, you'll add examples and step by step
+thinking.
+
+354
+00:23:05,257 --> 00:23:08,414
+Here's a template you can copy for almost
+any prompt.
+
+355
+00:23:08,864 --> 00:23:11,482
+You are a role. Write a task, for an
+audience.
+
+356
+00:23:11,932 --> 00:23:13,191
+Here is the context.
+
+357
+00:23:13,641 --> 00:23:17,343
+Make it a format, of a length. And the
+limit, said as what to do.
+
+358
+00:23:17,793 --> 00:23:22,409
+Fill in each blank, delete the ones you
+don't need, and you have a strong prompt
+
+359
+00:23:22,409 --> 00:23:23,447
+in under a minute.
+
+360
+00:23:24,597 --> 00:23:28,736
+Before we sum up, here is a checklist you
+can use before you press send.
+
+361
+00:23:29,186 --> 00:23:33,282
+Does the task start with a clear action
+word, and have one main job?
+
+362
+00:23:33,732 --> 00:23:37,081
+Does the model know who it is, and who the
+answer is for?
+
+363
+00:23:37,531 --> 00:23:40,731
+Have you given the facts a smart stranger
+would ask for?
+
+364
+00:23:41,181 --> 00:23:44,369
+Have you asked for a format and a number
+for the length?
+
+365
+00:23:44,819 --> 00:23:48,510
+And are your limits few, important, and
+phrased as what to do?
+
+366
+00:23:49,660 --> 00:23:52,198
+Let's collect the whole unit in five
+lines.
+
+367
+00:23:52,648 --> 00:23:55,486
+The task: a clear action word, and one
+main job.
+
+368
+00:23:55,936 --> 00:23:58,620
+Role and audience: who speaks, and who
+listens.
+
+369
+00:23:59,070 --> 00:24:01,481
+Context: the facts the model can't guess.
+
+370
+00:24:01,931 --> 00:24:05,067
+Format and length: the shape you'll use,
+with a number.
+
+371
+00:24:05,517 --> 00:24:08,013
+And limits: a few, phrased as what to do.
+
+372
+00:24:09,163 --> 00:24:10,315
+One last question.
+
+373
+00:24:10,765 --> 00:24:15,543
+Improve this prompt, using at least four
+of the five parts: make a workout plan.
+
+374
+00:24:15,993 --> 00:24:16,932
+Pause and think.
+
+375
+00:24:17,382 --> 00:24:22,299
+For example: you are a fitness coach. Make
+a three day home workout plan for a
+
+376
+00:24:22,299 --> 00:24:26,838
+fifteen year old beginner, with no
+equipment, twenty minutes a day, as a
+
+377
+00:24:26,838 --> 00:24:27,217
+table.
+
+378
+00:24:27,667 --> 00:24:31,891
+That's a role, an audience, context, a
+format and a length, and a limit.
+
+379
+00:24:33,041 --> 00:24:38,156
+That's Unit 2. You now know the five parts
+of a good prompt: the task, the role and
+
+380
+00:24:38,156 --> 00:24:42,901
+audience, the context, the format and
+length, and the limits. And you've seen
+
+381
+00:24:42,901 --> 00:24:44,689
+each one change a real reply.
+
+382
+00:24:45,139 --> 00:24:50,240
+Try it yourself: take one vague prompt you
+use often, climb the ladder, and save the
+
+383
+00:24:50,240 --> 00:24:51,091
+final version.
+
+384
+00:24:51,541 --> 00:24:55,231
+If this video helped you, subscribe to
+Sigma AI Academy.
+
+385
+00:24:55,681 --> 00:25:00,481
+In Unit 3, examples, steps and thinking:
+how showing one example can beat a
+
+386
+00:25:00,481 --> 00:25:05,729
+paragraph of instructions, and how asking
+the model to think step by step makes it
+
+387
+00:25:05,729 --> 00:25:07,585
+more accurate. See you there.
+

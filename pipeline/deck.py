@@ -111,6 +111,7 @@ class Deck(Scene):
         self.head(s)
         cols = VGroup()
         for k, side in enumerate([s["left"], s["right"]]):
+            if not isinstance(side, dict): side = dict(title=side[0], items=side[1])
             col = [HL, RED][k] if s.get("goodbad") else [ACC, ON][k]
             t = txt(side["title"], 0.62, col, weight=BOLD)
             its = VGroup(*[para("• " + x, 0.5, INK, 27) for x in side["items"]]).arrange(DOWN, aligned_edge=LEFT, buff=0.34)

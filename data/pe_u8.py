@@ -329,7 +329,7 @@ add("compare", ["Let's compare where you started, and where you are now.",
  "Now: a clear prompt with the parts it needs, a reply in the shape you'll use, checked against sources and tests, and improved one step at a time.",
  "That's the difference between using A I tools, and using them well."],
  ch="Before and after", head="Before and after this course",
- left=("Before", ["One quick prompt", "Take what comes back", "Hope it's right"]), right=("Now", ["The right parts and shape", "Checked and tested", "Improved step by step"]), at=[1, 2, 3])
+ left=("Before", ["One quick prompt", "Take what comes back", "Hope it's right"]), right=("Now", ["The right parts and shape", "Checked and tested", "Improved step by step"]), at=[1, 1, 1, 2, 2, 2])
 add("bullets", ["Here's a project to try on your own, using the same method.",
  "Pick a job you do every week: planning your homework, writing a message to your team, or revising for a test.",
  "Write what a good result looks like, as tests: a count, a format, a pattern, or something it must contain.",
