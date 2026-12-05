@@ -1,0 +1,78 @@
+Use AI tools to learn, write and code without letting them do your thinking for you, with real replies from Claude. You set up a tutor that asks you questions instead of giving answers, make quizzes as data and mark them in code, get writing help that fixes mistakes but keeps your own voice, have code explained line by line, and find and fix a bug, then run the fixed code to prove it works. Every lesson is followed by a step-by-step worked example with a results table, tips and a practice question, and the video ends with a study buddy that quizzes you on any topic, marks your answers and explains your mistakes. Every program shown was run against the real API, and the replies on screen are real replies.
+
+Course: Prompt Engineering and Using AI Tools · Unit 6: Using AI to Learn, Write and Code
+Previous: Prompt Engineering and Using AI Tools, Unit 5: Conversations: Refining Step by Step
+Next: Prompt Engineering and Using AI Tools, Unit 7: Checking AI Output: Mistakes and Safety
+
+0:00 A tutor, not an answer machine
+0:45 Introduction
+1:24 Two ways to use AI
+1:48 Lesson 1: A tutor that asks
+2:26 Study prompts
+2:53 Worked example: a tutoring conversation
+3:08 Tutoring
+3:58 Step by step
+4:17 Result and tips
+4:39 Common mistakes
+4:56 Your turn
+5:15 Lesson 2: Quizzes
+5:51 Good questions
+6:17 Worked example: a quiz as data
+6:28 The quiz maker
+6:47 Marking answers
+7:24 Step by step
+7:43 When to quiz
+8:11 Result and tips
+8:28 Common mistakes
+8:43 Your turn
+9:00 Lesson 3: Writing help
+9:38 Narrow jobs
+10:03 Getting started
+10:27 Worked example: fix, don't rewrite
+10:38 Fix, don't rewrite
+11:20 Step by step
+11:35 Result and tips
+11:52 Common mistakes
+12:06 Your turn
+12:24 Lesson 4: Explaining code
+13:01 More code help
+13:27 Worked example: explain a function
+14:23 Predict, then run
+14:36 Step by step
+14:52 Result and tips
+15:09 Common mistakes
+15:25 Your turn
+15:43 Lesson 5: Fixing a bug
+16:17 The bug loop
+16:42 Worked example: a wrong average
+16:54 The buggy code
+17:06 Cause and fix
+17:42 Prove the fix
+18:00 Step by step
+18:18 Why three tests
+18:45 Result and tips
+19:01 Common mistakes
+19:15 Your turn
+19:34 The whole unit: a study buddy
+20:10 Who does what
+20:32 The buddy: the code
+20:58 The buddy: the results
+21:38 Reading the results
+21:57 Going further
+22:17 Use it well
+22:42 The unit in five lines
+23:07 Your turn
+
+Prompt Engineering and Using AI Tools, the complete course (8 units):
+• Unit 1: How AI Chat Tools Work
+• Unit 2: The Parts of a Good Prompt
+• Unit 3: Examples, Steps and Thinking
+• Unit 4: Shaping the Output
+• Unit 5: Conversations: Refining Step by Step
+▶ Unit 6: Using AI to Learn, Write and Code  (you are here)
+• Unit 7: Checking AI Output: Mistakes and Safety
+• Unit 8: A Complete Prompt Engineering Project
+Follow the whole course in order in the "Prompt Engineering and Using AI Tools (Full Course)" playlist.
+
+Sigma AI Academy teaches artificial intelligence from the ground up: what AI is, how machine learning and neural networks work, large language models, and how to build with AI.
+#AI #PromptEngineering #StudyWithAI

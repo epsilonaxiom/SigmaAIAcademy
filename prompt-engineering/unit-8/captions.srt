@@ -1,0 +1,1788 @@
+1
+00:00:00,000 --> 00:00:05,078
+Here's a small study helper with three
+jobs: explain a topic, write a quiz, and
+
+2
+00:00:05,078 --> 00:00:10,028
+summarize notes. And three tests that
+check every reply. The first version of
+
+3
+00:00:10,028 --> 00:00:14,464
+the prompts: explain fails. Quiz fails.
+Summary fails. Zero of three.
+
+4
+00:00:14,914 --> 00:00:20,249
+Then version two, the same three jobs,
+with better prompts. Explain passes. Quiz
+
+5
+00:00:20,249 --> 00:00:22,850
+passes. Summary passes. Three of three.
+
+6
+00:00:23,300 --> 00:00:28,021
+Same model, same tests. The only thing
+that changed was the prompts, and the
+
+7
+00:00:28,021 --> 00:00:28,953
+tests prove it.
+
+8
+00:00:29,403 --> 00:00:34,148
+In this video, you'll build that prompt
+library and its tests from scratch, using
+
+9
+00:00:34,148 --> 00:00:36,081
+everything from the whole course.
+
+10
+00:00:37,231 --> 00:00:39,279
+Welcome to Sigma AI Academy.
+
+11
+00:00:39,729 --> 00:00:44,671
+This is Prompt Engineering and Using AI
+Tools, Unit 8: a complete prompt
+
+12
+00:00:44,671 --> 00:00:46,043
+engineering project.
+
+13
+00:00:46,493 --> 00:00:50,632
+First, you'll plan a study helper, with
+three jobs and a test for each.
+
+14
+00:00:51,082 --> 00:00:54,671
+Then you'll write the first version of
+each prompt, and try it.
+
+15
+00:00:55,121 --> 00:00:58,481
+Next, you'll write the tests in Python,
+and test the tests.
+
+16
+00:00:58,931 --> 00:01:03,774
+Then you'll run the tests, watch prompts
+fail, fix them, and run the tests again.
+
+17
+00:01:04,224 --> 00:01:08,597
+And finally, you'll check that the helper
+is reliable, and use it for real.
+
+18
+00:01:09,047 --> 00:01:14,914
+Every step uses ideas from earlier units,
+and every reply on screen is a real reply.
+
+19
+00:01:16,064 --> 00:01:17,749
+Step 1. Plan the helper.
+
+20
+00:01:18,199 --> 00:01:21,740
+Before writing a single prompt, decide
+what good looks like.
+
+21
+00:01:22,890 --> 00:01:28,407
+Our goal in one sentence: a study helper
+for students aged twelve to fourteen, that
+
+22
+00:01:28,407 --> 00:01:32,661
+explains a topic, writes a quiz, and
+summarizes notes, reliably.
+
+23
+00:01:33,111 --> 00:01:38,223
+Reliably is the key word. It's easy to
+write a prompt that works once. A good
+
+24
+00:01:38,223 --> 00:01:40,812
+prompt works every time, for any topic.
+
+25
+00:01:41,262 --> 00:01:46,687
+So for each job, we decide in advance what
+a good reply must look like. That becomes
+
+26
+00:01:46,687 --> 00:01:48,430
+a test that code can check.
+
+27
+00:01:48,880 --> 00:01:53,740
+This is how professionals build AI
+features: a library of prompts, kept in
+
+28
+00:01:53,740 --> 00:01:57,563
+one place, and a set of tests that runs
+after every change.
+
+29
+00:01:58,713 --> 00:02:00,910
+Why keep prompts in a library at all?
+
+30
+00:02:01,360 --> 00:02:05,716
+When the same job comes up again and
+again, like explaining a topic or
+
+31
+00:02:05,716 --> 00:02:10,756
+summarizing notes, writing a fresh prompt
+each time means a different result each
+
+32
+00:02:10,756 --> 00:02:11,067
+time.
+
+33
+00:02:11,517 --> 00:02:16,845
+A library keeps your best prompt for each
+job, in one place, with a name. You reuse
+
+34
+00:02:16,845 --> 00:02:18,706
+it, and improve it over time.
+
+35
+00:02:19,156 --> 00:02:24,569
+Many chat tools have a version of this
+too: saved prompts, custom assistants, or
+
+36
+00:02:24,569 --> 00:02:28,628
+project instructions. Our library is the
+same idea, in code.
+
+37
+00:02:29,778 --> 00:02:32,530
+Here is the plan for each job, and its
+test.
+
+38
+00:02:32,980 --> 00:02:37,505
+Explain: a short explanation, at most
+sixty words, in plain text, so no
+
+39
+00:02:37,505 --> 00:02:38,079
+headings.
+
+40
+00:02:38,529 --> 00:02:43,265
+Quiz: three questions as JSON, with
+exactly the keys our program needs.
+
+41
+00:02:43,715 --> 00:02:48,362
+Summary: exactly three lines, each
+starting with a dash, ready to paste into
+
+42
+00:02:48,362 --> 00:02:48,728
+notes.
+
+43
+00:02:49,178 --> 00:02:54,530
+Every test is something code can check: a
+count, a parse, or a pattern. No opinions
+
+44
+00:02:54,530 --> 00:02:54,981
+needed.
+
+45
+00:02:56,131 --> 00:02:59,502
+Here are four kinds of test that code can
+run on a reply.
+
+46
+00:02:59,952 --> 00:03:03,280
+A count: the number of words, lines, items
+or sentences.
+
+47
+00:03:03,730 --> 00:03:07,548
+A parse: does it read as JSON, or CSV,
+without an error?
+
+48
+00:03:07,998 --> 00:03:12,030
+A pattern: does every line start with a
+dash? Is there no hash sign?
+
+49
+00:03:12,480 --> 00:03:17,226
+And a contains check: does the reply
+include a required word, or a fact from
+
+50
+00:03:17,226 --> 00:03:21,035
+the notes? Most useful tests are one of
+these four, or a mix.
+
+51
+00:03:22,185 --> 00:03:26,729
+Tests also need test data: the inputs
+we'll use every time we run them.
+
+52
+00:03:27,179 --> 00:03:32,280
+We'll use one topic, photosynthesis, and
+one short set of notes about plants.
+
+53
+00:03:32,280 --> 00:03:35,990
+Keeping them the same makes every run a
+fair comparison.
+
+54
+00:03:36,440 --> 00:03:41,737
+Choose test data that's typical of real
+use. A topic a twelve to fourteen year old
+
+55
+00:03:41,737 --> 00:03:45,677
+would really study, and notes the length
+of real class notes.
+
+56
+00:03:46,127 --> 00:03:50,851
+Later, you can add more topics, so you
+know the prompts work for history and
+
+57
+00:03:50,851 --> 00:03:52,591
+maths too, not just biology.
+
+58
+00:03:53,741 --> 00:03:58,291
+Let's work through a quick example. Which
+of these can code check: is the
+
+59
+00:03:58,291 --> 00:04:01,720
+explanation interesting? Or, is it at most
+sixty words?
+
+60
+00:04:02,170 --> 00:04:07,117
+Only the second. Code can count words. It
+can't judge interesting. So our tests
+
+61
+00:04:07,117 --> 00:04:09,935
+measure things that can be counted or
+parsed.
+
+62
+00:04:11,085 --> 00:04:12,066
+Step by step.
+
+63
+00:04:12,516 --> 00:04:15,738
+Interesting is a matter of opinion. Code
+can't check it.
+
+64
+00:04:16,188 --> 00:04:19,857
+At most sixty words is a count. One line
+of Python checks it.
+
+65
+00:04:20,307 --> 00:04:25,746
+Valid JSON is a parse. Python's json
+module either reads it, or raises an
+
+66
+00:04:25,746 --> 00:04:30,440
+error. So we build every test from counts,
+parses and patterns.
+
+67
+00:04:31,590 --> 00:04:34,705
+The result: three jobs, and a clear test
+for each one.
+
+68
+00:04:35,155 --> 00:04:39,988
+A tip. Decide what good looks like before
+you write a prompt. Otherwise, you'll
+
+69
+00:04:39,988 --> 00:04:42,558
+judge each reply by how you feel that day.
+
+70
+00:04:43,008 --> 00:04:47,792
+Another tip. Build tests from counts,
+parses and patterns, which code can check
+
+71
+00:04:47,792 --> 00:04:48,277
+exactly.
+
+72
+00:04:49,427 --> 00:04:50,835
+Three mistakes to avoid.
+
+73
+00:04:51,285 --> 00:04:55,125
+First, no tests at all: just reading a few
+replies, and hoping.
+
+74
+00:04:55,575 --> 00:04:58,882
+Second, tests based on opinions, which
+code can't check.
+
+75
+00:04:59,332 --> 00:05:03,406
+Third, too many jobs at once. Start with
+three, and make them solid.
+
+76
+00:05:04,556 --> 00:05:05,346
+Your turn.
+
+77
+00:05:05,796 --> 00:05:10,020
+Add a fourth job to the helper:
+flashcards. Write a test that code can
+
+78
+00:05:10,020 --> 00:05:10,382
+check.
+
+79
+00:05:10,832 --> 00:05:11,771
+Pause and think.
+
+80
+00:05:12,221 --> 00:05:17,626
+For example: the reply parses as CSV
+with the header question comma answer, has
+
+81
+00:05:17,626 --> 00:05:21,629
+exactly five rows, and every answer is
+eight words or fewer.
+
+82
+00:05:22,079 --> 00:05:24,788
+Exactly the revision sheet maker from Unit
+4.
+
+83
+00:05:25,938 --> 00:05:27,453
+Step 2. First prompts.
+
+84
+00:05:27,903 --> 00:05:31,379
+Let's write the quick versions most people
+would write first.
+
+85
+00:05:32,529 --> 00:05:37,149
+Here's the setup. The system prompt says
+who the helper serves: students aged
+
+86
+00:05:37,149 --> 00:05:38,289
+twelve to fourteen.
+
+87
+00:05:38,739 --> 00:05:43,240
+Our test data: the topic photosynthesis,
+and some short notes about plants.
+
+88
+00:05:43,690 --> 00:05:49,437
+And the first prompt library, a dictionary
+from job names to prompts. Explain topic.
+
+89
+00:05:49,437 --> 00:05:53,610
+Write a quiz about topic. Summarize,
+notes. Short, and vague.
+
+90
+00:05:54,060 --> 00:05:59,044
+The helper function fills in the topic and
+the notes, and sends the prompt with the
+
+91
+00:05:59,044 --> 00:05:59,884
+system prompt.
+
+92
+00:06:01,034 --> 00:06:05,109
+Notice that we called it LIB underscore V
+one: version one.
+
+93
+00:06:05,559 --> 00:06:10,613
+Giving prompt libraries version numbers
+lets you compare them fairly: run the same
+
+94
+00:06:10,613 --> 00:06:14,434
+tests on version one and version two, and
+see which is better.
+
+95
+00:06:14,884 --> 00:06:19,459
+Keep the old version until the new one
+passes every test. If a change makes
+
+96
+00:06:19,459 --> 00:06:21,838
+things worse, you can go straight back.
+
+97
+00:06:22,288 --> 00:06:26,638
+Professional teams do exactly this:
+prompts are treated like code, with
+
+98
+00:06:26,638 --> 00:06:29,456
+versions, tests, and a record of what
+changed.
+
+99
+00:06:30,606 --> 00:06:34,958
+Why does the helper have a system prompt,
+and also prompts for each job?
+
+100
+00:06:35,408 --> 00:06:40,458
+The system prompt holds what's true for
+every job: who the helper serves, students
+
+101
+00:06:40,458 --> 00:06:41,936
+aged twelve to fourteen.
+
+102
+00:06:42,386 --> 00:06:47,458
+Each job's prompt holds what's specific to
+that job: the task, the format, and the
+
+103
+00:06:47,458 --> 00:06:47,890
+length.
+
+104
+00:06:48,340 --> 00:06:53,418
+That way, if the audience changes, say to
+younger students, you change one line, and
+
+105
+00:06:53,418 --> 00:06:54,506
+every job follows.
+
+106
+00:06:55,656 --> 00:07:00,306
+Let's work through an example. We'll run
+the explain job with the first library.
+
+107
+00:07:00,756 --> 00:07:02,919
+And look at its length and its layout.
+
+108
+00:07:04,069 --> 00:07:08,436
+We run the explain job with the first
+library, and count the words: three
+
+109
+00:07:08,436 --> 00:07:09,573
+hundred ninety six.
+
+110
+00:07:10,023 --> 00:07:14,226
+Then we check for headings, the hash sign:
+true. The reply has headings.
+
+111
+00:07:14,676 --> 00:07:19,509
+Here's the start of it: a big heading,
+photosynthesis, how plants make their own
+
+112
+00:07:19,509 --> 00:07:24,342
+food, with two emojis, which our video
+shows as names. Then another heading: the
+
+113
+00:07:24,342 --> 00:07:28,995
+big idea. It's a lovely page for a chat
+window. But it's far too long for our
+
+114
+00:07:28,995 --> 00:07:30,868
+helper, and full of formatting.
+
+115
+00:07:32,018 --> 00:07:32,999
+Step by step.
+
+116
+00:07:33,449 --> 00:07:37,118
+Three hundred ninety six words, when we
+planned at most sixty.
+
+117
+00:07:37,568 --> 00:07:39,907
+And headings, when we planned plain text.
+
+118
+00:07:40,357 --> 00:07:45,247
+So it's a good reply, but not good for our
+app. The prompt never said what our app
+
+119
+00:07:45,247 --> 00:07:45,605
+needs.
+
+120
+00:07:46,755 --> 00:07:51,409
+Is it bad that the first prompts don't
+fit? Not at all. It's normal, and it's
+
+121
+00:07:51,409 --> 00:07:51,832
+useful.
+
+122
+00:07:52,282 --> 00:07:57,306
+Nearly everyone writes the quick version
+first. The point of a test is to find out
+
+123
+00:07:57,306 --> 00:07:58,960
+exactly how it falls short.
+
+124
+00:07:59,410 --> 00:08:04,540
+Here, the explain prompt fell short in two
+measurable ways: length, and formatting.
+
+125
+00:08:04,540 --> 00:08:06,642
+That tells us exactly what to add.
+
+126
+00:08:07,092 --> 00:08:11,784
+Without tests, you'd only have a feeling
+that something's not quite right. With
+
+127
+00:08:11,784 --> 00:08:13,150
+tests, you have a list.
+
+128
+00:08:14,300 --> 00:08:19,127
+The result: a good reply in general, but
+not the reply our app needs. The model
+
+129
+00:08:19,127 --> 00:08:21,938
+can't know our plan unless the prompt says
+it.
+
+130
+00:08:22,388 --> 00:08:27,230
+A tip. It's fine to start simple. The
+tests will tell you exactly what to fix.
+
+131
+00:08:27,680 --> 00:08:32,735
+Another tip. Keep all your prompts in one
+library, like this dictionary, so you can
+
+132
+00:08:32,735 --> 00:08:35,232
+find, test and improve them in one place.
+
+133
+00:08:36,382 --> 00:08:37,790
+Three mistakes to avoid.
+
+134
+00:08:38,240 --> 00:08:40,694
+First, judging a prompt by one quick look.
+
+135
+00:08:41,144 --> 00:08:46,029
+Second, prompts scattered all through your
+code, so nobody can find them to fix them.
+
+136
+00:08:46,479 --> 00:08:51,282
+Third, fixing before measuring. Run the
+tests first, so you know what's actually
+
+137
+00:08:51,282 --> 00:08:51,642
+wrong.
+
+138
+00:08:52,792 --> 00:08:53,581
+Your turn.
+
+139
+00:08:54,031 --> 00:08:58,902
+Why keep the prompts in a dictionary,
+instead of writing each one inside its own
+
+140
+00:08:58,902 --> 00:08:59,450
+function?
+
+141
+00:08:59,900 --> 00:09:00,838
+Pause and think.
+
+142
+00:09:01,288 --> 00:09:05,790
+All the prompts are in one place, so
+they're easy to read, test and improve.
+
+143
+00:09:06,240 --> 00:09:11,002
+And you can swap a whole library, version
+one for version two, in one line, as
+
+144
+00:09:11,002 --> 00:09:11,978
+you'll see next.
+
+145
+00:09:13,128 --> 00:09:14,771
+Step 3. Tests in code.
+
+146
+00:09:15,221 --> 00:09:17,205
+Now we turn our plan into Python.
+
+147
+00:09:18,355 --> 00:09:22,899
+Here are the three tests. Each one takes a
+reply, and returns true or false.
+
+148
+00:09:23,349 --> 00:09:28,086
+Test explain: at most sixty words, and no
+hash sign, which is how headings are
+
+149
+00:09:28,086 --> 00:09:29,301
+written in markdown.
+
+150
+00:09:29,751 --> 00:09:35,379
+Test quiz: the reply must parse as JSON.
+If it doesn't, the test fails. Then there
+
+151
+00:09:35,379 --> 00:09:40,183
+must be three items, each with exactly the
+keys q, options and answer.
+
+152
+00:09:40,633 --> 00:09:44,985
+Test summary: exactly three lines, each
+starting with a dash and a space.
+
+153
+00:09:46,135 --> 00:09:50,615
+Tests have a second benefit: they're a
+precise description of what you want.
+
+154
+00:09:51,065 --> 00:09:56,806
+Anyone who reads t summary can see exactly
+what a good summary is: three lines, each
+
+155
+00:09:56,806 --> 00:09:59,129
+starting with a dash. No guessing.
+
+156
+00:09:59,579 --> 00:10:04,248
+That makes it easy to share the helper, or
+to come back to it months later, and
+
+157
+00:10:04,248 --> 00:10:06,790
+remember why each prompt says what it
+says.
+
+158
+00:10:07,240 --> 00:10:11,737
+And when you improve a prompt, the tests
+tell you right away whether you broke
+
+159
+00:10:11,737 --> 00:10:12,602
+something else.
+
+160
+00:10:13,752 --> 00:10:18,963
+Let's work through an example. A test that
+always says pass is worse than no test. So
+
+161
+00:10:18,963 --> 00:10:20,067
+we test the tests.
+
+162
+00:10:20,517 --> 00:10:25,461
+We'll give each test a good reply and a
+bad reply, written by hand, and make sure
+
+163
+00:10:25,461 --> 00:10:27,109
+it gives the right verdict.
+
+164
+00:10:28,259 --> 00:10:33,080
+Here are hand written replies. A short
+plain explanation, and one with a heading.
+
+165
+00:10:33,530 --> 00:10:38,275
+A valid quiz with one question, which
+should fail because we need three. And
+
+166
+00:10:38,275 --> 00:10:40,336
+some text that isn't JSON at all.
+
+167
+00:10:40,786 --> 00:10:45,735
+And two summaries: three dash lines, which
+should pass, and two lines, which should
+
+168
+00:10:45,735 --> 00:10:46,034
+fail.
+
+169
+00:10:46,484 --> 00:10:51,323
+The results: true, false; false, false;
+true, false. Every test passed the good
+
+170
+00:10:51,323 --> 00:10:54,569
+reply, and caught the bad one. Now we can
+trust them.
+
+171
+00:10:55,719 --> 00:10:56,700
+Step by step.
+
+172
+00:10:57,150 --> 00:11:01,972
+The explain test passed the short plain
+reply, and failed the one with a heading.
+
+173
+00:11:02,422 --> 00:11:07,627
+The quiz test failed a quiz with only one
+question, and failed text that isn't JSON.
+
+174
+00:11:08,077 --> 00:11:13,017
+And the summary test passed three dash
+lines, and failed two. Six verdicts, all
+
+175
+00:11:13,017 --> 00:11:13,517
+correct.
+
+176
+00:11:14,667 --> 00:11:19,680
+Good tests also cover edge cases: the
+unusual inputs where things go wrong.
+
+177
+00:11:20,130 --> 00:11:25,187
+For our quiz test: an empty list, a list
+with four questions instead of three, or a
+
+178
+00:11:25,187 --> 00:11:26,893
+question with a missing key.
+
+179
+00:11:27,343 --> 00:11:31,823
+For the summary: a blank line at the end,
+or a dash with no space after it.
+
+180
+00:11:32,273 --> 00:11:37,009
+You don't need every edge case. Pick the
+ones that real replies might actually
+
+181
+00:11:37,009 --> 00:11:40,166
+produce, like the friendly sentence before
+the data.
+
+182
+00:11:41,316 --> 00:11:45,937
+The result: every test gives the right
+verdict, so we can trust it on real
+
+183
+00:11:45,937 --> 00:11:46,436
+replies.
+
+184
+00:11:46,886 --> 00:11:50,769
+A tip. Every test needs at least one bad
+case that it must catch.
+
+185
+00:11:51,219 --> 00:11:55,994
+Another tip. Keep the hand made cases in
+your project, and run them whenever you
+
+186
+00:11:55,994 --> 00:11:56,830
+change a test.
+
+187
+00:11:57,980 --> 00:11:59,388
+Three mistakes to avoid.
+
+188
+00:11:59,838 --> 00:12:03,358
+First, tests that always pass, which give
+false confidence.
+
+189
+00:12:03,808 --> 00:12:05,706
+Second, never trying a bad case.
+
+190
+00:12:06,156 --> 00:12:11,310
+Third, tests that crash on bad input. Our
+quiz test catches the JSON error and
+
+191
+00:12:11,310 --> 00:12:13,623
+returns false, instead of crashing.
+
+192
+00:12:14,773 --> 00:12:15,562
+Your turn.
+
+193
+00:12:16,012 --> 00:12:20,386
+Write a bad reply that the summary test
+must catch, other than two lines.
+
+194
+00:12:20,836 --> 00:12:21,774
+Pause and think.
+
+195
+00:12:22,224 --> 00:12:26,892
+For example: here is your summary,
+followed by three dash lines. That's four
+
+196
+00:12:26,892 --> 00:12:30,331
+lines, and the first one has no dash, so
+the test fails.
+
+197
+00:12:30,781 --> 00:12:33,277
+Exactly the extra chatter from Unit 4.
+
+198
+00:12:34,427 --> 00:12:36,219
+Step 4. Fail, fix, pass.
+
+199
+00:12:36,669 --> 00:12:39,976
+Now the real test: our first prompts,
+against our tests.
+
+200
+00:12:41,126 --> 00:12:45,072
+Here's the runner. The tests dictionary
+links each job to its test.
+
+201
+00:12:45,522 --> 00:12:51,237
+Run tests takes a prompt library. For each
+job, it gets a reply from the helper, runs
+
+202
+00:12:51,237 --> 00:12:53,522
+the test, and prints pass or fail.
+
+203
+00:12:53,972 --> 00:12:56,596
+And it returns the number of jobs that
+passed.
+
+204
+00:12:57,746 --> 00:13:00,562
+Here's how to read a failing test, step by
+step.
+
+205
+00:13:01,012 --> 00:13:04,998
+First, print the reply that failed, in
+full. Don't guess what it said.
+
+206
+00:13:05,448 --> 00:13:10,583
+Then compare it with the test: which rule
+did it break? Too long? Not JSON? An extra
+
+207
+00:13:10,583 --> 00:13:10,888
+line?
+
+208
+00:13:11,338 --> 00:13:16,427
+Finally, ask: what in the prompt allowed
+this? Usually it's a missing part, like no
+
+209
+00:13:16,427 --> 00:13:19,616
+length, or no format. That missing part is
+your fix.
+
+210
+00:13:20,766 --> 00:13:24,243
+Before we run the tests, a word about the
+order of the work.
+
+211
+00:13:24,693 --> 00:13:28,955
+We planned the tests first, wrote the
+quick prompts second, and only then
+
+212
+00:13:28,955 --> 00:13:31,349
+improved the prompts. That order matters.
+
+213
+00:13:31,799 --> 00:13:36,381
+If you write the tests after you've
+improved a prompt, it's tempting to write
+
+214
+00:13:36,381 --> 00:13:38,583
+tests that the prompt already passes.
+
+215
+00:13:39,033 --> 00:13:43,593
+Writing them first keeps you honest: the
+tests describe what you need, and the
+
+216
+00:13:43,593 --> 00:13:45,113
+prompts have to meet them.
+
+217
+00:13:46,263 --> 00:13:51,024
+Let's work through an example. We'll run
+the tests on the first library, and read
+
+218
+00:13:51,024 --> 00:13:51,788
+the failures.
+
+219
+00:13:52,238 --> 00:13:56,919
+Then we'll fix every prompt, with the
+parts of a good prompt from Unit 2, and
+
+220
+00:13:56,919 --> 00:13:59,897
+the formats from Unit 4. And run the tests
+again.
+
+221
+00:14:01,047 --> 00:14:03,244
+We run all three tests on version one.
+
+222
+00:14:03,694 --> 00:14:08,530
+Explain fails: too long, with headings.
+Quiz fails: write a quiz about
+
+223
+00:14:08,530 --> 00:14:13,849
+photosynthesis didn't say JSON, so the
+reply isn't data our program can read.
+
+224
+00:14:14,299 --> 00:14:19,815
+And summary fails: summarize gave its own
+layout, not exactly three dash lines. Zero
+
+225
+00:14:19,815 --> 00:14:24,411
+of three passed. Every failure points to a
+missing part of the prompt.
+
+226
+00:14:25,561 --> 00:14:28,676
+Here's how common test failures map to
+prompt fixes.
+
+227
+00:14:29,126 --> 00:14:31,899
+Too long: add a number, in sentences or
+words.
+
+228
+00:14:32,349 --> 00:14:34,610
+Headings or bold: ask for plain text.
+
+229
+00:14:35,060 --> 00:14:40,671
+Not valid JSON: give the exact keys, and
+say, only the JSON, no code fences.
+
+230
+00:14:41,121 --> 00:14:46,743
+And extra lines: say exactly how many
+lines, and, only those lines. Each fix is
+
+231
+00:14:46,743 --> 00:14:50,017
+a part of a good prompt from Unit 2 or
+Unit 4.
+
+232
+00:14:51,167 --> 00:14:56,259
+Here's version two. Explain now has a
+length in sentences and words, plain text,
+
+233
+00:14:56,259 --> 00:14:58,868
+and an everyday example for the audience.
+
+234
+00:14:59,318 --> 00:15:05,400
+Quiz asks for exactly three questions as
+JSON, with the exact keys, and, only the
+
+235
+00:15:05,400 --> 00:15:06,977
+JSON, no code fences.
+
+236
+00:15:07,427 --> 00:15:12,751
+And summary puts the notes inside tags,
+asks for exactly three lines starting with
+
+237
+00:15:12,751 --> 00:15:14,894
+a dash, and only the three lines.
+
+238
+00:15:16,044 --> 00:15:18,476
+Now we run the same tests on version two.
+
+239
+00:15:18,926 --> 00:15:21,955
+Explain passes. Quiz passes. Summary
+passes.
+
+240
+00:15:22,405 --> 00:15:27,221
+Three of three, with the same tests and
+the same model. Each fix came straight
+
+241
+00:15:27,221 --> 00:15:31,728
+from the parts of a good prompt: a length,
+a format, and only the answer.
+
+242
+00:15:32,878 --> 00:15:33,859
+Step by step.
+
+243
+00:15:34,309 --> 00:15:39,366
+Explain failed in version one, and passed
+in version two, once we gave a length and
+
+244
+00:15:39,366 --> 00:15:40,645
+asked for plain text.
+
+245
+00:15:41,095 --> 00:15:46,428
+Quiz failed, and then passed, once we
+asked for exact JSON keys, with no fences.
+
+246
+00:15:46,878 --> 00:15:51,996
+And summary failed, and then passed, once
+we asked for exactly three dash lines, and
+
+247
+00:15:51,996 --> 00:15:52,788
+nothing else.
+
+248
+00:15:53,938 --> 00:15:58,979
+Notice how we fixed the prompts: one fix
+for each failing job, each based on what
+
+249
+00:15:58,979 --> 00:15:59,975
+its test checks.
+
+250
+00:16:00,425 --> 00:16:05,753
+We didn't add extra rules just in case.
+Extra rules can conflict, and make prompts
+
+251
+00:16:05,753 --> 00:16:07,508
+harder to read and improve.
+
+252
+00:16:07,958 --> 00:16:13,490
+Each new sentence in version two answers a
+test: a length for the word count, plain
+
+253
+00:16:13,490 --> 00:16:17,088
+text for the hash sign, exact keys for the
+JSON parse.
+
+254
+00:16:17,538 --> 00:16:22,409
+When a prompt and its test line up like
+this, you always know why each sentence is
+
+255
+00:16:22,409 --> 00:16:22,765
+there.
+
+256
+00:16:23,915 --> 00:16:28,566
+The result: every failure had a clear
+cause, and a clear fix from earlier units.
+
+257
+00:16:29,016 --> 00:16:34,183
+A tip. When a test fails, read the failing
+reply. It shows exactly which part of the
+
+258
+00:16:34,183 --> 00:16:35,352
+prompt was missing.
+
+259
+00:16:35,802 --> 00:16:40,235
+Another tip. Change one thing, then
+re-test. Here we fixed three different
+
+260
+00:16:40,235 --> 00:16:41,732
+prompts, one change each.
+
+261
+00:16:42,882 --> 00:16:44,290
+Three mistakes to avoid.
+
+262
+00:16:44,740 --> 00:16:48,836
+First, changing the test to make it pass,
+instead of fixing the prompt.
+
+263
+00:16:49,286 --> 00:16:53,848
+Second, changing several things in one
+prompt at once, so you don't know which
+
+264
+00:16:53,848 --> 00:16:54,492
+one helped.
+
+265
+00:16:54,942 --> 00:16:57,480
+Third, not re-running the tests after a
+fix.
+
+266
+00:16:58,630 --> 00:16:59,420
+Your turn.
+
+267
+00:16:59,870 --> 00:17:04,695
+The quiz test fails because the reply
+starts with three backticks and the word
+
+268
+00:17:04,695 --> 00:17:06,056
+json. What do you fix?
+
+269
+00:17:06,506 --> 00:17:07,445
+Pause and think.
+
+270
+00:17:07,895 --> 00:17:13,079
+The prompt. Add: only the JSON, with no
+code fences. Then run the tests again.
+
+271
+00:17:13,529 --> 00:17:17,476
+Not the test. The test was right: that
+reply isn't valid JSON.
+
+272
+00:17:18,626 --> 00:17:20,716
+Step 5. Reliable, then use it.
+
+273
+00:17:21,166 --> 00:17:23,278
+One pass might be luck. Let's check.
+
+274
+00:17:24,428 --> 00:17:29,762
+Remember Unit 1: replies vary. A prompt
+that passes once might fail next time.
+
+275
+00:17:30,212 --> 00:17:35,824
+So before we call the library done, we run
+all the tests several times. Here, three
+
+276
+00:17:35,824 --> 00:17:38,190
+rounds, so nine test runs in total.
+
+277
+00:17:38,640 --> 00:17:43,270
+If anything fails even once, we read that
+reply, and make the prompt clearer.
+
+278
+00:17:43,720 --> 00:17:48,659
+Only then do we use the helper for real.
+And whenever we change a prompt later, we
+
+279
+00:17:48,659 --> 00:17:49,864
+run the tests again.
+
+280
+00:17:51,014 --> 00:17:52,400
+What does testing cost?
+
+281
+00:17:52,850 --> 00:17:58,840
+Every test run sends a real request, so it
+uses tokens and takes a few seconds. Three
+
+282
+00:17:58,840 --> 00:18:01,448
+jobs, three rounds, is nine requests.
+
+283
+00:18:01,898 --> 00:18:06,638
+For a small library like ours, that's
+fine. For a big one, run a quick check
+
+284
+00:18:06,638 --> 00:18:11,378
+after every small change, and the full
+rounds before you share or use it for
+
+285
+00:18:11,378 --> 00:18:11,690
+real.
+
+286
+00:18:12,140 --> 00:18:16,748
+It's still much cheaper than finding out a
+prompt fails after your friends or
+
+287
+00:18:16,748 --> 00:18:19,201
+classmates are already using your helper.
+
+288
+00:18:20,351 --> 00:18:24,724
+Let's work through an example. We'll run
+the version two tests three times.
+
+289
+00:18:25,174 --> 00:18:29,398
+Then we'll use the helper for real, to
+summarize our notes about plants.
+
+290
+00:18:30,548 --> 00:18:33,599
+We run the tests three times, and add up
+the passes.
+
+291
+00:18:34,049 --> 00:18:39,361
+Round one: explain, quiz and summary all
+pass. Round two: all pass. Round three:
+
+292
+00:18:39,361 --> 00:18:39,958
+all pass.
+
+293
+00:18:40,408 --> 00:18:44,632
+Nine of nine passed. Now we can call the
+library reliable, not lucky.
+
+294
+00:18:45,782 --> 00:18:50,028
+Now let's use the helper for real, and
+summarize our notes about plants.
+
+295
+00:18:50,478 --> 00:18:55,663
+Here's the summary. Plants make their own
+food in their leaves. They use sunlight,
+
+296
+00:18:55,663 --> 00:19:00,658
+water and carbon dioxide, and give out
+oxygen. Chlorophyll is what makes leaves
+
+297
+00:19:00,658 --> 00:19:01,038
+green.
+
+298
+00:19:01,488 --> 00:19:06,419
+Three lines, each starting with a dash,
+and every fact comes from the notes. Ready
+
+299
+00:19:06,419 --> 00:19:08,464
+to paste into your revision notes.
+
+300
+00:19:09,614 --> 00:19:10,595
+Step by step.
+
+301
+00:19:11,045 --> 00:19:14,032
+Nine of nine test runs passed across three
+rounds.
+
+302
+00:19:14,482 --> 00:19:16,914
+The summary had exactly three dash lines.
+
+303
+00:19:17,364 --> 00:19:22,048
+And every fact in it came from the notes,
+with nothing added. That's a helper you
+
+304
+00:19:22,048 --> 00:19:23,956
+can trust, because you tested it.
+
+305
+00:19:25,106 --> 00:19:28,903
+One more check before you share the
+helper: try a different topic.
+
+306
+00:19:29,353 --> 00:19:34,046
+Our tests used photosynthesis. Change
+TOPIC to the French Revolution, or
+
+307
+00:19:34,046 --> 00:19:36,393
+fractions, and run the rounds again.
+
+308
+00:19:36,843 --> 00:19:41,448
+If the prompts only work for one topic,
+they're not finished. Good prompts
+
+309
+00:19:41,448 --> 00:19:43,563
+describe the job, not the example.
+
+310
+00:19:44,013 --> 00:19:48,775
+And keep a few of these topics in your
+test data from now on, so every future
+
+311
+00:19:48,775 --> 00:19:50,754
+change is tested on all of them.
+
+312
+00:19:51,904 --> 00:19:55,958
+The result: a helper that passed every
+test, nine times out of nine.
+
+313
+00:19:56,408 --> 00:20:01,290
+A tip. Run tests several times before you
+trust a prompt, and more times for
+
+314
+00:20:01,290 --> 00:20:02,253
+important jobs.
+
+315
+00:20:02,703 --> 00:20:07,759
+Another tip. Re-run the tests after every
+change to a prompt, and after any change
+
+316
+00:20:07,759 --> 00:20:08,314
+of model.
+
+317
+00:20:09,464 --> 00:20:10,872
+Three mistakes to avoid.
+
+318
+00:20:11,322 --> 00:20:13,135
+First, trusting one lucky pass.
+
+319
+00:20:13,585 --> 00:20:16,337
+Second, never re-testing after small
+changes.
+
+320
+00:20:16,787 --> 00:20:21,275
+Third, forgetting that a new model can
+behave differently. When you switch
+
+321
+00:20:21,275 --> 00:20:22,974
+models, run the tests again.
+
+322
+00:20:24,124 --> 00:20:24,913
+Your turn.
+
+323
+00:20:25,363 --> 00:20:28,798
+Your helper passed eight of nine test
+runs. What do you do?
+
+324
+00:20:29,248 --> 00:20:30,186
+Pause and think.
+
+325
+00:20:30,636 --> 00:20:35,628
+Find and read the one failing reply, make
+that prompt clearer, and run all three
+
+326
+00:20:35,628 --> 00:20:36,439
+rounds again.
+
+327
+00:20:36,889 --> 00:20:40,025
+Eight of nine means it can fail for a real
+user, too.
+
+328
+00:20:41,175 --> 00:20:43,502
+Now, let's look back at the whole course.
+
+329
+00:20:43,952 --> 00:20:46,006
+Eight units, and one way of working.
+
+330
+00:20:47,156 --> 00:20:49,316
+Here is the course, one line per unit.
+
+331
+00:20:49,766 --> 00:20:55,364
+Unit one: a model writes one piece at a
+time, and only knows what's in the prompt.
+
+332
+00:20:55,364 --> 00:21:00,689
+Unit two: the five parts, task, role and
+audience, context, format and limits.
+
+333
+00:21:01,139 --> 00:21:06,398
+Unit three: examples, steps, letting it
+ask you, and plan then do. Unit four:
+
+334
+00:21:06,398 --> 00:21:10,291
+exact length, layouts, tone, and data a
+program can read.
+
+335
+00:21:10,741 --> 00:21:15,694
+Unit five: follow ups, feedback, second
+drafts, and starting fresh. Unit six:
+
+336
+00:21:15,694 --> 00:21:19,296
+learning, writing and code, with you doing
+the thinking.
+
+337
+00:21:19,746 --> 00:21:24,975
+Unit seven: checking facts, grounding,
+privacy, and hidden instructions. And unit
+
+338
+00:21:24,975 --> 00:21:27,234
+eight: a prompt library with tests.
+
+339
+00:21:28,384 --> 00:21:29,917
+Where can you go from here?
+
+340
+00:21:30,367 --> 00:21:35,120
+If you'd like to build apps with these
+skills, our course Building AI Apps and
+
+341
+00:21:35,120 --> 00:21:38,730
+Agents shows how to give models tools,
+documents and memory.
+
+342
+00:21:39,180 --> 00:21:44,261
+If you're curious how language models work
+inside, the Large Language Models course
+
+343
+00:21:44,261 --> 00:21:46,220
+builds a small one from scratch.
+
+344
+00:21:46,670 --> 00:21:51,827
+And if you're new to all of this, Intro to
+AI starts from the very beginning. All of
+
+345
+00:21:51,827 --> 00:21:54,435
+them are on the channel, as full
+playlists.
+
+346
+00:21:55,585 --> 00:21:58,717
+Let's compare where you started, and where
+you are now.
+
+347
+00:21:59,167 --> 00:22:03,391
+Before: one quick prompt, take whatever
+comes back, and hope it's right.
+
+348
+00:22:03,841 --> 00:22:08,541
+Now: a clear prompt with the parts it
+needs, a reply in the shape you'll use,
+
+349
+00:22:08,541 --> 00:22:12,631
+checked against sources and tests, and
+improved one step at a time.
+
+350
+00:22:13,081 --> 00:22:16,907
+That's the difference between using AI
+tools, and using them well.
+
+351
+00:22:18,057 --> 00:22:21,641
+Here's a project to try on your own, using
+the same method.
+
+352
+00:22:22,091 --> 00:22:26,819
+Pick a job you do every week: planning
+your homework, writing a message to your
+
+353
+00:22:26,819 --> 00:22:28,555
+team, or revising for a test.
+
+354
+00:22:29,005 --> 00:22:34,093
+Write what a good result looks like, as
+tests: a count, a format, a pattern, or
+
+355
+00:22:34,093 --> 00:22:35,768
+something it must contain.
+
+356
+00:22:36,218 --> 00:22:41,264
+Then write a quick prompt, run the tests,
+fix what fails, and run them three times.
+
+357
+00:22:41,264 --> 00:22:44,730
+You'll have a tested prompt of your own in
+under an hour.
+
+358
+00:22:45,880 --> 00:22:49,473
+Here's your prompt toolkit from the whole
+course, in one place.
+
+359
+00:22:49,923 --> 00:22:55,192
+For any prompt: the five parts, task, role
+and audience, context, format and limits.
+
+360
+00:22:55,642 --> 00:23:00,698
+For patterns: examples. For hard problems:
+steps. For big jobs: a plan first.
+
+361
+00:23:01,148 --> 00:23:04,668
+For a usable reply: an exact length,
+layout and format.
+
+362
+00:23:05,118 --> 00:23:08,403
+And for trust: grounding, checking,
+privacy, and tests.
+
+363
+00:23:09,553 --> 00:23:13,201
+If you remember just one thing, remember
+this way of working.
+
+364
+00:23:13,651 --> 00:23:17,018
+Say clearly what you want, with the parts
+of a good prompt.
+
+365
+00:23:17,468 --> 00:23:20,284
+Decide in advance what a good reply looks
+like.
+
+366
+00:23:20,734 --> 00:23:25,705
+Check the reply, with your own eyes, with
+real sources, and with code when you can.
+
+367
+00:23:26,155 --> 00:23:29,632
+And improve one thing at a time, until it
+works every time.
+
+368
+00:23:30,782 --> 00:23:31,934
+One last question.
+
+369
+00:23:32,384 --> 00:23:36,160
+Plan a prompt and a test for a job you do
+every week with AI.
+
+370
+00:23:36,610 --> 00:23:37,549
+Pause and think.
+
+371
+00:23:37,999 --> 00:23:42,938
+For example: a weekly study plan as a
+table with seven rows, one per day. The
+
+372
+00:23:42,938 --> 00:23:46,980
+test: there are seven rows, and every day
+of the week is named.
+
+373
+00:23:47,430 --> 00:23:50,886
+Write it, test it, and keep it in your own
+prompt library.
+
+374
+00:23:52,036 --> 00:23:56,597
+That's Unit 8, and the end of Prompt
+Engineering and Using AI Tools. You can
+
+375
+00:23:56,597 --> 00:24:01,218
+now write clear prompts, shape the
+replies, use AI to learn and create while
+
+376
+00:24:01,218 --> 00:24:05,839
+doing your own thinking, check what it
+tells you, and build prompts that pass
+
+377
+00:24:05,839 --> 00:24:06,799
+their own tests.
+
+378
+00:24:07,249 --> 00:24:12,326
+Try it yourself: add the flashcard job to
+the study helper, write its test, and make
+
+379
+00:24:12,326 --> 00:24:14,139
+it pass three rounds in a row.
+
+380
+00:24:14,589 --> 00:24:19,604
+If this course helped you, subscribe to
+Sigma AI Academy, and share it with
+
+381
+00:24:19,604 --> 00:24:22,077
+someone who uses AI tools every day.
+
+382
+00:24:22,527 --> 00:24:27,248
+There are more courses on the channel,
+from your first steps in AI to building
+
+383
+00:24:27,248 --> 00:24:31,910
+your own apps and agents. Thanks for
+learning with us, and see you in the next
+
+384
+00:24:31,910 --> 00:24:32,149
+one.
+

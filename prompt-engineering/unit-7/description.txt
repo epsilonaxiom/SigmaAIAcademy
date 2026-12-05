@@ -1,0 +1,77 @@
+Learn how AI tools get things wrong and how to check them, with real replies from Claude. You test a model with a book that does not exist, give it permission to say it doesn't know, ask how sure it is and what to check, keep answers grounded in your own text, protect private information before you paste anything, and handle documents that contain hidden instructions. Every lesson is followed by a step-by-step worked example with a results table, tips and a practice question, and the video ends with a quote checker: the model answers from your notes with exact quotes, and code proves every quote really is in the notes. Every program shown was run against the real API, and the replies on screen are real replies.
+
+Course: Prompt Engineering and Using AI Tools · Unit 7: Checking AI Output: Mistakes and Safety
+Previous: Prompt Engineering and Using AI Tools, Unit 6: Using AI to Learn, Write and Code
+Next: Prompt Engineering and Using AI Tools, Unit 8: A Complete Prompt Engineering Project
+
+0:00 A book that doesn't exist
+0:42 Introduction
+1:21 Lesson 1: Made-up facts
+2:01 Risky facts
+2:31 Worked example: permission to say 'I don't know'
+2:44 Plain question
+3:08 With an exit
+3:42 Step by step
+4:01 Result and tips
+4:28 Common mistakes
+4:49 Your turn
+5:09 Lesson 2: How sure is it?
+5:45 Where to check
+6:15 Argue against itself
+6:39 Worked example: an answer with a checking list
+6:49 What to check
+7:33 Step by step
+7:48 Listed sources
+8:16 Result and tips
+8:34 Common mistakes
+8:50 Your turn
+9:10 Lesson 3: Grounded answers
+9:49 Memory or text?
+10:13 Worked example: a school-trip letter
+10:26 From the notes
+11:05 Step by step
+11:21 Result and tips
+11:39 Common mistakes
+11:55 Your turn
+12:14 Lesson 4: Privacy
+12:57 A quick guide
+13:13 Photos too
+13:38 Settings to check
+14:04 Worked example: removing details
+14:18 Placeholders
+14:53 Step by step
+15:10 Result and tips
+15:27 Common mistakes
+15:46 Your turn
+16:08 Lesson 5: Hidden instructions
+16:54 Where they hide
+17:21 Tools that act
+17:51 Worked example: a review with a hidden order
+18:06 Fenced in tags
+18:52 Step by step
+19:08 Result and tips
+19:28 Common mistakes
+19:48 Your turn
+20:06 The whole unit: a quote checker
+20:45 Why quotes?
+21:10 The checker: the code
+21:35 The checker: the results
+22:03 Reading the results
+22:22 Going further
+22:43 Before you trust it
+23:11 The unit in five lines
+23:37 Your turn
+
+Prompt Engineering and Using AI Tools, the complete course (8 units):
+• Unit 1: How AI Chat Tools Work
+• Unit 2: The Parts of a Good Prompt
+• Unit 3: Examples, Steps and Thinking
+• Unit 4: Shaping the Output
+• Unit 5: Conversations: Refining Step by Step
+• Unit 6: Using AI to Learn, Write and Code
+▶ Unit 7: Checking AI Output: Mistakes and Safety  (you are here)
+• Unit 8: A Complete Prompt Engineering Project
+Follow the whole course in order in the "Prompt Engineering and Using AI Tools (Full Course)" playlist.
+
+Sigma AI Academy teaches artificial intelligence from the ground up: what AI is, how machine learning and neural networks work, large language models, and how to build with AI.
+#AI #PromptEngineering #AISafety

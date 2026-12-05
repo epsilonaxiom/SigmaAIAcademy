@@ -1,0 +1,1785 @@
+1
+00:00:00,000 --> 00:00:04,971
+Here's a system prompt that turns a model
+into a tutor: a patient tutor for a
+
+2
+00:00:04,971 --> 00:00:10,200
+thirteen year old. Never give the final
+answer. Ask one short guiding question at
+
+3
+00:00:10,200 --> 00:00:12,331
+a time, and praise correct steps.
+
+4
+00:00:12,781 --> 00:00:17,984
+Then a student types: solve two x plus six
+equals fourteen for me. Here's the reply.
+
+5
+00:00:17,984 --> 00:00:23,248
+Let's work through it together, so you can
+solve it yourself! We want to get x all by
+
+6
+00:00:23,248 --> 00:00:23,682
+itself.
+
+7
+00:00:24,132 --> 00:00:29,103
+Right now, there's a plus six on the same
+side as the two x. What could you do to
+
+8
+00:00:29,103 --> 00:00:34,012
+both sides of the equation to get rid of
+that plus six? No answer, just the next
+
+9
+00:00:34,012 --> 00:00:34,564
+question.
+
+10
+00:00:35,014 --> 00:00:39,842
+In this video, you'll learn to use AI as
+a tutor, a quiz maker, an editor that
+
+11
+00:00:39,842 --> 00:00:44,059
+keeps your voice, and a coding helper
+whose fixes you check yourself.
+
+12
+00:00:45,209 --> 00:00:47,257
+Welcome to Sigma AI Academy.
+
+13
+00:00:47,707 --> 00:00:53,518
+This is Prompt Engineering and Using AI
+Tools, Unit 6: using AI to learn, write
+
+14
+00:00:53,518 --> 00:00:54,171
+and code.
+
+15
+00:00:54,621 --> 00:00:59,315
+First, you'll set up a tutor that asks you
+questions, instead of giving answers.
+
+16
+00:00:59,765 --> 00:01:03,498
+Then you'll make quizzes as data, and mark
+your answers in code.
+
+17
+00:01:03,948 --> 00:01:08,343
+Next, you'll get writing help that fixes
+mistakes, but keeps your own voice.
+
+18
+00:01:08,793 --> 00:01:11,811
+Then you'll have code explained to you,
+line by line.
+
+19
+00:01:12,261 --> 00:01:16,832
+And finally, you'll find and fix a bug,
+and then run the fix to prove that it
+
+20
+00:01:16,832 --> 00:01:17,189
+works.
+
+21
+00:01:17,639 --> 00:01:22,520
+After each lesson, we work through an
+example together, step by step, with real
+
+22
+00:01:22,520 --> 00:01:23,015
+replies.
+
+23
+00:01:24,165 --> 00:01:27,599
+Before we start, here's the line this
+whole unit is about.
+
+24
+00:01:28,049 --> 00:01:32,706
+AI can do your thinking for you: write
+the essay, solve the problem, fix the
+
+25
+00:01:32,706 --> 00:01:35,367
+code. You get the result, and learn
+nothing.
+
+26
+00:01:35,817 --> 00:01:40,717
+Or it can make your thinking stronger: ask
+you questions, test you, point at your
+
+27
+00:01:40,717 --> 00:01:43,198
+mistakes, and explain what you don't get.
+
+28
+00:01:43,648 --> 00:01:47,125
+Same tool. The difference is entirely in
+how you prompt it.
+
+29
+00:01:48,275 --> 00:01:50,046
+Lesson 1. A tutor that asks.
+
+30
+00:01:50,496 --> 00:01:53,458
+If AI does your homework, it learns, and
+you don't.
+
+31
+00:01:54,608 --> 00:01:59,218
+Getting an answer and learning something
+are different things. When you copy an
+
+32
+00:01:59,218 --> 00:02:02,544
+answer, you skip the part where your brain
+does the work.
+
+33
+00:02:02,994 --> 00:02:08,279
+A good tutor asks questions that lead you
+to the answer yourself. You can set up an
+
+34
+00:02:08,279 --> 00:02:11,463
+AI tool to do exactly that, with a system
+prompt.
+
+35
+00:02:11,913 --> 00:02:16,587
+The key rules: never give the final
+answer, ask one short question at a time,
+
+36
+00:02:16,587 --> 00:02:18,590
+and tell me when a step is right.
+
+37
+00:02:19,040 --> 00:02:23,530
+And when you're truly stuck, ask for a
+hint, not the solution. The struggle is
+
+38
+00:02:23,530 --> 00:02:25,084
+where the learning happens.
+
+39
+00:02:26,234 --> 00:02:29,708
+Here are some study prompts that keep you
+doing the thinking.
+
+40
+00:02:30,158 --> 00:02:34,944
+Quiz me: ask me five questions on this
+topic, one at a time, and wait for my
+
+41
+00:02:34,944 --> 00:02:35,384
+answer.
+
+42
+00:02:35,834 --> 00:02:41,153
+Explain it back: I'll explain this idea in
+my own words. Tell me what I got wrong or
+
+43
+00:02:41,153 --> 00:02:41,722
+left out.
+
+44
+00:02:42,172 --> 00:02:45,522
+A hint: give me one hint for the next
+step, as a question.
+
+45
+00:02:45,972 --> 00:02:50,655
+And a check: here's my answer and my
+working. Is each step right? Don't give me
+
+46
+00:02:50,655 --> 00:02:52,137
+the answer if it's wrong.
+
+47
+00:02:53,287 --> 00:02:58,326
+Let's work through an example. We'll use
+the tutor system prompt from the start of
+
+48
+00:02:58,326 --> 00:03:02,012
+the video, with the equation two x plus
+six equals fourteen.
+
+49
+00:03:02,462 --> 00:03:06,989
+We'll answer its questions, and make one
+mistake on purpose, to see how it
+
+50
+00:03:06,989 --> 00:03:07,540
+responds.
+
+51
+00:03:08,690 --> 00:03:13,916
+We start a chat with the tutor prompt, and
+ask for help with two x plus six equals
+
+52
+00:03:13,916 --> 00:03:18,951
+fourteen. Then the student makes a mistake
+on purpose: I add six to both sides?
+
+53
+00:03:19,401 --> 00:03:24,303
+Here's the tutor's reply. You're right
+that we need to do the same thing to both
+
+54
+00:03:24,303 --> 00:03:29,328
+sides. But let's test adding six: two x
+plus six plus six gives two x plus twelve.
+
+55
+00:03:29,328 --> 00:03:33,801
+The six didn't go away. It got bigger!
+What's the opposite of adding six?
+
+56
+00:03:34,251 --> 00:03:39,718
+The student tries again: oh, subtract. Two
+x equals eight. And the tutor says: yes,
+
+57
+00:03:39,718 --> 00:03:45,053
+exactly right! Subtracting six from both
+sides cancels the plus six, and fourteen
+
+58
+00:03:45,053 --> 00:03:46,304
+minus six is eight.
+
+59
+00:03:46,754 --> 00:03:52,013
+Then the next question: you're one step
+away. Two x means two times x. What's the
+
+60
+00:03:52,013 --> 00:03:56,883
+opposite of multiplying by two? The
+student does every step. The tutor only
+
+61
+00:03:56,883 --> 00:03:57,208
+asks.
+
+62
+00:03:58,358 --> 00:03:59,339
+Step by step.
+
+63
+00:03:59,789 --> 00:04:04,713
+When the student said add six, the tutor
+didn't just say wrong. It tested the idea,
+
+64
+00:04:04,713 --> 00:04:06,552
+and showed why it doesn't work.
+
+65
+00:04:07,002 --> 00:04:10,084
+Then it asked a question that leads to the
+right step.
+
+66
+00:04:10,534 --> 00:04:15,372
+When the student got it right, it praised
+the step, and asked the next question.
+
+67
+00:04:15,372 --> 00:04:16,763
+Never the final answer.
+
+68
+00:04:17,913 --> 00:04:22,338
+The result: the tutor corrected the
+mistake with a question, and we did the
+
+69
+00:04:22,338 --> 00:04:23,460
+thinking ourselves.
+
+70
+00:04:23,910 --> 00:04:29,237
+A tip. Put tutor rules in your chat tool's
+custom instructions, or a study project,
+
+71
+00:04:29,237 --> 00:04:31,483
+so every study chat works this way.
+
+72
+00:04:31,933 --> 00:04:36,884
+Another tip. Explain each step in your own
+words. If you can't, that's exactly the
+
+73
+00:04:36,884 --> 00:04:37,970
+step to ask about.
+
+74
+00:04:39,120 --> 00:04:40,528
+Three mistakes to avoid.
+
+75
+00:04:40,978 --> 00:04:44,498
+First, asking for the full solution, and
+calling it studying.
+
+76
+00:04:44,948 --> 00:04:49,919
+Second, asking for a hint after ten
+seconds. Give yourself a real try first.
+
+77
+00:04:50,369 --> 00:04:55,297
+Third, never checking with your notes or
+textbook. A tutor can make mistakes too.
+
+78
+00:04:56,447 --> 00:04:57,236
+Your turn.
+
+79
+00:04:57,686 --> 00:05:01,612
+Write a tutor rule for history essays that
+keeps the writing yours.
+
+80
+00:05:02,062 --> 00:05:03,000
+Pause and think.
+
+81
+00:05:03,450 --> 00:05:08,647
+For example: ask me questions about my
+argument and my evidence, one at a time.
+
+82
+00:05:08,647 --> 00:05:10,554
+Never write sentences for me.
+
+83
+00:05:11,004 --> 00:05:14,027
+You get the thinking push, and the essay
+stays yours.
+
+84
+00:05:15,177 --> 00:05:16,500
+Lesson 2. Quizzes.
+
+85
+00:05:16,950 --> 00:05:20,854
+Testing yourself is one of the best ways
+to remember what you learn.
+
+86
+00:05:22,004 --> 00:05:26,910
+Research on learning shows that trying to
+recall something, and checking it, builds
+
+87
+00:05:26,910 --> 00:05:29,748
+memory far better than reading your notes
+again.
+
+88
+00:05:30,198 --> 00:05:35,168
+AI can write practice questions on any
+topic, at your level, as many as you like.
+
+89
+00:05:35,618 --> 00:05:40,955
+Ask for the questions as data, like the
+JSON from Unit 4. Then a short program can
+
+90
+00:05:40,955 --> 00:05:44,600
+show the questions, collect your answers,
+and mark them.
+
+91
+00:05:45,050 --> 00:05:49,717
+And always check the answer key against
+your notes. A wrong key teaches you the
+
+92
+00:05:49,717 --> 00:05:50,426
+wrong thing.
+
+93
+00:05:51,576 --> 00:05:53,625
+What makes a good practice question?
+
+94
+00:05:54,075 --> 00:05:59,014
+It tests understanding, not just memory.
+Why does the moon have phases? is better
+
+95
+00:05:59,014 --> 00:06:00,965
+than, how many phases are there?
+
+96
+00:06:01,415 --> 00:06:06,408
+The wrong options should be believable, so
+you really have to think. Silly options
+
+97
+00:06:06,408 --> 00:06:07,687
+make a quiz too easy.
+
+98
+00:06:08,137 --> 00:06:12,819
+And it should match your level and your
+syllabus. Paste your topic list, or your
+
+99
+00:06:12,819 --> 00:06:16,564
+notes, so the questions cover what you'll
+actually be tested on.
+
+100
+00:06:17,714 --> 00:06:22,913
+Let's work through an example. We'll ask
+for three multiple choice questions about
+
+101
+00:06:22,913 --> 00:06:24,562
+the solar system, as JSON.
+
+102
+00:06:25,012 --> 00:06:27,346
+Then we'll mark a set of answers in code.
+
+103
+00:06:28,496 --> 00:06:33,586
+Here is the quiz maker. The prompt asks
+for three questions for a thirteen year
+
+104
+00:06:33,586 --> 00:06:34,874
+old, as a JSON list.
+
+105
+00:06:35,324 --> 00:06:40,410
+Each question has the question text, four
+short options, and the number of the right
+
+106
+00:06:40,410 --> 00:06:42,044
+answer, from zero to three.
+
+107
+00:06:42,494 --> 00:06:46,420
+And make quiz fills in the topic, asks,
+and parses the JSON.
+
+108
+00:06:47,570 --> 00:06:52,078
+We make a quiz about the solar system.
+Then we pretend to be a student who
+
+109
+00:06:52,078 --> 00:06:54,759
+guessed, with the answers zero, one and
+two.
+
+110
+00:06:55,209 --> 00:07:00,179
+For each question, we print its start, and
+whether our answer was right, with the
+
+111
+00:07:00,179 --> 00:07:04,596
+correct option. Which planet has the
+hottest average surface? No: Venus.
+
+112
+00:07:05,046 --> 00:07:10,306
+What is the largest planet in our solar
+system? No: Jupiter. About how long does
+
+113
+00:07:10,306 --> 00:07:13,856
+sunlight take to reach Earth? No: about
+eight minutes.
+
+114
+00:07:14,306 --> 00:07:19,099
+Our guesses scored zero. But every correct
+answer in the key is right, which we
+
+115
+00:07:19,099 --> 00:07:23,224
+checked against a textbook: Venus,
+Jupiter, and about eight minutes.
+
+116
+00:07:24,374 --> 00:07:25,355
+Step by step.
+
+117
+00:07:25,805 --> 00:07:30,608
+Hottest planet: Venus. That's correct.
+Venus is hotter than Mercury, because of
+
+118
+00:07:30,608 --> 00:07:31,885
+its thick atmosphere.
+
+119
+00:07:32,335 --> 00:07:34,404
+Largest planet: Jupiter. Correct.
+
+120
+00:07:34,854 --> 00:07:39,417
+Sunlight's trip to Earth: about eight
+minutes. Correct. This time the key was
+
+121
+00:07:39,417 --> 00:07:42,321
+right. Always check, because one day it
+won't be.
+
+122
+00:07:43,471 --> 00:07:45,176
+When should you quiz yourself?
+
+123
+00:07:45,626 --> 00:07:50,661
+Right after a lesson, to see what stuck. A
+few days later, to fight forgetting. And
+
+124
+00:07:50,661 --> 00:07:54,544
+the week before a test, focusing on the
+questions you got wrong.
+
+125
+00:07:54,994 --> 00:08:00,108
+Spacing your practice out like this is one
+of the most reliable study methods known.
+
+126
+00:08:00,108 --> 00:08:03,762
+It works much better than one long session
+the night before.
+
+127
+00:08:04,212 --> 00:08:08,952
+A quiz maker makes this easy: new
+questions every time, on exactly the
+
+128
+00:08:08,952 --> 00:08:10,036
+topics you need.
+
+129
+00:08:11,186 --> 00:08:15,431
+The result: three questions, as data, that
+our code could show and mark.
+
+130
+00:08:15,881 --> 00:08:20,062
+A tip. Check the answer key against your
+notes before you trust a score.
+
+131
+00:08:20,512 --> 00:08:25,533
+Another tip. Quiz yourself again a few
+days later. Spacing out practice helps you
+
+132
+00:08:25,533 --> 00:08:27,083
+remember for much longer.
+
+133
+00:08:28,233 --> 00:08:29,641
+Three mistakes to avoid.
+
+134
+00:08:30,091 --> 00:08:33,344
+First, re-reading your notes instead of
+testing yourself.
+
+135
+00:08:33,794 --> 00:08:36,699
+Second, trusting an answer key you haven't
+checked.
+
+136
+00:08:37,149 --> 00:08:41,992
+Third, questions that are far too easy.
+Ask for your level, or a little above it.
+
+137
+00:08:43,142 --> 00:08:43,931
+Your turn.
+
+138
+00:08:44,381 --> 00:08:48,114
+How would you make a quiz on only what's
+in your own class notes?
+
+139
+00:08:48,564 --> 00:08:49,503
+Pause and think.
+
+140
+00:08:49,953 --> 00:08:55,063
+Paste the notes inside notes tags, and
+say: write questions using only facts from
+
+141
+00:08:55,063 --> 00:08:55,820
+these notes.
+
+142
+00:08:56,270 --> 00:08:59,406
+Then the quiz matches what your class
+actually covered.
+
+143
+00:09:00,556 --> 00:09:02,135
+Lesson 3. Writing help.
+
+144
+00:09:02,585 --> 00:09:06,698
+There is a big difference between fixing
+your writing, and replacing it.
+
+145
+00:09:07,848 --> 00:09:12,722
+Ask a model to improve some writing, and
+it often rewrites everything in its own
+
+146
+00:09:12,722 --> 00:09:15,890
+polished style. Then it isn't your writing
+any more.
+
+147
+00:09:16,340 --> 00:09:21,682
+Instead, set narrow jobs: fix spelling and
+grammar only. Keep my words and sentences
+
+148
+00:09:21,682 --> 00:09:23,082
+where they're correct.
+
+149
+00:09:23,532 --> 00:09:27,777
+Ask for a list of the changes, so you can
+see each one and learn from it.
+
+150
+00:09:28,227 --> 00:09:32,813
+And remember: many schools and
+competitions have rules about AI. Light
+
+151
+00:09:32,813 --> 00:09:37,528
+editing may be fine where rewriting isn't.
+Check, and be honest about it.
+
+152
+00:09:38,678 --> 00:09:43,180
+Here are some narrow writing jobs you can
+ask for, from lightest to heaviest.
+
+153
+00:09:43,630 --> 00:09:47,278
+Spelling and grammar only: the lightest
+help. Your words stay.
+
+154
+00:09:47,728 --> 00:09:51,824
+Point out unclear sentences, without
+fixing them: you do the fixing.
+
+155
+00:09:52,274 --> 00:09:56,540
+Suggest a better structure, as a list: you
+move the paragraphs yourself.
+
+156
+00:09:56,990 --> 00:10:02,015
+And a full rewrite: the heaviest. It's no
+longer your writing, so check whether it's
+
+157
+00:10:02,015 --> 00:10:02,793
+even allowed.
+
+158
+00:10:03,943 --> 00:10:08,273
+What about using AI to help you start,
+when you're staring at a blank page?
+
+159
+00:10:08,723 --> 00:10:13,918
+Ask for questions, not sentences: what are
+five questions my essay about volcanoes
+
+160
+00:10:13,918 --> 00:10:17,086
+could answer? Then choose the ones you
+care about.
+
+161
+00:10:17,536 --> 00:10:21,952
+Or ask for a list of points for and
+against, and decide your own argument.
+
+162
+00:10:22,402 --> 00:10:26,541
+That gets you moving, while every sentence
+in the essay is still yours.
+
+163
+00:10:27,691 --> 00:10:32,277
+Let's work through an example. Here's a
+short diary entry with a few mistakes.
+
+164
+00:10:32,727 --> 00:10:37,143
+We'll ask for spelling and grammar fixes
+only, and a list of every change.
+
+165
+00:10:38,293 --> 00:10:43,132
+Here's the diary entry: yesterday me and
+my freind goes to the beach. The water
+
+166
+00:10:43,132 --> 00:10:46,379
+were freezing, but we swum anyway, and it
+was awsome.
+
+167
+00:10:46,829 --> 00:10:52,255
+The prompt: fix only spelling and grammar.
+Keep my words and style. Then list each
+
+168
+00:10:52,255 --> 00:10:53,975
+change as old, arrow, new.
+
+169
+00:10:54,425 --> 00:10:59,510
+Here's the corrected entry: yesterday my
+friend and I went to the beach. The water
+
+170
+00:10:59,510 --> 00:11:04,347
+was freezing, but we swam anyway, and it
+was awesome. The same words, the same
+
+171
+00:11:04,347 --> 00:11:05,711
+style, the same story.
+
+172
+00:11:06,161 --> 00:11:11,640
+And the list of changes: me and my became
+my friend and I. Freind became friend.
+
+173
+00:11:11,640 --> 00:11:17,051
+Goes became went. Were became was. Swum
+became swam. And awsome became awesome.
+
+174
+00:11:17,051 --> 00:11:19,174
+Six changes, each one a lesson.
+
+175
+00:11:20,324 --> 00:11:21,305
+Step by step.
+
+176
+00:11:21,755 --> 00:11:24,507
+Two were spelling mistakes: freind, and
+awsome.
+
+177
+00:11:24,957 --> 00:11:28,904
+Three were verb forms: goes to went, were
+to was, and swum to swam.
+
+178
+00:11:29,354 --> 00:11:34,216
+And one was grammar: me and my friend,
+became my friend and I. Nothing else was
+
+179
+00:11:34,216 --> 00:11:34,709
+touched.
+
+180
+00:11:35,859 --> 00:11:40,800
+The result: the entry kept the student's
+words and style, with only the mistakes
+
+181
+00:11:40,800 --> 00:11:41,171
+fixed.
+
+182
+00:11:41,621 --> 00:11:45,781
+A tip. Always ask for the list of changes.
+That's where the learning is.
+
+183
+00:11:46,231 --> 00:11:50,802
+Another tip. Notice your most common
+mistakes, and look for them yourself next
+
+184
+00:11:50,802 --> 00:11:51,095
+time.
+
+185
+00:11:52,245 --> 00:11:53,653
+Three mistakes to avoid.
+
+186
+00:11:54,103 --> 00:11:57,756
+First, asking it to make this better, and
+losing your own voice.
+
+187
+00:11:58,206 --> 00:12:01,641
+Second, accepting a change you don't
+understand. Ask why.
+
+188
+00:12:02,091 --> 00:12:05,739
+Third, hiding AI help where the rules say
+you must mention it.
+
+189
+00:12:06,889 --> 00:12:07,678
+Your turn.
+
+190
+00:12:08,128 --> 00:12:12,801
+You want help with a speech, but you want
+it to still sound like you. What do you
+
+191
+00:12:12,801 --> 00:12:13,032
+ask?
+
+192
+00:12:13,482 --> 00:12:14,420
+Pause and think.
+
+193
+00:12:14,870 --> 00:12:19,674
+For example: suggest three places where my
+speech could be clearer, and say why.
+
+194
+00:12:19,674 --> 00:12:20,694
+Don't rewrite it.
+
+195
+00:12:21,144 --> 00:12:23,704
+You decide what to change, in your own
+words.
+
+196
+00:12:24,854 --> 00:12:26,774
+Lesson 4. Explaining code.
+
+197
+00:12:27,224 --> 00:12:31,277
+Reading other people's code is a skill. AI can be a patient guide.
+
+198
+00:12:32,427 --> 00:12:37,464
+When you find code you don't understand,
+in a tutorial, or a project, you can ask a
+
+199
+00:12:37,464 --> 00:12:38,678
+model to explain it.
+
+200
+00:12:39,128 --> 00:12:43,795
+Ask for the level you need: explain it to
+a beginner who knows loops but not
+
+201
+00:12:43,795 --> 00:12:45,208
+functions, for example.
+
+202
+00:12:45,658 --> 00:12:51,048
+Line by line explanations are great for
+short code. For long code, ask for the big
+
+203
+00:12:51,048 --> 00:12:54,533
+picture first, and then zoom in on the
+part you need.
+
+204
+00:12:54,983 --> 00:12:59,765
+And test your understanding: predict what
+the code will print, then run it, and see
+
+205
+00:12:59,765 --> 00:13:00,803
+if you were right.
+
+206
+00:13:01,953 --> 00:13:04,491
+A few more ways AI can help you read
+code.
+
+207
+00:13:04,941 --> 00:13:10,125
+Ask what a single line does, when only one
+line is confusing. That's quicker than the
+
+208
+00:13:10,125 --> 00:13:10,979
+whole program.
+
+209
+00:13:11,429 --> 00:13:16,543
+Ask for an example input and output: show
+me what this function returns for three
+
+210
+00:13:16,543 --> 00:13:19,258
+different inputs. Then run them, and
+check.
+
+211
+00:13:19,708 --> 00:13:24,624
+And ask about errors: paste the error
+message and the line it points to, and ask
+
+212
+00:13:24,624 --> 00:13:26,407
+what it means in plain words.
+
+213
+00:13:27,557 --> 00:13:32,289
+Let's work through an example. Here's a
+short function that counts the vowels in a
+
+214
+00:13:32,289 --> 00:13:32,578
+word.
+
+215
+00:13:33,028 --> 00:13:36,399
+We'll ask for a line by line explanation,
+for a beginner.
+
+216
+00:13:37,548 --> 00:13:42,673
+Here's the code. A function called vowels
+takes a word, sets a count to zero, loops
+
+217
+00:13:42,673 --> 00:13:46,317
+over each letter in lowercase, and adds
+one for each vowel.
+
+218
+00:13:46,766 --> 00:13:51,795
+The prompt: explain this Python code line
+by line, for a beginner, one short line
+
+219
+00:13:51,795 --> 00:13:53,657
+each, numbered, in plain text.
+
+220
+00:13:54,107 --> 00:13:58,828
+Here's the explanation. One: defines a
+function named vowels, that takes one
+
+221
+00:13:58,828 --> 00:14:04,045
+input called word. Two: creates a variable
+called count, and sets it to zero. Three:
+
+222
+00:14:04,045 --> 00:14:08,827
+converts the word to lowercase, and loops
+through it one character at a time.
+
+223
+00:14:09,277 --> 00:14:15,153
+Four: checks whether the character is one
+of the vowels a, e, i, o or u. Five: if it
+
+224
+00:14:15,153 --> 00:14:21,029
+is, adds one to count. And six: after the
+loop, sends back the total. One clear line
+
+225
+00:14:21,029 --> 00:14:22,568
+for each line of code.
+
+226
+00:14:23,718 --> 00:14:28,155
+Now, predict. How many vowels in Banana?
+And in Sky? Pause, and decide.
+
+227
+00:14:28,605 --> 00:14:33,788
+Here's the run. Banana has three, the
+three a's. Sky has zero, because y isn't
+
+228
+00:14:33,788 --> 00:14:34,984
+in our vowel list.
+
+229
+00:14:36,134 --> 00:14:38,651
+Step by step. Now let's predict, then run.
+
+230
+00:14:39,101 --> 00:14:42,621
+We predicted three for Banana, and the
+code returned three.
+
+231
+00:14:43,071 --> 00:14:45,738
+We predicted zero for Sky, and got zero.
+
+232
+00:14:46,188 --> 00:14:50,861
+When your predictions match, you've really
+understood the code, and not just read
+
+233
+00:14:50,861 --> 00:14:51,381
+about it.
+
+234
+00:14:52,531 --> 00:14:55,965
+The result: a short, numbered explanation
+for every line.
+
+235
+00:14:56,415 --> 00:15:01,066
+A tip. Say what you already know, so the
+explanation starts at the right place.
+
+236
+00:15:01,516 --> 00:15:06,697
+Another tip. Predict the output before you
+run code. It's the fastest way to find out
+
+237
+00:15:06,697 --> 00:15:08,343
+what you really understand.
+
+238
+00:15:09,493 --> 00:15:10,901
+Three mistakes to avoid.
+
+239
+00:15:11,351 --> 00:15:14,764
+First, pasting a huge file, and asking
+what does this do.
+
+240
+00:15:15,214 --> 00:15:18,734
+Second, reading an explanation without
+ever running the code.
+
+241
+00:15:19,184 --> 00:15:23,968
+Third, pasting code that contains
+passwords or keys. Remove them first,
+
+242
+00:15:23,968 --> 00:15:24,709
+every time.
+
+243
+00:15:25,859 --> 00:15:26,649
+Your turn.
+
+244
+00:15:27,099 --> 00:15:31,429
+Write a prompt to understand a two hundred
+line program you found online.
+
+245
+00:15:31,879 --> 00:15:32,818
+Pause and think.
+
+246
+00:15:33,268 --> 00:15:38,219
+For example: give me the big picture of
+this program in five lines, then explain
+
+247
+00:15:38,219 --> 00:15:40,137
+the main function line by line.
+
+248
+00:15:40,587 --> 00:15:42,507
+Big picture first, then zoom in.
+
+249
+00:15:43,657 --> 00:15:45,407
+Lesson 5. Fixing a bug.
+
+250
+00:15:45,857 --> 00:15:49,995
+AI is good at spotting bugs. You are
+responsible for checking the fix.
+
+251
+00:15:51,145 --> 00:15:55,948
+When code gives the wrong answer, give the
+model three things: the code, what you
+
+252
+00:15:55,948 --> 00:15:58,143
+expected, and what actually happened.
+
+253
+00:15:58,593 --> 00:16:03,458
+Ask it to explain the cause before giving
+the fix. If you understand the cause,
+
+254
+00:16:03,458 --> 00:16:05,675
+you'll avoid the same bug next time.
+
+255
+00:16:06,125 --> 00:16:10,567
+Then never just trust the fix. Run it,
+with a test that would have caught the
+
+256
+00:16:10,567 --> 00:16:10,798
+bug.
+
+257
+00:16:11,248 --> 00:16:15,894
+That's the habit of real programmers: a
+fix isn't done until a test shows it
+
+258
+00:16:15,894 --> 00:16:16,261
+works.
+
+259
+00:16:17,411 --> 00:16:20,334
+Here is the bug fixing loop, from start to
+finish.
+
+260
+00:16:20,784 --> 00:16:24,496
+Describe the bug: the code, what you
+expected, and what you got.
+
+261
+00:16:24,946 --> 00:16:27,566
+Ask for the cause first, so you understand
+it.
+
+262
+00:16:28,016 --> 00:16:31,344
+Apply the fix yourself, so you see exactly
+what changed.
+
+263
+00:16:31,794 --> 00:16:36,824
+And test it: run the case that failed, and
+a few more. Only a passing test ends the
+
+264
+00:16:36,824 --> 00:16:37,127
+loop.
+
+265
+00:16:37,577 --> 00:16:41,058
+If the test fails, go back to the start,
+with the new result.
+
+266
+00:16:42,208 --> 00:16:47,372
+Let's work through an example. Our average
+function should return four for two, four
+
+267
+00:16:47,372 --> 00:16:48,970
+and six. It returns three.
+
+268
+00:16:49,420 --> 00:16:53,623
+We'll ask for the cause and the fix, then
+run the fixed code with tests.
+
+269
+00:16:54,773 --> 00:16:59,296
+Here's the function. It adds the numbers
+in a loop, and divides by the length.
+
+270
+00:16:59,746 --> 00:17:04,588
+Let's run it. The average of two, four and
+six should be four. We get three point
+
+271
+00:17:04,588 --> 00:17:04,887
+zero.
+
+272
+00:17:06,037 --> 00:17:10,870
+We send the code, with what we expected
+and what happened: average of two, four
+
+273
+00:17:10,870 --> 00:17:15,643
+and six should be four, but returns three
+point zero. Explain the cause in one
+
+274
+00:17:15,643 --> 00:17:18,090
+sentence, then give only the fixed line.
+
+275
+00:17:18,540 --> 00:17:23,774
+Here's the reply. The stray minus one is
+subtracted after the division: twelve
+
+276
+00:17:23,774 --> 00:17:28,606
+divided by three, minus one, is three
+point zero. So it should simply be
+
+277
+00:17:28,606 --> 00:17:29,143
+removed.
+
+278
+00:17:29,593 --> 00:17:34,703
+And the fixed line: return total divided
+by the length of nums. It used backticks
+
+279
+00:17:34,703 --> 00:17:39,686
+around the code in the sentence, but no
+code fences, as we asked. Now, we don't
+
+280
+00:17:39,686 --> 00:17:41,326
+just trust it. We test it.
+
+281
+00:17:42,476 --> 00:17:47,433
+Now we prove it. Here's the function with
+the fixed line: the total divided by the
+
+282
+00:17:47,433 --> 00:17:49,004
+length, with no minus one.
+
+283
+00:17:49,454 --> 00:17:54,695
+And three tests: two, four, six gives
+four. A single five gives five. And one
+
+284
+00:17:54,695 --> 00:17:56,601
+and two give one point five.
+
+285
+00:17:57,051 --> 00:17:59,227
+All three pass. Now the fix is done.
+
+286
+00:18:00,377 --> 00:18:01,358
+Step by step.
+
+287
+00:18:01,808 --> 00:18:07,148
+The cause: a stray minus one after the
+division. Twelve divided by three is four,
+
+288
+00:18:07,148 --> 00:18:08,400
+minus one is three.
+
+289
+00:18:08,850 --> 00:18:12,776
+The fix: remove the minus one, and divide
+the total by the length.
+
+290
+00:18:13,226 --> 00:18:17,514
+And the tests proved it, including a case
+the original test didn't cover.
+
+291
+00:18:18,664 --> 00:18:22,311
+Why did we write three tests, when one
+would show the fix works?
+
+292
+00:18:22,761 --> 00:18:27,611
+The first test is the case that failed:
+two, four, six. Of course it must pass
+
+293
+00:18:27,611 --> 00:18:27,860
+now.
+
+294
+00:18:28,310 --> 00:18:33,501
+The other two test different situations: a
+single number, and an answer that isn't a
+
+295
+00:18:33,501 --> 00:18:37,888
+whole number. A fix that only works for
+one example isn't really a fix.
+
+296
+00:18:38,338 --> 00:18:43,355
+When AI suggests a fix, think of one or
+two cases it might not have thought about,
+
+297
+00:18:43,355 --> 00:18:44,504
+and test those too.
+
+298
+00:18:45,654 --> 00:18:49,152
+The result: a fix we understand, and have
+proved with tests.
+
+299
+00:18:49,602 --> 00:18:54,455
+A tip. Always say what you expected and
+what actually happened. That's the most
+
+300
+00:18:54,455 --> 00:18:55,192
+useful clue.
+
+301
+00:18:55,642 --> 00:19:00,207
+Another tip. Keep the tests in your code,
+so the same bug can never sneak back.
+
+302
+00:19:01,357 --> 00:19:02,765
+Three mistakes to avoid.
+
+303
+00:19:03,215 --> 00:19:05,947
+First, saying, it doesn't work, with no
+details.
+
+304
+00:19:06,397 --> 00:19:08,765
+Second, pasting a fix without running it.
+
+305
+00:19:09,215 --> 00:19:13,551
+Third, accepting a fix you don't
+understand. Next time, you'll make the
+
+306
+00:19:13,551 --> 00:19:14,100
+same bug.
+
+307
+00:19:15,250 --> 00:19:16,040
+Your turn.
+
+308
+00:19:16,490 --> 00:19:21,098
+Your loop prints one to nine instead of
+one to ten. What do you send the AI?
+
+309
+00:19:21,548 --> 00:19:22,486
+Pause and think.
+
+310
+00:19:22,936 --> 00:19:27,848
+The loop code, plus: I expected one to
+ten, but got one to nine. Explain the
+
+311
+00:19:27,848 --> 00:19:29,528
+cause first, then the fix.
+
+312
+00:19:29,978 --> 00:19:32,944
+Then you run the fix, and check that ten
+is printed.
+
+313
+00:19:34,094 --> 00:19:36,319
+Now, let's put the whole unit together.
+
+314
+00:19:36,769 --> 00:19:41,445
+We'll build a study buddy that quizzes
+you, marks your answers, and explains your
+
+315
+00:19:41,445 --> 00:19:41,965
+mistakes.
+
+316
+00:19:43,115 --> 00:19:48,022
+Here is the task. You give the study buddy
+a topic, and it makes a short quiz with
+
+317
+00:19:48,022 --> 00:19:49,878
+the quiz maker from lesson two.
+
+318
+00:19:50,327 --> 00:19:54,957
+You answer each question. Here, our
+answers are in a list, so that the run is
+
+319
+00:19:54,957 --> 00:19:55,618
+repeatable.
+
+320
+00:19:56,068 --> 00:20:00,666
+The code marks each answer, because
+marking is a job for code, not for the
+
+321
+00:20:00,666 --> 00:20:01,039
+model.
+
+322
+00:20:01,489 --> 00:20:06,840
+And for every wrong answer, the buddy asks
+the model for a short explanation in tutor
+
+323
+00:20:06,840 --> 00:20:09,169
+style: why the right answer is right.
+
+324
+00:20:10,319 --> 00:20:13,059
+Notice how the work is split in the study
+buddy.
+
+325
+00:20:13,509 --> 00:20:18,530
+The model writes the questions, and the
+explanations. Those are language jobs, and
+
+326
+00:20:18,530 --> 00:20:19,632
+it's good at them.
+
+327
+00:20:20,082 --> 00:20:25,228
+The code marks the answers, and keeps the
+score. Comparing two numbers is a job code
+
+328
+00:20:25,228 --> 00:20:26,269
+never gets wrong.
+
+329
+00:20:26,719 --> 00:20:31,606
+And you do the answering and the learning.
+That's the one part no tool should do for
+
+330
+00:20:31,606 --> 00:20:31,839
+you.
+
+331
+00:20:32,989 --> 00:20:37,700
+Here is the study buddy. It makes a quiz
+on the topic, and starts the score at
+
+332
+00:20:37,700 --> 00:20:38,002
+zero.
+
+333
+00:20:38,452 --> 00:20:43,313
+For each question and your answer, it
+finds the right option. If you were right,
+
+334
+00:20:43,313 --> 00:20:45,257
+it adds one point, and moves on.
+
+335
+00:20:45,707 --> 00:20:50,228
+If you were wrong, it asks for a one
+sentence explanation of why the right
+
+336
+00:20:50,228 --> 00:20:52,854
+answer is correct, for a thirteen year
+old.
+
+337
+00:20:53,304 --> 00:20:57,400
+It prints the question and the
+explanation, and at the end, the score.
+
+338
+00:20:58,550 --> 00:21:03,499
+We call study, with the topic the water
+cycle, and our answers: one, one and one.
+
+339
+00:21:03,949 --> 00:21:08,719
+The first wrong answer: what is the main
+source of energy that drives the water
+
+340
+00:21:08,719 --> 00:21:13,489
+cycle? The explanation: the Sun's heat
+makes water evaporate from oceans, lakes
+
+341
+00:21:13,489 --> 00:21:16,750
+and plants into the air, which starts the
+whole cycle.
+
+342
+00:21:17,199 --> 00:21:22,062
+The second wrong answer: what is the name
+for water released as vapor by plants?
+
+343
+00:21:22,062 --> 00:21:26,986
+Transpiration: plants pull water up from
+their roots, and release it through tiny
+
+344
+00:21:26,986 --> 00:21:29,295
+pores in their leaves, called stomata.
+
+345
+00:21:29,745 --> 00:21:34,837
+And the score: one of three. Two mistakes,
+each with a short explanation at the right
+
+346
+00:21:34,837 --> 00:21:37,234
+level, and the code did all the marking.
+
+347
+00:21:38,383 --> 00:21:40,202
+Let's read the results together.
+
+348
+00:21:40,652 --> 00:21:44,087
+The quiz maker wrote three questions about
+the water cycle.
+
+349
+00:21:44,537 --> 00:21:46,990
+The code marked our answers: one of three.
+
+350
+00:21:47,440 --> 00:21:52,054
+And for each mistake, one sentence
+explaining why the right answer is right.
+
+351
+00:21:52,054 --> 00:21:56,485
+That's how you learn from a wrong answer,
+instead of just seeing a score.
+
+352
+00:21:57,635 --> 00:21:59,451
+How could you take this further?
+
+353
+00:21:59,901 --> 00:22:02,611
+Use input, so you type your answers for
+real.
+
+354
+00:22:03,061 --> 00:22:07,199
+Feed in your own class notes, so the quiz
+only covers what you studied.
+
+355
+00:22:07,649 --> 00:22:12,442
+And save your wrong questions to a file,
+to practice again in a few days. In the
+
+356
+00:22:12,442 --> 00:22:16,695
+next unit, you'll learn how AI gets
+things wrong, and how to check it.
+
+357
+00:22:17,845 --> 00:22:22,645
+Here's a summary of how to use AI for
+each kind of work, in a way that keeps you
+
+358
+00:22:22,645 --> 00:22:23,178
+learning.
+
+359
+00:22:23,628 --> 00:22:27,916
+Learning: a tutor that asks questions, and
+never gives the final answer.
+
+360
+00:22:28,366 --> 00:22:32,477
+Revising: quizzes from your notes, marked
+in code, with the key checked.
+
+361
+00:22:32,927 --> 00:22:37,130
+Writing: fixes only, with a list of
+changes, and your own voice kept.
+
+362
+00:22:37,580 --> 00:22:41,740
+And code: explanations at your level, and
+fixes you prove with tests.
+
+363
+00:22:42,890 --> 00:22:45,429
+Let's collect the whole unit in five
+lines.
+
+364
+00:22:45,879 --> 00:22:49,975
+Set up a tutor that asks questions, and
+never gives the final answer.
+
+365
+00:22:50,425 --> 00:22:53,923
+Make quizzes as data, mark them in code,
+and check the key.
+
+366
+00:22:54,373 --> 00:22:58,128
+Ask for fixes only, with a list of
+changes, to keep your voice.
+
+367
+00:22:58,578 --> 00:23:01,718
+Get code explained at your level, then
+predict and run.
+
+368
+00:23:02,168 --> 00:23:06,047
+And for bugs: cause first, then the fix,
+then a test that proves it.
+
+369
+00:23:07,197 --> 00:23:08,349
+One last question.
+
+370
+00:23:08,799 --> 00:23:13,734
+You have a test on Friday. Plan how you'd
+use AI this week, in a way that really
+
+371
+00:23:13,734 --> 00:23:14,709
+helps you learn.
+
+372
+00:23:15,159 --> 00:23:16,097
+Pause and think.
+
+373
+00:23:16,547 --> 00:23:21,492
+For example: tutor chats on your hardest
+topic, where it asks and you answer. Then
+
+374
+00:23:21,492 --> 00:23:23,843
+daily quizzes made from your own notes.
+
+375
+00:23:24,293 --> 00:23:29,038
+And check anything you're unsure of in
+your textbook. You do the thinking; AI
+
+376
+00:23:29,038 --> 00:23:30,011
+does the asking.
+
+377
+00:23:31,161 --> 00:23:36,261
+That's Unit 6. You can now use AI as a
+tutor, a quiz maker, an editor that keeps
+
+378
+00:23:36,261 --> 00:23:40,227
+your voice, and a coding helper whose
+fixes you prove yourself.
+
+379
+00:23:40,677 --> 00:23:45,564
+Try it yourself: run the study buddy on a
+topic you're studying, and add your own
+
+380
+00:23:45,564 --> 00:23:46,288
+notes to it.
+
+381
+00:23:46,738 --> 00:23:50,429
+If this video helped you, subscribe to
+Sigma AI Academy.
+
+382
+00:23:50,879 --> 00:23:56,247
+In Unit 7, checking AI output: why models
+sometimes make things up, how to catch it,
+
+383
+00:23:56,247 --> 00:24:00,415
+and how to stay safe with your private
+information. See you there.
+

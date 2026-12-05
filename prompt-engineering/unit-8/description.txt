@@ -1,0 +1,80 @@
+Put the whole course together in one complete project: a study helper with a small library of prompts and tests that prove every prompt works, with real replies from Claude. You plan three jobs (explain a topic, write a quiz, summarize notes) with a test for each, write first versions of the prompts, write the tests in Python and test the tests, run them and watch the first prompts fail, fix each prompt with the parts of a good prompt, and run everything three times to check it is reliable before you use it. Every step is followed by a step-by-step worked example with a results table, tips and a practice question, and the video ends with a review of the whole course. Every program shown was run against the real API, and the replies on screen are real replies.
+
+Course: Prompt Engineering and Using AI Tools · Unit 8: A Complete Prompt Engineering Project
+Previous: Prompt Engineering and Using AI Tools, Unit 7: Checking AI Output: Mistakes and Safety
+Next: 
+
+0:00 Fail, fix, pass
+0:37 Introduction
+1:16 Step 1: Plan the helper
+1:58 Why a library
+2:29 Jobs and tests
+2:56 Kinds of test
+3:22 Test data
+3:53 Worked example: a test you can check
+4:11 Step by step
+4:31 Result and tips
+4:49 Common mistakes
+5:04 Your turn
+5:25 Step 2: First prompts
+6:01 Versions
+6:30 System and job prompts
+6:55 Worked example: trying the first prompts
+7:32 Step by step
+7:46 Normal and useful
+8:14 Result and tips
+8:36 Common mistakes
+8:52 Your turn
+9:13 Step 3: Tests in code
+9:46 Tests describe
+10:13 Worked example: testing the tests
+10:28 Testing the tests
+10:55 Step by step
+11:14 Edge cases
+11:41 Result and tips
+11:57 Common mistakes
+12:14 Your turn
+12:34 Step 4: Fail, fix, pass
+12:57 Reading a failure
+13:20 Tests first
+13:46 Worked example: version 1 vs version 2
+14:01 Version 1
+14:25 Failure to fix
+14:51 Version 2
+15:16 Version 2: the tests
+15:32 Step by step
+15:53 Fixes match tests
+16:23 Result and tips
+16:42 Common mistakes
+16:58 Your turn
+17:18 Step 5: Reliable, then use it
+17:51 The cost of testing
+18:20 Worked example: three rounds
+18:30 Three rounds
+18:45 Using the helper
+19:09 Step by step
+19:25 A new topic
+19:51 Result and tips
+20:09 Common mistakes
+20:24 Your turn
+20:41 The whole course
+21:28 Where next
+21:55 Before and after
+22:18 Your own project
+22:45 Your toolkit
+23:09 One way of working
+23:30 Your turn
+
+Prompt Engineering and Using AI Tools, the complete course (8 units):
+• Unit 1: How AI Chat Tools Work
+• Unit 2: The Parts of a Good Prompt
+• Unit 3: Examples, Steps and Thinking
+• Unit 4: Shaping the Output
+• Unit 5: Conversations: Refining Step by Step
+• Unit 6: Using AI to Learn, Write and Code
+• Unit 7: Checking AI Output: Mistakes and Safety
+▶ Unit 8: A Complete Prompt Engineering Project  (you are here)
+Follow the whole course in order in the "Prompt Engineering and Using AI Tools (Full Course)" playlist.
+
+Sigma AI Academy teaches artificial intelligence from the ground up: what AI is, how machine learning and neural networks work, large language models, and how to build with AI.
+#AI #PromptEngineering #AIProjects
